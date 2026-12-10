@@ -25,9 +25,11 @@ static size_t g_stsel_size = 0;
 static uint32_t g_stboard_pal[256];
 static uint32_t g_dynasty_pal[256];
 static uint32_t g_fde_pal[256];
+static uint32_t g_fight_pal[256];
 static uint8_t *g_map_mpl = NULL; static size_t g_map_mpl_size = 0;
 static uint8_t *g_map_cel = NULL; static size_t g_map_cel_size = 0;
 static uint8_t *g_map_cod = NULL; static size_t g_map_cod_size = 0;
+static uint8_t *g_battle_bg = NULL; static size_t g_battle_bg_size = 0;
 
 static void load_asset(const char *name, uint8_t **dst, size_t *sz) {
     if (fdps_vfs_load(g_data_dir, name, dst, sz) == 0)
@@ -110,6 +112,7 @@ void fdps_game_init(fdps_game_t *g, const char *data_dir) {
     load_asset("M000.MPL", &g_map_mpl, &g_map_mpl_size);
     load_asset("M000.CEL", &g_map_cel, &g_map_cel_size);
     load_asset("MAP00.COD", &g_map_cod, &g_map_cod_size);
+    load_asset("BACK00.SAF", &g_battle_bg, &g_battle_bg_size);
 
     uint8_t *pal = NULL; size_t pal_sz = 0;
     load_asset("DYNASTY.PAL", &pal, &pal_sz);
@@ -124,6 +127,10 @@ void fdps_game_init(fdps_game_t *g, const char *data_dir) {
     pal = NULL; pal_sz = 0;
     load_asset("FDE.PAL", &pal, &pal_sz);
     if (pal_sz >= 768) fdps_palette_parse(pal, g_fde_pal); else memcpy(g_fde_pal, g_dynasty_pal, sizeof g_fde_pal);
+    free(pal);
+    pal = NULL; pal_sz = 0;
+    load_asset("FIGHT.PAL", &pal, &pal_sz);
+    if (pal_sz >= 768) fdps_palette_parse(pal, g_fight_pal); else memcpy(g_fight_pal, g_fde_pal, sizeof g_fight_pal);
     free(pal);
 
     load_save(&g->save);
@@ -284,34 +291,27 @@ static void render_field(fdps_game_t *g) {
 
 static void render_battle(fdps_game_t *g) {
     memset(g->fb, 0, sizeof g->fb);
+    /* 真实战斗背景 BACK00.SAF (14x5 tile = 336x120)，取前 320x120 */
+    if (g_battle_bg)
+        fdps_saf_sequence(g_battle_bg, g_battle_bg_size, 0, g->fb, 320, 200);
 
-    /* 战场网格：用存档单位 pair 坐标（低字节 x，高字节 y）布置 */
-    for (int gy = 0; gy < 10; ++gy)
-        for (int gx = 0; gx < 16; ++gx) {
-            int x = gx * 16 + 4, y = gy * 14 + 8;
-            uint8_t c = ((gx + gy) & 1) ? 3 : 2;
-            for (int yy = 0; yy < 12; ++yy)
-                memset(g->fb + (y+yy)*320 + x, c, 14);
-        }
-
-    /* 每个单位：face 头像缩略（取 12x10 采样）， faction 决定边框色 */
+    /* 战场单位：用存档 ManData（pair 编码 x/y），画头像缩略 */
     for (int i = 0; i < g->save.unit_count; ++i) {
         fdps_unit_t *u = &g->save.units[i];
         int ux = u->pair & 0xFF, uy = (u->pair >> 8) & 0xFF;
-        if (ux >= 16 || uy >= 10) continue;
-        int dx = ux * 16 + 4, dy = uy * 14 + 8;
+        if (ux >= 16 || uy >= 8) continue;
+        int dx = ux * 20 + 4, dy = uy * 14 + 4;
         uint8_t border = (u->faction == 2) ? 14 : (u->faction == 1 ? 4 : 8);
-        for (int e = -1; e <= 12; ++e) {
-            g->fb[(dy-1)*320 + dx+e] = border;
-            g->fb[(dy+12)*320 + dx+e] = border;
+        for (int e = -1; e <= 18; ++e) {
+            if (dy-1 >= 0) g->fb[(dy-1)*320+dx+e] = border;
+            if (dy+14 < 200) g->fb[(dy+14)*320+dx+e] = border;
         }
         if (g_face) {
             uint8_t *pix = NULL; int w=0,h=0;
             if (fdps_cel_frame(g_face, g_face_size, u->face, &pix, &w, &h) == 0) {
-                /* 2x2 采样缩到 14x12 */
-                for (int yy = 0; yy < 12 && yy*2 < h; ++yy)
-                    for (int xx = 0; xx < 14 && xx*2 < w; ++xx) {
-                        uint8_t v = pix[(yy*h/12)*w + (xx*w/14)];
+                for (int yy = 0; yy < 14 && dy+yy < 200; ++yy)
+                    for (int xx = 0; xx < 18 && dx+xx < 320; ++xx) {
+                        uint8_t v = pix[(yy*h/14)*w + (xx*w/18)];
                         if (v) g->fb[(dy+yy)*320 + dx+xx] = v;
                     }
                 free(pix);
@@ -319,12 +319,22 @@ static void render_battle(fdps_game_t *g) {
         }
     }
 
-    /* 顶栏：章节与单位数 */
-    for (int x = 0; x < 320; ++x) memset(g->fb + x, 1, 1);
-    for (int x = 0; x < 320; ++x) g->fb[192*320+x] = 1;
-    char buf[48];
-    snprintf(buf, sizeof buf, "SCENE %d  UNITS %d", g->save.scenario, g->save.unit_count);
-    draw_text_line(g, buf, 8, 194, 15);
+    /* 指令菜单面板（下半屏）：FIGHT.PAL 里 0=黑，16=白 */
+    for (int y = 130; y < 200; ++y)
+        for (int x = 8; x < 312; ++x)
+            g->fb[y*320+x] = 0;
+    for (int x = 8; x < 312; ++x) { g->fb[130*320+x] = 16; g->fb[199*320+x] = 16; }
+    /* 指令菜单：右侧 4 个框，选中项用色号 47(橙) 高亮 */
+    for (int i = 0; i < 4; ++i) {
+        int y = 138 + i * 14;
+        uint8_t col = (i == g->title_cursor) ? 47 : 16;
+        for (int x = 200; x < 300; ++x) { g->fb[y*320+x] = col; g->fb[(y+11)*320+x] = col; }
+        for (int yy = y; yy <= y+11; ++yy) { g->fb[yy*320+200] = col; g->fb[yy*320+299] = col; }
+    }
+    /* 左侧当前单位信息框 */
+    for (int y = 138; y < 186; ++y)
+        for (int x = 16; x < 190; ++x)
+            if (y==138||y==185||x==16||x==189) g->fb[y*320+x] = 16;
 }
 
 static void render_chapter(fdps_game_t *g) {
@@ -342,6 +352,8 @@ static void render_scene(fdps_game_t *g) {
             memcpy(g->pal, g_dynasty_pal, sizeof g->pal); break;
         case SCENE_TITLE:
             memcpy(g->pal, g_stboard_pal, sizeof g->pal); break;
+        case SCENE_BATTLE:
+            memcpy(g->pal, g_fight_pal, sizeof g->pal); break;
         default:
             memcpy(g->pal, g_fde_pal, sizeof g->pal); break;
     }
@@ -440,7 +452,11 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
         return;
     }
     if (g->scene == SCENE_BATTLE) {
-        if (key_code == FDPS_KEY_ESC) g->scene = SCENE_TITLE;
+        if (key_code == FDPS_KEY_UP || key_code == FDPS_KEY_LEFT)
+            g->title_cursor = (g->title_cursor + 3) % 4;
+        if (key_code == FDPS_KEY_DOWN || key_code == FDPS_KEY_RIGHT)
+            g->title_cursor = (g->title_cursor + 1) % 4;
+        if (key_code == FDPS_KEY_ESC) g->scene = SCENE_FIELD;  /* 返回地图 */
     }
 }
 
