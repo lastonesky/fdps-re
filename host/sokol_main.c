@@ -4,6 +4,8 @@
 #include "sokol_time.h"
 #include "sokol_glue.h"
 #include "sokol_log.h"
+#include "sokol_audio.h"
+#include "fdps_res.h"
 #include "fdps_game.h"
 
 #include <stdint.h>
@@ -38,6 +40,7 @@ static const char *FS =
 static void init(void) {
     stm_setup();
     last_time = stm_now();
+    saudio_setup(&(saudio_desc){ .logger.func = slog_func });  /* 让系统决定采样率 */
     sg_setup(&(sg_desc){ .environment = sglue_environment(), .logger.func = slog_func });
 
     fdps_game_init(&game, NULL);
@@ -87,7 +90,28 @@ static void init(void) {
     pip = sg_make_pipeline(&pd);
 }
 
+static void play_sfx(const char *name) {
+    uint8_t *pcm = NULL; size_t n = 0; int rate = 11025;
+    if (fdps_wav_load("/home/ted/Games/FDPS", name, &pcm, &n, &rate) != 0) return;
+    /* 8-bit unsigned PCM -> float，按 rate->44100 重复采样 */
+    int sysrate = saudio_sample_rate();
+    if (sysrate <= 0) sysrate = 44100;
+    int factor = rate > 0 ? sysrate / rate : 4;
+    if (factor < 1) factor = 1;
+    static float buf[4096];
+    int outn = 0;
+    for (size_t i = 0; i < n && outn < 4096; ++i) {
+        float v = ((int)pcm[i] - 128) / 128.0f;
+        for (int k = 0; k < factor && outn < 4096; ++k)
+            buf[outn++] = v;
+    }
+    saudio_push(buf, 4096);  /* 固定 4096，远小于 FIFO 容量 */
+    free(pcm);
+}
+
 static void frame(void) {
+    const char *sfx = fdps_game_take_sfx();
+    if (sfx) play_sfx(sfx);
     uint64_t now = stm_now();
     double dt = stm_sec(now - last_time);
     last_time = now;
@@ -130,6 +154,7 @@ static int map_key(sapp_keycode k) {
         case SAPP_KEYCODE_ENTER: case SAPP_KEYCODE_SPACE:
         case SAPP_KEYCODE_X: case SAPP_KEYCODE_Z: return FDPS_KEY_ENTER;
         case SAPP_KEYCODE_C: return FDPS_KEY_STATUS;
+        case SAPP_KEYCODE_I: return FDPS_KEY_ITEM;
         case SAPP_KEYCODE_ESCAPE: return FDPS_KEY_ESC;
         default: return FDPS_KEY_ENTER;  /* LOGO 任意键跳过 */
     }

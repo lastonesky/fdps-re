@@ -38,6 +38,11 @@ void fdps_glyph_draw(const uint8_t *fon, size_t fon_size, int glyph,
 int fdps_txt_line(const uint8_t *txt, size_t txt_size, int entry, int line,
                   uint16_t *out, int max, int *speaker);
 
+/* WAV 音效加载：从 data_dir 的 MISC.VFS 中的 BASEWAV.VFS 提取指定 WAV。
+ * 返回 malloc 的 8-bit PCM 数据与采样率（固定 11025Hz mono）。 */
+int fdps_wav_load(const char *data_dir, const char *name,
+                  uint8_t **out, size_t *out_size, int *sample_rate);
+
 /* MPL 地图渲染：mpl (M000.MPL) + tileset (M000.CEL)，滚动到 camera_x/y 格子，
  * 输出到 320x200 的 8-bit 索引帧缓冲。返回 0 成功。 */
 int fdps_map_render(const uint8_t *mpl, size_t mpl_size,

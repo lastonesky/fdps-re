@@ -7,6 +7,15 @@
 #include <zlib.h>
 
 static const char *g_data_dir = "/home/ted/Games/FDPS";
+static const char *g_pending_sfx = NULL;
+
+static void request_sfx(const char *name) { g_pending_sfx = name; }
+
+const char *fdps_game_take_sfx(void) {
+    const char *s = g_pending_sfx;
+    g_pending_sfx = NULL;
+    return s;
+}
 
 static uint8_t *g_fon = NULL;
 static size_t g_fon_size = 0;
@@ -30,6 +39,8 @@ static uint8_t *g_map_mpl = NULL; static size_t g_map_mpl_size = 0;
 static uint8_t *g_map_cel = NULL; static size_t g_map_cel_size = 0;
 static uint8_t *g_map_cod = NULL; static size_t g_map_cod_size = 0;
 static uint8_t *g_battle_bg = NULL; static size_t g_battle_bg_size = 0;
+static uint8_t *g_status_bg = NULL; static size_t g_status_bg_size = 0;
+static uint8_t *g_item_bg = NULL; static size_t g_item_bg_size = 0;
 
 static void load_asset(const char *name, uint8_t **dst, size_t *sz) {
     if (fdps_vfs_load(g_data_dir, name, dst, sz) == 0)
@@ -113,6 +124,8 @@ void fdps_game_init(fdps_game_t *g, const char *data_dir) {
     load_asset("M000.CEL", &g_map_cel, &g_map_cel_size);
     load_asset("MAP00.COD", &g_map_cod, &g_map_cod_size);
     load_asset("BACK00.SAF", &g_battle_bg, &g_battle_bg_size);
+    load_asset("STATUS.CEL", &g_status_bg, &g_status_bg_size);
+    load_asset("ITEM.CEL", &g_item_bg, &g_item_bg_size);
 
     uint8_t *pal = NULL; size_t pal_sz = 0;
     load_asset("DYNASTY.PAL", &pal, &pal_sz);
@@ -305,10 +318,17 @@ static void render_field(fdps_game_t *g) {
 
 static void render_status(fdps_game_t *g) {
     memset(g->fb, 0, sizeof g->fb);
-    for (int y = 8; y < 192; ++y)
-        for (int x = 8; x < 312; ++x)
-            if (y==8||y==191||x==8||x==311) g->fb[y*320+x] = 15;
-    draw_text_line(g, "PARTY STATUS", 16, 12, 15);
+    /* 真实 STATUS.CEL 背景 */
+    if (g_status_bg) {
+        uint8_t *pix = NULL; int w = 0, h = 0;
+        if (fdps_cel_frame(g_status_bg, g_status_bg_size, 0, &pix, &w, &h) == 0) {
+            for (int y = 0; y < h && y < 200; ++y)
+                for (int x = 0; x < w && x < 320; ++x)
+                    g->fb[y*320+x] = pix[y*w+x];
+            free(pix);
+        }
+    }
+    draw_text_line(g, "PARTY", 16, 12, 15);
 
     /* 我方单位：faction 1/2，最多 4 个 */
     int shown = 0;
@@ -337,6 +357,25 @@ static void render_status(fdps_game_t *g) {
     char buf[48];
     snprintf(buf, sizeof buf, "ITEMS %d GOLD %d", g->items, g->gold);
     draw_text_line(g, buf, 16, 176, 15);
+}
+
+static void render_item(fdps_game_t *g) {
+    memset(g->fb, 0, sizeof g->fb);
+    if (g_item_bg) {
+        uint8_t *pix = NULL; int w = 0, h = 0;
+        if (fdps_cel_frame(g_item_bg, g_item_bg_size, 0, &pix, &w, &h) == 0) {
+            for (int y = 0; y < h && y < 200; ++y)
+                for (int x = 0; x < w && x < 320; ++x)
+                    g->fb[y*320+x] = pix[y*w+x];
+            free(pix);
+        }
+    }
+    /* 道具列表：药草 x N */
+    char buf[48];
+    snprintf(buf, sizeof buf, "HERB x%d", g->items);
+    draw_text_line(g, buf, 180, 48, 15);
+    snprintf(buf, sizeof buf, "GOLD %d", g->gold);
+    draw_text_line(g, buf, 180, 64, 15);
 }
 
 static void render_battle(fdps_game_t *g) {
@@ -392,8 +431,9 @@ static void render_battle(fdps_game_t *g) {
         char buf[48];
         snprintf(buf, sizeof buf, "ENEMY HP %d/%d", def->hp, def->hp_max);
         draw_text_line(g, buf, 24, 146, 16);
-        snprintf(buf, sizeof buf, "MP %d ITEM %d", atk->mp, g->items);
+        snprintf(buf, sizeof buf, "MP %d ITEM %d TURN%d", atk->mp, g->items, g->battle_turn_count);
         draw_text_line(g, buf, 24, 160, 16);
+        if (g->turn == 1) draw_text_line(g, "ENEMY TURN", 24, 174, 47);
     }
     if (g->attack_flash > 0) {
         /* 闪烁：目标单位框闪白 */
@@ -433,6 +473,7 @@ static void render_scene(fdps_game_t *g) {
         case SCENE_INTRO:   render_intro(g); break;
         case SCENE_FIELD:   render_field(g); break;
         case SCENE_STATUS:  render_status(g); break;
+        case SCENE_ITEM:    render_item(g); break;
         case SCENE_BATTLE:  render_battle(g); break;
         case SCENE_GAMEOVER:
             memset(g->fb, 0, sizeof g->fb);
@@ -447,9 +488,10 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
         return;
     }
     if (g->scene == SCENE_TITLE) {
-        if (key_code == FDPS_KEY_UP || key_code == FDPS_KEY_LEFT) g->title_cursor = (g->title_cursor + 3) % 4;
-        if (key_code == FDPS_KEY_DOWN || key_code == FDPS_KEY_RIGHT) g->title_cursor = (g->title_cursor + 1) % 4;
+        if (key_code == FDPS_KEY_UP || key_code == FDPS_KEY_LEFT) { g->title_cursor = (g->title_cursor + 3) % 4; request_sfx("BEEP.WAV"); }
+        if (key_code == FDPS_KEY_DOWN || key_code == FDPS_KEY_RIGHT) { g->title_cursor = (g->title_cursor + 1) % 4; request_sfx("BEEP.WAV"); }
         if (key_code == FDPS_KEY_ENTER || key_code == FDPS_KEY_SPACE) {
+            request_sfx("SURE.WAV");
             switch (g->title_cursor) {
                 case 0: /* 新游戏：章节标题 -> 开场对白 */
                     g->save.scenario = 0;
@@ -488,13 +530,15 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
         }
         return;
     }
-    if (g->scene == SCENE_STATUS) {
-        if (key_code == FDPS_KEY_STATUS || key_code == FDPS_KEY_ESC || key_code == FDPS_KEY_ENTER)
+    if (g->scene == SCENE_STATUS || g->scene == SCENE_ITEM) {
+        if (key_code == FDPS_KEY_STATUS || key_code == FDPS_KEY_ITEM ||
+            key_code == FDPS_KEY_ESC || key_code == FDPS_KEY_ENTER)
             g->scene = SCENE_FIELD;
         return;
     }
     if (g->scene == SCENE_FIELD) {
-        if (key_code == FDPS_KEY_STATUS) { g->scene = SCENE_STATUS; return; }
+        if (key_code == FDPS_KEY_STATUS) { g->scene = SCENE_STATUS; request_sfx("EQUIP.WAV"); return; }
+        if (key_code == FDPS_KEY_ITEM) { g->scene = SCENE_ITEM; request_sfx("EQUIP.WAV"); return; }
         int nx = g->player_x, ny = g->player_y;
         if (key_code == FDPS_KEY_UP) ny--;
         if (key_code == FDPS_KEY_DOWN) ny++;
@@ -521,6 +565,7 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
                 g->items += 2;
                 g->gold += 500;
                 g->attack_flash = 10;  /* 复用闪烁表示获得 */
+                request_sfx("EQUIP.WAV");
                 return;
             }
             /* 找相邻（曼哈顿距离<=1）的 COD 单位 */
@@ -529,26 +574,63 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
                 for (int i = 0; i < n; ++i) {
                     const uint8_t *e = g_map_cod + 11 + 6 * i;
                     int dx = e[0] - g->player_x, dy = e[2] - g->player_y;
-                    if ((dx == 0 && dy == 0) || (abs(dx) + abs(dy) <= 1)) {
-                        g->event_unit = i;
-                        g->event_face = e[4] | (e[5] << 8);
-                        /* face<=14 是我方角色→对话，否则敌人→战斗 */
-                        g->scene = (g->event_face <= 14) ? SCENE_INTRO : SCENE_BATTLE;
-                        if (g->scene == SCENE_INTRO) {
-                            g->intro_entry = 9; g->intro_line = 0;
-                            g->speaker = g->event_face;
-                        } else {
-                            /* 初始化战斗：我方第 0 个（兰迪斯）对触发的敌人 */
-                            g->turn = 0; g->active_unit = 0; g->target_unit = 0;
-                            g->title_cursor = 0; g->battle_msg_len = 0;
-                            /* 找存档里 face==event_face 的单位作为目标 */
-                            for (int u = 1; u < g->save.unit_count; ++u)
-                                if (g->save.units[u].face == g->event_face) {
-                                    g->target_unit = u; break;
-                                }
+                    if (abs(dx) + abs(dy) > 1) continue;
+                    g->event_unit = i;
+                    g->event_face = e[4] | (e[5] << 8);
+
+                    /* 读存档单位 +49 的 3 字节事件（sub_26150/sub_1D960） */
+                    int ev_type = -1, ev_val = 0, ev_unit = -1;
+                    for (int u = 0; u < g->save.unit_count; ++u) {
+                        const uint8_t *r = g->save.plain + 4771 + 80 * u;
+                        if (r[7] != g->event_face) continue;
+                        ev_unit = u;
+                        uint8_t t = r[49];
+                        if (t != 255 && t <= 5) {
+                            ev_type = t;
+                            ev_val = r[50] | (r[51] << 8);
                         }
                         break;
                     }
+                    if (ev_type >= 0) {
+                        g->event_type = ev_type; g->event_val = ev_val;
+                        g->event_active = 1; g->event_line = 0;
+                        switch (ev_type) {
+                            case 0: /* 对话：val 是 TXT entry */
+                                g->scene = SCENE_INTRO;
+                                g->intro_entry = ev_val;
+                                g->speaker = g->event_face;
+                                break;
+                            case 1: /* 金钱 */
+                                g->gold += ev_val;
+                                g->attack_flash = 10;
+                                break;
+                            case 2: /* 函数调用：传送/宝箱，简化为获得道具 */
+                                g->items += 1;
+                                g->attack_flash = 10;
+                                break;
+                            case 3: /* 显示 TXT（地图事件文本） */
+                                g->scene = SCENE_INTRO;
+                                g->intro_entry = ev_val;
+                                g->speaker = -1;
+                                break;
+                            case 4: case 5: /* 触发战斗/状态 */
+                                g->scene = SCENE_BATTLE;
+                                g->turn = 0; g->active_unit = 0; g->target_unit = ev_unit >= 0 ? ev_unit : 0;
+                                g->title_cursor = 0;
+                                break;
+                        }
+                    } else if (g->event_face <= 14) {
+                        g->scene = SCENE_INTRO;
+                        g->intro_entry = 9; g->intro_line = 0;
+                        g->speaker = g->event_face;
+                    } else {
+                        g->scene = SCENE_BATTLE;
+                        g->turn = 0; g->active_unit = 0; g->target_unit = 0;
+                        g->title_cursor = 0;
+                        for (int u = 1; u < g->save.unit_count; ++u)
+                            if (g->save.units[u].face == g->event_face) { g->target_unit = u; break; }
+                    }
+                    break;
                 }
             }
         }
@@ -569,6 +651,7 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
                 int acted = 1;
                 switch (g->title_cursor) {
                     case 0: { /* ATTACK */
+                        request_sfx("CHESS.WAV");
                         int dmg = atk->level * 8 + (abs(g->attack_flash * 7) % 10) + 5;
                         if (def->hp > dmg) def->hp -= dmg; else def->hp = 0;
                         g->attack_flash = 20;
@@ -597,11 +680,11 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
                     if (def->hp == 0 && g->title_cursor <= 1) {
                         g->scene = SCENE_FIELD;  /* 胜利回地图 */
                         g->event_unit = -1;
+                        request_sfx("OPWIN.WAV");
                     } else if (g->title_cursor != 3) {
-                        /* 敌方反击 */
-                        int rd = def->level * 5 + 3;
-                        if (atk->hp > rd) atk->hp -= rd; else atk->hp = 0;
-                        if (atk->hp == 0) { g->scene = SCENE_GAMEOVER; }
+                        g->turn = 1;      /* 敌方回合 */
+                        g->ai_timer = 30; /* 延迟约 0.5 秒 */
+                        g->battle_turn_count++;
                     }
                 }
             }
@@ -673,8 +756,44 @@ int fdps_game_screenshot(const fdps_game_t *g, const char *path) {
     return 0;
 }
 
+/* 敌方 AI：选最近我方，近则攻击，远则移动一格 */
+static void battle_enemy_ai(fdps_game_t *g) {
+    int ei = g->target_unit;
+    fdps_unit_t *enemy = &g->save.units[ei];
+    int best = -1, best_d = 999;
+    for (int i = 0; i < g->save.unit_count; ++i) {
+        fdps_unit_t *u = &g->save.units[i];
+        if (u->faction != 1 && u->faction != 2) continue;
+        int ex = enemy->pair & 0xFF, ey = (enemy->pair >> 8) & 0xFF;
+        int ux = u->pair & 0xFF, uy = (u->pair >> 8) & 0xFF;
+        int d = abs(ex-ux) + abs(ey-uy);
+        if (d < best_d) { best_d = d; best = i; }
+    }
+    if (best < 0) return;
+    fdps_unit_t *target = &g->save.units[best];
+    if (best_d <= 3) {
+        int dmg = enemy->level * 5 + 3;
+        if (target->hp > dmg) target->hp -= dmg; else target->hp = 0;
+        g->attack_flash = 15;
+        request_sfx("MISS.WAV");
+        if (target->hp == 0) { g->scene = SCENE_GAMEOVER; request_sfx("REST.WAV"); }
+    } else {
+        /* 朝目标移动一格（简化：直接改 pair 坐标） */
+        int ex = enemy->pair & 0xFF, ey = (enemy->pair >> 8) & 0xFF;
+        int tx = target->pair & 0xFF, ty = (target->pair >> 8) & 0xFF;
+        if (ex != tx) ex += (tx > ex) ? 1 : -1;
+        else if (ey != ty) ey += (ty > ey) ? 1 : -1;
+        enemy->pair = (uint16_t)(ex | (ey << 8));
+    }
+    g->turn = 0;  /* 回到玩家回合 */
+}
+
 void fdps_game_tick(fdps_game_t *g, double dt) {
     if (g->attack_flash > 0) g->attack_flash--;
+    if (g->scene == SCENE_BATTLE && g->turn == 1 && g->ai_timer > 0) {
+        g->ai_timer--;
+        if (g->ai_timer == 0) battle_enemy_ai(g);
+    }
     if (g->scene == SCENE_LOGO) {
         g->scene_timer += dt;
         if (g->scene_timer >= 0.02) {  /* 186帧约 3.7 秒 */

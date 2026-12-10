@@ -12,7 +12,7 @@
 enum {
     FDPS_KEY_UP = 1, FDPS_KEY_DOWN = 2, FDPS_KEY_LEFT = 6, FDPS_KEY_RIGHT = 7,
     FDPS_KEY_ENTER = 3, FDPS_KEY_SPACE = 4, FDPS_KEY_ESC = 5,
-    FDPS_KEY_STATUS = 8,
+    FDPS_KEY_STATUS = 8, FDPS_KEY_ITEM = 9,
 };
 
 typedef enum {
@@ -22,6 +22,7 @@ typedef enum {
     SCENE_INTRO,       /* 开场对白 */
     SCENE_FIELD,       /* 地图探索 */
     SCENE_STATUS,      /* 状态菜单 */
+    SCENE_ITEM,        /* 道具菜单 */
     SCENE_BATTLE,
     SCENE_GAMEOVER,
 } fdps_scene_t;
@@ -69,10 +70,17 @@ typedef struct {
     int battle_msg[8];      /* 战斗消息字形索引（简化） */
     int battle_msg_len;
     int attack_flash;       /* 攻击闪烁计时 */
+    int ai_timer;           /* 敌方 AI 行动延迟 */
+    int battle_turn_count;  /* 回合数 */
     int items;              /* 简单道具（药草）数量 */
     int chest_x, chest_y;   /* 宝箱位置 */
     int chest_opened;       /* 宝箱已开 */
     int gold;               /* 金钱 */
+    /* 事件 VM */
+    int event_type;         /* 当前事件类型 0..5 */
+    int event_val;          /* 事件参数 u16 */
+    int event_line;         /* 事件对话行 */
+    int event_active;       /* 事件进行中 */
     uint8_t fb[FDPS_FB_W * FDPS_FB_H];   /* 索引帧缓冲 */
     uint32_t pal[256];                    /* RGBA 调色板 */
     fdps_save_t save;
@@ -84,5 +92,8 @@ void fdps_game_tick(fdps_game_t *g, double dt);
 
 /* 把当前帧缓冲以 PNG 写入 path（用于无头验证/截图）。返回 0 成功。 */
 int fdps_game_screenshot(const fdps_game_t *g, const char *path);
+
+/* 音效请求：game 层设置，host 层消费并播放，返回音效名或 NULL */
+const char *fdps_game_take_sfx(void);
 
 #endif

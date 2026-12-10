@@ -254,6 +254,70 @@ int fdps_txt_line(const uint8_t *txt, size_t txt_size, int entry, int line,
     return outn;
 }
 
+/* ---------- WAV 音效 ---------- */
+
+/* 内部：从 VFS blob 找条目数据（不递归） */
+static const uint8_t *vfs_find_blob(const uint8_t *blob, size_t size,
+                                    const char *name, size_t *out_size) {
+    if (size < 8 || memcmp(blob, "VFS\x01", 4) != 0) return NULL;
+    int dir = (blob[4] << 8) | blob[5];
+    int cnt = (blob[6] << 8) | blob[7];
+    if (dir < 8 || (size_t)dir + (size_t)cnt * 26 > size) return NULL;
+    for (int i = 0; i < cnt; ++i) {
+        const uint8_t *e = blob + dir + i * 26;
+        char en[14] = {0};
+        memcpy(en, e, 13);
+        if (strcasecmp(en, name) != 0) continue;
+        uint32_t sz = rd32le(e + 13);
+        uint32_t off = rd32le(e + 22);
+        if ((size_t)off + sz > size) return NULL;
+        *out_size = sz;
+        return blob + off;
+    }
+    return NULL;
+}
+
+int fdps_wav_load(const char *data_dir, const char *name,
+                  uint8_t **out, size_t *out_size, int *sample_rate) {
+    /* 直接读磁盘上的 MISC.VFS（它不是 VFS 内的条目） */
+    char path[1024];
+    snprintf(path, sizeof path, "%s/MISC.VFS", data_dir);
+    FILE *f = fopen(path, "rb");
+    if (!f) return -1;
+    fseek(f, 0, SEEK_END); long fsz = ftell(f); fseek(f, 0, SEEK_SET);
+    uint8_t *misc = malloc((size_t)fsz);
+    if (!misc || fread(misc, 1, (size_t)fsz, f) != (size_t)fsz) { free(misc); fclose(f); return -1; }
+    fclose(f);
+    size_t misc_sz = (size_t)fsz;
+    size_t bw_sz = 0;
+    const uint8_t *bw = vfs_find_blob(misc, misc_sz, "BASEWAV.VFS", &bw_sz);
+    if (!bw) { free(misc); return -1; }
+    size_t wav_sz = 0;
+    const uint8_t *wav = vfs_find_blob(bw, bw_sz, name, &wav_sz);
+    if (!wav || wav_sz < 44 || memcmp(wav, "RIFF", 4) != 0) { free(misc); return -1; }
+    /* 找 data chunk */
+    size_t pos = 12;
+    const uint8_t *pcm = NULL; size_t pcm_sz = 0;
+    int rate = 11025;
+    while (pos + 8 <= wav_sz) {
+        uint32_t cs = rd32le(wav + pos + 4);
+        if (memcmp(wav + pos, "fmt ", 4) == 0 && cs >= 16)
+            rate = (int)rd32le(wav + pos + 12);
+        if (memcmp(wav + pos, "data", 4) == 0) {
+            pcm = wav + pos + 8; pcm_sz = cs; break;
+        }
+        pos += 8 + cs + (cs & 1);
+    }
+    if (!pcm) { free(misc); return -1; }
+    *out = malloc(pcm_sz ? pcm_sz : 1);
+    if (!*out) { free(misc); return -1; }
+    memcpy(*out, pcm, pcm_sz);
+    *out_size = pcm_sz;
+    *sample_rate = rate;
+    free(misc);
+    return 0;
+}
+
 /* ---------- MPL 地图 ---------- */
 
 int fdps_map_render(const uint8_t *mpl, size_t mpl_size,

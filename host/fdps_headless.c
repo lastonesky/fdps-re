@@ -76,13 +76,18 @@ int main(void) {
     printf("event: unit=%d face=%d scene=%d target=%d hp=%d\n",
            g.event_unit, g.event_face, (int)g.scene, g.target_unit,
            g.save.units[g.target_unit].hp);
-    /* 战斗：按 Enter 攻击两次 */
-    fdps_game_key(&g, FDPS_KEY_ENTER);
-    fdps_game_tick(&g, 0.016); shot(&g, "06_battle_attack1");
-    printf("after attack1: hp=%d scene=%d\n", g.save.units[g.target_unit].hp, (int)g.scene);
-    fdps_game_key(&g, FDPS_KEY_ENTER);
-    fdps_game_tick(&g, 0.016); shot(&g, "06_battle_attack2");
-    printf("after attack2: hp=%d scene=%d\n", g.save.units[g.target_unit].hp, (int)g.scene);
+    /* 强制进入战斗测试 AI（事件 VM 现会先触发对话） */
+    g.scene = SCENE_BATTLE; g.turn = 0; g.active_unit = 0;
+    g.target_unit = 1; g.title_cursor = 0; g.battle_turn_count = 0;
+    int hp0_player = g.save.units[0].hp, hp0_enemy = g.save.units[1].hp;
+    int pos0 = g.save.units[1].pair;
+    fdps_game_key(&g, FDPS_KEY_ENTER);  /* 玩家攻击 */
+    printf("player attack: enemy hp %d->%d turn=%d\n", hp0_enemy, g.save.units[1].hp, g.turn);
+    /* 等待敌方 AI */
+    for (int k = 0; k < 35; ++k) fdps_game_tick(&g, 0.016);
+    printf("enemy AI: player hp %d->%d turn=%d turns=%d enemy_pos 0x%04X->0x%04X\n",
+           hp0_player, g.save.units[0].hp, g.turn, g.battle_turn_count, pos0, g.save.units[1].pair);
+    shot(&g, "06_battle_ai");
 
     /* 返回标题后测 Continue (cursor=2) */
     g.scene = SCENE_TITLE;
