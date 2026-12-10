@@ -52,7 +52,7 @@ make -C host headless && (cd host && ./fdps_headless)
 - `tools/`：所有 Python 工具（VFS/CEL/SAF/字体/对白/存档/IDA/Ghidra 辅助）
 - `analysis/`：结构化分析产物、图集、HTML 浏览器、IDA 导出
 - `extracted/`：从 VFS 提取出的游戏资源（不入版本控制）
-- `host/`：Python 资源运行时验证器 + C+Sokol 原生 host 骨架（`fdpshost`）
+- `host/`：Python 资源运行时验证器 + C+Sokol 原生 host（`fdpshost`），含从原版 Dijkstra 移植的战场网格寻路（`fdps_battle.c`）
 - `docs/ENGINE.md`：引擎架构与逆向进度文档
 
 ## 工具清单

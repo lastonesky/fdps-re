@@ -7,15 +7,15 @@ CPPFLAGS ?= -I. -Ivendor/sokol
 LDFLAGS ?=
 LDLIBS  := -lX11 -lXi -lXcursor -lGL -lasound -ldl -lm -lpthread
 
-SRC := sokol_impl.c sokol_main.c fdps_res.c fdps_game.c
+SRC := sokol_impl.c sokol_main.c fdps_res.c fdps_battle.c fdps_game.c
 
 all: fdpshost
 
 fdpshost: $(SRC)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ $(SRC) $(LDFLAGS) $(LDLIBS) -lz
 
-headless: fdps_res.c fdps_game.c fdps_headless.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -o fdps_headless fdps_res.c fdps_game.c fdps_headless.c -lm -lz
+headless: fdps_res.c fdps_battle.c fdps_game.c fdps_headless.c
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o fdps_headless fdps_res.c fdps_battle.c fdps_game.c fdps_headless.c -lm -lz
 
 clean:
 	rm -f fdpshost fdps_headless

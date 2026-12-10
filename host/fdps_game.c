@@ -1,4 +1,5 @@
 #include "fdps_game.h"
+#include "fdps_battle.h"
 #include "fdps_res.h"
 
 #include <stdio.h>
@@ -143,6 +144,9 @@ static uint32_t g_fight_pal[256];
 static uint8_t *g_map_mpl = NULL; static size_t g_map_mpl_size = 0;
 static uint8_t *g_map_cel = NULL; static size_t g_map_cel_size = 0;
 static uint8_t *g_map_cod = NULL; static size_t g_map_cod_size = 0;
+static uint8_t *g_battle_attr = NULL; static size_t g_battle_attr_size = 0;
+static fdps_battle_grid_t g_battle_grid;
+const struct fdps_battle_grid_t *fdps_game_battle_grid(void) { return &g_battle_grid; }
 static uint8_t *g_battle_bg = NULL; static size_t g_battle_bg_size = 0;
 static uint8_t *g_status_bg = NULL; static size_t g_status_bg_size = 0;
 static uint8_t *g_item_bg = NULL; static size_t g_item_bg_size = 0;
@@ -231,6 +235,12 @@ void fdps_game_init(fdps_game_t *g, const char *data_dir) {
     load_asset("M000.MPL", &g_map_mpl, &g_map_mpl_size);
     load_asset("M000.CEL", &g_map_cel, &g_map_cel_size);
     load_asset("MAP00.COD", &g_map_cod, &g_map_cod_size);
+    load_asset("ATTR000.DAT", &g_battle_attr, &g_battle_attr_size);
+    if (fdps_battle_grid_init(&g_battle_grid, g_map_mpl, g_map_mpl_size,
+                              g_battle_attr, g_battle_attr_size) == 0)
+        printf("FDPS: battle grid %dx%d loaded\n", g_battle_grid.w, g_battle_grid.h);
+    else
+        printf("FDPS: battle grid init FAILED\n");
     load_asset("BACK00.SAF", &g_battle_bg, &g_battle_bg_size);
     load_asset("STATUS.CEL", &g_status_bg, &g_status_bg_size);
     load_asset("ITEM.CEL", &g_item_bg, &g_item_bg_size);
@@ -496,23 +506,64 @@ static void render_battle(fdps_game_t *g) {
     if (g_battle_bg)
         fdps_saf_sequence(g_battle_bg, g_battle_bg_size, 0, g->fb, 320, 200);
 
-    /* 战场单位：用存档 ManData（pair 编码 x/y），画头像缩略 */
+    /* 可达格高亮：玩家回合选中我方单位后，用原版 Dijkstra 结果着色 */
+    if (g_battle_grid.valid && g->turn == 0 && g->active_unit < g->save.unit_count) {
+        fdps_unit_t *au = &g->save.units[g->active_unit];
+        int ax = au->pair & 0xFF, ay = (au->pair >> 8) & 0xFF;
+        fdps_battle_grid_occupy(&g_battle_grid,
+                                (const uint8_t *)g->save.units, g->save.unit_count);
+        /* 起点自身不阻挡 */
+        if (ax >= 0 && ax < g_battle_grid.w && ay >= 0 && ay < g_battle_grid.h)
+            g_battle_grid.blocked[ay * g_battle_grid.w + ax] = 0;
+        fdps_battle_reachable(&g_battle_grid, ax, ay, 5); /* 移动力 5 */
+        for (int cy = 0; cy < g_battle_grid.h; ++cy)
+            for (int cx = 0; cx < g_battle_grid.w; ++cx) {
+                uint8_t d = g_battle_grid.dist[cy * g_battle_grid.w + cx];
+                if (d == 0xFF) continue;
+                int px = cx * 16 - g->cam_x * 16 + 4;
+                int py = cy * 16 - g->cam_y * 16 + 2;
+                if (px < 0 || px + 14 > 320 || py < 0 || py + 14 > 130) continue;
+                for (int yy = 0; yy < 14; ++yy)
+                    for (int xx = 0; xx < 14; ++xx) {
+                        uint8_t *p = &g->fb[(py+yy)*320 + px+xx];
+                        if ((xx==0||yy==0||xx==13||yy==13)) *p = 3; /* 可达框 */
+                        else if ((*p) == 0) *p = 2;                  /* 淡蓝填充 */
+                    }
+            }
+    }
+
+    /* 移动路径高亮：选中的目标路径（黄色点） */
+    if (g_battle_grid.valid) {
+        for (int s = 0; s < g->move_path_len; ++s) {
+            int cell = g->move_path[s];
+            int cx = cell % g_battle_grid.w, cy = cell / g_battle_grid.w;
+            int px = cx * 16 - g->cam_x * 16 + 8;
+            int py = cy * 16 - g->cam_y * 16 + 8;
+            if (px < 0 || px >= 320 || py < 0 || py >= 200) continue;
+            for (int yy = 0; yy < 2; ++yy)
+                for (int xx = 0; xx < 2; ++xx)
+                    if (px+xx < 320 && py+yy < 200) g->fb[(py+yy)*320 + px+xx] = 47;
+        }
+    }
+
+    /* 战场单位：按 16px 网格定位，带摄像机偏移 */
     for (int i = 0; i < g->save.unit_count; ++i) {
         fdps_unit_t *u = &g->save.units[i];
         int ux = u->pair & 0xFF, uy = (u->pair >> 8) & 0xFF;
-        if (ux >= 16 || uy >= 8) continue;
-        int dx = ux * 20 + 4, dy = uy * 14 + 4;
-        uint8_t border = (u->faction == 2) ? 14 : (u->faction == 1 ? 4 : 8);
-        for (int e = -1; e <= 18; ++e) {
-            if (dy-1 >= 0) g->fb[(dy-1)*320+dx+e] = border;
-            if (dy+14 < 200) g->fb[(dy+14)*320+dx+e] = border;
+        int dx = ux * 16 - g->cam_x * 16 + 2;
+        int dy = uy * 16 - g->cam_y * 16 + 1;
+        if (dx < -16 || dx >= 320 || dy < -16 || dy >= 130) continue;
+        uint8_t border = (u->faction == 2) ? 14 : (u->faction == 1 ? 12 : 8);
+        for (int e = 0; e < 14; ++e) {
+            if (dy >= 0 && dy < 130 && dx+e >= 0 && dx+e < 320) g->fb[dy*320+dx+e] = border;
+            if (dy+14 >= 0 && dy+14 < 130 && dx+e >= 0 && dx+e < 320) g->fb[(dy+14)*320+dx+e] = border;
         }
         if (g_face) {
             uint8_t *pix = NULL; int w=0,h=0;
             if (fdps_cel_frame(g_face, g_face_size, u->face, &pix, &w, &h) == 0) {
-                for (int yy = 0; yy < 14 && dy+yy < 200; ++yy)
-                    for (int xx = 0; xx < 18 && dx+xx < 320; ++xx) {
-                        uint8_t v = pix[(yy*h/14)*w + (xx*w/18)];
+                for (int yy = 0; yy < 14 && dy+yy >= 0 && dy+yy < 130; ++yy)
+                    for (int xx = 0; xx < 14 && dx+xx >= 0 && dx+xx < 320; ++xx) {
+                        uint8_t v = pix[(yy*h/14)*w + (xx*w/14)];
                         if (v) g->fb[(dy+yy)*320 + dx+xx] = v;
                     }
                 free(pix);
@@ -525,12 +576,27 @@ static void render_battle(fdps_game_t *g) {
         for (int x = 8; x < 312; ++x)
             g->fb[y*320+x] = 0;
     for (int x = 8; x < 312; ++x) { g->fb[130*320+x] = 16; g->fb[199*320+x] = 16; }
-    /* 指令菜单：右侧 4 个框，选中项用色号 47(橙) 高亮 */
-    for (int i = 0; i < 4; ++i) {
-        int y = 138 + i * 14;
-        uint8_t col = (i == g->title_cursor) ? 47 : 16;
-        for (int x = 200; x < 300; ++x) { g->fb[y*320+x] = col; g->fb[(y+11)*320+x] = col; }
-        for (int yy = y; yy <= y+11; ++yy) { g->fb[yy*320+200] = col; g->fb[yy*320+299] = col; }
+    /* 指令菜单：右侧 5 个框（MOVE/ATTACK/MAGIC/ITEM/EVADE），选中项橙高亮 */
+    for (int i = 0; i < 5; ++i) {
+        int y = 133 + i * 13;
+        uint8_t col = (i == g->title_cursor && g->battle_mode == 0) ? 47 : 16;
+        for (int x = 200; x < 300; ++x) { g->fb[y*320+x] = col; g->fb[(y+10)*320+x] = col; }
+        for (int yy = y; yy <= y+10; ++yy) { g->fb[yy*320+200] = col; g->fb[yy*320+299] = col; }
+    }
+    /* 菜单文字标签（ASCII 字形） */
+    static const char *labels[5] = {"MOVE","ATK","MAGIC","ITEM","EVADE"};
+    for (int i = 0; i < 5; ++i) draw_text_line(g, labels[i], 205, 134 + i*13,
+                                               (i == g->title_cursor && g->battle_mode==0) ? 47 : 16);
+    /* 移动目标选择模式：在网格光标处画闪烁方框 */
+    if (g->battle_mode == 1 && g_battle_grid.valid) {
+        int px = g->move_cursor_x * 16 - g->cam_x*16 + 1;
+        int py = g->move_cursor_y * 16 - g->cam_y*16 + 1;
+        for (int e = 0; e < 14; ++e) {
+            if (py>=0 && py<130 && px+e>=0 && px+e<320) g->fb[py*320+px+e] = 47;
+            if (py+14>=0 && py+14<130 && px+e>=0 && px+e<320) g->fb[(py+14)*320+px+e] = 47;
+            if (px>=0 && px<320 && py+e>=0 && py+e<130) g->fb[(py+e)*320+px] = 47;
+            if (px+14>=0 && px+14<320 && py+e>=0 && py+e<130) g->fb[(py+e)*320+px+14] = 47;
+        }
     }
     /* 左侧当前单位信息框 */
     for (int y = 138; y < 186; ++y)
@@ -551,7 +617,7 @@ static void render_battle(fdps_game_t *g) {
         /* 闪烁：目标单位框闪白 */
         fdps_unit_t *def = &g->save.units[g->target_unit < g->save.unit_count ? g->target_unit : 0];
         int ux = def->pair & 0xFF, uy = (def->pair >> 8) & 0xFF;
-        int dx = ux * 20 + 4, dy = uy * 14 + 4;
+        int dx = ux * 16 - g->cam_x*16 + 2, dy = uy * 16 - g->cam_y*16 + 1;
         for (int y = dy; y < dy+14 && y < 200; ++y)
             for (int x = dx; x < dx+18 && x < 320; ++x)
                 if ((x+y+g->attack_flash) % 3 == 0) g->fb[y*320+x] = 16;
@@ -764,24 +830,61 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
         return;
     }
     if (g->scene == SCENE_BATTLE) {
+        fdps_unit_t *atk = &g->save.units[g->active_unit < g->save.unit_count ? g->active_unit : 0];
+
+        /* 移动目标选择模式：方向键在以当前单位为中心的网格上移动光标 */
+        if (g->battle_mode == 1 && g->turn == 0) {
+            if (key_code == FDPS_KEY_UP)    { if (g->move_cursor_y > 0) g->move_cursor_y--; return; }
+            if (key_code == FDPS_KEY_DOWN)  { if (g->move_cursor_y < g_battle_grid.h-1) g->move_cursor_y++; return; }
+            if (key_code == FDPS_KEY_LEFT)  { if (g->move_cursor_x > 0) g->move_cursor_x--; return; }
+            if (key_code == FDPS_KEY_RIGHT) { if (g->move_cursor_x < g_battle_grid.w-1) g->move_cursor_x++; return; }
+            if (key_code == FDPS_KEY_ESC) { g->battle_mode = 0; g->move_path_len = 0; return; }
+            if (key_code == FDPS_KEY_ENTER || key_code == FDPS_KEY_SPACE) {
+                /* 用 Dijkstra 的可达结果确认目标，回溯路径，开始沿路径移动 */
+                int cc = g->move_cursor_y * g_battle_grid.w + g->move_cursor_x;
+                if (cc >= 0 && cc < g_battle_grid.w * g_battle_grid.h &&
+                    g_battle_grid.dist[cc] != 0xFF) {
+                    int ax = atk->pair & 0xFF, ay = (atk->pair >> 8) & 0xFF;
+                    g->move_path_len = fdps_battle_path(&g_battle_grid, ax, ay,
+                                        g->move_cursor_x, g->move_cursor_y,
+                                        g->move_path, 256);
+                    if (g->move_path_len > 0) {
+                        g->battle_mode = 2;      /* 沿路径动画 */
+                        g->move_anim_step = 0;
+                        g->move_anim_timer = 0;
+                        request_sfx("EQUIP.WAV");
+                    }
+                } else request_sfx("MISS.WAV");
+                return;
+            }
+            return;
+        }
+
         if (key_code == FDPS_KEY_UP || key_code == FDPS_KEY_LEFT)
-            g->title_cursor = (g->title_cursor + 3) % 4;
+            g->title_cursor = (g->title_cursor + 4) % 5;
         if (key_code == FDPS_KEY_DOWN || key_code == FDPS_KEY_RIGHT)
-            g->title_cursor = (g->title_cursor + 1) % 4;
+            g->title_cursor = (g->title_cursor + 1) % 5;
         if (key_code == FDPS_KEY_ENTER || key_code == FDPS_KEY_SPACE) {
             if (g->turn == 0) {
-                fdps_unit_t *atk = &g->save.units[g->active_unit];
                 fdps_unit_t *def = &g->save.units[g->target_unit < g->save.unit_count ? g->target_unit : 0];
                 int acted = 1;
                 switch (g->title_cursor) {
-                    case 0: { /* ATTACK */
+                    case 0: { /* MOVE：进入网格目标选择 */
+                        int ax = atk->pair & 0xFF, ay = (atk->pair >> 8) & 0xFF;
+                        g->move_cursor_x = ax; g->move_cursor_y = ay;
+                        g->battle_mode = 1;
+                        g->move_path_len = 0;
+                        acted = 0;
+                        break;
+                    }
+                    case 1: { /* ATTACK */
                         request_sfx("CHESS.WAV");
                         int dmg = atk->level * 8 + (abs(g->attack_flash * 7) % 10) + 5;
                         if (def->hp > dmg) def->hp -= dmg; else def->hp = 0;
                         g->attack_flash = 20;
                         break;
                     }
-                    case 1: /* MAGIC：消耗 MP，伤害更高 */
+                    case 2: /* MAGIC：消耗 MP，伤害更高 */
                         if (atk->mp >= 5) {
                             int dmg = atk->level * 12 + 10;
                             atk->mp -= 5;
@@ -789,23 +892,23 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
                             g->attack_flash = 30;
                         } else acted = 0;
                         break;
-                    case 2: /* ITEM：药草回复 HP */
+                    case 3: /* ITEM：药草回复 HP */
                         if (g->items > 0 && atk->hp < atk->hp_max) {
                             atk->hp += 30; if (atk->hp > atk->hp_max) atk->hp = atk->hp_max;
                             g->items--;
                         } else acted = 0;
                         break;
-                    case 3: /* EVADE：本回合闪避反击 */
+                    case 4: /* EVADE：本回合闪避反击 */
                         g->attack_flash = 0;
                         break;
                     default: acted = 0; break;
                 }
                 if (acted) {
-                    if (def->hp == 0 && g->title_cursor <= 1) {
+                    if (def->hp == 0 && g->title_cursor >= 1 && g->title_cursor <= 2) {
                         g->scene = SCENE_FIELD;  /* 胜利回地图 */
                         g->event_unit = -1;
                         request_sfx("OPWIN.WAV");
-                    } else if (g->title_cursor != 3) {
+                    } else if (g->title_cursor != 4) {
                         g->turn = 1;      /* 敌方回合 */
                         g->ai_timer = 30; /* 延迟约 0.5 秒 */
                         g->battle_turn_count++;
@@ -901,19 +1004,58 @@ static void battle_enemy_ai(fdps_game_t *g) {
         g->attack_flash = 15;
         request_sfx("MISS.WAV");
         if (target->hp == 0) { g->scene = SCENE_GAMEOVER; request_sfx("REST.WAV"); }
-    } else {
-        /* 朝目标移动一格（简化：直接改 pair 坐标） */
+    } else if (g_battle_grid.valid) {
+        /* 原版寻路：Dijkstra 算移动范围，选一个能靠近目标且可达的格，沿真实路径移动 */
         int ex = enemy->pair & 0xFF, ey = (enemy->pair >> 8) & 0xFF;
         int tx = target->pair & 0xFF, ty = (target->pair >> 8) & 0xFF;
-        if (ex != tx) ex += (tx > ex) ? 1 : -1;
-        else if (ey != ty) ey += (ty > ey) ? 1 : -1;
-        enemy->pair = (uint16_t)(ex | (ey << 8));
+        fdps_battle_grid_occupy(&g_battle_grid,
+                                (const uint8_t *)g->save.units, g->save.unit_count);
+        if (ex >= 0 && ex < g_battle_grid.w && ey >= 0 && ey < g_battle_grid.h)
+            g_battle_grid.blocked[ey * g_battle_grid.w + ex] = 0;
+        fdps_battle_reachable(&g_battle_grid, ex, ey, 5);
+        /* 在可达格里选曼哈顿距离目标最近的格（不进入被占格） */
+        int bx = ex, by = ey, bd = abs(ex-tx) + abs(ey-ty);
+        for (int cy = 0; cy < g_battle_grid.h; ++cy)
+            for (int cx = 0; cx < g_battle_grid.w; ++cx) {
+                int ci = cy * g_battle_grid.w + cx;
+                if (g_battle_grid.dist[ci] == 0xFF || g_battle_grid.blocked[ci]) continue;
+                int d = abs(cx-tx) + abs(cy-ty);
+                if (d < bd) { bd = d; bx = cx; by = cy; }
+            }
+        uint16_t path[256];
+        int plen = fdps_battle_path(&g_battle_grid, ex, ey, bx, by, path, 256);
+        if (plen > 0) {
+            uint16_t last = path[plen-1];     /* 沿路径走到最终格（不穿墙） */
+            enemy->pair = (uint16_t)((last % g_battle_grid.w) |
+                                     ((last / g_battle_grid.w) << 8));
+            g->move_path_len = plen;
+            memcpy(g->move_path, path, plen * sizeof(uint16_t));
+            g->move_anim_step = plen;  /* AI 直接落点，动画steps已消费 */
+        }
     }
     g->turn = 0;  /* 回到玩家回合 */
 }
 
 void fdps_game_tick(fdps_game_t *g, double dt) {
     if (g->attack_flash > 0) g->attack_flash--;
+    /* 沿寻路结果逐格移动当前单位（动画约 0.1s/格） */
+    if (g->scene == SCENE_BATTLE && g->battle_mode == 2 && g->move_path_len > 0) {
+        g->move_anim_timer += dt;
+        if (g->move_anim_timer >= 0.1) {
+            g->move_anim_timer = 0;
+            uint16_t cell = g->move_path[g->move_anim_step];
+            int nx = cell % g_battle_grid.w, ny = cell / g_battle_grid.w;
+            fdps_unit_t *u = &g->save.units[g->active_unit < g->save.unit_count ? g->active_unit : 0];
+            u->pair = (uint16_t)(nx | (ny << 8));
+            if (nx > 9) g->cam_x = nx - 9;
+            if (ny > 5) g->cam_y = ny - 5;
+            g->move_anim_step++;
+            if (g->move_anim_step >= g->move_path_len) {
+                g->battle_mode = 0;   /* 移动完成，回合继续（可再攻击） */
+                g->move_path_len = 0;
+            }
+        }
+    }
     if (g->scene == SCENE_BATTLE && g->turn == 1 && g->ai_timer > 0) {
         g->ai_timer--;
         if (g->ai_timer == 0) battle_enemy_ai(g);

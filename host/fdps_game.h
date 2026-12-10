@@ -72,6 +72,13 @@ typedef struct {
     int battle_msg_len;
     int attack_flash;       /* 攻击闪烁计时 */
     int ai_timer;           /* 敌方 AI 行动延迟 */
+    /* 战斗寻路态 */
+    int move_cursor_x, move_cursor_y;  /* 移动目标光标（网格坐标） */
+    uint16_t move_path[256];    /* 当前移动路径 (y*w+x) */
+    int move_path_len;
+    int move_anim_step;        /* 路径动画当前步 */
+    double move_anim_timer;
+    int battle_mode;        /* 0=指令菜单 1=选移动目标 2=沿路径移动中 */
     int battle_turn_count;  /* 回合数 */
     int items;              /* 简单道具（药草）数量 */
     int chest_x, chest_y;   /* 宝箱位置 */
@@ -105,5 +112,8 @@ int fdps_game_bgm_track(const fdps_game_t *g);
 int fdps_game_save(fdps_game_t *g);
 /* 从磁盘重新载入存档（用于 LOAD 与测试往返验证） */
 void fdps_game_reload_save(fdps_game_t *g);
+/* 战场网格（供测试与渲染层读取，勿修改内部结构） */
+struct fdps_battle_grid_t;
+const struct fdps_battle_grid_t *fdps_game_battle_grid(void);
 
 #endif
