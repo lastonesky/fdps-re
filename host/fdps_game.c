@@ -335,6 +335,22 @@ static void render_battle(fdps_game_t *g) {
     for (int y = 138; y < 186; ++y)
         for (int x = 16; x < 190; ++x)
             if (y==138||y==185||x==16||x==189) g->fb[y*320+x] = 16;
+    /* 显示我方/敌方 HP 与伤害闪烁 */
+    if (g->target_unit < g->save.unit_count) {
+        fdps_unit_t *def = &g->save.units[g->target_unit];
+        char buf[48];
+        snprintf(buf, sizeof buf, "ENEMY HP %d/%d", def->hp, def->hp_max);
+        draw_text_line(g, buf, 24, 146, 16);
+    }
+    if (g->attack_flash > 0) {
+        /* 闪烁：目标单位框闪白 */
+        fdps_unit_t *def = &g->save.units[g->target_unit < g->save.unit_count ? g->target_unit : 0];
+        int ux = def->pair & 0xFF, uy = (def->pair >> 8) & 0xFF;
+        int dx = ux * 20 + 4, dy = uy * 14 + 4;
+        for (int y = dy; y < dy+14 && y < 200; ++y)
+            for (int x = dx; x < dx+18 && x < 320; ++x)
+                if ((x+y+g->attack_flash) % 3 == 0) g->fb[y*320+x] = 16;
+    }
 }
 
 static void render_chapter(fdps_game_t *g) {
@@ -440,6 +456,15 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
                         if (g->scene == SCENE_INTRO) {
                             g->intro_entry = 9; g->intro_line = 0;
                             g->speaker = g->event_face;
+                        } else {
+                            /* 初始化战斗：我方第 0 个（兰迪斯）对触发的敌人 */
+                            g->turn = 0; g->active_unit = 0; g->target_unit = 0;
+                            g->title_cursor = 0; g->battle_msg_len = 0;
+                            /* 找存档里 face==event_face 的单位作为目标 */
+                            for (int u = 1; u < g->save.unit_count; ++u)
+                                if (g->save.units[u].face == g->event_face) {
+                                    g->target_unit = u; break;
+                                }
                         }
                         break;
                     }
@@ -456,6 +481,27 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
             g->title_cursor = (g->title_cursor + 3) % 4;
         if (key_code == FDPS_KEY_DOWN || key_code == FDPS_KEY_RIGHT)
             g->title_cursor = (g->title_cursor + 1) % 4;
+        if (key_code == FDPS_KEY_ENTER || key_code == FDPS_KEY_SPACE) {
+            if (g->turn == 0 && g->title_cursor == 0 && g->target_unit < g->save.unit_count) {
+                /* ATTACK：伤害 = 攻击者等级*8 + 随机(1..10)，简化公式 */
+                fdps_unit_t *atk = &g->save.units[g->active_unit];
+                fdps_unit_t *def = &g->save.units[g->target_unit];
+                int dmg = atk->level * 8 + (abs((int)g->attack_flash * 7) % 10) + 5;
+                if (def->hp > dmg) def->hp -= dmg; else def->hp = 0;
+                g->attack_flash = 20;
+                g->battle_msg_len = 0;  /* 伤害数字用字形显示（待接） */
+                if (def->hp == 0) {
+                    /* 胜利：回地图 */
+                    g->scene = SCENE_FIELD;
+                    g->event_unit = -1;
+                } else {
+                    /* 敌方回合：简单反击 */
+                    int rd = def->level * 5 + 3;
+                    if (atk->hp > rd) atk->hp -= rd; else atk->hp = 0;
+                    g->turn = 0;  /* 玩家再行动 */
+                }
+            }
+        }
         if (key_code == FDPS_KEY_ESC) g->scene = SCENE_FIELD;  /* 返回地图 */
     }
 }
@@ -524,6 +570,7 @@ int fdps_game_screenshot(const fdps_game_t *g, const char *path) {
 }
 
 void fdps_game_tick(fdps_game_t *g, double dt) {
+    if (g->attack_flash > 0) g->attack_flash--;
     if (g->scene == SCENE_LOGO) {
         g->scene_timer += dt;
         if (g->scene_timer >= 0.02) {  /* 186帧约 3.7 秒 */

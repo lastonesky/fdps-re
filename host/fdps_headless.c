@@ -62,7 +62,16 @@ int main(void) {
     g.player_x = 14; g.player_y = 4;
     fdps_game_key(&g, FDPS_KEY_ENTER);
     fdps_game_tick(&g, 0.016); shot(&g, "06_event_battle");
-    printf("event: unit=%d face=%d scene=%d\n", g.event_unit, g.event_face, (int)g.scene);
+    printf("event: unit=%d face=%d scene=%d target=%d hp=%d\n",
+           g.event_unit, g.event_face, (int)g.scene, g.target_unit,
+           g.save.units[g.target_unit].hp);
+    /* 战斗：按 Enter 攻击两次 */
+    fdps_game_key(&g, FDPS_KEY_ENTER);
+    fdps_game_tick(&g, 0.016); shot(&g, "06_battle_attack1");
+    printf("after attack1: hp=%d scene=%d\n", g.save.units[g.target_unit].hp, (int)g.scene);
+    fdps_game_key(&g, FDPS_KEY_ENTER);
+    fdps_game_tick(&g, 0.016); shot(&g, "06_battle_attack2");
+    printf("after attack2: hp=%d scene=%d\n", g.save.units[g.target_unit].hp, (int)g.scene);
 
     /* 返回标题后测 Continue (cursor=2) */
     g.scene = SCENE_TITLE;

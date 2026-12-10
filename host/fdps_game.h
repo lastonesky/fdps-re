@@ -60,6 +60,13 @@ typedef struct {
     int cam_x, cam_y;       /* 摄像机左上角格子 */
     int event_unit;         /* 当前触发的 COD 单位索引, -1=无 */
     int event_face;         /* 触发单位的 face/speaker */
+    /* 战斗态 */
+    int turn;               /* 当前行动方：0=我方 1=敌方 */
+    int active_unit;        /* 当前行动的存档单位索引 */
+    int target_unit;        /* 当前目标单位索引 */
+    int battle_msg[8];      /* 战斗消息字形索引（简化） */
+    int battle_msg_len;
+    int attack_flash;       /* 攻击闪烁计时 */
     uint8_t fb[FDPS_FB_W * FDPS_FB_H];   /* 索引帧缓冲 */
     uint32_t pal[256];                    /* RGBA 调色板 */
     fdps_save_t save;
