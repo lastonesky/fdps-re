@@ -58,6 +58,8 @@ typedef struct {
     int speaker;            /* 当前说话人 id, -1 = 旁白 */
     int player_x, player_y; /* 地图上的格子坐标 */
     int cam_x, cam_y;       /* 摄像机左上角格子 */
+    int event_unit;         /* 当前触发的 COD 单位索引, -1=无 */
+    int event_face;         /* 触发单位的 face/speaker */
     uint8_t fb[FDPS_FB_W * FDPS_FB_H];   /* 索引帧缓冲 */
     uint32_t pal[256];                    /* RGBA 调色板 */
     fdps_save_t save;

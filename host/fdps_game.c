@@ -413,6 +413,27 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
         if (key_code == FDPS_KEY_RIGHT) g->player_x++;
         if (g->player_x < 0) g->player_x = 0;
         if (g->player_y < 0) g->player_y = 0;
+        if (key_code == FDPS_KEY_ENTER || key_code == FDPS_KEY_SPACE) {
+            /* 找相邻（曼哈顿距离<=1）的 COD 单位 */
+            if (g_map_cod && g_map_cod_size >= 11) {
+                int n = (int)((g_map_cod_size - 11) / 6);
+                for (int i = 0; i < n; ++i) {
+                    const uint8_t *e = g_map_cod + 11 + 6 * i;
+                    int dx = e[0] - g->player_x, dy = e[2] - g->player_y;
+                    if ((dx == 0 && dy == 0) || (abs(dx) + abs(dy) <= 1)) {
+                        g->event_unit = i;
+                        g->event_face = e[4] | (e[5] << 8);
+                        /* face<=14 是我方角色→对话，否则敌人→战斗 */
+                        g->scene = (g->event_face <= 14) ? SCENE_INTRO : SCENE_BATTLE;
+                        if (g->scene == SCENE_INTRO) {
+                            g->intro_entry = 9; g->intro_line = 0;
+                            g->speaker = g->event_face;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
         /* 摄像机跟随（保持玩家在屏幕中央） */
         if (g->player_x > 6) g->cam_x = g->player_x - 6;
         if (g->player_y > 4) g->cam_y = g->player_y - 4;

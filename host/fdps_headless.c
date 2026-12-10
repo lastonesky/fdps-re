@@ -58,6 +58,12 @@ int main(void) {
     for (int k = 0; k < 8; ++k) fdps_game_key(&g, FDPS_KEY_RIGHT);
     fdps_game_tick(&g, 0.016); shot(&g, "06_field_move");
 
+    /* 走到 (14,4) 按 Enter 触发 (14,5) 的敌人单位 -> 战斗 */
+    g.player_x = 14; g.player_y = 4;
+    fdps_game_key(&g, FDPS_KEY_ENTER);
+    fdps_game_tick(&g, 0.016); shot(&g, "06_event_battle");
+    printf("event: unit=%d face=%d scene=%d\n", g.event_unit, g.event_face, (int)g.scene);
+
     /* 返回标题后测 Continue (cursor=2) */
     g.scene = SCENE_TITLE;
     g.title_cursor = 2;
