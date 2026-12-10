@@ -254,6 +254,87 @@ int fdps_txt_line(const uint8_t *txt, size_t txt_size, int entry, int line,
     return outn;
 }
 
+/* ---------- CD 音轨 ---------- */
+
+static int cue_lba(const char *s) {
+    int m = 0, sec = 0, fr = 0;
+    if (sscanf(s, "%d:%d:%d", &m, &sec, &fr) != 3) return -1;
+    return (m * 60 + sec) * 75 + fr;
+}
+
+int fdps_cd_open(fdps_cd_stream_t *st, const char *data_dir, int track_no) {
+    memset(st, 0, sizeof *st);
+    char cue_path[1024], bin_path[1024];
+    snprintf(cue_path, sizeof cue_path, "%s/CD/DISK_A.cue", data_dir);
+    snprintf(bin_path, sizeof bin_path, "%s/CD/DISK_A.bin", data_dir);
+    FILE *cf = fopen(cue_path, "r");
+    if (!cf) return -1;
+    char line[256];
+    int cur = 0, want_start = -1, want_end = -1, found = 0;
+    while (fgets(line, sizeof line, cf)) {
+        char *p = line;
+        while (*p == ' ' || *p == '\t') p++;
+        if (strncmp(p, "TRACK", 5) == 0) {
+            int n = 0;
+            if (sscanf(p + 5, "%d", &n) == 1) cur = n;
+        } else if (strncmp(p, "INDEX", 5) == 0) {
+            char ts[32] = {0};
+            if (sscanf(p + 5, "%*d %31s", ts) == 1) {
+                int lba = cue_lba(ts);
+                if (lba >= 0) {
+                    if (cur == track_no) {
+                        if (!found) { want_start = lba; found = 1; }
+                    } else if (found && cur > track_no && want_end < 0) {
+                        want_end = lba;  /* 下一条轨的起点即本轨终点 */
+                    }
+                }
+            }
+        }
+    }
+    fclose(cf);
+    if (!found || want_start < 0) return -1;
+    if (want_end < 0) {
+        /* 下一条 AUDIO 轨起始，或文件尾 */
+        FILE *bf = fopen(bin_path, "rb");
+        if (!bf) return -1;
+        fseek(bf, 0, SEEK_END);
+        want_end = (int)(ftell(bf) / 2352);
+        fclose(bf);
+    }
+    st->bin = fopen(bin_path, "rb");
+    if (!st->bin) return -1;
+    st->start = (long)want_start * 2352;
+    st->end = (long)want_end * 2352;
+    st->pos = st->start;
+    return 0;
+}
+
+int fdps_cd_read(fdps_cd_stream_t *st, float *out, int nframes) {
+    if (!st->bin || st->pos >= st->end) return 0;
+    /* 每扇区 2352B = 588 个 16-bit 立体声帧 */
+    int got = 0, want = nframes;
+    uint8_t sector[2352];
+    while (got < want && st->pos + 2352 <= st->end) {
+        if (fseek(st->bin, st->pos, SEEK_SET) != 0) break;
+        if (fread(sector, 1, 2352, st->bin) != 2352) break;
+        st->pos += 2352;
+        int frames = 2352 / 4;
+        for (int i = 0; i < frames && got < want; ++i) {
+            int16_t l = (int16_t)(sector[4*i] | (sector[4*i+1] << 8));
+            int16_t r = (int16_t)(sector[4*i+2] | (sector[4*i+3] << 8));
+            out[2*got]   = l / 32768.0f;
+            out[2*got+1] = r / 32768.0f;
+            got++;
+        }
+    }
+    return got;
+}
+
+void fdps_cd_close(fdps_cd_stream_t *st) {
+    if (st->bin) { fclose(st->bin); st->bin = NULL; }
+    st->pos = st->end = st->start = 0;
+}
+
 /* ---------- WAV 音效 ---------- */
 
 /* 内部：从 VFS blob 找条目数据（不递归） */

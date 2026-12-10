@@ -12,7 +12,7 @@
 enum {
     FDPS_KEY_UP = 1, FDPS_KEY_DOWN = 2, FDPS_KEY_LEFT = 6, FDPS_KEY_RIGHT = 7,
     FDPS_KEY_ENTER = 3, FDPS_KEY_SPACE = 4, FDPS_KEY_ESC = 5,
-    FDPS_KEY_STATUS = 8, FDPS_KEY_ITEM = 9,
+    FDPS_KEY_STATUS = 8, FDPS_KEY_ITEM = 9, FDPS_KEY_SAVE = 10,
 };
 
 typedef enum {
@@ -32,6 +32,7 @@ typedef struct {
     uint8_t face;       /* +7 */
     uint8_t speaker;    /* +8 */
     uint8_t faction;    /* +6 */
+    uint8_t flags5;     /* +5: bit0 = 在队中 (sub_109B0) */
     uint8_t level;      /* +0x21 */
     uint16_t pair;      /* +0：低字节 x，高字节 y */
     uint16_t hp, hp_max, mp, mp_max;
@@ -95,5 +96,14 @@ int fdps_game_screenshot(const fdps_game_t *g, const char *path);
 
 /* 音效请求：game 层设置，host 层消费并播放，返回音效名或 NULL */
 const char *fdps_game_take_sfx(void);
+
+/* 当前场景应播放的 CD 音轨号（0=无音乐）。可能与上次不同，host 负责切换。 */
+int fdps_game_bgm_track(const fdps_game_t *g);
+
+/* 保存当前游戏状态到 FDE.SAV（同步单位 HP/MP、金钱、重算校验和并重混淆）。
+ * 返回 0 成功，-1 失败。 */
+int fdps_game_save(fdps_game_t *g);
+/* 从磁盘重新载入存档（用于 LOAD 与测试往返验证） */
+void fdps_game_reload_save(fdps_game_t *g);
 
 #endif

@@ -23,6 +23,9 @@ static sg_sampler smp;
 static sg_buffer vbuf;
 static sg_pipeline pip;
 static uint64_t last_time;
+static fdps_cd_stream_t bgm_cd;
+static int bgm_track = -1;
+static int bgm_initialized = 0;
 
 static const char *VS =
     "#version 450\n"
@@ -40,7 +43,10 @@ static const char *FS =
 static void init(void) {
     stm_setup();
     last_time = stm_now();
-    saudio_setup(&(saudio_desc){ .logger.func = slog_func });  /* 让系统决定采样率 */
+    /* 强制立体声 44100，匹配 CD 音轨原生格式 */
+    saudio_setup(&(saudio_desc){ .sample_rate = 44100, .num_channels = 2,
+                                 .buffer_frames = 4096, .logger.func = slog_func });
+    printf("FDPS: audio sample_rate=%d channels=%d\n", saudio_sample_rate(), saudio_channels());
     sg_setup(&(sg_desc){ .environment = sglue_environment(), .logger.func = slog_func });
 
     fdps_game_init(&game, NULL);
@@ -98,20 +104,44 @@ static void play_sfx(const char *name) {
     if (sysrate <= 0) sysrate = 44100;
     int factor = rate > 0 ? sysrate / rate : 4;
     if (factor < 1) factor = 1;
-    static float buf[4096];
-    int outn = 0;
-    for (size_t i = 0; i < n && outn < 4096; ++i) {
+    static float buf[4096 * 2];  /* 立体声交错 */
+    int frames = 0;
+    for (size_t i = 0; i < n && frames < 4096; ++i) {
         float v = ((int)pcm[i] - 128) / 128.0f;
-        for (int k = 0; k < factor && outn < 4096; ++k)
-            buf[outn++] = v;
+        for (int k = 0; k < factor && frames < 4096; ++k) {
+            buf[2*frames] = v; buf[2*frames+1] = v;  /* 左右同值 */
+            frames++;
+        }
     }
-    saudio_push(buf, 4096);  /* 固定 4096，远小于 FIFO 容量 */
+    saudio_push(buf, frames);
     free(pcm);
+}
+
+/* 流式播放场景 BGM：从 CD bin 读音轨，按实时速率 push 到 sokol_audio */
+static void pump_bgm(void) {
+    int track = fdps_game_bgm_track(&game);
+    if (track != bgm_track) {
+        if (bgm_initialized) fdps_cd_close(&bgm_cd);
+        bgm_track = track;
+        bgm_initialized = 0;
+        if (track > 0 && fdps_cd_open(&bgm_cd, "/home/ted/Games/FDPS", track) == 0)
+            bgm_initialized = 1;
+    }
+    if (!bgm_initialized || !saudio_isvalid()) return;
+    /* 每帧补到 FIFO 约 50ms：44100*0.05=2205 帧立体声 */
+    int want = saudio_expect();
+    if (want < 512) return;
+    if (want > 4096) want = 4096;
+    static float buf[4096 * 2];
+    int got = fdps_cd_read(&bgm_cd, buf, want);
+    if (got > 0) saudio_push(buf, got);
+    else { fdps_cd_close(&bgm_cd); bgm_initialized = 0; }  /* 音轨播完 */
 }
 
 static void frame(void) {
     const char *sfx = fdps_game_take_sfx();
     if (sfx) play_sfx(sfx);
+    pump_bgm();
     uint64_t now = stm_now();
     double dt = stm_sec(now - last_time);
     last_time = now;
@@ -155,6 +185,7 @@ static int map_key(sapp_keycode k) {
         case SAPP_KEYCODE_X: case SAPP_KEYCODE_Z: return FDPS_KEY_ENTER;
         case SAPP_KEYCODE_C: return FDPS_KEY_STATUS;
         case SAPP_KEYCODE_I: return FDPS_KEY_ITEM;
+        case SAPP_KEYCODE_S: return FDPS_KEY_SAVE;
         case SAPP_KEYCODE_ESCAPE: return FDPS_KEY_ESC;
         default: return FDPS_KEY_ENTER;  /* LOGO 任意键跳过 */
     }

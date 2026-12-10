@@ -8,6 +8,8 @@
 
 static const char *g_data_dir = "/home/ted/Games/FDPS";
 static const char *g_pending_sfx = NULL;
+static void deobfuscate(uint8_t *buf, size_t len);
+static void load_save(fdps_save_t *sv);
 
 static void request_sfx(const char *name) { g_pending_sfx = name; }
 
@@ -15,6 +17,109 @@ const char *fdps_game_take_sfx(void) {
     const char *s = g_pending_sfx;
     g_pending_sfx = NULL;
     return s;
+}
+
+/* 事件条件表 funcs_12A33（表@0x6028C，16 项）对应的队伍检查。
+ * sub_109B0(id) = ManData[id].flags5 & 1（该单位是否在队）。 */
+static int in_party(fdps_game_t *g, int id) {
+    if (id < 0 || id >= g->save.unit_count) return 0;
+    return (g->save.units[id].flags5 & 1) != 0;
+}
+
+/* 返回该条件是否满足（1=满足走分支，0=不满足） */
+static int event_condition(fdps_game_t *g, int idx) {
+    switch (idx) {
+        case 0:  return in_party(g, 2);                    /* 3A120: 费塔加 */
+        case 1:  return 1;                                 /* 3A1C0: 无条件 */
+        case 2:  return in_party(g, 0) || in_party(g, 4);   /* 3A220 */
+        case 3: case 4: case 5: case 13: case 15:
+                 return in_party(g, 3);                    /* 3A2D0/340/3B0: 裘娜 */
+        case 6:  return 1;                                 /* 3A420 */
+        case 7:  /* 3A480: 15/16/17/18 四个角色齐 */
+                 return in_party(g,15) && in_party(g,16) && in_party(g,17) && in_party(g,18);
+        case 8:  return in_party(g, 6) || in_party(g, 7);   /* 3A5B0 */
+        case 9:  /* 3A630: 8 个指定角色全在队 */
+                 return in_party(g,0)&&in_party(g,1)&&in_party(g,2)&&in_party(g,3)&&
+                        in_party(g,4)&&in_party(g,5)&&in_party(g,6)&&in_party(g,7);
+        case 10: return in_party(g, 8);                    /* 3A710 */
+        case 11: case 12: case 14: return 1;               /* 3A780/7E0/840 */
+        default: return 0;
+    }
+}
+
+void fdps_game_reload_save(fdps_game_t *g) { load_save(&g->save); }
+
+int fdps_game_save(fdps_game_t *g) {
+    fdps_save_t *sv = &g->save;
+    if (!sv->has_save) return -1;
+
+    /* 同步运行时单位 → ManData 记录（offset 4771, stride 80） */
+    for (int i = 0; i < sv->unit_count && i < 32; ++i) {
+        uint8_t *r = sv->plain + 4771 + 80 * i;
+        fdps_unit_t *u = &sv->units[i];
+        r[0] = (uint8_t)(u->pair & 0xFF);
+        r[1] = (uint8_t)((u->pair >> 8) & 0xFF);
+        r[6] = u->faction;
+        r[7] = u->face;
+        r[8] = u->speaker;
+        r[0x21] = u->level;
+        r[0x40] = (uint8_t)(u->hp & 0xFF);
+        r[0x41] = (uint8_t)((u->hp >> 8) & 0xFF);
+        r[0x42] = (uint8_t)(u->hp_max & 0xFF);
+        r[0x43] = (uint8_t)((u->hp_max >> 8) & 0xFF);
+        r[0x44] = (uint8_t)(u->mp & 0xFF);
+        r[0x45] = (uint8_t)((u->mp >> 8) & 0xFF);
+        r[0x46] = (uint8_t)(u->mp_max & 0xFF);
+        r[0x47] = (uint8_t)((u->mp_max >> 8) & 0xFF);
+    }
+    /* 金钱 → 0x30CD (u32 LE) */
+    uint8_t *m = sv->plain + 0x30CD;
+    uint32_t money = (uint32_t)sv->money;
+    m[0]=(uint8_t)money; m[1]=(uint8_t)(money>>8);
+    m[2]=(uint8_t)(money>>16); m[3]=(uint8_t)(money>>24);
+    /* 道具/剧情进度：场景号 → 12485，队伍数 → 12492 */
+    sv->plain[12485] = (uint8_t)sv->scenario;
+    sv->plain[12492] = (uint8_t)sv->party_count;
+
+    /* 重算校验和：sum(plain[0:size-4]) → 末 4 字节 LE */
+    uint32_t sum = 0;
+    for (size_t i = 0; i + 4 < FDPS_SAVE_SIZE; ++i) sum += sv->plain[i];
+    size_t tail = FDPS_SAVE_SIZE - 4;
+    sv->plain[tail+0] = (uint8_t)sum;
+    sv->plain[tail+1] = (uint8_t)(sum>>8);
+    sv->plain[tail+2] = (uint8_t)(sum>>16);
+    sv->plain[tail+3] = (uint8_t)(sum>>24);
+
+    /* 重新混淆（异或流，同一函数）到 raw，写临时文件后替换 */
+    memcpy(sv->raw, sv->plain, FDPS_SAVE_SIZE);
+    deobfuscate(sv->raw, FDPS_SAVE_SIZE);
+
+    char path[1024], tmp[1024];
+    snprintf(path, sizeof path, "%s/FDE.SAV", g_data_dir);
+    snprintf(tmp, sizeof tmp, "%s.tmp", path);
+    FILE *f = fopen(tmp, "wb");
+    if (!f) return -1;
+    size_t w = fwrite(sv->raw, 1, FDPS_SAVE_SIZE, f);
+    fclose(f);
+    if (w != FDPS_SAVE_SIZE) { remove(tmp); return -1; }
+    if (rename(tmp, path) != 0) { remove(tmp); return -1; }
+    sv->valid = 1;
+    printf("FDPS: saved FDE.SAV (money=%d units=%d checksum=0x%08X)\n",
+           sv->money, sv->unit_count, sum);
+    return 0;
+}
+
+int fdps_game_bgm_track(const fdps_game_t *g) {
+    switch (g->scene) {
+        case SCENE_LOGO:    return 2;   /* 开场动画曲 */
+        case SCENE_TITLE:   return 3;   /* 标题菜单曲 */
+        case SCENE_CHAPTER: return 4;   /* 章节标题 */
+        case SCENE_INTRO:   return 5;   /* 剧情 */
+        case SCENE_FIELD: case SCENE_STATUS: case SCENE_ITEM:
+                            return 6;   /* 地图探索 */
+        case SCENE_BATTLE:  return 7;   /* 战斗 */
+        default: return 0;
+    }
 }
 
 static uint8_t *g_fon = NULL;
@@ -48,6 +153,8 @@ static void load_asset(const char *name, uint8_t **dst, size_t *sz) {
     else
         fprintf(stderr, "FDPS: failed to load %s\n", name);
 }
+
+static void load_save(fdps_save_t *sv);
 
 static void deobfuscate(uint8_t *buf, size_t len) {
     uint16_t state = 0x00A5;
@@ -93,6 +200,7 @@ static void load_save(fdps_save_t *sv) {
     for (int i = 0; i < un; ++i) {
         const uint8_t *r = sv->plain + 4771 + 80 * i;
         fdps_unit_t *u = &sv->units[sv->unit_count++];
+        u->flags5 = r[5];
         u->faction = r[6];
         u->face = r[7];
         u->speaker = r[8];
@@ -162,10 +270,14 @@ static void draw_text_line(fdps_game_t *g, const char *txt, int x, int y, int co
     for (const char *p = txt; *p; ++p) {
         int ch = (unsigned char)*p;
         if (ch == ' ') continue;
-        int gx = 0;
-        if (ch >= 'A' && ch <= 'Z') gx = 36 + (ch - 'A');
-        else if (ch >= '0' && ch <= '9') gx = 1 + (ch - '0');
-        if (gx) fdps_glyph_draw(g_fon, g_fon_size, gx, g->fb, 320, 200, x, y, (uint8_t)color);
+        /* FDETXT.FON: glyph 0..9 = '0'..'9', 10..35 = 'A'..'Z' */
+        int gx = -1;
+        if (ch >= '0' && ch <= '9') gx = ch - '0';
+        else if (ch >= 'A' && ch <= 'Z') gx = 10 + (ch - 'A');
+        else if (ch >= 'a' && ch <= 'z') gx = 10 + (ch - 'a');
+        else if (ch == '/') gx = 36;   /* 兜底：非 ASCII 用空格跳过 */
+        if (gx >= 0 && gx <= 35)
+            fdps_glyph_draw(g_fon, g_fon_size, gx, g->fb, 320, 200, x, y, (uint8_t)color);
         x += 16;
     }
 }
@@ -539,6 +651,15 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
     if (g->scene == SCENE_FIELD) {
         if (key_code == FDPS_KEY_STATUS) { g->scene = SCENE_STATUS; request_sfx("EQUIP.WAV"); return; }
         if (key_code == FDPS_KEY_ITEM) { g->scene = SCENE_ITEM; request_sfx("EQUIP.WAV"); return; }
+        if (key_code == FDPS_KEY_SAVE) {
+            /* 同步玩家坐标到当前单位，然后保存 */
+            if (g->save.unit_count > 0) {
+                g->save.units[0].pair = (uint16_t)(g->player_x | (g->player_y << 8));
+            }
+            if (fdps_game_save(g) == 0) request_sfx("SURE.WAV");
+            else request_sfx("MISS.WAV");
+            return;
+        }
         int nx = g->player_x, ny = g->player_y;
         if (key_code == FDPS_KEY_UP) ny--;
         if (key_code == FDPS_KEY_DOWN) ny++;
@@ -604,9 +725,12 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
                                 g->gold += ev_val;
                                 g->attack_flash = 10;
                                 break;
-                            case 2: /* 函数调用：传送/宝箱，简化为获得道具 */
-                                g->items += 1;
-                                g->attack_flash = 10;
+                            case 2: /* 条件分支：funcs_12A33[val] 检查队伍角色 */
+                                if (event_condition(g, ev_val & 0xFF)) {
+                                    g->scene = SCENE_INTRO;   /* 条件满足→显示分支对话 */
+                                    g->intro_entry = ev_val + 200;
+                                    g->speaker = g->event_face;
+                                }
                                 break;
                             case 3: /* 显示 TXT（地图事件文本） */
                                 g->scene = SCENE_INTRO;

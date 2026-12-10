@@ -46,6 +46,20 @@ int main(void) {
         shot(&g, nm);
     }
 
+    /* 存档写回测试：改金钱→保存→重新载入验证→恢复原存档 */
+    {
+        const char *sav="/home/ted/Games/FDPS/FDE.SAV";
+        const char *bak="/tmp/FDE.SAV.savebak";
+        FILE *src=fopen(sav,"rb"); FILE *dst=fopen(bak,"wb");
+        if(src&&dst){uint8_t tmp[22987];size_t n=fread(tmp,1,sizeof tmp,src);fwrite(tmp,1,n,dst);fclose(src);fclose(dst);}
+        g.save.money = 12345;
+        fdps_game_save(&g);
+        int oldmoney=g.save.money; g.save.money=0;
+        fdps_game_reload_save(&g);
+        printf("save roundtrip: money=%d (expect %d) valid=%d\n",g.save.money,oldmoney,g.save.valid);
+        if(src=fopen(bak,"rb")){dst=fopen(sav,"wb");uint8_t tmp[22987];size_t n=fread(tmp,1,sizeof tmp,src);fwrite(tmp,1,n,dst);fclose(src);fclose(dst);}
+    }
+
     /* 状态菜单测试（从标题直接进地图设置） */
     g.scene = SCENE_FIELD;
     fdps_game_key(&g, FDPS_KEY_STATUS);

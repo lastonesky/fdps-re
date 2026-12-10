@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 
 /* 从 data_dir 下所有 *.VFS 中查找文件名（大小写不敏感），返回 malloc 的数据与大小。
  * 返回 0 成功，-1 失败。调用者 free(*out)。 */
@@ -37,6 +38,21 @@ void fdps_glyph_draw(const uint8_t *fon, size_t fon_size, int glyph,
  * 返回实际字形数；speaker 通过 *speaker 返回（-1 表示无）。 */
 int fdps_txt_line(const uint8_t *txt, size_t txt_size, int entry, int line,
                   uint16_t *out, int max, int *speaker);
+
+/* CD 音轨流式播放：从 DISK_A.cue/bin 读取 AUDIO 轨的 RAW CDDA（2352B/扇区，
+ * 44.1kHz 16-bit stereo）。返回下一步要读取的字节偏移（在 bin 文件内）。
+ * 输出 frames 为交错 float 立体声。 */
+typedef struct {
+    FILE *bin;              /* 打开的 DISK_A.bin，NULL 表示无音轨 */
+    long start;             /* 音轨在 bin 中的起始字节 */
+    long end;               /* 结束字节 */
+    long pos;               /* 当前读取位置 */
+} fdps_cd_stream_t;
+
+int fdps_cd_open(fdps_cd_stream_t *st, const char *data_dir, int track_no);
+/* 读最多 nframes 个立体声帧到 out（交错 L,R float），返回实际帧数 */
+int fdps_cd_read(fdps_cd_stream_t *st, float *out, int nframes);
+void fdps_cd_close(fdps_cd_stream_t *st);
 
 /* WAV 音效加载：从 data_dir 的 MISC.VFS 中的 BASEWAV.VFS 提取指定 WAV。
  * 返回 malloc 的 8-bit PCM 数据与采样率（固定 11025Hz mono）。 */
