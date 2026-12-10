@@ -119,8 +119,8 @@ int fdps_rle_decode(const uint8_t *buf, size_t len, int width, int height,
 int fdps_cel_frame(const uint8_t *cel, size_t cel_size, int frame,
                    uint8_t **pixels, int *w, int *h) {
     if (cel_size < 0x13 || memcmp(cel, "CEL\x01", 4) != 0) return -1;
-    int cw = (cel[6] << 8) | cel[7];
-    int ch = (cel[8] << 8) | cel[9];
+    int cw = cel[7] | (cel[8] << 8);   /* width @+7 LE (sub_2D930) */
+    int ch = cel[9] | (cel[10] << 8);  /* height @+9 LE */
     int count = cel[12] | (cel[13] << 8);
     const uint8_t *tab = cel + 0x0F;
     int maxn = (int)((cel_size - 0x0F) / 4);

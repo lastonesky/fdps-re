@@ -51,8 +51,8 @@ def parse(data: bytes) -> dict:
     if len(data) < OFF_BASE + 4:
         raise CELError("truncated CEL header")
     ver = _u16be(data, 4)
-    w = _u16be(data, 6)
-    h = _u16be(data, 8)
+    w = _u16le(data, 7)   # 游戏 sub_2D930 从 +7/+9 按小端读
+    h = _u16le(data, 9)
     field_a = _u16be(data, 10)
     field_b = _u16le(data, 12)
     maxn = (len(data) - OFF_BASE) // 4

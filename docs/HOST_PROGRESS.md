@@ -15,9 +15,14 @@
 ## 标题菜单
 
 原版 4 项顺序：START NEW GAME / LOAD GAME / CONTINUE / EXIT。
-选项图在 `STSEL.CEL`（85×8，12 帧 = 4 项 × 3 态：棕/白/蓝）。
-背景 `STBOARD.CEL`（64×456）用特殊 RLE mode（sub_5664B 的 13 种 dispatcher 之一），
-当前 host 用渐变色代替，背景图尚未完全还原。
+- 选项图 `STSEL.CEL`（85×8，12 帧 = 4 项 × 3 态：棕/白/蓝）—— 已接入
+- 背景图 `STBOARD.CEL`（320×200）—— 已接入，显示 FLAME DRAGON PLUS 真实标题画面
+
+**CEL 宽高字段修正**：`sub_2D930` 从 `+7/+9` 按小端读（`width=i16[+7]`, `height=u16[+9]`）。
+之前 `fdps_cel.py` 用 `+6/+8` 大端，FACE.CEL 恰好两种读法相同所以没暴露，
+STBOARD.CEL 被误读成 64×456 导致解码失败。修正后 320×200 零错误。
+
+调色板按场景切换：LOGO/CHAPTER=DYNASTY.PAL，TITLE=STBOARD.PAL，INTRO/BATTLE=FDE.PAL。
 
 ## 当前可运行流程（C + Sokol，`host/fdpshost`）
 

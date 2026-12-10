@@ -20,7 +20,11 @@ static uint8_t *g_face = NULL;
 static size_t g_face_size = 0;
 static uint8_t *g_stboard = NULL;
 static size_t g_stboard_size = 0;
+static uint8_t *g_stsel = NULL;
+static size_t g_stsel_size = 0;
 static uint32_t g_stboard_pal[256];
+static uint32_t g_dynasty_pal[256];
+static uint32_t g_fde_pal[256];
 
 static void load_asset(const char *name, uint8_t **dst, size_t *sz) {
     if (fdps_vfs_load(g_data_dir, name, dst, sz) == 0)
@@ -99,15 +103,21 @@ void fdps_game_init(fdps_game_t *g, const char *data_dir) {
     load_asset("CHAPTER.SAF", &g_chapter, &g_chapter_size);
     load_asset("FACE.CEL", &g_face, &g_face_size);
     load_asset("STBOARD.CEL", &g_stboard, &g_stboard_size);
+    load_asset("STSEL.CEL", &g_stsel, &g_stsel_size);
 
     uint8_t *pal = NULL; size_t pal_sz = 0;
     load_asset("DYNASTY.PAL", &pal, &pal_sz);
-    if (pal_sz >= 768) fdps_palette_parse(pal, g->pal);
+    if (pal_sz >= 768) fdps_palette_parse(pal, g_dynasty_pal);
+    memcpy(g->pal, g_dynasty_pal, sizeof g->pal);
     free(pal);
     /* 标题画面用 STBOARD.PAL */
     pal = NULL; pal_sz = 0;
     load_asset("STBOARD.PAL", &pal, &pal_sz);
-    if (pal_sz >= 768) fdps_palette_parse(pal, g_stboard_pal); else memcpy(g_stboard_pal, g->pal, sizeof g_stboard_pal);
+    if (pal_sz >= 768) fdps_palette_parse(pal, g_stboard_pal); else memcpy(g_stboard_pal, g_dynasty_pal, sizeof g_stboard_pal);
+    free(pal);
+    pal = NULL; pal_sz = 0;
+    load_asset("FDE.PAL", &pal, &pal_sz);
+    if (pal_sz >= 768) fdps_palette_parse(pal, g_fde_pal); else memcpy(g_fde_pal, g_dynasty_pal, sizeof g_fde_pal);
     free(pal);
 
     load_save(&g->save);
@@ -139,16 +149,30 @@ static void render_logo(fdps_game_t *g) {
 }
 
 static void render_title(fdps_game_t *g) {
-    /* 标题背景：渐变色条（原版 STBOARD.CEL 用特殊 RLE mode，暂未实现） */
-    for (int y = 0; y < 200; ++y) {
-        uint8_t c = (uint8_t)(1 + (y / 16) % 12);
-        memset(g->fb + y * 320, c, 320);
+    /* 真实标题背景 STBOARD.CEL (320x200) */
+    memset(g->fb, 0, sizeof g->fb);
+    if (g_stboard) {
+        uint8_t *pix = NULL; int w = 0, h = 0;
+        if (fdps_cel_frame(g_stboard, g_stboard_size, 0, &pix, &w, &h) == 0) {
+            for (int y = 0; y < h && y < 200; ++y)
+                for (int x = 0; x < w && x < 320; ++x)
+                    g->fb[y*320+x] = pix[y*w+x];
+            free(pix);
+        }
     }
-    /* 4 个选项用 FON 文字画出正确顺序；选中项高亮 */
-    const char *items[4] = { "START NEW GAME", "LOAD GAME", "CONTINUE", "EXIT" };
-    for (int i = 0; i < 4; ++i) {
-        int col = (i == g->title_cursor) ? 14 : 8;
-        draw_text_line(g, items[i], 88, 110 + i * 20, col);
+    /* 4 个选项：STSEL.CEL 每帧 85x8，按 3*i+state 选帧 */
+    if (g_stsel) {
+        for (int i = 0; i < 4; ++i) {
+            int frame = 3 * i + (i == g->title_cursor ? 2 : 0);
+            uint8_t *pix = NULL; int w = 0, h = 0;
+            if (fdps_cel_frame(g_stsel, g_stsel_size, frame, &pix, &w, &h) == 0) {
+                int dx = (320 - w) / 2, dy = 140 + i * 12;
+                for (int y = 0; y < h && dy+y < 200; ++y)
+                    for (int x = 0; x < w && dx+x < 320; ++x)
+                        if (pix[y*w+x]) g->fb[(dy+y)*320 + dx+x] = pix[y*w+x];
+                free(pix);
+            }
+        }
     }
 }
 
@@ -258,6 +282,15 @@ static void render_chapter(fdps_game_t *g) {
 }
 
 static void render_scene(fdps_game_t *g) {
+    /* 按场景切换调色板（与原版 sub_22F10 一致） */
+    switch (g->scene) {
+        case SCENE_LOGO: case SCENE_CHAPTER:
+            memcpy(g->pal, g_dynasty_pal, sizeof g->pal); break;
+        case SCENE_TITLE:
+            memcpy(g->pal, g_stboard_pal, sizeof g->pal); break;
+        default:
+            memcpy(g->pal, g_fde_pal, sizeof g->pal); break;
+    }
     switch (g->scene) {
         case SCENE_LOGO:    render_logo(g); break;
         case SCENE_TITLE:   render_title(g); break;
