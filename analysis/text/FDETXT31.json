@@ -1,0 +1,87 @@
+{
+  "size": 36,
+  "entry_count": 9,
+  "entries": [
+    {
+      "index": 0,
+      "offset": 18,
+      "end": 20,
+      "raw_count": 1,
+      "lines": [],
+      "events": [],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 1,
+      "offset": 20,
+      "end": 22,
+      "raw_count": 1,
+      "lines": [],
+      "events": [],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 2,
+      "offset": 22,
+      "end": 24,
+      "raw_count": 1,
+      "lines": [],
+      "events": [],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 3,
+      "offset": 24,
+      "end": 26,
+      "raw_count": 1,
+      "lines": [],
+      "events": [],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 4,
+      "offset": 26,
+      "end": 28,
+      "raw_count": 1,
+      "lines": [],
+      "events": [],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 5,
+      "offset": 28,
+      "end": 30,
+      "raw_count": 1,
+      "lines": [],
+      "events": [],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 6,
+      "offset": 30,
+      "end": 32,
+      "raw_count": 1,
+      "lines": [],
+      "events": [],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 7,
+      "offset": 32,
+      "end": 34,
+      "raw_count": 1,
+      "lines": [],
+      "events": [],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 8,
+      "offset": 34,
+      "end": 36,
+      "raw_count": 1,
+      "lines": [],
+      "events": [],
+      "invalid_glyphs": []
+    }
+  ]
+}

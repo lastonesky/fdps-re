@@ -1,0 +1,407 @@
+#include "fdps_game.h"
+#include "fdps_res.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <zlib.h>
+
+static const char *g_data_dir = "/home/ted/Games/FDPS";
+
+static uint8_t *g_fon = NULL;
+static size_t g_fon_size = 0;
+static uint8_t *g_fdetxt00 = NULL;
+static size_t g_fdetxt00_size = 0;
+static uint8_t *g_logo = NULL;
+static size_t g_logo_size = 0;
+static uint8_t *g_chapter = NULL;
+static size_t g_chapter_size = 0;
+static uint8_t *g_face = NULL;
+static size_t g_face_size = 0;
+static uint8_t *g_stboard = NULL;
+static size_t g_stboard_size = 0;
+static uint32_t g_stboard_pal[256];
+
+static void load_asset(const char *name, uint8_t **dst, size_t *sz) {
+    if (fdps_vfs_load(g_data_dir, name, dst, sz) == 0)
+        printf("FDPS: loaded %s (%zu bytes)\n", name, *sz);
+    else
+        fprintf(stderr, "FDPS: failed to load %s\n", name);
+}
+
+static void deobfuscate(uint8_t *buf, size_t len) {
+    uint16_t state = 0x00A5;
+    for (size_t i = 0; i < len; ++i) {
+        state = (uint16_t)(state + 0x9014);
+        state = (uint16_t)((state << 3) | (state >> 13));
+        buf[i] ^= (uint8_t)(state & 0xFF);
+    }
+}
+
+static int checksum_ok(const uint8_t *p, size_t len) {
+    uint32_t sum = 0;
+    for (size_t i = 0; i + 4 < len; ++i) sum += p[i];
+    uint32_t tail = (uint32_t)p[len-4] | ((uint32_t)p[len-3] << 8) |
+                    ((uint32_t)p[len-2] << 16) | ((uint32_t)p[len-1] << 24);
+    return sum == tail;
+}
+
+static void load_save(fdps_save_t *sv) {
+    char path[1024];
+    snprintf(path, sizeof path, "%s/FDE.SAV", g_data_dir);
+    FILE *f = fopen(path, "rb");
+    if (!f) { sv->has_save = 0; return; }
+    size_t n = fread(sv->raw, 1, FDPS_SAVE_SIZE, f);
+    fclose(f);
+    sv->has_save = (n == FDPS_SAVE_SIZE);
+    if (!sv->has_save) return;
+    memcpy(sv->plain, sv->raw, FDPS_SAVE_SIZE);
+    deobfuscate(sv->plain, FDPS_SAVE_SIZE);
+    sv->valid = checksum_ok(sv->plain, FDPS_SAVE_SIZE);
+    sv->scenario = sv->plain[12485];
+    sv->man_count = sv->plain[12484];
+    sv->party_count = sv->plain[12492];
+    const uint8_t *m = sv->plain + 0x30CD;
+    uint32_t money = (uint32_t)m[0] | ((uint32_t)m[1] << 8) |
+                     ((uint32_t)m[2] << 16) | ((uint32_t)m[3] << 24);
+    sv->money = (int)money;
+
+    /* ManData: offset 4771, stride 80, count = byte[12484] */
+    int un = sv->man_count;
+    if (un > 32) un = 32;
+    sv->unit_count = 0;
+    for (int i = 0; i < un; ++i) {
+        const uint8_t *r = sv->plain + 4771 + 80 * i;
+        fdps_unit_t *u = &sv->units[sv->unit_count++];
+        u->faction = r[6];
+        u->face = r[7];
+        u->speaker = r[8];
+        u->level = r[0x21];
+        u->pair = (uint16_t)(r[0] | (r[1] << 8));
+        u->hp    = (uint16_t)(r[0x40] | (r[0x41] << 8));
+        u->hp_max= (uint16_t)(r[0x42] | (r[0x43] << 8));
+        u->mp    = (uint16_t)(r[0x44] | (r[0x45] << 8));
+        u->mp_max= (uint16_t)(r[0x46] | (r[0x47] << 8));
+    }
+    printf("FDPS: save loaded valid=%d scenario=%d man=%d party=%d money=%d units=%d\n",
+           sv->valid, sv->scenario, sv->man_count, sv->party_count, sv->money, sv->unit_count);
+}
+
+void fdps_game_init(fdps_game_t *g, const char *data_dir) {
+    if (data_dir) g_data_dir = data_dir;
+    memset(g, 0, sizeof *g);
+    g->scene = SCENE_LOGO;
+    g->speaker = -1;
+
+    load_asset("FDETXT.FON", &g_fon, &g_fon_size);
+    load_asset("FDETXT00.TXT", &g_fdetxt00, &g_fdetxt00_size);
+    load_asset("LOGO.SAF", &g_logo, &g_logo_size);
+    load_asset("CHAPTER.SAF", &g_chapter, &g_chapter_size);
+    load_asset("FACE.CEL", &g_face, &g_face_size);
+    load_asset("STBOARD.CEL", &g_stboard, &g_stboard_size);
+
+    uint8_t *pal = NULL; size_t pal_sz = 0;
+    load_asset("DYNASTY.PAL", &pal, &pal_sz);
+    if (pal_sz >= 768) fdps_palette_parse(pal, g->pal);
+    free(pal);
+    /* 标题画面用 STBOARD.PAL */
+    pal = NULL; pal_sz = 0;
+    load_asset("STBOARD.PAL", &pal, &pal_sz);
+    if (pal_sz >= 768) fdps_palette_parse(pal, g_stboard_pal); else memcpy(g_stboard_pal, g->pal, sizeof g_stboard_pal);
+    free(pal);
+
+    load_save(&g->save);
+    /* 启动播放原版 LOGO 动画（白底 + 彩色电脑探头） */
+    g->scene = SCENE_LOGO;
+    g->logo_frame = 0;
+}
+
+static void draw_text_line(fdps_game_t *g, const char *txt, int x, int y, int color) {
+    /* 仅支持 ASCII 提示文本，用内置简化字形；中文用 FON 绘制 */
+    for (const char *p = txt; *p; ++p) {
+        int ch = (unsigned char)*p;
+        if (ch == ' ') continue;
+        int gx = 0;
+        if (ch >= 'A' && ch <= 'Z') gx = 36 + (ch - 'A');
+        else if (ch >= '0' && ch <= '9') gx = 1 + (ch - '0');
+        if (gx) fdps_glyph_draw(g_fon, g_fon_size, gx, g->fb, 320, 200, x, y, (uint8_t)color);
+        x += 16;
+    }
+}
+
+static void render_logo(fdps_game_t *g) {
+    memset(g->fb, 0, sizeof g->fb);
+    if (g_logo && fdps_saf_sequence(g_logo, g_logo_size, g->logo_frame,
+                                    g->fb, 320, 200) != 0) {
+        /* 绘制简化提示：LOGO */
+        draw_text_line(g, "LOGO", 112, 92, 15);
+    }
+}
+
+static void render_title(fdps_game_t *g) {
+    /* 标题背景：渐变色条（原版 STBOARD.CEL 用特殊 RLE mode，暂未实现） */
+    for (int y = 0; y < 200; ++y) {
+        uint8_t c = (uint8_t)(1 + (y / 16) % 12);
+        memset(g->fb + y * 320, c, 320);
+    }
+    /* 4 个选项用 FON 文字画出正确顺序；选中项高亮 */
+    const char *items[4] = { "START NEW GAME", "LOAD GAME", "CONTINUE", "EXIT" };
+    for (int i = 0; i < 4; ++i) {
+        int col = (i == g->title_cursor) ? 14 : 8;
+        draw_text_line(g, items[i], 88, 110 + i * 20, col);
+    }
+}
+
+static void render_intro(fdps_game_t *g) {
+    memset(g->fb, 0, sizeof g->fb);
+    for (int y = 0; y < 200; ++y)
+        memset(g->fb + y * 320, (uint8_t)(1 + (y / 20) % 6), 320);
+
+    /* 解析当前正文行（含说话人） */
+    char txtname[32];
+    snprintf(txtname, sizeof txtname, "FDETXT%02d.TXT", g->save.scenario + 1);
+    uint8_t *txt = NULL; size_t txt_sz = 0;
+    uint16_t glyphs[64]; int sp = -1, n = 0;
+    if (fdps_vfs_load(g_data_dir, txtname, &txt, &txt_sz) == 0) {
+        n = fdps_txt_line(txt, txt_sz, g->intro_entry, g->intro_line, glyphs, 64, &sp);
+        free(txt);
+    }
+    if (sp >= 0) g->speaker = sp;
+
+    /* 头像：speaker 即 FACE.CEL 帧 */
+    if (g->speaker >= 0 && g_face) {
+        uint8_t *pix = NULL; int w = 0, h = 0;
+        if (fdps_cel_frame(g_face, g_face_size, g->speaker, &pix, &w, &h) == 0) {
+            for (int y = 0; y < h && y < 120; ++y)
+                for (int x = 0; x < w && x < 150; ++x) {
+                    uint8_t v = pix[y*w+x];
+                    if (v) g->fb[(y+8)*320 + x + 8] = v;
+                }
+            free(pix);
+        }
+    }
+
+    /* 对白框 */
+    for (int y = 132; y < 192; ++y)
+        memset(g->fb + y*320 + 8, 1, 304);
+    for (int x = 8; x < 312; ++x) {
+        g->fb[132*320+x] = 15;
+        g->fb[191*320+x] = 15;
+    }
+
+    /* 姓名：speaker+1 是 FDETXT00 中的固定姓名 entry */
+    if (g->speaker >= 0 && g_fdetxt00) {
+        uint16_t name[16]; int nsp = -1;
+        int nn = fdps_txt_line(g_fdetxt00, g_fdetxt00_size, g->speaker + 1, 0, name, 16, &nsp);
+        for (int i = 0; i < nn; ++i)
+            fdps_glyph_draw(g_fon, g_fon_size, name[i], g->fb, 320, 200,
+                            16 + i * 16, 136, 14);
+    }
+
+    /* 正文 */
+    for (int i = 0; i < n; ++i)
+        fdps_glyph_draw(g_fon, g_fon_size, glyphs[i], g->fb, 320, 200,
+                        16 + i * 16, 160, 15);
+}
+
+static void render_battle(fdps_game_t *g) {
+    memset(g->fb, 0, sizeof g->fb);
+
+    /* 战场网格：用存档单位 pair 坐标（低字节 x，高字节 y）布置 */
+    for (int gy = 0; gy < 10; ++gy)
+        for (int gx = 0; gx < 16; ++gx) {
+            int x = gx * 16 + 4, y = gy * 14 + 8;
+            uint8_t c = ((gx + gy) & 1) ? 3 : 2;
+            for (int yy = 0; yy < 12; ++yy)
+                memset(g->fb + (y+yy)*320 + x, c, 14);
+        }
+
+    /* 每个单位：face 头像缩略（取 12x10 采样）， faction 决定边框色 */
+    for (int i = 0; i < g->save.unit_count; ++i) {
+        fdps_unit_t *u = &g->save.units[i];
+        int ux = u->pair & 0xFF, uy = (u->pair >> 8) & 0xFF;
+        if (ux >= 16 || uy >= 10) continue;
+        int dx = ux * 16 + 4, dy = uy * 14 + 8;
+        uint8_t border = (u->faction == 2) ? 14 : (u->faction == 1 ? 4 : 8);
+        for (int e = -1; e <= 12; ++e) {
+            g->fb[(dy-1)*320 + dx+e] = border;
+            g->fb[(dy+12)*320 + dx+e] = border;
+        }
+        if (g_face) {
+            uint8_t *pix = NULL; int w=0,h=0;
+            if (fdps_cel_frame(g_face, g_face_size, u->face, &pix, &w, &h) == 0) {
+                /* 2x2 采样缩到 14x12 */
+                for (int yy = 0; yy < 12 && yy*2 < h; ++yy)
+                    for (int xx = 0; xx < 14 && xx*2 < w; ++xx) {
+                        uint8_t v = pix[(yy*h/12)*w + (xx*w/14)];
+                        if (v) g->fb[(dy+yy)*320 + dx+xx] = v;
+                    }
+                free(pix);
+            }
+        }
+    }
+
+    /* 顶栏：章节与单位数 */
+    for (int x = 0; x < 320; ++x) memset(g->fb + x, 1, 1);
+    for (int x = 0; x < 320; ++x) g->fb[192*320+x] = 1;
+    char buf[48];
+    snprintf(buf, sizeof buf, "SCENE %d  UNITS %d", g->save.scenario, g->save.unit_count);
+    draw_text_line(g, buf, 8, 194, 15);
+}
+
+static void render_chapter(fdps_game_t *g) {
+    memset(g->fb, 0, sizeof g->fb);
+    if (g_chapter && fdps_saf_sequence(g_chapter, g_chapter_size, g->logo_frame,
+                                       g->fb, 320, 200) != 0) {
+        draw_text_line(g, "CHAPTER", 112, 96, 15);
+    }
+}
+
+static void render_scene(fdps_game_t *g) {
+    switch (g->scene) {
+        case SCENE_LOGO:    render_logo(g); break;
+        case SCENE_TITLE:   render_title(g); break;
+        case SCENE_CHAPTER: render_chapter(g); break;
+        case SCENE_INTRO:   render_intro(g); break;
+        case SCENE_BATTLE:  render_battle(g); break;
+        case SCENE_GAMEOVER:
+            memset(g->fb, 0, sizeof g->fb);
+            draw_text_line(g, "GAME OVER", 96, 96, 12);
+            break;
+    }
+}
+
+void fdps_game_key(fdps_game_t *g, int key_code) {
+    if (g->scene == SCENE_LOGO) {
+        g->scene = SCENE_TITLE;
+        return;
+    }
+    if (g->scene == SCENE_TITLE) {
+        if (key_code == FDPS_KEY_UP) g->title_cursor = (g->title_cursor + 3) % 4;
+        if (key_code == FDPS_KEY_DOWN) g->title_cursor = (g->title_cursor + 1) % 4;
+        if (key_code == FDPS_KEY_ENTER || key_code == FDPS_KEY_SPACE) {
+            switch (g->title_cursor) {
+                case 0: /* 新游戏：章节标题 -> 开场对白 */
+                    g->save.scenario = 0;
+                    g->logo_frame = 0;
+                    g->scene_timer = 0;
+                    g->scene = SCENE_CHAPTER;
+                    break;
+                case 1: /* LOAD：读取存档后进入对应章节的剧情 */
+                    load_save(&g->save);
+                    g->intro_entry = 9;
+                    g->intro_line = 0;
+                    g->speaker = -1;
+                    g->scene = SCENE_INTRO;
+                    break;
+                case 2: /* Continue：恢复战场记录 */
+                    g->scene = SCENE_BATTLE;
+                    break;
+                case 3: break;
+            }
+        }
+        return;
+    }
+    if (g->scene == SCENE_INTRO) {
+        if (key_code == FDPS_KEY_ENTER || key_code == FDPS_KEY_SPACE) {
+            g->intro_line++;
+            if (g->intro_line >= 3) {
+                g->intro_line = 0;
+                g->intro_entry++;
+            }
+        }
+        return;
+    }
+    if (g->scene == SCENE_BATTLE) {
+        if (key_code == FDPS_KEY_ESC) g->scene = SCENE_TITLE;
+    }
+}
+
+/* ---- 无依赖 PNG 写出（zlib stored block，每行前缀 0 过滤字节） ---- */
+static void put_be32(uint8_t *p, uint32_t v) {
+    p[0]=(uint8_t)(v>>24); p[1]=(uint8_t)(v>>16); p[2]=(uint8_t)(v>>8); p[3]=(uint8_t)v;
+}
+static uint32_t crc32_bytes(const uint8_t *p, size_t n) {
+    uint32_t c = 0xFFFFFFFFu;
+    for (size_t i = 0; i < n; ++i) {
+        c ^= p[i];
+        for (int k = 0; k < 8; ++k) c = (c >> 1) ^ (0xEDB88320u & (uint32_t)-(int)(c & 1));
+    }
+    return c ^ 0xFFFFFFFFu;
+}
+static void png_chunk(FILE *f, const char *tag, const uint8_t *data, size_t n) {
+    uint8_t len[4]; put_be32(len, (uint32_t)n);
+    fwrite(len, 1, 4, f);
+    fwrite(tag, 1, 4, f);
+    fwrite(data, 1, n, f);
+    size_t tn = n + 4;
+    uint8_t *tmp = malloc(tn);
+    memcpy(tmp, tag, 4); memcpy(tmp + 4, data, n);
+    uint8_t crc[4]; put_be32(crc, crc32_bytes(tmp, tn));
+    fwrite(crc, 1, 4, f);
+    free(tmp);
+}
+int fdps_game_screenshot(const fdps_game_t *g, const char *path) {
+    FILE *f = fopen(path, "wb");
+    if (!f) return -1;
+    static const uint8_t sig[] = {137,80,78,71,13,10,26,10};
+    fwrite(sig, 1, 8, f);
+    uint8_t ihdr[13]; memset(ihdr, 0, sizeof ihdr);
+    /* 320x200 大端 */
+    ihdr[0]=(uint8_t)(320>>24); ihdr[1]=(uint8_t)(320>>16);
+    ihdr[2]=(uint8_t)(320>>8); ihdr[3]=(uint8_t)320;
+    ihdr[4]=(uint8_t)(200>>24); ihdr[5]=(uint8_t)(200>>16);
+    ihdr[6]=(uint8_t)(200>>8); ihdr[7]=(uint8_t)200;
+    ihdr[8]=8; ihdr[9]=2;  /* 8-bit RGB, no interlace */
+    png_chunk(f, "IHDR", ihdr, sizeof ihdr);
+
+    size_t raw_n = 200 * (1 + 320 * 3);
+    uint8_t *raw = malloc(raw_n);
+    if (!raw) { fclose(f); return -1; }
+    for (int y = 0; y < 200; ++y) {
+        uint8_t *row = raw + y * (1 + 320 * 3);
+        row[0] = 0;  /* filter None */
+        for (int x = 0; x < 320; ++x) {
+            uint32_t c = g->pal[g->fb[y*320+x]];
+            row[1+3*x+0] = (uint8_t)((c >> 16) & 0xFF);
+            row[1+3*x+1] = (uint8_t)((c >> 8) & 0xFF);
+            row[1+3*x+2] = (uint8_t)(c & 0xFF);
+        }
+    }
+    uLongf zlen = compressBound((uLong)raw_n);
+    uint8_t *z = malloc(zlen);
+    if (!z || compress(z, &zlen, raw, (uLong)raw_n) != Z_OK) {
+        free(z); free(raw); fclose(f); return -1;
+    }
+    png_chunk(f, "IDAT", z, (size_t)zlen);
+    free(z); free(raw);
+    png_chunk(f, "IEND", (const uint8_t*)"", 0);
+    fclose(f);
+    return 0;
+}
+
+void fdps_game_tick(fdps_game_t *g, double dt) {
+    if (g->scene == SCENE_LOGO) {
+        g->scene_timer += dt;
+        if (g->scene_timer >= 0.02) {  /* 186帧约 3.7 秒 */
+            g->scene_timer = 0;
+            g->logo_frame++;
+            if (g->logo_frame >= 186) g->scene = SCENE_TITLE;
+        }
+    } else if (g->scene == SCENE_CHAPTER) {
+        g->scene_timer += dt;
+        if (g->scene_timer >= 0.1) {
+            g->scene_timer = 0;
+            g->logo_frame++;
+            /* CHAPTER.SAF 共 30 帧序列 */
+            if (g->logo_frame >= 30) {
+                g->intro_entry = 9;
+                g->intro_line = 0;
+                g->speaker = -1;
+                g->scene = SCENE_INTRO;
+            }
+        }
+    }
+    render_scene(g);
+}
+

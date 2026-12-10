@@ -1,0 +1,43 @@
+{
+  "header": 10832,
+  "md5": "8a84a2619e7c94df49d89d0c08eb948d",
+  "file_size": 372789,
+  "pages": 77,
+  "entry_obj": 1,
+  "entry_off": 208904,
+  "entry_addr": 274440,
+  "objtab": 196,
+  "objcnt": 3,
+  "last_page": 53,
+  "fixup_page_table": 584,
+  "fixup_record_table": 896,
+  "objects": [
+    {
+      "index": 1,
+      "vsize": 293328,
+      "base": 65536,
+      "flags": 8261,
+      "page": 1,
+      "pages": 72
+    },
+    {
+      "index": 2,
+      "vsize": 50112,
+      "base": 393216,
+      "flags": 8259,
+      "page": 73,
+      "pages": 4
+    },
+    {
+      "index": 3,
+      "vsize": 84,
+      "base": 458752,
+      "flags": 8259,
+      "page": 77,
+      "pages": 1
+    }
+  ],
+  "object_data_start": 61440,
+  "fixups_applied": 6833,
+  "fixups_skipped": 3
+}

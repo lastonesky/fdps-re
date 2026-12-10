@@ -1,0 +1,136 @@
+LOG: Early LOG Init complete
+LOG: CONFIG: Loaded config file: /home/ted/Games/FDPS/fdps-re/analysis/dosbox_ref.conf
+LOG: DOSBox-X's working directory: /home/ted/Games/FDPS/fdps-re/
+LOG: Logging init: beginning logging proper. This is the end of the early init logging
+LOG: Logging: No logfile was given. All further logging will be discarded.
+LOG: DOSBox-X version 2026.12.01 Commit 5ca87b1 (Linux SDL2 64-bit)
+LOG: Prevent capture: 0
+LOG: SDL: version 2.32.74, Video x11, Audio pipewire
+LOG: Host keyboard layout is now  ()
+LOG: Mapper keyboard layout is now  ()
+LOG: SDL2 reports desktop display mode 3840 x 2160
+LOG: Configured windowposition: -
+LOG: SDL: Current window pixel format: SDL_PIXELFORMAT_RGB888
+LOG: SDL: You are running in 24 bpp mode, this will slow down things!
+LOG: Releasing keyboard
+LOG: X11 main window is 640 x 400 maximized=0
+LOG: X11 extension XRANDR is available
+LOG: XRandR CRTC 0: pos=(0,0) size=(3840,2160) outputs=1
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+LOG:   Goes to output 0: name='DP-2' size_mm=(596 x 335)
+LOG: Screen report: Method 'XRandR' (3840.000 x 2160.000 pixels) at (0.000 x 0.000) (596.000 x 335.000 mm) (23.465 x 13.189 in) (163.651 x 163.773 DPI)
+LOG: ISA BCLK: 8333333.333Hz (25000000/3)
+LOG: monopal: green, 
+LOG: Active save slot: 1 [Empty]
+LOG: USING AVI+ZMBV
+LOG: Pentium CMPXCHG8B emulation is enabled
+LOG: Max 1073741824 sz 16384
+LOG: Final 16384
+LOG: Final arrangement: Below 4GB = 16384KB, Above 4GB = 0KB
+LOG: ALSA seq enum: id=0 name="System" ports=2 type="kernel"
+LOG: ALSA seq enum: id=14 name="Midi Through" ports=1 type="kernel"
+LOG: ALSA seq enum: id=128 name="Client-128" ports=0 type="user"
+LOG: ALSA seq enum: id=144 name="PipeWire-System" ports=1 type="user"
+LOG: ALSA seq enum: id=145 name="PipeWire-RT-Event" ports=1 type="user"
+LOG: SDLNet_TCP_Open: Couldn't connect to remote host
+LOG: TiMidity: can't open control connection (host=127.0.0.1, port=7777)
+ALSA lib pcm_dsnoop.c:572:(snd_pcm_dsnoop_open) [error.pcm] unable to open slave
+ALSA lib pcm_dmix.c:1000:(snd_pcm_dmix_open) [error.pcm] unable to open slave
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM cards.pcm.rear
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM cards.pcm.center_lfe
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM cards.pcm.side
+ALSA lib pcm_oss.c:404:(_snd_pcm_oss_open) [error.] Cannot open device /dev/dsp
+ALSA lib pcm_oss.c:404:(_snd_pcm_oss_open) [error.] Cannot open device /dev/dsp
+ALSA lib pcm_a52.c:1036:(_snd_pcm_a52_open) [error.] a52 is only for playback
+ALSA lib confmisc.c:160:(snd_config_get_card) [error.core] Invalid field card
+ALSA lib pcm_usb_stream.c:481:(_snd_pcm_usb_stream_open) [error.] Invalid card 'card'
+ALSA lib confmisc.c:160:(snd_config_get_card) [error.core] Invalid field card
+ALSA lib pcm_usb_stream.c:481:(_snd_pcm_usb_stream_open) [error.] Invalid card 'card'
+ALSA lib pcm_dmix.c:1000:(snd_pcm_dmix_open) [error.pcm] unable to open slave
+fluidsynth: error: function fluid_setenv is a stub, always returning -1
+fluidsynth: Using PulseAudio driver
+LOG: MIDI:fluidsynth: version 2.6.3
+fluidsynth: error: fluid_sfloader_load(): Failed to open '/usr/share/soundfonts/': File is not regular, refusing to open it.
+fluidsynth: error: Unable to open file '/usr/share/soundfonts/'
+fluidsynth: error: fluid_sfloader_load(): Failed to open '/usr/share/soundfonts/': File is not regular, refusing to open it.
+fluidsynth: error: Exception thrown in fluid_dls_font constructor
+fluidsynth: error: exc: Unable to open file '/usr/share/soundfonts/'
+fluidsynth: error: Failed to load SoundFont "/usr/share/soundfonts/"
+LOG: MIDI:Opened device:fluidsynth
+fluidsynth: warning: Failed to set thread to high priority
+LOG: VOODOO LFB now at d0000000
+LOG: Serial1: BASE 3f8h
+LOG: Serial2: BASE 2f8h
+LOG: Parallel1: BASE 378h
+LOG: MPU-401 Registering I/O ports as if IBM PC MPU-401 at base 330h
+LOG: Memory I/O complexity optimization enabled aka option 'memory io optimization 1'. If the game or demo is unable to draw to the screen properly, set the option to false.
+LOG: The 'scanline render on demand' option is available and may provide a modest boost in video render performance if set to true.
+LOG: GetDesktopResolution reading X11 desktop resolution
+LOG: Root window (ID 894) is 3840 x 2160
+LOG: X11 main window is 640 x 400 maximized=0
+LOG: XRandR CRTC 0: pos=(0,0) size=(3840,2160) outputs=1
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+LOG:   Goes to output 0: name='DP-2' size_mm=(596 x 335)
+LOG: Allocated APM BIOS pm entry point at f000:ce20
+LOG: Writing code to fce20
+LOG: Writing code to fce40
+LOG: X11 main window is 640 x 400 maximized=0
+LOG: XRandR CRTC 0: pos=(0,0) size=(3840,2160) outputs=1
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,400) match=(320,200)).
+LOG:   Goes to output 0: name='DP-2' size_mm=(596 x 335)
+LOG: MONITOR: Unable to open Monitor Console on... 
+LOG: ISA Plug & Play BIOS enabled
+LOG: VGA ROM BIOS init callback
+LOG: pixratio 1.000, dw false, dh false
+LOG: Aspect ratio: 640 x 480  xToY=1.333 yToX=0.750
+LOG: menuScale=1
+LOG: surface consider=640x497 final=640x497
+LOG: X11 main window is 640 x 497 maximized=0
+LOG: XRandR CRTC 0: pos=(0,0) size=(3840,2160) outputs=1
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,497) match=(320,248)).
+LOG:   Goes to output 0: name='DP-2' size_mm=(596 x 335)
+LOG: X11 main window is 640 x 497 maximized=0
+LOG: XRandR CRTC 0: pos=(0,0) size=(3840,2160) outputs=1
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,497) match=(320,248)).
+LOG:   Goes to output 0: name='DP-2' size_mm=(596 x 335)
+LOG: menuScale=1
+LOG: surface consider=640x497 final=640x497
+LOG: X11 main window is 640 x 497 maximized=0
+LOG: XRandR CRTC 0: pos=(0,0) size=(3840,2160) outputs=1
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,497) match=(320,248)).
+LOG:   Goes to output 0: name='DP-2' size_mm=(596 x 335)
+LOG: WARNING: No translation support (to host) for code page 0
+LOG: pixratio 1.350, dw false, dh false
+LOG: Aspect ratio: 720 x 540  xToY=1.333 yToX=0.750
+LOG: menuScale=1
+LOG: surface consider=720x557 final=720x557
+LOG: X11 main window is 720 x 557 maximized=0
+LOG: XRandR CRTC 0: pos=(0,0) size=(3840,2160) outputs=1
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(720,557) match=(360,278)).
+LOG:   Goes to output 0: name='DP-2' size_mm=(596 x 335)
+LOG: DOS keyboard layout loaded with main language code US for layout us
+LOG: XMS: 50 handles allocated for use by the DOS environment
+LOG: EMS page frame at 0xe000-0xefff
+LOG: COMMAND.COM env size:             720 bytes
+LOG: COMMAND.COM main body (PSP):      0x0701 sz=0x009a
+LOG: COMMAND.COM environment block:    0x079c sz=0x002d
+LOG: COMMAND.COM stack:                0x071b
+LOG: CDROM: Image loaded No. of data tracks=1, audio tracks=21
+LOG: IMGMOUNT: CD-ROM image mounted to drive D (IDE Secondary Master)
+LOG:   19072551 ERROR BIOS:INT15:Unknown call ax=BFDE
+LOG:   19072554 ERROR BIOS:INT15:Unknown call ax=BFDE
+LOG:   19072607 ERROR BIOS:INT15:Unknown call ax=BF01
+LOG: pixratio 1.200, dw true, dh false
+LOG: Aspect ratio: 640 x 480  xToY=1.333 yToX=0.750
+LOG: menuScale=1
+LOG: surface consider=640x497 final=640x497
+LOG: X11 main window is 640 x 497 maximized=0
+LOG: XRandR CRTC 0: pos=(0,0) size=(3840,2160) outputs=1
+LOG: Our window lies on this CRTC display (window pos=(0,0) size=(640,497) match=(320,248)).
+LOG:   Goes to output 0: name='DP-2' size_mm=(596 x 335)
+LOG:   20081370 ERROR BIOS:INT15:Unknown call ax=BFDE
+LOG:   20081373 ERROR BIOS:INT15:Unknown call ax=BFDE
+LOG: CDROM: Playing track # 2 31.1 min.-mark
+LOG:   20240565 ERROR BIOS:INT15:Unknown call ax=BFDE
+LOG:   20240568 ERROR BIOS:INT15:Unknown call ax=BFDE
+LOG: CDROM: Playing track # 2 31.1 min.-mark

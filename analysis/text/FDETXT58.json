@@ -1,0 +1,796 @@
+{
+  "size": 688,
+  "entry_count": 12,
+  "entries": [
+    {
+      "index": 0,
+      "offset": 24,
+      "end": 32,
+      "raw_count": 4,
+      "lines": [
+        {
+          "speaker": null,
+          "glyphs": [
+            572,
+            305,
+            355
+          ]
+        }
+      ],
+      "events": [],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 1,
+      "offset": 32,
+      "end": 46,
+      "raw_count": 7,
+      "lines": [
+        {
+          "speaker": null,
+          "glyphs": [
+            54,
+            36,
+            55,
+            492,
+            56,
+            46
+          ]
+        }
+      ],
+      "events": [],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 2,
+      "offset": 46,
+      "end": 56,
+      "raw_count": 5,
+      "lines": [
+        {
+          "speaker": null,
+          "glyphs": [
+            573,
+            111,
+            574,
+            575
+          ]
+        }
+      ],
+      "events": [],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 3,
+      "offset": 56,
+      "end": 68,
+      "raw_count": 6,
+      "lines": [
+        {
+          "speaker": null,
+          "glyphs": [
+            36,
+            37,
+            38,
+            91,
+            576
+          ]
+        }
+      ],
+      "events": [],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 4,
+      "offset": 68,
+      "end": 84,
+      "raw_count": 8,
+      "lines": [
+        {
+          "speaker": null,
+          "glyphs": [
+            514,
+            498,
+            429,
+            188,
+            407,
+            478,
+            425
+          ]
+        }
+      ],
+      "events": [],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 5,
+      "offset": 84,
+      "end": 148,
+      "raw_count": 32,
+      "lines": [
+        {
+          "speaker": null,
+          "glyphs": [
+            54,
+            36,
+            55,
+            958,
+            958,
+            429,
+            163,
+            1194,
+            111,
+            410
+          ]
+        },
+        {
+          "speaker": null,
+          "glyphs": [
+            601,
+            653,
+            411,
+            876,
+            533,
+            177,
+            324,
+            642,
+            260,
+            410,
+            447,
+            416,
+            477,
+            478,
+            604,
+            704,
+            557,
+            497,
+            480
+          ]
+        }
+      ],
+      "events": [
+        {
+          "pos": 10,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 30,
+          "code": "0xfffd",
+          "kind": "special"
+        }
+      ],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 6,
+      "offset": 148,
+      "end": 298,
+      "raw_count": 75,
+      "lines": [
+        {
+          "speaker": null,
+          "glyphs": [
+            580,
+            123,
+            908,
+            791,
+            410
+          ]
+        },
+        {
+          "speaker": null,
+          "glyphs": [
+            461,
+            534,
+            666,
+            142,
+            551,
+            324,
+            1195,
+            1196,
+            670
+          ]
+        },
+        {
+          "speaker": null,
+          "glyphs": [
+            54,
+            36,
+            55,
+            958,
+            958,
+            410
+          ]
+        },
+        {
+          "speaker": null,
+          "glyphs": [
+            411,
+            1197,
+            276,
+            177,
+            324,
+            1198,
+            122,
+            1199,
+            928,
+            410
+          ]
+        },
+        {
+          "speaker": null,
+          "glyphs": [
+            601,
+            549,
+            501,
+            502,
+            497,
+            548,
+            1092,
+            548,
+            1092,
+            480
+          ]
+        },
+        {
+          "speaker": null,
+          "glyphs": [
+            929,
+            429,
+            591,
+            1200,
+            657,
+            801,
+            409,
+            410
+          ]
+        },
+        {
+          "speaker": null,
+          "glyphs": [
+            643,
+            188,
+            414,
+            65
+          ]
+        },
+        {
+          "speaker": null,
+          "glyphs": [
+            177,
+            324,
+            945,
+            473,
+            685,
+            429,
+            535,
+            344,
+            324,
+            425
+          ]
+        },
+        {
+          "speaker": null,
+          "glyphs": [
+            810,
+            810,
+            425
+          ]
+        }
+      ],
+      "events": [
+        {
+          "pos": 5,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 15,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 22,
+          "code": "0xfffd",
+          "kind": "special"
+        },
+        {
+          "pos": 33,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 44,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 53,
+          "code": "0xfffd",
+          "kind": "special"
+        },
+        {
+          "pos": 58,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 69,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 73,
+          "code": "0xfffd",
+          "kind": "special"
+        }
+      ],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 7,
+      "offset": 298,
+      "end": 352,
+      "raw_count": 27,
+      "lines": [
+        {
+          "speaker": null,
+          "glyphs": [
+            503,
+            504,
+            414,
+            65
+          ]
+        },
+        {
+          "speaker": null,
+          "glyphs": [
+            601,
+            446,
+            411,
+            1201,
+            461,
+            166,
+            98,
+            354,
+            355,
+            410
+          ]
+        },
+        {
+          "speaker": null,
+          "glyphs": [
+            697,
+            345,
+            1065,
+            671,
+            770,
+            422,
+            504,
+            363,
+            480
+          ]
+        }
+      ],
+      "events": [
+        {
+          "pos": 4,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 15,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 25,
+          "code": "0xfffd",
+          "kind": "special"
+        }
+      ],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 8,
+      "offset": 352,
+      "end": 392,
+      "raw_count": 20,
+      "lines": [
+        {
+          "speaker": null,
+          "glyphs": [
+            514,
+            498,
+            461,
+            301,
+            760,
+            324,
+            106,
+            358,
+            410
+          ]
+        },
+        {
+          "speaker": null,
+          "glyphs": [
+            689,
+            409,
+            430,
+            620,
+            775,
+            1202,
+            1203,
+            425
+          ]
+        }
+      ],
+      "events": [
+        {
+          "pos": 9,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 18,
+          "code": "0xfffd",
+          "kind": "special"
+        }
+      ],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 9,
+      "offset": 392,
+      "end": 608,
+      "raw_count": 108,
+      "lines": [
+        {
+          "speaker": 0,
+          "glyphs": [
+            448,
+            526,
+            612,
+            612,
+            612
+          ]
+        },
+        {
+          "speaker": 0,
+          "glyphs": [
+            177,
+            549,
+            460,
+            461,
+            906,
+            649,
+            474,
+            480
+          ]
+        },
+        {
+          "speaker": 1,
+          "glyphs": [
+            54,
+            36,
+            55,
+            958,
+            958,
+            410
+          ]
+        },
+        {
+          "speaker": 1,
+          "glyphs": [
+            601,
+            163,
+            1176,
+            980,
+            1228,
+            410
+          ]
+        },
+        {
+          "speaker": 1,
+          "glyphs": [
+            822,
+            785,
+            177,
+            549,
+            324,
+            173,
+            358,
+            111,
+            410
+          ]
+        },
+        {
+          "speaker": 1,
+          "glyphs": [
+            455,
+            622,
+            601,
+            636,
+            514,
+            498,
+            410
+          ]
+        },
+        {
+          "speaker": 1,
+          "glyphs": [
+            631,
+            632,
+            411,
+            479,
+            1229,
+            539,
+            410
+          ]
+        },
+        {
+          "speaker": 1,
+          "glyphs": [
+            1230,
+            563,
+            111,
+            489,
+            642,
+            984,
+            409,
+            425
+          ]
+        },
+        {
+          "speaker": 8,
+          "glyphs": [
+            1003,
+            554,
+            610,
+            610,
+            610,
+            425
+          ]
+        },
+        {
+          "speaker": 8,
+          "glyphs": [
+            514,
+            595,
+            778,
+            582,
+            611,
+            416,
+            1148,
+            635,
+            65
+          ]
+        },
+        {
+          "speaker": 8,
+          "glyphs": [
+            656,
+            554,
+            425,
+            317,
+            429,
+            324,
+            612,
+            612
+          ]
+        },
+        {
+          "speaker": 9,
+          "glyphs": [
+            1212,
+            612,
+            612,
+            1213,
+            1213,
+            612,
+            612,
+            1214,
+            1214
+          ]
+        }
+      ],
+      "events": [
+        {
+          "pos": 0,
+          "code": "0xffef",
+          "kind": "speaker_a",
+          "speaker": 0
+        },
+        {
+          "pos": 7,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 16,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 17,
+          "code": "0xffef",
+          "kind": "speaker_a",
+          "speaker": 1
+        },
+        {
+          "pos": 25,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 32,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 42,
+          "code": "0xfffd",
+          "kind": "special"
+        },
+        {
+          "pos": 50,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 58,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 67,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 68,
+          "code": "0xffef",
+          "kind": "speaker_a",
+          "speaker": 8
+        },
+        {
+          "pos": 76,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 86,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 95,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 96,
+          "code": "0xffef",
+          "kind": "speaker_a",
+          "speaker": 9
+        }
+      ],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 10,
+      "offset": 608,
+      "end": 654,
+      "raw_count": 23,
+      "lines": [
+        {
+          "speaker": 3,
+          "glyphs": [
+            607,
+            554,
+            425
+          ]
+        },
+        {
+          "speaker": 3,
+          "glyphs": [
+            455,
+            622,
+            332,
+            67,
+            101,
+            906,
+            649,
+            474,
+            409,
+            425
+          ]
+        },
+        {
+          "speaker": 3,
+          "glyphs": [
+            448,
+            430,
+            544,
+            592,
+            425
+          ]
+        }
+      ],
+      "events": [
+        {
+          "pos": 0,
+          "code": "0xffef",
+          "kind": "speaker_a",
+          "speaker": 3
+        },
+        {
+          "pos": 5,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 16,
+          "code": "0xfffe",
+          "kind": "newline"
+        }
+      ],
+      "invalid_glyphs": []
+    },
+    {
+      "index": 11,
+      "offset": 654,
+      "end": 688,
+      "raw_count": 17,
+      "lines": [
+        {
+          "speaker": 76,
+          "glyphs": [
+            610,
+            425
+          ]
+        },
+        {
+          "speaker": 76,
+          "glyphs": [
+            601,
+            549,
+            448,
+            460,
+            785,
+            425
+          ]
+        },
+        {
+          "speaker": 76,
+          "glyphs": [
+            1010,
+            496,
+            474,
+            425
+          ]
+        }
+      ],
+      "events": [
+        {
+          "pos": 0,
+          "code": "0xffef",
+          "kind": "speaker_a",
+          "speaker": 76
+        },
+        {
+          "pos": 4,
+          "code": "0xfffe",
+          "kind": "newline"
+        },
+        {
+          "pos": 11,
+          "code": "0xfffe",
+          "kind": "newline"
+        }
+      ],
+      "invalid_glyphs": []
+    }
+  ]
+}

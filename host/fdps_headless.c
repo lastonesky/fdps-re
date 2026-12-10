@@ -1,0 +1,64 @@
+/* fdps_headless.c - 无窗口驱动游戏状态机，截图各场景用于自动化验证。
+ * 编译: make -C host headless
+ */
+#include "fdps_game.h"
+#include <stdio.h>
+#include <string.h>
+
+static void shot(fdps_game_t *g, const char *name) {
+    char path[256];
+    snprintf(path, sizeof path, "shots/%s.png", name);
+    if (fdps_game_screenshot(g, path) == 0)
+        printf("shot: %s (scene=%d)\n", path, (int)g->scene);
+}
+
+int main(void) {
+    fdps_game_t g;
+    fdps_game_init(&g, NULL);
+    memset(g.fb, 0, sizeof g.fb);
+    { int frames[4]={5,50,120,160};
+      for (int fi=0; fi<4; ++fi) {
+        g.logo_frame = frames[fi]; fdps_game_tick(&g, 0.016);
+        char nm[32]; snprintf(nm,sizeof nm,"01_logo_%d",frames[fi]); shot(&g,nm);
+      } }
+    g.logo_frame = 0;
+
+    /* 跳过 LOGO */
+    fdps_game_key(&g, FDPS_KEY_ENTER);
+    fdps_game_tick(&g, 0.016); shot(&g, "02_title");
+
+    /* 新游戏 -> 章节标题 */
+    fdps_game_key(&g, FDPS_KEY_ENTER);
+    for (int i = 0; i < 10; ++i) fdps_game_tick(&g, 0.12);
+    shot(&g, "03_chapter");
+
+    /* 章节动画播完 -> 开场剧情 */
+    for (int i = 0; i < 25; ++i) fdps_game_tick(&g, 0.12);
+    shot(&g, "04_intro0");
+    printf("scene after chapter=%d intro_entry=%d speaker=%d logo_frame=%d timer=%.3f\n",
+           (int)g.scene, g.intro_entry, g.speaker, g.logo_frame, g.scene_timer);
+
+    /* 推进几行对白 */
+    for (int k = 0; k < 4; ++k) {
+        fdps_game_key(&g, FDPS_KEY_ENTER);
+        fdps_game_tick(&g, 0.016);
+        char nm[32]; snprintf(nm, sizeof nm, "05_intro_%d", k + 1);
+        shot(&g, nm);
+    }
+
+    /* 返回标题后测 Continue（战场） */
+    g.scene = SCENE_TITLE;
+    g.title_cursor = 1;
+    fdps_game_key(&g, FDPS_KEY_ENTER);
+    fdps_game_tick(&g, 0.016); shot(&g, "06_continue");
+    printf("after Continue: scene=%d units=%d\n", (int)g.scene, g.save.unit_count);
+
+    /* 再返回标题测 LOAD */
+    g.scene = SCENE_TITLE;
+    g.title_cursor = 2;
+    fdps_game_key(&g, FDPS_KEY_ENTER);
+    fdps_game_tick(&g, 0.016); shot(&g, "07_load");
+    printf("after LOAD: scene=%d scenario=%d valid=%d\n",
+           (int)g.scene, g.save.scenario, g.save.valid);
+    return 0;
+}

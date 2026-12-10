@@ -1,0 +1,78 @@
+# 原始游戏数据提取物（可再生，且含游戏版权资源）
+extracted/
+analysis/cd/
+
+# IDA/Ghidra 数据库与二进制分析缓存
+*.i64
+*.idb
+*.nam
+*.til
+*.id0
+*.id1
+analysis/*.bin
+analysis/*.plain
+analysis/ida_functions*.json
+
+# 可再生的大体积预览图 / 图集（由 tools/ 重新生成）
+analysis/*_png/
+analysis/cel_png/
+analysis/cel_preview/
+analysis/saf_png/
+analysis/saf_preview/
+analysis/cd/
+host/shots/
+*.png
+*.ppm
+
+# 中间版本的对白（只保留 dialogue_final4 和 script_browser）
+analysis/dialogue_cd_*.json
+analysis/dialogue_cd_*.txt
+analysis/dialogue_final.json
+analysis/dialogue_final.txt
+analysis/dialogue_final2.*
+analysis/dialogue_final3.*
+analysis/glyph_map_cd_*.json
+analysis/glyph_map_context*.json
+analysis/glyph_map_final.json
+analysis/glyph_map_final2.json
+analysis/glyph_map_final3.json
+analysis/glyph_map_merged.json
+analysis/glyph_map_user*.json
+analysis/glyph_map.tsv
+analysis/character_face_map*.html
+analysis/character_face_map*.json
+analysis/glyph_ctx*.json
+analysis/glyph_ocr_test.json
+analysis/font_diff_viewer.*
+analysis/name_candidates.json
+analysis/speaker_name_seed.json
+analysis/speaker_summary.json
+analysis/fdps_glyph_editor*.html
+analysis/fdps_text_viewer.html
+analysis/face_speaker_map.html
+analysis/palette_compare.html
+analysis/fde_sav_struct.json
+analysis/sav_layout.json
+
+# OCR 训练数据（大体积，可由工具重新获取）
+tools/tessdata/
+
+# 编译产物
+host/fdpshost
+host/fdps_headless
+host/build/
+*.o
+*.a
+*.so
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 编辑器/系统临时文件
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

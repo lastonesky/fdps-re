@@ -1,0 +1,3 @@
+# DOSBox-X mapper: bind keys to raw screenshot and screenshot
+key 282 "rawScreenShot"
+key 283 "screenShot"

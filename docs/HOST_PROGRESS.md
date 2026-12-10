@@ -1,0 +1,61 @@
+# 原生 host 进度：可玩流程
+
+## LOGO 动画修复（对照 DOSBox 原版）
+
+原版开场：彩色电脑从左上角 → 右下角 → 蹦到中间，最后显示「漢堂 DYNASTY」标志，白底。
+
+**根因**：SAF 头字段字节序/偏移读错：
+- width 在 `+6..+7` 是 **大端**（`0x0018=24`），height 在 `+8..+9` 大端
+- 我之前读 `+7/+8` 且当成小端 → 得到 6144×6144，所有 tile 解码失败 → 黑屏/绿字
+- sequence 数量 `+22`、sprite 数量 `+32`、sequence 表 `+24`、sprite 表 `+34` 都是小端
+- frame 的 8.8 定点坐标（`x=256→1px`）属于另一套滚动用途，整屏播放 sequence 时不用
+
+验证帧（headless 截图）：`host/shots/01_logo_5.png`（左上）、`01_logo_50.png`（右下）、`01_logo_160.png`（中间+HANDO 标志）。
+
+## 标题菜单
+
+原版 4 项顺序：START NEW GAME / LOAD GAME / CONTINUE / EXIT。
+选项图在 `STSEL.CEL`（85×8，12 帧 = 4 项 × 3 态：棕/白/蓝）。
+背景 `STBOARD.CEL`（64×456）用特殊 RLE mode（sub_5664B 的 13 种 dispatcher 之一），
+当前 host 用渐变色代替，背景图尚未完全还原。
+
+## 当前可运行流程（C + Sokol，`host/fdpshost`）
+
+```
+LOGO 动画 (LOGO.SAF, 186 帧, 任意键跳过)
+  -> 标题菜单 (4 项, 上下键 + Enter)
+       ├─ 新游戏: CHAPTER.SAF 章节动画(30帧) -> 第一章开场对白
+       │           (FDETXT01.TXT entry 9+, 头像 + 固定姓名 + Enter 推进)
+       ├─ Continue: 从 FDE.SAV 的 ManData (offset 4771, stride 80)
+       │             恢复 23 个单位, 画 16x10 战场网格 + 单位头像
+       ├─ LOAD: 重新读 FDE.SAV -> 进入对应章节剧情
+       └─ 退出
+```
+
+## 已实现的 C 模块
+
+| 文件 | 功能 |
+|---|---|
+| `fdps_res.c` | VFS 查找、调色板、CEL/SAF RLE 解码、SAF 序列、FON 字形、TXT 对白行解析 |
+| `fdps_game.c` | 游戏状态机、存档解密/校验/单位解析、各场景渲染、PNG 截图 |
+| `sokol_main.c` | sokol 窗口/帧缓冲上传/键盘映射 |
+
+## 关键验证（headless 自动截图 `host/shots/`）
+
+- `04_intro0.png`：兰迪斯头像 + "蘭迪斯" + "啊！天气真好！" —— 与游戏第一章第一句完全一致。
+- `06_continue.png`：16×10 战场棋盘 + 从存档 pair 坐标恢复的单位头像。
+- `06_load.png` / `07_load.png`：LOAD 后进入剧情场景。
+
+## 与真实游戏的差距
+
+- 对白目前按 TXT entry 线性推进；游戏实际由地图事件（`sub_1D960`）控制分支与跳转。
+- 战场是存档单位的可视化，尚未实现移动/战斗/AI（`funcs_12A33`）。
+- 音频、动画过渡、菜单图标、鼠标等未接入。
+- 字体绘制的 ASCII 提示使用简化映射，中文对白用真实 FON 点阵（正确）。
+
+## 下一步
+
+1. 解析 COD 地图事件表，把线性对白换成真实事件驱动。
+2. 接入 ICON.CEL 作为战场单位图标（替代头像缩略）。
+3. 实现菜单选择的光标音效/图标（FIESTSEL.CEL / STSEL.CEL）。
+4. 音频：从 CD 音轨或 WAV 播放 BGM/SFX。
