@@ -2,7 +2,7 @@
 
 ## 1. 可执行文件与内存布局
 
-- 主程序：`/home/ted/Games/FDPS/FDPS.EXE`，DOS/4GW LE 可执行文件。
+- 主程序：`<GAME_DIR>/FDPS.EXE`（`<GAME_DIR>` 为游戏安装目录），DOS/4GW LE 可执行文件。
 - LE 头在文件 `0x2A50`；入口 `0x43008`（`start`）。
 - 用户态 `main` 在 `0x291F0`；C 运行时入口 `__CMain` 在 `0x4DCBC`。
 - 对象（线性地址）：

@@ -1,15 +1,20 @@
 # 炎龙骑士团外传（FDPS）逆向工程
 
-本项目独立于 FD2/port3，专门分析 `/home/ted/Games/FDPS` 下的《炎龙骑士团外传》。
-所有工具只读原始游戏目录；生成的提取文件与分析产物在 `extracted/` 和 `analysis/`。
+本项目独立于 FD2/port3，专门分析《炎龙骑士团外传》（FDPS）。
+下文用 `<GAME_DIR>` 指代原始游戏安装目录（含 `*.VFS`、`FDPS.EXE`、`FDE.SAV` 等）。
+所有工具只读 `<GAME_DIR>`；生成的提取文件与分析产物在 `extracted/` 和 `analysis/`。
+
+> 路径约定：`<GAME_DIR>` 为游戏安装目录，`<REPO>` 为本仓库根目录。
+> 工具默认读取本机游戏目录；`fdps_vfs.py` 支持 `--data <GAME_DIR>` 覆盖，
+> 其余工具与原生 host 通过源码中的默认数据目录常量指定（可按本地环境修改）。
 
 ## 快速开始
 
-```bash
-cd /home/ted/Games/FDPS/fdps-re
+在 `<REPO>` 根目录执行：
 
+```bash
 # 资源目录（9 个 VFS，1521 个条目）
-python3 tools/fdps_vfs.py catalog
+python3 tools/fdps_vfs.py catalog --data <GAME_DIR>
 
 # 提取资源
 python3 tools/fdps_vfs.py extract --vfs FIELD.VFS --ext fon txt cod
@@ -73,5 +78,6 @@ make -C host headless && (cd host && ./fdps_headless)
 
 ## 状态
 
-- 已完成：资源层、字形、对白、姓名对应、剧本浏览器、主流程逆向、最小运行时。
-- 进行中：战斗/事件 VM、存档记录布局、原生 host 引擎。
+- 已完成：资源层、字形、对白、姓名对应、剧本浏览器、主流程逆向、事件 VM、存档读/写回、
+  原生 host（C+Sokol）、CD 音乐流、战斗网格寻路。
+- 待核对（不影响可玩）：剧情分支 TXT 文本逐条校验、CD 音轨与场景对应确认、战斗菜单排版。
