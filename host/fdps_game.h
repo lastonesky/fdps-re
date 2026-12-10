@@ -10,8 +10,8 @@
 
 /* 内部按键码（由 host 从 sokol 映射） */
 enum {
-    FDPS_KEY_UP = 1, FDPS_KEY_DOWN = 2, FDPS_KEY_ENTER = 3,
-    FDPS_KEY_SPACE = 4, FDPS_KEY_ESC = 5,
+    FDPS_KEY_UP = 1, FDPS_KEY_DOWN = 2, FDPS_KEY_LEFT = 6, FDPS_KEY_RIGHT = 7,
+    FDPS_KEY_ENTER = 3, FDPS_KEY_SPACE = 4, FDPS_KEY_ESC = 5,
 };
 
 typedef enum {
@@ -19,6 +19,7 @@ typedef enum {
     SCENE_TITLE,
     SCENE_CHAPTER,     /* 章节标题动画 CHAPTER.SAF */
     SCENE_INTRO,       /* 开场对白 */
+    SCENE_FIELD,       /* 地图探索 */
     SCENE_BATTLE,
     SCENE_GAMEOVER,
 } fdps_scene_t;
@@ -55,6 +56,8 @@ typedef struct {
     int intro_line;
     int face;               /* 当前头像帧 */
     int speaker;            /* 当前说话人 id, -1 = 旁白 */
+    int player_x, player_y; /* 地图上的格子坐标 */
+    int cam_x, cam_y;       /* 摄像机左上角格子 */
     uint8_t fb[FDPS_FB_W * FDPS_FB_H];   /* 索引帧缓冲 */
     uint32_t pal[256];                    /* RGBA 调色板 */
     fdps_save_t save;

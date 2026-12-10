@@ -123,8 +123,10 @@ static void cleanup(void) { sg_shutdown(); }
 
 static int map_key(sapp_keycode k) {
     switch (k) {
-        case SAPP_KEYCODE_UP: case SAPP_KEYCODE_LEFT: return FDPS_KEY_UP;
-        case SAPP_KEYCODE_DOWN: case SAPP_KEYCODE_RIGHT: return FDPS_KEY_DOWN;
+        case SAPP_KEYCODE_UP: return FDPS_KEY_UP;
+        case SAPP_KEYCODE_DOWN: return FDPS_KEY_DOWN;
+        case SAPP_KEYCODE_LEFT: return FDPS_KEY_LEFT;
+        case SAPP_KEYCODE_RIGHT: return FDPS_KEY_RIGHT;
         case SAPP_KEYCODE_ENTER: case SAPP_KEYCODE_SPACE:
         case SAPP_KEYCODE_X: case SAPP_KEYCODE_Z: case SAPP_KEYCODE_C:
             return FDPS_KEY_ENTER;

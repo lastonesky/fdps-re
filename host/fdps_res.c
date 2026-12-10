@@ -253,3 +253,52 @@ int fdps_txt_line(const uint8_t *txt, size_t txt_size, int entry, int line,
     if (speaker) *speaker = sp;
     return outn;
 }
+
+/* ---------- MPL 地图 ---------- */
+
+int fdps_map_render(const uint8_t *mpl, size_t mpl_size,
+                    const uint8_t *tiles, size_t tiles_size,
+                    int cam_x, int cam_y, uint8_t *fb, int fb_w, int fb_h) {
+    if (mpl_size < 11) return -1;
+    int mw = mpl[7] | (mpl[8] << 8);
+    int mh = mpl[9] | (mpl[10] << 8);
+    if (mw <= 0 || mh <= 0 || mw > 128 || mh > 128) return -1;
+    size_t need = 11 + (size_t)mw * mh * 2;
+    if (need > mpl_size) return -1;
+
+    int tw = tiles[7] | (tiles[8] << 8);
+    int th = tiles[9] | (tiles[10] << 8);
+    if (tw <= 0 || th <= 0 || tw > 64 || th > 64) return -1;
+
+    /* tile 帧偏移表 @+15 (CEL 每帧 offset u32 LE) */
+    uint32_t toff = 15;
+    int nframes = (int)((tiles_size - toff) / 4);
+    if (nframes < 2) return -1;
+
+    /* 屏幕能显示的 tile 数 */
+    int cols = fb_w / tw + 1, rows = fb_h / th + 1;
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < cols; ++c) {
+            int mx = cam_x + c, my = cam_y + r;
+            if (mx < 0 || my < 0 || mx >= mw || my >= mh) continue;
+            int ti = mpl[11 + 2 * (my * mw + mx)] | (mpl[12 + 2 * (my * mw + mx)] << 8);
+            if (ti < 0 || ti >= nframes) continue;
+            uint32_t a = rd32le(tiles + toff + 4 * ti);
+            uint32_t b = rd32le(tiles + toff + 4 * (ti + 1));
+            if (b <= a || b > tiles_size) continue;
+            uint8_t px[64 * 64];
+            if (fdps_rle_decode(tiles + a, b - a, tw, th, px) != 0) continue;
+            int dx = c * tw, dy = r * th;
+            for (int y = 0; y < th; ++y) {
+                int fy = dy + y;
+                if (fy < 0 || fy >= fb_h) continue;
+                for (int x = 0; x < tw; ++x) {
+                    int fx = dx + x;
+                    if (fx < 0 || fx >= fb_w) continue;
+                    fb[fy * fb_w + fx] = px[y * tw + x];
+                }
+            }
+        }
+    }
+    return 0;
+}

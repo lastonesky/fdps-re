@@ -46,16 +46,28 @@ int main(void) {
         shot(&g, nm);
     }
 
-    /* 返回标题后测 Continue（战场） */
-    g.scene = SCENE_TITLE;
-    g.title_cursor = 1;
-    fdps_game_key(&g, FDPS_KEY_ENTER);
-    fdps_game_tick(&g, 0.016); shot(&g, "06_continue");
-    printf("after Continue: scene=%d units=%d\n", (int)g.scene, g.save.unit_count);
+    /* 强制推进对白到地图场景 */
+    for (int k = 0; k < 50 && g.scene == SCENE_INTRO; ++k) {
+        fdps_game_key(&g, FDPS_KEY_ENTER);
+        fdps_game_tick(&g, 0.016);
+    }
+    fdps_game_tick(&g, 0.016); shot(&g, "06_field");
+    printf("field scene=%d pos=%d,%d cam=%d,%d\n",
+           (int)g.scene, g.player_x, g.player_y, g.cam_x, g.cam_y);
+    /* 移动玩家 */
+    for (int k = 0; k < 8; ++k) fdps_game_key(&g, FDPS_KEY_RIGHT);
+    fdps_game_tick(&g, 0.016); shot(&g, "06_field_move");
 
-    /* 再返回标题测 LOAD */
+    /* 返回标题后测 Continue (cursor=2) */
     g.scene = SCENE_TITLE;
     g.title_cursor = 2;
+    fdps_game_key(&g, FDPS_KEY_ENTER);
+    fdps_game_tick(&g, 0.016); shot(&g, "07_continue");
+    printf("after Continue: scene=%d units=%d\n", (int)g.scene, g.save.unit_count);
+
+    /* 再返回标题测 LOAD (cursor=1) */
+    g.scene = SCENE_TITLE;
+    g.title_cursor = 1;
     fdps_game_key(&g, FDPS_KEY_ENTER);
     fdps_game_tick(&g, 0.016); shot(&g, "07_load");
     printf("after LOAD: scene=%d scenario=%d valid=%d\n",

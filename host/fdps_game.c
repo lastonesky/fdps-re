@@ -25,6 +25,9 @@ static size_t g_stsel_size = 0;
 static uint32_t g_stboard_pal[256];
 static uint32_t g_dynasty_pal[256];
 static uint32_t g_fde_pal[256];
+static uint8_t *g_map_mpl = NULL; static size_t g_map_mpl_size = 0;
+static uint8_t *g_map_cel = NULL; static size_t g_map_cel_size = 0;
+static uint8_t *g_map_cod = NULL; static size_t g_map_cod_size = 0;
 
 static void load_asset(const char *name, uint8_t **dst, size_t *sz) {
     if (fdps_vfs_load(g_data_dir, name, dst, sz) == 0)
@@ -104,6 +107,9 @@ void fdps_game_init(fdps_game_t *g, const char *data_dir) {
     load_asset("FACE.CEL", &g_face, &g_face_size);
     load_asset("STBOARD.CEL", &g_stboard, &g_stboard_size);
     load_asset("STSEL.CEL", &g_stsel, &g_stsel_size);
+    load_asset("M000.MPL", &g_map_mpl, &g_map_mpl_size);
+    load_asset("M000.CEL", &g_map_cel, &g_map_cel_size);
+    load_asset("MAP00.COD", &g_map_cod, &g_map_cod_size);
 
     uint8_t *pal = NULL; size_t pal_sz = 0;
     load_asset("DYNASTY.PAL", &pal, &pal_sz);
@@ -228,6 +234,54 @@ static void render_intro(fdps_game_t *g) {
                         16 + i * 16, 160, 15);
 }
 
+static void render_field(fdps_game_t *g) {
+    memset(g->fb, 0, sizeof g->fb);
+    if (g_map_mpl && g_map_cel)
+        fdps_map_render(g_map_mpl, g_map_mpl_size, g_map_cel, g_map_cel_size,
+                        g->cam_x, g->cam_y, g->fb, 320, 200);
+
+    /* 地图单位：MAP00.COD 从 +11 起每 6 字节一个 [x,type,y,?,face_lo,face_hi] */
+    if (g_map_cod && g_face && g_map_cod_size >= 11) {
+        int n = (int)((g_map_cod_size - 11) / 6);
+        for (int i = 0; i < n; ++i) {
+            const uint8_t *e = g_map_cod + 11 + 6 * i;
+            int ux = e[0] - g->cam_x, uy = e[2] - g->cam_y;
+            int face = e[4] | (e[5] << 8);
+            if (ux < 0 || uy < 0 || ux >= 13 || uy >= 8) continue;
+            uint8_t *pic = NULL; int w = 0, h = 0;
+            if (fdps_cel_frame(g_face, g_face_size, face, &pic, &w, &h) == 0) {
+                int dx = ux * 24, dy = uy * 24;
+                for (int y = 0; y < 22 && dy+y < 200; ++y)
+                    for (int x = 0; x < 22 && dx+x < 320; ++x) {
+                        uint8_t v = pic[(y*h/22)*w + (x*w/22)];
+                        if (v) g->fb[(dy+y)*320 + dx+x] = v;
+                    }
+                free(pic);
+            }
+        }
+    }
+
+    /* 玩家单位：24x24 方格位置，用兰迪斯头像的缩略作标记 */
+    int px = (g->player_x - g->cam_x) * 24;
+    int py = (g->player_y - g->cam_y) * 24;
+    if (g_face) {
+        uint8_t *pic = NULL; int w = 0, h = 0;
+        if (fdps_cel_frame(g_face, g_face_size, 0, &pic, &w, &h) == 0) {
+            for (int y = 0; y < 22 && py+y < 200; ++y)
+                for (int x = 0; x < 22 && px+x < 320; ++x) {
+                    uint8_t v = pic[(y*h/22)*w + (x*w/22)];
+                    if (v) g->fb[(py+y)*320 + px+x] = v;
+                }
+            free(pic);
+        }
+    }
+    /* 顶部状态条 */
+    for (int x = 0; x < 320; ++x) g->fb[x] = 1;
+    char buf[32];
+    snprintf(buf, sizeof buf, "POS %d,%d", g->player_x, g->player_y);
+    draw_text_line(g, buf, 4, 2, 15);
+}
+
 static void render_battle(fdps_game_t *g) {
     memset(g->fb, 0, sizeof g->fb);
 
@@ -296,6 +350,7 @@ static void render_scene(fdps_game_t *g) {
         case SCENE_TITLE:   render_title(g); break;
         case SCENE_CHAPTER: render_chapter(g); break;
         case SCENE_INTRO:   render_intro(g); break;
+        case SCENE_FIELD:   render_field(g); break;
         case SCENE_BATTLE:  render_battle(g); break;
         case SCENE_GAMEOVER:
             memset(g->fb, 0, sizeof g->fb);
@@ -310,8 +365,8 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
         return;
     }
     if (g->scene == SCENE_TITLE) {
-        if (key_code == FDPS_KEY_UP) g->title_cursor = (g->title_cursor + 3) % 4;
-        if (key_code == FDPS_KEY_DOWN) g->title_cursor = (g->title_cursor + 1) % 4;
+        if (key_code == FDPS_KEY_UP || key_code == FDPS_KEY_LEFT) g->title_cursor = (g->title_cursor + 3) % 4;
+        if (key_code == FDPS_KEY_DOWN || key_code == FDPS_KEY_RIGHT) g->title_cursor = (g->title_cursor + 1) % 4;
         if (key_code == FDPS_KEY_ENTER || key_code == FDPS_KEY_SPACE) {
             switch (g->title_cursor) {
                 case 0: /* 新游戏：章节标题 -> 开场对白 */
@@ -342,7 +397,25 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
                 g->intro_line = 0;
                 g->intro_entry++;
             }
+            /* 开场对白播完（约 entry 15）后进入地图 */
+            if (g->intro_entry >= 15) {
+                g->player_x = 14; g->player_y = 14;
+                g->cam_x = 0; g->cam_y = 0;
+                g->scene = SCENE_FIELD;
+            }
         }
+        return;
+    }
+    if (g->scene == SCENE_FIELD) {
+        if (key_code == FDPS_KEY_UP) g->player_y--;
+        if (key_code == FDPS_KEY_DOWN) g->player_y++;
+        if (key_code == FDPS_KEY_LEFT) g->player_x--;
+        if (key_code == FDPS_KEY_RIGHT) g->player_x++;
+        if (g->player_x < 0) g->player_x = 0;
+        if (g->player_y < 0) g->player_y = 0;
+        /* 摄像机跟随（保持玩家在屏幕中央） */
+        if (g->player_x > 6) g->cam_x = g->player_x - 6;
+        if (g->player_y > 4) g->cam_y = g->player_y - 4;
         return;
     }
     if (g->scene == SCENE_BATTLE) {

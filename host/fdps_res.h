@@ -38,4 +38,10 @@ void fdps_glyph_draw(const uint8_t *fon, size_t fon_size, int glyph,
 int fdps_txt_line(const uint8_t *txt, size_t txt_size, int entry, int line,
                   uint16_t *out, int max, int *speaker);
 
+/* MPL 地图渲染：mpl (M000.MPL) + tileset (M000.CEL)，滚动到 camera_x/y 格子，
+ * 输出到 320x200 的 8-bit 索引帧缓冲。返回 0 成功。 */
+int fdps_map_render(const uint8_t *mpl, size_t mpl_size,
+                    const uint8_t *tiles, size_t tiles_size,
+                    int cam_x, int cam_y, uint8_t *fb, int fb_w, int fb_h);
+
 #endif
