@@ -46,6 +46,13 @@ int main(void) {
         shot(&g, nm);
     }
 
+    /* 状态菜单测试（从标题直接进地图设置） */
+    g.scene = SCENE_FIELD;
+    fdps_game_key(&g, FDPS_KEY_STATUS);
+    fdps_game_tick(&g, 0.016); shot(&g, "05_status");
+    printf("status scene=%d\n", (int)g.scene);
+    fdps_game_key(&g, FDPS_KEY_ENTER);  /* 返回地图 */
+
     /* 强制推进对白到地图场景 */
     for (int k = 0; k < 50 && g.scene == SCENE_INTRO; ++k) {
         fdps_game_key(&g, FDPS_KEY_ENTER);
@@ -58,8 +65,12 @@ int main(void) {
     for (int k = 0; k < 8; ++k) fdps_game_key(&g, FDPS_KEY_RIGHT);
     fdps_game_tick(&g, 0.016); shot(&g, "06_field_move");
 
-    /* 走到 (14,4) 按 Enter 触发 (14,5) 的敌人单位 -> 战斗 */
-    g.player_x = 14; g.player_y = 4;
+    /* 走到 (15,6) 按 Enter 开宝箱 (15,7) */
+    g.player_x = 15; g.player_y = 6;
+    fdps_game_key(&g, FDPS_KEY_ENTER);
+    fdps_game_tick(&g, 0.016); shot(&g, "06_chest_open");
+    printf("chest: opened=%d items=%d gold=%d\n", g.chest_opened, g.items, g.gold);
+    /* 再按 Enter 触发 (14,4) 附近的敌人 -> 战斗 */
     fdps_game_key(&g, FDPS_KEY_ENTER);
     fdps_game_tick(&g, 0.016); shot(&g, "06_event_battle");
     printf("event: unit=%d face=%d scene=%d target=%d hp=%d\n",

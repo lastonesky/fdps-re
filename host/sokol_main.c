@@ -128,8 +128,8 @@ static int map_key(sapp_keycode k) {
         case SAPP_KEYCODE_LEFT: return FDPS_KEY_LEFT;
         case SAPP_KEYCODE_RIGHT: return FDPS_KEY_RIGHT;
         case SAPP_KEYCODE_ENTER: case SAPP_KEYCODE_SPACE:
-        case SAPP_KEYCODE_X: case SAPP_KEYCODE_Z: case SAPP_KEYCODE_C:
-            return FDPS_KEY_ENTER;
+        case SAPP_KEYCODE_X: case SAPP_KEYCODE_Z: return FDPS_KEY_ENTER;
+        case SAPP_KEYCODE_C: return FDPS_KEY_STATUS;
         case SAPP_KEYCODE_ESCAPE: return FDPS_KEY_ESC;
         default: return FDPS_KEY_ENTER;  /* LOGO 任意键跳过 */
     }

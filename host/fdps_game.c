@@ -137,6 +137,11 @@ void fdps_game_init(fdps_game_t *g, const char *data_dir) {
     /* 启动播放原版 LOGO 动画（白底 + 彩色电脑探头） */
     g->scene = SCENE_LOGO;
     g->logo_frame = 0;
+    g->items = 3;
+    g->event_unit = -1;
+    g->chest_x = 15; g->chest_y = 7;   /* 地图上的宝箱位置 */
+    g->chest_opened = 0;
+    g->gold = 0;
 }
 
 static void draw_text_line(fdps_game_t *g, const char *txt, int x, int y, int color) {
@@ -268,6 +273,14 @@ static void render_field(fdps_game_t *g) {
         }
     }
 
+    /* 宝箱：未打开时画金色方块 */
+    if (!g->chest_opened) {
+        int cx = (g->chest_x - g->cam_x) * 24, cy = (g->chest_y - g->cam_y) * 24;
+        for (int y = 4; y < 20; ++y)
+            for (int x = 4; x < 20; ++x)
+                if (cx+x >= 0 && cy+y >= 0 && cx+x < 320 && cy+y < 200)
+                    g->fb[(cy+y)*320 + cx+x] = (y<8||y>15||x<6||x>17) ? 14 : 12;
+    }
     /* 玩家单位：24x24 方格位置，用兰迪斯头像的缩略作标记 */
     int px = (g->player_x - g->cam_x) * 24;
     int py = (g->player_y - g->cam_y) * 24;
@@ -284,9 +297,46 @@ static void render_field(fdps_game_t *g) {
     }
     /* 顶部状态条 */
     for (int x = 0; x < 320; ++x) g->fb[x] = 1;
-    char buf[32];
-    snprintf(buf, sizeof buf, "POS %d,%d", g->player_x, g->player_y);
+    char buf[48];
+    snprintf(buf, sizeof buf, "POS %d,%d ITEMS %d GOLD %d",
+             g->player_x, g->player_y, g->items, g->gold);
     draw_text_line(g, buf, 4, 2, 15);
+}
+
+static void render_status(fdps_game_t *g) {
+    memset(g->fb, 0, sizeof g->fb);
+    for (int y = 8; y < 192; ++y)
+        for (int x = 8; x < 312; ++x)
+            if (y==8||y==191||x==8||x==311) g->fb[y*320+x] = 15;
+    draw_text_line(g, "PARTY STATUS", 16, 12, 15);
+
+    /* 我方单位：faction 1/2，最多 4 个 */
+    int shown = 0;
+    for (int i = 0; i < g->save.unit_count && shown < 4; ++i) {
+        fdps_unit_t *u = &g->save.units[i];
+        if (u->faction != 1 && u->faction != 2) continue;
+        int y = 32 + shown * 38;
+        /* 头像 */
+        if (g_face) {
+            uint8_t *pix = NULL; int w=0,h=0;
+            if (fdps_cel_frame(g_face, g_face_size, u->face, &pix, &w, &h) == 0) {
+                for (int yy = 0; yy < 32 && y+yy < 200; ++yy)
+                    for (int xx = 0; xx < 32; ++xx) {
+                        uint8_t v = pix[(yy*h/32)*w + (xx*w/32)];
+                        if (v) g->fb[(y+yy)*320 + 16+xx] = v;
+                    }
+                free(pix);
+            }
+        }
+        char buf[48];
+        snprintf(buf, sizeof buf, "LV %d HP %d/%d MP %d/%d",
+                 u->level, u->hp, u->hp_max, u->mp, u->mp_max);
+        draw_text_line(g, buf, 56, y, 15);
+        shown++;
+    }
+    char buf[48];
+    snprintf(buf, sizeof buf, "ITEMS %d GOLD %d", g->items, g->gold);
+    draw_text_line(g, buf, 16, 176, 15);
 }
 
 static void render_battle(fdps_game_t *g) {
@@ -338,9 +388,12 @@ static void render_battle(fdps_game_t *g) {
     /* 显示我方/敌方 HP 与伤害闪烁 */
     if (g->target_unit < g->save.unit_count) {
         fdps_unit_t *def = &g->save.units[g->target_unit];
+        fdps_unit_t *atk = &g->save.units[g->active_unit < g->save.unit_count ? g->active_unit : 0];
         char buf[48];
         snprintf(buf, sizeof buf, "ENEMY HP %d/%d", def->hp, def->hp_max);
         draw_text_line(g, buf, 24, 146, 16);
+        snprintf(buf, sizeof buf, "MP %d ITEM %d", atk->mp, g->items);
+        draw_text_line(g, buf, 24, 160, 16);
     }
     if (g->attack_flash > 0) {
         /* 闪烁：目标单位框闪白 */
@@ -379,6 +432,7 @@ static void render_scene(fdps_game_t *g) {
         case SCENE_CHAPTER: render_chapter(g); break;
         case SCENE_INTRO:   render_intro(g); break;
         case SCENE_FIELD:   render_field(g); break;
+        case SCENE_STATUS:  render_status(g); break;
         case SCENE_BATTLE:  render_battle(g); break;
         case SCENE_GAMEOVER:
             memset(g->fb, 0, sizeof g->fb);
@@ -434,14 +488,41 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
         }
         return;
     }
+    if (g->scene == SCENE_STATUS) {
+        if (key_code == FDPS_KEY_STATUS || key_code == FDPS_KEY_ESC || key_code == FDPS_KEY_ENTER)
+            g->scene = SCENE_FIELD;
+        return;
+    }
     if (g->scene == SCENE_FIELD) {
-        if (key_code == FDPS_KEY_UP) g->player_y--;
-        if (key_code == FDPS_KEY_DOWN) g->player_y++;
-        if (key_code == FDPS_KEY_LEFT) g->player_x--;
-        if (key_code == FDPS_KEY_RIGHT) g->player_x++;
+        if (key_code == FDPS_KEY_STATUS) { g->scene = SCENE_STATUS; return; }
+        int nx = g->player_x, ny = g->player_y;
+        if (key_code == FDPS_KEY_UP) ny--;
+        if (key_code == FDPS_KEY_DOWN) ny++;
+        if (key_code == FDPS_KEY_LEFT) nx--;
+        if (key_code == FDPS_KEY_RIGHT) nx++;
+        /* 地形碰撞：MPL 的 tile 12/10/11/123（道路/城堡）可通行 */
+        if (g_map_mpl && (nx != g->player_x || ny != g->player_y)) {
+            int mw = g_map_mpl[7] | (g_map_mpl[8] << 8);
+            int mh = g_map_mpl[9] | (g_map_mpl[10] << 8);
+            if (nx >= 0 && ny >= 0 && nx < mw && ny < mh) {
+                int ti = g_map_mpl[11 + 2*(ny*mw+nx)] | (g_map_mpl[12 + 2*(ny*mw+nx)] << 8);
+                if (ti == 12 || ti == 10 || ti == 11 || ti == 123) {
+                    g->player_x = nx; g->player_y = ny;
+                }
+            }
+        }
         if (g->player_x < 0) g->player_x = 0;
         if (g->player_y < 0) g->player_y = 0;
         if (key_code == FDPS_KEY_ENTER || key_code == FDPS_KEY_SPACE) {
+            /* 宝箱：相邻且未打开 → 获得道具+金钱 */
+            if (!g->chest_opened &&
+                abs(g->player_x - g->chest_x) + abs(g->player_y - g->chest_y) <= 1) {
+                g->chest_opened = 1;
+                g->items += 2;
+                g->gold += 500;
+                g->attack_flash = 10;  /* 复用闪烁表示获得 */
+                return;
+            }
             /* 找相邻（曼哈顿距离<=1）的 COD 单位 */
             if (g_map_cod && g_map_cod_size >= 11) {
                 int n = (int)((g_map_cod_size - 11) / 6);
@@ -482,23 +563,46 @@ void fdps_game_key(fdps_game_t *g, int key_code) {
         if (key_code == FDPS_KEY_DOWN || key_code == FDPS_KEY_RIGHT)
             g->title_cursor = (g->title_cursor + 1) % 4;
         if (key_code == FDPS_KEY_ENTER || key_code == FDPS_KEY_SPACE) {
-            if (g->turn == 0 && g->title_cursor == 0 && g->target_unit < g->save.unit_count) {
-                /* ATTACK：伤害 = 攻击者等级*8 + 随机(1..10)，简化公式 */
+            if (g->turn == 0) {
                 fdps_unit_t *atk = &g->save.units[g->active_unit];
-                fdps_unit_t *def = &g->save.units[g->target_unit];
-                int dmg = atk->level * 8 + (abs((int)g->attack_flash * 7) % 10) + 5;
-                if (def->hp > dmg) def->hp -= dmg; else def->hp = 0;
-                g->attack_flash = 20;
-                g->battle_msg_len = 0;  /* 伤害数字用字形显示（待接） */
-                if (def->hp == 0) {
-                    /* 胜利：回地图 */
-                    g->scene = SCENE_FIELD;
-                    g->event_unit = -1;
-                } else {
-                    /* 敌方回合：简单反击 */
-                    int rd = def->level * 5 + 3;
-                    if (atk->hp > rd) atk->hp -= rd; else atk->hp = 0;
-                    g->turn = 0;  /* 玩家再行动 */
+                fdps_unit_t *def = &g->save.units[g->target_unit < g->save.unit_count ? g->target_unit : 0];
+                int acted = 1;
+                switch (g->title_cursor) {
+                    case 0: { /* ATTACK */
+                        int dmg = atk->level * 8 + (abs(g->attack_flash * 7) % 10) + 5;
+                        if (def->hp > dmg) def->hp -= dmg; else def->hp = 0;
+                        g->attack_flash = 20;
+                        break;
+                    }
+                    case 1: /* MAGIC：消耗 MP，伤害更高 */
+                        if (atk->mp >= 5) {
+                            int dmg = atk->level * 12 + 10;
+                            atk->mp -= 5;
+                            if (def->hp > dmg) def->hp -= dmg; else def->hp = 0;
+                            g->attack_flash = 30;
+                        } else acted = 0;
+                        break;
+                    case 2: /* ITEM：药草回复 HP */
+                        if (g->items > 0 && atk->hp < atk->hp_max) {
+                            atk->hp += 30; if (atk->hp > atk->hp_max) atk->hp = atk->hp_max;
+                            g->items--;
+                        } else acted = 0;
+                        break;
+                    case 3: /* EVADE：本回合闪避反击 */
+                        g->attack_flash = 0;
+                        break;
+                    default: acted = 0; break;
+                }
+                if (acted) {
+                    if (def->hp == 0 && g->title_cursor <= 1) {
+                        g->scene = SCENE_FIELD;  /* 胜利回地图 */
+                        g->event_unit = -1;
+                    } else if (g->title_cursor != 3) {
+                        /* 敌方反击 */
+                        int rd = def->level * 5 + 3;
+                        if (atk->hp > rd) atk->hp -= rd; else atk->hp = 0;
+                        if (atk->hp == 0) { g->scene = SCENE_GAMEOVER; }
+                    }
                 }
             }
         }
