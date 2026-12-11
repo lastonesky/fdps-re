@@ -254,6 +254,17 @@ int main(int argc, char **argv, char **envp) {
     assert(strcmp(FDPS_PTR(const char, 0x61E41 + 3), "StSel.cel") == 0);
     assert(strcmp(FDPS_PTR(const char, 0x61E4E + 2), "StBoard.cel") == 0);
 
+    /* --- Palette nearest-colour: sub_2AF40 --- */
+    {
+        u8 pal[768];
+        memset(pal, 0, sizeof pal);
+        assert(sub_2AF40(0, 0, 0, pal) == 0);       /* exact first entry */
+        pal[3] = 4;
+        assert(sub_2AF40(4, 0, 0, pal) == 1);       /* exact second entry */
+        pal[4] = 100;
+        assert(sub_2AF40(0, 100, 0, pal) == 1);
+    }
+
     printf("FDPS reconstruction checks passed\n");
     return 0;
 }

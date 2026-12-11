@@ -17,7 +17,7 @@ RECON_OBJS := $(addprefix $(RECON)/,platform.o stubs.o game_save.o game_battle.o
               game_font.o game_dialogue.o game_input.o game_title.o game_misc.o \
               game_scenes.o game_event.o game_container.o game_cdaudio.o \
               game_teardown.o game_cdinit.o game_cdstatus.o game_map_units.o \
-              game_unit_setup.o game_resource_init.o)
+              game_unit_setup.o game_resource_init.o game_palette_ramp.o)
 
 DEMO := host_args.c sokol_impl.c render_sokol.c fdps_demo.c
 

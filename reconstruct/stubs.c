@@ -16,7 +16,6 @@
 #define STUBV3(name, ea) void name(int a1, int a2, int a3) { (void)a1; (void)a2; (void)a3; (void)fdps_stub(ea, #name); }
 
 STUB1(sub_30270, 0x30270)
-STUBV1(sub_29630, 0x29630)
 STUB0(sub_2B870, 0x2B870)
 STUB0(sub_2A920, 0x2A920)
 STUB1(sub_30F80, 0x30F80)

@@ -111,6 +111,9 @@ int  sub_29410(int a1);
 
 /* Core resource init */
 int  sub_18920(intptr_t a1);
+void sub_29630(int a1);
+void sub_2ACF0(intptr_t a1);
+int  sub_2AF40(int a1, int a2, int a3, u8 *a4);
 
 /* Stage 2 resource layer */
 int  sub_14540(intptr_t *a1, char a2);  /* 0x14540 SAF playback advance */
@@ -176,7 +179,6 @@ int  sub_20C30(void);
 /* --- not yet reconstructed: aborting stubs, no invented behaviour --- */
 int  sub_3C3A6(int a1);
 int  sub_30270(int a1);
-void sub_29630(int a1);
 int  sub_2A280(void);
 void sub_14140(int a1, int a2);
 void sub_30CB0(const char *a1);
