@@ -36,7 +36,6 @@ STUBV0(sub_23DF0, 0x23DF0)
 STUBV0(funcs_2A82E, 0x2A82E)
 STUB2(sub_2D550, 0x2D550)
 STUBV3(sub_20A40, 0x20A40)
-STUB1(sub_23B90, 0x23B90)
 STUB0(sub_22720, 0x22720)
 static int stub_21620(const char *a1) { (void)a1; return fdps_stub(0x21620, "sub_21620"); }
 int sub_21620(const char *a1) { return stub_21620(a1); }

@@ -4,11 +4,11 @@ CFLAGS  ?= -O0 -g -std=gnu11 -Wall -Wextra
 OBJS    := platform.o stubs.o game_save.o game_battle.o game_inventory.o \
            game_common.o game_resource.o game_units.o game_rle.o game_rle_mapped.o \
            game_rle_tiled.o game_render.o game_font.o game_dialogue.o game_input.o game_title.o \
-           game_misc.o game_scenes.o game_event.o game_main.o game_container.o game_cdaudio.o game_teardown.o game_cdinit.o game_cdstatus.o game_map_units.o
+           game_misc.o game_scenes.o game_event.o game_main.o game_container.o game_cdaudio.o game_teardown.o game_cdinit.o game_cdstatus.o game_map_units.o game_unit_setup.o
 CHECK_OBJS := platform.o stubs.o game_save.o game_battle.o game_inventory.o \
              game_common.o game_resource.o game_units.o game_rle.o game_rle_mapped.o \
              game_rle_tiled.o game_render.o game_font.o game_dialogue.o game_container.o \
-             game_cdaudio.o game_teardown.o game_cdinit.o game_cdstatus.o game_map_units.o game_misc.o check.o
+             game_cdaudio.o game_teardown.o game_cdinit.o game_cdstatus.o game_map_units.o game_unit_setup.o game_misc.o check.o
 
 all: fdps_recon
 

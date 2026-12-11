@@ -97,6 +97,10 @@ int  sub_3BD15(void);
 int  sub_3B8ED(void);
 int  sub_3C217(void);
 
+/* Battle unit setup */
+int  sub_23A90(int a1);
+int  sub_23B90(int a1);
+
 /* Map unit rendering */
 int  sub_2CA60(int a1, int a2);
 int  sub_2CB30(int a1, int a2);
@@ -162,7 +166,6 @@ int  sub_2E370(int a1, int a2, int a3, int a4);
 int  sub_2EFD0(char a1, intptr_t a2, intptr_t a3, intptr_t a4, int a5);
 int  sub_178E0(void);
 int  sub_18A10(void);
-int  sub_23B90(int a1);
 int  sub_22720(void);
 int  sub_21620(const char *a1);
 int  sub_20C30(void);

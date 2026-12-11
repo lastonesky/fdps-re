@@ -11,7 +11,7 @@
 
 ## 还原进度（`reconstruct/`）
 
-### 已逐字还原（RECONSTRUCTED，123 个）
+### 已逐字还原（RECONSTRUCTED，125 个）
 
 | 模块 | 函数 | 对照 |
 |---|---|---|
@@ -21,6 +21,7 @@
 | 小工具 | `sub_2AC20` `sub_2AC50` `sub_2AC80` `sub_2ACB0` `sub_23920` `sub_18AA0` `sub_18AD0` `sub_18B00` `sub_18B30` `sub_18B60` `sub_18B90` `sub_18BC0` `sub_18BF0` `sub_18C20` `sub_56509` `sub_56510` `sub_56523` `sub_5652E` | `02AC20.c` 等 |
 | 资源层 | `sub_39700` `sub_39820` `sub_39940` `sub_2A110` `sub_293D0`（VFS）；`sub_14540`（SAF 播放推进） | `039700.c` 等、`014540.c` |
 | CD 音频 | `sub_3B8ED` `sub_3C217`（MSCDEX 设备请求；`int386x` 经平台 shim） | `03B8ED.c` `03C217.c` |
+| 战斗单位 | `sub_23A90` `sub_23B90`（单位初始化与装备加成汇总） | `023A90.c` `023B90.c` |
 | 地图单位 | `sub_2CA60` `sub_2CB30`（地图单位渲染与按键选择；RLE case 9/11 仍为桩） | `02CA60.c` `02CB30.c` |
 | CD 状态查询 | `sub_3BE38` `sub_3C1C2` `sub_3C573` `sub_3C5CB`（请求块构建 + 状态提取） | `03BE38.c` 等 |
 | CD 初始化 | `sub_3B9AF` `sub_3B9E8` `sub_3B84E` `sub_3BD15` `sub_3C3A6`（MSCDEX 初始化链，DOS int 经平台 shim） | `03B9AF.c` 等 |

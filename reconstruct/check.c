@@ -232,6 +232,20 @@ int main(int argc, char **argv, char **envp) {
         assert(sub_2CA60(0, 2) == 0);      /* wraps: 2 % 2 + 1 = 1 -> first */
     }
 
+    /* --- Battle unit setup: sub_23A90 equipment bonus --- */
+    {
+        FDPS_AT(u32, 0x64108) = 0x6E000;
+        FDPS_AT(u32, 0x63FE0) = 0x6F000;
+        u8 *b = FDPS_PTR(u8, 0x6E000);
+        memset(b, 0, 80);
+        *(i16 *)(b + 55) = 10; *(i16 *)(b + 57) = 20;
+        *(i16 *)(b + 62) = 5;   /* v2[31] at byte 62 */
+        *(i16 *)(b + 10) = 0;   /* equipment word i=0 no 0x40 bit */
+        assert(sub_23A90(0) == 5);
+        assert(*(i16 *)(b + 72) == 10 && *(i16 *)(b + 74) == 20 &&
+               *(i16 *)(b + 76) == 5 && *(i16 *)(b + 78) == 5);
+    }
+
     printf("FDPS reconstruction checks passed\n");
     return 0;
 }
