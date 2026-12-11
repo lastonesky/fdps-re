@@ -109,6 +109,9 @@ int  sub_2CB30(int a1, int a2);
 int  sub_56588(void);
 int  sub_29410(int a1);
 
+/* Core resource init */
+int  sub_18920(intptr_t a1);
+
 /* Stage 2 resource layer */
 int  sub_14540(intptr_t *a1, char a2);  /* 0x14540 SAF playback advance */
 int  sub_39700(intptr_t a1, u8 *a2);

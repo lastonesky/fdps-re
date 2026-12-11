@@ -44,14 +44,17 @@ int main(int argc, char **argv, char **envp) {
         return 2;
     }
 
-    /* sub_2A280: v16 = STBOARD.PAL; sub_22F10(v16, 0, 255, 0, 0, 0). */
-    intptr_t pal = sub_2A110("MISC.VFS", "STBOARD.PAL");
+    /* sub_2A110 -> sub_39700 calls strupr(a1), so names must be writable. */
+    char vfs_name[16] = "MISC.VFS";
+    char pal_name[16] = "StBoard.pal";
+    char sel_name[16] = "StSel.cel";
+    char board_name[16] = "StBoard.cel";
+    intptr_t pal = sub_2A110(vfs_name, pal_name);
     sub_22F10((u8 *)pal, 0, 255, 0, 0, 0);
     free((void *)pal);
 
-    /* v17 = STSEL.CEL; v20 = STBOARD.CEL (decomp uses string + N). */
-    intptr_t sel = sub_2A110("MISC.VFS", "STSEL.CEL");
-    intptr_t board = sub_2A110("MISC.VFS", "STBOARD.CEL");
+    intptr_t sel = sub_2A110(vfs_name, sel_name);
+    intptr_t board = sub_2A110(vfs_name, board_name);
 
     u8 *fb = (u8 *)malloc(64000);
     if (fb == NULL) return 2;

@@ -36,12 +36,14 @@ static int selected = 0;
 static int dirty = 1;
 
 static void render_title(void) {
-    intptr_t pal = sub_2A110("MISC.VFS", "STBOARD.PAL");
+    char n_vfs[16] = "MISC.VFS", n_pal[16] = "StBoard.pal";
+    char n_sel[16] = "StSel.cel", n_board[16] = "StBoard.cel";
+    intptr_t pal = sub_2A110(n_vfs, n_pal);
     sub_22F10((uint8_t *)pal, 0, 255, 0, 0, 0);
     free((void *)pal);
 
-    intptr_t sel = sub_2A110("MISC.VFS", "STSEL.CEL");
-    intptr_t board = sub_2A110("MISC.VFS", "STBOARD.CEL");
+    intptr_t sel = sub_2A110(n_vfs, n_sel);
+    intptr_t board = sub_2A110(n_vfs, n_board);
     memset(fb, 0, sizeof fb);
     sub_2D930(board, 0, (intptr_t)fb, 320, 0, 0, 0, 0);
     for (int i = 0; i < 4; ++i) {

@@ -246,6 +246,14 @@ int main(int argc, char **argv, char **envp) {
                *(i16 *)(b + 76) == 5 && *(i16 *)(b + 78) == 5);
     }
 
+    /* --- IDA-recovered string constants for sub_18920 --- */
+    assert(strcmp(FDPS_PTR(const char, 0x6160C), "Friaprda.dat") == 0);
+    assert(strcmp(FDPS_PTR(const char, 0x61619 + 3), "FriLevUp.dat") == 0);
+    assert(strcmp(FDPS_PTR(const char, 0x6165F + 1), "MagicDat.dat") == 0);
+    assert(strcmp(FDPS_PTR(const char, 0x61680), "RankUp.dat") == 0);
+    assert(strcmp(FDPS_PTR(const char, 0x61E41 + 3), "StSel.cel") == 0);
+    assert(strcmp(FDPS_PTR(const char, 0x61E4E + 2), "StBoard.cel") == 0);
+
     printf("FDPS reconstruction checks passed\n");
     return 0;
 }

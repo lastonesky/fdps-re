@@ -1,0 +1,228 @@
+# Strings recovered from FDPS.EXE.i64 via IDA MCP; offsets are virtual addresses.
+# Leading junk before the real name is skipped by the decomp string+N notation.
+0x6001C	Fight.vfs
+0x60026	FigAct.vfs
+0x60031	BackGrnd.vfs
+0x600EC	IconAni.vfs
+0x600F8	Field.vfs
+0x60102	Field1.vfs
+0x6010D	Field2.vfs
+0x60118	FDE.SAV
+0x60128	MISC.VFS
+0x603BE	Stack Overflow!
+
+0x61028	 "$&(*,.02468:<>@BDFHJLNPRTVXZ\^`bdfhjlnprtvxz|
+0x610A4	SAMPLE
+0x61550	Chess.wav
+0x6155C	Posion.saf
+0x61568	REST.WAV
+0x61584	OpWin.wav
+0x61590	Status.cel
+0x6159C	OpWin1.wav
+0x615B0	FACE.CEL
+0x615BC	File not found: 'FACE.CEL'
+
+0x615D8	file not found: 'Misc.vfs'
+
+0x615F4	WinFail.Cel
+0x61600	Chess.wav
+0x6160C	Friaprda.dat
+0x61619	|@PFriLevUp.dat
+0x6162C	Item.dat
+0x61638	EnemyDat.dat
+0x61648	ProMap.dat
+0x61654	ProEqu.dat
+0x6165F	IMagicDat.dat
+0x61670	GetMgTab.dat
+0x61680	RankUp.dat
+0x6168F	nFMer1.tmp
+0x6169A	nnFMer2.tmp
+0x616A6	nnFigBar.cel
+0x616B3	nStand%03d.saf
+0x616C2	nnAct%03d.saf
+0x616D0	Back%02d.saf
+0x616DD	nnnMer1.tmp
+0x616E9	nnnMer2.tmp
+0x616F5	nnnMiss.wav
+0x6170C	%sB%02d.saf
+0x61718	%sL%02d.saf
+0x61724	%sE%02d.saf
+0x61730	%sS%02d.saf
+0x6173C	Magic%03d.saf
+0x6174A	nnERROR: No Hit Point !!!
+
+0x61765	tanEnd
+0x6176C	Explo.Saf
+0x61778	Levup.wav
+0x61784	REST.WAV
+0x61790	EnyPhase.saf
+0x617A0	PlyPhase.saf
+0x617B0	Turn.saf
+0x617C0	PLYPHASE.SAF
+0x617D0	EasyAni.Saf
+0x617DC	PosEff.saf
+0x617EC	Chapter.saf
+0x617F8	Chapter.pal
+0x61804	Icon00.dat
+0x61810	Icon01.dat
+0x6181C	Icon02.dat
+0x61827	3Icon03.dat
+0x61834	Icon04.dat
+0x61840	Icon05.dat
+0x6184C	Icon06.dat
+0x61857	!Icon07.dat
+0x61864	Icon08.dat
+0x6186F	EIcon09.dat
+0x6187C	Icon10.dat
+0x61888	Icon11.dat
+0x61893	VIcon12.dat
+0x618A0	Icon13.dat
+0x618AC	Icon14.dat
+0x618B8	Icon15.dat
+0x618C4	Icon16.dat
+0x618D0	Icon17.dat
+0x618DB	3Icon18.dat
+0x618E8	Icon19.dat
+0x618F4	Icon20.dat
+0x61900	Icon21.dat
+0x6190B	!Icon22.dat
+0x61918	Icon23.dat
+0x61923	EIcon24.dat
+0x61930	Icon25.dat
+0x6193C	Icon26.dat
+0x61947	VIcon27.dat
+0x61954	Icon28.dat
+0x61960	Icon29.dat
+0x6196C	file not found: '%s'
+
+0x61984	Icon%04d.saf
+0x61991	C4ZIcon%04d.wav
+0x619A4	fdetxt%02d.txt
+0x619B3	Qmap%02d.dat
+0x619C0	M%02d.dtl
+0x619CC	dsc%02d.dat
+0x619D8	m%02d%d.mpl
+0x619E4	m%02d%d.cel
+0x619F0	attr%02d%d.dat
+0x61A03	=ICON.CEL
+0x61A10	map%02d.cod
+0x61A1C	
+
+ File not found %s!!! 
+
+0x61A38	file not found: '%s'
+
+0x61A50	Out of Memory on get save buffer!!!
+
+0x61A78	Fde.pal
+0x61A80	 Out of Memory at get fieldadr!!!
+
+0x61AA3	d Out of Memory at get ManDataSeg!!!
+
+0x61AC9	
+ FPlyPhase.saf
+0x61AD9	 %sSave.cel
+0x61AE5	ilewb
+0x61AEB	tLoad.cel
+0x61AF5	%s'LoadKon.cel
+0x61B04	Beep.wav
+0x61B0D	morSure.wav
+0x61B2C	OpWin1.wav
+0x61B38	Beep.wav
+0x61B44	Equip.wav
+0x61B50	EMg00.saf
+0x61B5C	EMg05.saf
+0x61B68	EMg08.saf
+0x61B74	EarQu.wav
+0x61B80	Cure.saf
+0x61B8C	CureMP.saf
+0x61B98	Posion.saf
+0x61BA4	Chess.wav
+0x61BB0	Mag11.saf
+0x61BBC	Emg%02d.saf
+0x61BC8	Emg33-1.saf
+0x61BD4	EarQu.wav
+0x61BE0	DISK.NO
+0x61BE8	
+Can't found file 'Disk.No' !!!
+
+0x61C0C	Please use install function.
+
+0x61C30	Disk.no
+0x61C3C	Fatal error: CDROM is not install!!!
+
+0x61C64	Check your CDROM please!!!
+
+0x61C80	
+Thank you for playing Flame Dragon Plus!! 
+
+
+0x61CAE	d file not found: 'Misc.vfs'
+
+0x61CCC	Fde.pal
+0x61CD4	Fight.pal
+0x61CDE	tiCusor.cel
+0x61CEC	Command.cel
+0x61CF8	Shadow.cel
+0x61D03	 IconSts.cel
+0x61D10	Message.cel
+0x61D1C	Number.cel
+0x61D27	uSelBar.cel
+0x61D33	aLevUp.cel
+0x61D3E	anBaseWav.vfs
+0x61D4C	BaseAni.vfs
+0x61D58	ADWin.cel
+0x61D62	ilEasyBar.cel
+0x61D70	Bar.cel
+0x61D78	Field.vfs
+0x61D82	alfile not found: 'field.vfs'
+
+0x61DA1	andFdetxt.fon
+0x61DAF	.Fdetxt00.txt
+0x61DBD	celFMer1.tmp
+0x61DCF	mFMer2.tmp
+0x61DDA	elMer1.tmp
+0x61DE5	LevMer2.tmp
+0x61DF1	Basrb
+0x61DF8	file not found: '%s'
+
+0x61E0E	ilFile not found: %s
+
+0x61E24	Dynasty.pal
+0x61E30	Logo.saf
+0x61E39	fouFD%d
+0x61E41	fieStSel.cel
+0x61E4E	ndStBoard.cel
+0x61E5C	StBoard.pal
+0x61E68	GameOver.saf
+0x61E78	Beep.wav
+0x61E84	Out of memory at rease shape !!!
+
+0x61EA8	 Timer fail !!!
+
+0x61EBC	%s\Pack.vfs
+0x61EC8	Pass.Dat
+0x61ED4	%s\fd.exe
+0x61EE0	%s\%s.Vid
+0x61EEC	%s\%s.Aud
+0x61EF8	ShopWin.Cel
+0x61F04	Village.cel
+0x61F10	fdetxt%02d.txt
+0x61F20	Shop%02d.dat
+0x61F34	ICON.CEL
+0x61F40	CanBan.cel
+0x61F4B	1Beep.wav
+0x61F58	Incom.wav
+0x61F64	FMer1.tmp
+0x61F70	FMer2.tmp
+0x61F7C	Stand%03d.saf
+0x61F8C	Mer1.tmp
+0x61F98	Mer2.tmp
+0x61FA4	Item.cel
+0x61FB0	Church.cel
+0x61FBC	BarShop.cel
+0x61FC8	Weapon.cel
+0x61FD3	dSecret.cel
+0x61FDF	XBonus-1.saf
+0x61FEC	Bonus.wav
+0x61FF8	Icon7-1.dat

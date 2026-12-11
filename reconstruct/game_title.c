@@ -67,9 +67,14 @@ int sub_2A280(void) {
         sub_30960(1);
 
         while (v13 == 0) {
-            intptr_t sel = (intptr_t)sub_2A110("MISC.VFS", "FIESTSEL.CEL");
-            intptr_t board = (intptr_t)sub_2A110("MISC.VFS", "NDSTBOARD.CEL");
-            intptr_t pal2 = (intptr_t)sub_2A110("MISC.VFS", "STBOARD.PAL");
+            /* IDA strings: 0x61e41 "fieStSel.cel"+3 -> "StSel.cel",
+             *             0x61e4e "ndStBoard.cel"+2 -> "StBoard.cel".
+             * sub_2A110 uppercases its args via strupr -> writable buffers. */
+            char n_vfs[16] = "MISC.VFS", n_sel[16] = "StSel.cel";
+            char n_board[16] = "StBoard.cel", n_pal[16] = "StBoard.pal";
+            intptr_t sel = (intptr_t)sub_2A110(n_vfs, n_sel);
+            intptr_t board = (intptr_t)sub_2A110(n_vfs, n_board);
+            intptr_t pal2 = (intptr_t)sub_2A110(n_vfs, n_pal);
             sub_22F10((u8 *)pal2, 0, 255, 0, 0, 0);
             intptr_t v21 = (intptr_t)malloc(64000);
             int v27 = 0;
