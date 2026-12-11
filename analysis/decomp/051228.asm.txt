@@ -1,0 +1,172 @@
+; sub_51228  @0x51228-0x5141F
+push    ebp
+push    edi
+push    edx
+push    ecx
+push    ebx
+mov     ebp, esp
+sub     esp, 0Ch
+mov     edi, eax
+sub     ecx, ecx
+mov     cx, [eax+8]
+and     cx, 7FFFh
+sub     cx, 3FFEh
+cmp     cx, 20h ; ' '
+jl      short $+2
+push    ecx
+push    esi
+push    edi
+mov     si, [eax+8]
+mov     di, 3FFEh
+mov     ecx, 0C90FDAA2h
+mov     ebx, 2168C235h
+mov     edx, [eax+4]
+mov     eax, [eax]
+call    sub_50DCB
+pop     ecx
+mov     [ecx], eax
+mov     [ecx+4], edx
+mov     [ecx+8], si
+mov     eax, edi
+mov     edi, ecx
+pop     esi
+test    byte ptr [edi+9], 80h
+jz      short loc_51299
+push    eax
+mov     ebx, edi
+mov     eax, edi
+push    3FFEh
+push    0C90FDAA2h
+push    2168C235h
+call    sub_500FA
+pop     eax
+dec     eax
+mov     ebx, esi
+mov     ah, bl
+and     bl, 2
+add     al, bl
+and     al, 7
+push    eax
+test    al, 1
+jz      short loc_512C5
+push    0BFFEh
+push    0C90FDAA2h
+push    2168C235h
+mov     eax, edi
+mov     ebx, edi
+call    sub_500FA
+xor     byte ptr [ebx+9], 80h
+sub     ecx, ecx
+mov     cx, [edi+8]
+sub     cx, 3FFEh
+cmp     cx, 0FFE0h
+jge     short loc_512EF
+mov     [ebp+var_C], 0
+mov     [ebp+var_8], 80000000h
+mov     [ebp+var_4], 3FFFh
+jmp     loc_51386
+or      cx, cx
+js      short loc_512F8
+mov     cx, 0
+neg     cx
+cmp     cx, 8
+jle     short loc_51305
+mov     cx, 8
+mov     cx, cs:word_51216[ecx*2]
+push    ecx
+mov     eax, [ebp+var_14]
+inc     al
+and     al, 2
+jnz     short loc_5131F
+cmp     ah, 1
+jz      short loc_5131F
+jmp     short loc_5135D
+push    eax
+mov     eax, [edi]
+mov     edx, [edi+4]
+mov     si, [edi+8]
+shl     esi, 10h
+mov     si, [edi+8]
+mov     ebx, eax
+mov     ecx, edx
+call    sub_5052E
+mov     ecx, [ebp+var_18]
+mov     ebx, 8
+sub     ebx, ecx
+lea     ecx, [ecx+ecx*4]
+lea     ecx, dword_511BC[ecx*2]
+call    sub_5172C
+mov     [ebp+var_C], eax
+mov     [ebp+var_8], edx
+mov     [ebp+var_4], si
+pop     eax
+cmp     al, 0
+jz      short loc_51368
+cmp     ah, 1
+jz      short loc_51368
+jmp     short loc_51386
+mov     eax, edi
+mov     ecx, [ebp+var_18]
+mov     ebx, 8
+sub     ebx, ecx
+lea     ecx, [ecx+ecx*4]
+add     ecx, ecx
+lea     edx, word_51162
+add     edx, ecx
+call    sub_5177E
+mov     eax, [ebp+var_14]
+inc     al
+and     al, 2
+jz      short loc_5139B
+mov     eax, [ebp+var_C]
+mov     edx, [ebp+var_8]
+mov     si, [ebp+var_4]
+jmp     short loc_513A4
+mov     eax, [edi]
+mov     edx, [edi+4]
+mov     si, [edi+8]
+mov     ecx, [ebp+var_14]
+test    cl, 4
+jz      short loc_513B1
+xor     si, 8000h
+cmp     ch, 1
+jnz     short loc_5140E
+rol     esi, 10h
+add     cl, 2
+mov     bl, cl
+inc     bl
+and     bl, 2
+jz      short loc_513D4
+and     cl, 4
+mov     ebx, [ebp+var_C]
+mov     ecx, [ebp+var_8]
+mov     si, [ebp+var_4]
+jmp     short loc_513E0
+and     cl, 4
+mov     ebx, [edi]
+mov     ecx, [edi+4]
+mov     si, [edi+8]
+jz      short loc_513E8
+xor     esi, 8000h
+rol     esi, 10h
+or      ebx, ebx
+jnz     short loc_51409
+or      ecx, ecx
+jnz     short loc_51409
+test    esi, 7FFF0000h
+jnz     short loc_51409
+sub     eax, eax
+mov     edx, 80000000h
+or      si, 7FFFh
+jmp     short loc_5140E
+call    sub_50359
+mov     [edi], eax
+mov     [edi+4], edx
+mov     [edi+8], si
+mov     esp, ebp
+pop     ebx
+pop     ecx
+pop     edx
+pop     edi
+pop     ebp
+retn

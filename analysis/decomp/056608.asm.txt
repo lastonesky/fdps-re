@@ -1,0 +1,19 @@
+; sub_56608  @0x56608-0x56627
+push    ebp
+mov     ebp, esp
+push    esi
+push    edi
+mov     esi, [ebp+arg_0]
+mov     edi, esi
+mov     ecx, [ebp+arg_4]
+sub     ecx, 4
+xor     ebx, ebx
+xor     eax, eax
+lodsb
+add     ebx, eax
+loop    loc_5661C
+mov     eax, ebx
+pop     edi
+pop     esi
+pop     ebp
+retn

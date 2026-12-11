@@ -1,0 +1,140 @@
+; sub_142D0  @0x142D0-0x144C1
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 14h
+cmp     byte_69D71, 0
+jz      short loc_142EE
+cmp     byte_69D70, 0
+jnz     short loc_142F3
+jmp     loc_144BA
+mov     eax, [ebp+arg_0]
+mov     [ebp+var_14], eax
+cmp     [ebp+arg_4], 0
+jl      short loc_14310
+mov     eax, [ebp+var_14]
+mov     ax, [eax+2Ah]
+and     eax, 0FFFFh
+cmp     eax, [ebp+arg_4]
+jg      short loc_14315
+jmp     loc_144BA
+cmp     byte_69D71, 0
+jz      loc_144BA
+mov     [ebp+var_4], 0
+cmp     [ebp+var_4], 8
+jl      short loc_14339
+jmp     short loc_14356
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_14329
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+push    dword_69D30[eax]
+call    sub_3F26E
+add     esp, 4
+cmp     eax, 4
+jz      short loc_14331
+cmp     [ebp+var_4], 8
+jz      loc_144BA
+mov     eax, [ebp+var_14]
+mov     edx, [ebp+arg_0]
+add     edx, [eax+2Ch]
+mov     eax, [ebp+arg_4]
+lea     eax, ds:0[eax*4]
+add     edx, eax
+mov     eax, [ebp+arg_0]
+add     eax, [edx]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_C]
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+mov     al, [eax]
+and     eax, 0FFh
+cmp     eax, 1
+jnz     short loc_143A2
+mov     eax, [ebp+var_10]
+mov     al, [eax+1]
+and     eax, 0FFh
+cmp     eax, 8
+jz      short loc_143A4
+jmp     short loc_143AD
+mov     [ebp+var_8], 0
+jmp     short loc_14408
+mov     eax, [ebp+var_10]
+mov     al, [eax]
+and     eax, 0FFh
+cmp     eax, 1
+jnz     short loc_143CC
+mov     eax, [ebp+var_10]
+mov     al, [eax+1]
+and     eax, 0FFh
+cmp     eax, 10h
+jz      short loc_143CE
+jmp     short loc_143D7
+mov     [ebp+var_8], 1
+jmp     short loc_14408
+mov     eax, [ebp+var_10]
+mov     al, [eax]
+and     eax, 0FFh
+cmp     eax, 2
+jnz     short loc_143F6
+mov     eax, [ebp+var_10]
+mov     al, [eax+1]
+and     eax, 0FFh
+cmp     eax, 8
+jz      short loc_143F8
+jmp     short loc_14401
+mov     [ebp+var_8], 2
+jmp     short loc_14408
+mov     [ebp+var_8], 3
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+push    dword_69D30[eax]
+call    sub_3EC6B
+add     esp, 4
+mov     eax, [ebp+var_10]
+push    dword ptr [eax+4]
+mov     eax, [ebp+var_C]
+add     eax, 8
+push    eax
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+push    dword_69D30[eax]
+call    sub_3EDDE
+add     esp, 0Ch
+push    2
+mov     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+push    dword_69D30[eax]
+call    sub_3EE60
+add     esp, 0Ch
+push    1
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+push    dword_69D30[eax]
+call    sub_3F1F8
+add     esp, 8
+mov     eax, [ebp+var_10]
+mov     ax, [eax+2]
+and     eax, 0FFFFh
+push    eax
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+push    dword_69D30[eax]
+call    sub_3F096
+add     esp, 8
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+push    dword_69D30[eax]
+call    sub_3EEE2
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

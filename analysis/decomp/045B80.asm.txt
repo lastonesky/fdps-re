@@ -1,0 +1,48 @@
+; sub_45B80  @0x45B80-0x45C3B
+push    ebx
+cmp     dword_6109C, 0
+jnz     loc_45C39
+push    offset sub_474B0
+push    offset sub_45B80
+call    sub_3C871
+add     esp, 8
+push    80h
+push    offset byte_61018
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_61098
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0C0
+call    sub_3C903
+add     esp, 8
+push    0Ch
+push    offset unk_6A0AC
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0C8
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0CC
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0BC
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0C4
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0B8
+call    sub_3C903
+add     esp, 8
+call    sub_54593
+mov     dword_6109C, 1
+pop     ebx
+retn

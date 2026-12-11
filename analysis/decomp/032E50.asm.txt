@@ -1,0 +1,106 @@
+; sub_32E50  @0x32E50-0x32F9B
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+push    5CA0h
+call    malloc
+add     esp, 4
+mov     [ebp+var_8], eax
+push    0
+push    0
+push    0
+push    0
+push    138h
+mov     eax, [ebp+var_8]
+push    eax
+push    0
+push    dword_69D84
+call    sub_2D930
+add     esp, 20h
+push    0
+push    0
+push    14h
+mov     eax, [ebp+arg_4]
+push    eax
+push    138h
+mov     eax, [ebp+var_8]
+push    eax
+push    2
+push    dword_643A8
+call    sub_2D930
+add     esp, 20h
+push    43h ; 'C'
+push    138h
+push    138h
+mov     eax, [ebp+var_8]
+push    eax
+push    138h
+imul    eax, [ebp+arg_8], 138h
+add     eax, [ebp+arg_0]
+push    eax
+call    sub_2F120
+add     esp, 18h
+mov     ebx, 5
+xor     edx, edx
+mov     eax, dword_69D64
+div     ebx
+and     eax, 1
+mov     [ebp+var_4], eax
+cmp     [ebp+arg_C], 0
+jz      short loc_32F0F
+mov     eax, [ebp+var_4]
+add     eax, 44h ; 'D'
+push    eax
+push    138h
+mov     eax, [ebp+var_8]
+add     eax, 6AEh
+push    eax
+call    sub_15B80
+add     esp, 0Ch
+mov     eax, [ebp+arg_C]
+add     eax, 3
+cmp     eax, dword_64114
+jge     short loc_32F3A
+mov     eax, [ebp+var_4]
+add     eax, 46h ; 'F'
+push    eax
+push    138h
+mov     eax, [ebp+var_8]
+add     eax, 4E96h
+push    eax
+call    sub_15B80
+add     esp, 0Ch
+call    sub_15BD0
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_32F3F
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jnz     short loc_32F50
+push    43h ; 'C'
+push    130h
+push    140h
+push    0A9C48h
+push    138h
+mov     eax, [ebp+var_8]
+add     eax, 3ADh
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+var_8]
+push    eax
+call    free
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

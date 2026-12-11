@@ -1,0 +1,36 @@
+; sub_3B84E  @0x3B84E-0x3B8ED
+push    14h
+call    __CHK
+push    0Ch
+push    0
+push    offset word_69DF0
+call    memset
+add     esp, 0Ch
+mov     word_69DC8, 100h
+mov     word_69DCC, 20h ; ' '
+push    offset word_69DF0
+push    offset dword_69DAC
+push    offset word_69DC8
+push    31h ; '1'
+call    int386x
+add     esp, 10h
+mov     ax, word ptr dword_69DAC
+mov     word_69E54, ax
+mov     eax, dword_69DAC
+and     eax, 0FFFFh
+shl     eax, 4
+mov     dword_69DE8, eax
+push    offset word_69DF0
+push    offset dword_69DAC
+push    offset word_69DC8
+push    31h ; '1'
+call    int386x
+add     esp, 10h
+movzx   eax, word ptr dword_69DAC
+shl     eax, 10h
+mov     dword_69DA8, eax
+mov     eax, dword_69DAC
+and     eax, 0FFFFh
+shl     eax, 4
+mov     dword_69DA4, eax
+retn

@@ -1,0 +1,124 @@
+; __brktime  @0x51FDF-0x5211F
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 4
+mov     ebp, [esp+14h+arg_0]
+mov     ebx, [esp+14h+arg_4]
+mov     eax, [esp+14h+arg_8]
+mov     edi, [esp+14h+arg_C]
+cmp     ebx, 0A8C0h
+jnb     short loc_5201A
+test    eax, eax
+jle     short loc_5201A
+add     ebx, 15180h
+mov     esi, 15180h
+sub     ebx, eax
+xor     edx, edx
+mov     eax, ebx
+div     esi
+add     ebp, eax
+dec     ebp
+jmp     short loc_52029
+mov     esi, 15180h
+sub     ebx, eax
+xor     edx, edx
+mov     eax, ebx
+div     esi
+add     ebp, eax
+mov     esi, 15180h
+mov     eax, ebx
+xor     edx, edx
+div     esi
+mov     ebx, edx
+mov     esi, 0E10h
+mov     eax, ebx
+xor     edx, edx
+div     esi
+xor     edx, edx
+mov     [edi+8], eax
+mov     eax, ebx
+div     esi
+mov     ebx, edx
+mov     esi, 3Ch ; '<'
+mov     eax, ebx
+xor     edx, edx
+div     esi
+xor     edx, edx
+mov     [edi+4], eax
+mov     eax, ebx
+div     esi
+mov     ebx, 16Eh
+mov     eax, ebp
+mov     [edi], edx
+xor     edx, edx
+div     ebx
+mov     esi, eax
+shl     eax, 3
+add     eax, esi
+shl     eax, 3
+add     eax, esi
+mov     ebx, eax
+shl     eax, 2
+add     eax, ebx
+mov     ebx, ebp
+sub     ebx, eax
+test    esi, esi
+jbe     short loc_52090
+lea     eax, [esi-1]
+shr     eax, 2
+sub     ebx, eax
+lea     eax, [esi+76Ch]
+push    eax
+call    __leapyear
+add     esp, 4
+add     eax, 16Dh
+cmp     ebx, eax
+jb      short loc_520AD
+inc     esi
+sub     ebx, eax
+jmp     short loc_520A4
+mov     [edi+14h], esi
+add     esi, 76Ch
+mov     edx, (offset dword_63842+2)
+push    esi
+mov     [edi+1Ch], ebx
+mov     [esp+18h+var_14], edx
+call    __leapyear
+add     esp, 4
+test    eax, eax
+jz      short loc_520D6
+mov     [esp+14h+var_14], (offset dword_6385C+2)
+mov     esi, 1Fh
+mov     eax, ebx
+xor     edx, edx
+div     esi
+mov     edx, [esp+14h+var_14]
+lea     esi, [eax+eax]
+add     esi, edx
+mov     esi, [esi]
+sar     esi, 10h
+cmp     ebx, esi
+jb      short loc_520F3
+inc     eax
+mov     ecx, [esp+14h+var_14]
+mov     [edi+10h], eax
+add     eax, eax
+add     eax, ecx
+movsx   eax, word ptr [eax]
+sub     ebx, eax
+xor     edx, edx
+inc     ebx
+lea     eax, [ebp+1]
+mov     [edi+0Ch], ebx
+mov     ebx, 7
+div     ebx
+mov     eax, edi
+mov     [edi+18h], edx
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

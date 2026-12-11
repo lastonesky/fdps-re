@@ -1,0 +1,301 @@
+; sub_4B490  @0x4B490-0x4B891
+push    esi
+push    edi
+push    ebp
+sub     esp, 8
+mov     eax, [esp+14h+arg_8]
+mov     edi, [esp+14h+arg_0]
+mov     edi, [edi+1B0h]
+mov     esi, eax
+and     esi, 0F0h
+mov     edx, eax
+and     edx, 0Fh
+mov     [esp+14h+var_10], edx
+cmp     esi, 0B0h
+jz      short loc_4B4CD
+cmp     esi, 0C0h
+jz      short loc_4B4CD
+cmp     esi, 0E0h
+jnz     short loc_4B4E4
+mov     edx, [esp+14h+arg_10]
+push    edx
+mov     ebx, [esp+18h+arg_C]
+push    ebx
+push    eax
+lea     eax, [edi+14h]
+push    eax
+call    sub_4B108
+add     esp, 10h
+cmp     esi, 90h
+jnz     short loc_4B4F8
+cmp     [esp+14h+arg_10], 0
+jnz     short loc_4B4F8
+mov     esi, 80h
+mov     ebp, [esp+14h+var_10]
+shl     ebp, 2
+add     ebp, edi
+cmp     esi, 0B0h
+jb      short loc_4B52E
+jbe     short loc_4B551
+cmp     esi, 0C0h
+jb      loc_4B888
+jbe     loc_4B650
+cmp     esi, 0E0h
+jz      loc_4B673
+jmp     loc_4B888
+cmp     esi, 80h
+jb      loc_4B888
+jbe     loc_4B833
+cmp     esi, 90h
+jz      loc_4B6B6
+jmp     loc_4B888
+mov     ebx, [esp+14h+arg_C]
+cmp     ebx, 7
+jb      short loc_4B578
+jbe     short loc_4B582
+cmp     ebx, 0Ah
+jb      loc_4B888
+cmp     ebx, 0Bh
+jbe     short loc_4B582
+cmp     ebx, 7Bh ; '{'
+jz      loc_4B608
+jmp     loc_4B888
+cmp     ebx, 6
+jz      short loc_4B5C5
+jmp     loc_4B888
+xor     esi, esi
+jmp     short loc_4B5B8
+mov     eax, esi
+shl     eax, 2
+add     eax, edi
+mov     edx, [eax+4D8h]
+cmp     edx, [esp+14h+var_10]
+jnz     short loc_4B5B7
+mov     ecx, [eax+494h]
+push    ecx
+call    sub_3F26E
+add     esp, 4
+cmp     eax, 4
+jnz     short loc_4B5B7
+push    esi
+push    edi
+call    sub_4B2F0
+add     esp, 8
+inc     esi
+cmp     esi, [edi+4D4h]
+jl      short loc_4B586
+jmp     loc_4B888
+xor     esi, esi
+jmp     short loc_4B5FB
+mov     eax, esi
+shl     eax, 2
+add     eax, edi
+mov     edx, [eax+4D8h]
+cmp     edx, [esp+14h+var_10]
+jnz     short loc_4B5FA
+mov     ecx, [eax+494h]
+push    ecx
+call    sub_3F26E
+add     esp, 4
+cmp     eax, 4
+jnz     short loc_4B5FA
+push    esi
+push    edi
+call    sub_4B360
+add     esp, 8
+inc     esi
+cmp     esi, [edi+4D4h]
+jl      short loc_4B5C9
+jmp     loc_4B888
+xor     esi, esi
+jmp     short loc_4B643
+mov     ebp, esi
+shl     ebp, 2
+add     ebp, edi
+mov     eax, [ebp+4D8h]
+cmp     eax, [esp+14h+var_10]
+jnz     short loc_4B642
+mov     ebx, [ebp+494h]
+push    ebx
+call    sub_3F26E
+add     esp, 4
+cmp     eax, 4
+jnz     short loc_4B642
+mov     ecx, [ebp+494h]
+push    ecx
+call    sub_3F029
+add     esp, 4
+inc     esi
+cmp     esi, [edi+4D4h]
+jl      short loc_4B60C
+jmp     loc_4B888
+mov     esi, [esp+14h+arg_C]
+push    esi
+mov     eax, [ebp+194h]
+push    eax
+mov     edx, [edi+8]
+push    edx
+call    sub_4B2BD
+add     esp, 0Ch
+mov     [ebp+454h], eax
+jmp     loc_4B888
+xor     esi, esi
+jmp     short loc_4B6A9
+mov     eax, esi
+shl     eax, 2
+add     eax, edi
+mov     edx, [eax+4D8h]
+cmp     edx, [esp+14h+var_10]
+jnz     short loc_4B6A8
+mov     ecx, [eax+494h]
+push    ecx
+call    sub_3F26E
+add     esp, 4
+cmp     eax, 4
+jnz     short loc_4B6A8
+push    esi
+push    edi
+call    sub_4B360
+add     esp, 8
+inc     esi
+cmp     esi, [edi+4D4h]
+jl      short loc_4B677
+jmp     loc_4B888
+cmp     [esp+14h+var_10], 9
+jnz     short loc_4B6D6
+mov     ecx, [esp+14h+arg_C]
+push    ecx
+push    7Fh
+mov     esi, [edi+8]
+push    esi
+call    sub_4B2BD
+add     esp, 0Ch
+mov     [ebp+454h], eax
+mov     eax, [esp+14h+var_10]
+cmp     dword ptr [edi+eax*4+454h], 0
+jz      loc_4B888
+xor     esi, esi
+jmp     short loc_4B704
+mov     eax, esi
+mov     edx, [edi+eax*4+494h]
+push    edx
+call    sub_3F26E
+add     esp, 4
+cmp     eax, 2
+jz      short loc_4B70C
+inc     esi
+cmp     esi, [edi+4D4h]
+jl      short loc_4B6EC
+cmp     esi, [edi+4D4h]
+jnz     short loc_4B74D
+mov     edx, 0FFFFFFFFh
+xor     eax, eax
+jmp     short loc_4B733
+mov     ebp, eax
+shl     ebp, 2
+add     ebp, edi
+mov     ebx, [ebp+618h]
+cmp     edx, ebx
+jb      short loc_4B732
+mov     edx, ebx
+mov     esi, eax
+inc     eax
+cmp     eax, [edi+4D4h]
+jl      short loc_4B71D
+mov     eax, esi
+mov     ebp, [edi+eax*4+494h]
+push    ebp
+call    sub_3F029
+add     esp, 4
+mov     ebp, esi
+mov     eax, [esp+14h+var_10]
+mov     [edi+ebp*4+4D8h], eax
+mov     eax, [esp+14h+arg_C]
+mov     [edi+ebp*4+518h], eax
+mov     eax, [esp+14h+var_10]
+shl     eax, 2
+lea     edx, [edi+eax]
+mov     [esp+14h+var_14], edx
+mov     eax, [edx+454h]
+mov     eax, [eax+8]
+mov     [edi+ebp*4+558h], eax
+mov     eax, [edx+454h]
+mov     eax, [eax+1Ch]
+mov     [edi+ebp*4+598h], eax
+mov     eax, [esp+14h+arg_10]
+mov     [edi+ebp*4+5D8h], eax
+mov     eax, [edi+658h]
+lea     edx, [eax+1]
+mov     [edi+658h], edx
+mov     [edi+ebp*4+618h], eax
+mov     ecx, [edi+ebp*4+494h]
+push    ecx
+call    sub_3EC6B
+add     esp, 4
+mov     eax, [esp+14h+var_14]
+mov     eax, [eax+454h]
+mov     edx, [eax+18h]
+push    edx
+mov     ebx, [eax+14h]
+push    ebx
+mov     ecx, [edi+ebp*4+494h]
+push    ecx
+call    sub_3EE60
+add     esp, 0Ch
+mov     eax, [esp+14h+var_14]
+mov     eax, [eax+454h]
+mov     edx, [eax+10h]
+push    edx
+mov     edx, [edi+8]
+add     edx, [eax+0Ch]
+push    edx
+mov     ecx, [edi+ebp*4+494h]
+push    ecx
+call    sub_3EDDE
+add     esp, 0Ch
+push    esi
+push    edi
+call    sub_4B360
+add     esp, 8
+push    esi
+push    edi
+call    sub_4B2F0
+add     esp, 8
+mov     esi, [edi+ebp*4+494h]
+push    esi
+call    sub_3EEE2
+add     esp, 4
+mov     eax, 1
+jmp     short loc_4B88A
+cmp     [esp+14h+var_10], 9
+jz      short loc_4B888
+xor     esi, esi
+jmp     short loc_4B880
+mov     ebp, esi
+shl     ebp, 2
+add     ebp, edi
+mov     eax, [ebp+4D8h]
+cmp     eax, [esp+14h+var_10]
+jnz     short loc_4B87F
+mov     eax, [ebp+518h]
+cmp     eax, [esp+14h+arg_C]
+jnz     short loc_4B87F
+mov     ecx, [ebp+494h]
+push    ecx
+call    sub_3F26E
+add     esp, 4
+cmp     eax, 4
+jnz     short loc_4B87F
+mov     esi, [ebp+494h]
+push    esi
+call    sub_3F029
+jmp     short loc_4B829
+inc     esi
+cmp     esi, [edi+4D4h]
+jl      short loc_4B83E
+xor     eax, eax
+add     esp, 8
+pop     ebp
+pop     edi
+pop     esi
+retn

@@ -1,0 +1,28 @@
+; strncmp  @0x545C2-0x545F7
+push    ebx
+mov     eax, [esp+4+arg_0]
+mov     edx, [esp+4+arg_4]
+mov     ebx, [esp+4+arg_8]
+test    ebx, ebx
+jnz     short loc_545D7
+xor     eax, eax
+pop     ebx
+retn
+mov     cl, [eax]
+mov     ch, [edx]
+cmp     cl, ch
+jz      short loc_545ED
+xor     ebx, ebx
+xor     eax, eax
+mov     bl, cl
+mov     al, ch
+sub     ebx, eax
+mov     eax, ebx
+pop     ebx
+retn
+cmp     byte ptr [eax], 0
+jz      short loc_545D3
+inc     eax
+inc     edx
+dec     ebx
+jmp     short loc_545CF

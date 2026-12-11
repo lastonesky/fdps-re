@@ -1,0 +1,35 @@
+; sub_3BF11  @0x3BF11-0x3BF87
+push    14h
+call    __CHK
+push    ebx
+sub     esp, 8
+call    sub_3BD15
+mov     ax, word_69DFF
+mov     dword ptr [esp+0Ch+var_8], eax
+movzx   eax, [esp+0Ch+arg_0]
+push    eax
+call    sub_3BE38
+add     esp, 4
+mov     eax, dword_69E01
+mov     [esp+0Ch+var_C], eax
+mov     al, [esp+0Ch+arg_0]
+cmp     al, byte_69E07
+jnb     short loc_3BF69
+movzx   bx, al
+inc     ebx
+movsx   eax, bx
+push    eax
+call    sub_3BE38
+add     esp, 4
+mov     ebx, dword_69E01
+jmp     short loc_3BF6F
+mov     ebx, dword_69E0B
+movsx   eax, [esp+0Ch+var_8]
+push    eax
+call    sub_3BE38
+add     esp, 4
+mov     eax, ebx
+sub     eax, [esp+0Ch+var_C]
+add     esp, 8
+pop     ebx
+retn

@@ -1,0 +1,78 @@
+; sub_4A570  @0x4A570-0x4A66C
+push    esi
+push    edi
+push    ebp
+sub     esp, 18h
+mov     esi, [esp+24h+arg_0]
+cmp     dword ptr [esi+1A4h], 0
+jz      short loc_4A5A5
+mov     ebx, [esp+24h+arg_8]
+push    ebx
+mov     ecx, [esp+28h+arg_4]
+push    ecx
+push    esi
+call    dword ptr [esi+1A4h]
+add     esp, 0Ch
+test    eax, eax
+jz      short loc_4A5A5
+mov     eax, 1
+jmp     loc_4A665
+mov     al, byte ptr [esp+24h+arg_8]
+mov     edi, [esi+14h]
+mov     ebp, [esi+1A8h]
+mov     byte_61136, al
+mov     al, byte ptr [esp+24h+arg_4]
+inc     edi
+mov     byte_61137, al
+mov     [esi+14h], edi
+test    ebp, ebp
+jle     short loc_4A5FF
+mov     ax, [esi+1A8h]
+push    0
+mov     [esp+28h+var_20], ax
+lea     eax, [esp+28h+var_24]
+push    eax
+push    502h
+mov     eax, [esi]
+push    eax
+call    sub_3DA33
+mov     dword ptr [esi+1A8h], 0
+add     esp, 10h
+mov     dword ptr [esi+1ACh], 0
+push    0Ch
+mov     eax, [esi+8]
+push    offset aTimb_0; "TIMB"
+add     eax, 100h
+push    eax
+call    memmove
+add     esp, 0Ch
+lea     eax, [esp+24h+var_18]
+push    eax
+push    0
+push    503h
+mov     edx, [esi]
+push    edx
+call    sub_3DA33
+mov     ebx, [esi+14h]
+dec     ebx
+add     esp, 10h
+mov     [esi+14h], ebx
+cmp     [esp+24h+var_18], 0
+jnz     short loc_4A660
+mov     eax, [esp+24h+var_16]
+xor     ah, ah
+cwde
+push    eax
+movsx   eax, word ptr [esp+28h+var_16]
+sar     eax, 8
+push    eax
+push    (offset aMdriverCouldNo+1); "Driver could not install timbre bank %u"...
+push    offset byte_69EF0
+call    sprintf
+add     esp, 10h
+movsx   eax, [esp+24h+var_18]
+add     esp, 18h
+pop     ebp
+pop     edi
+pop     esi
+retn

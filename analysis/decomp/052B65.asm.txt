@@ -1,0 +1,14 @@
+; sub_52B65  @0x52B65-0x52B8A
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+xor     eax, 8000h
+xor     edx, 8000h
+xchg    al, ah
+xchg    dl, dh
+mov     [edi], ax
+mov     [edi+2], dx
+add     edi, 4
+dec     ecx
+jnz     short sub_52B65
+retn

@@ -1,0 +1,41 @@
+; sub_47160  @0x47160-0x471D9
+push    esi
+push    edi
+push    ebp
+sub     esp, 0Ch
+mov     esi, [esp+18h+arg_0]
+test    esi, esi
+jz      short loc_471D2
+cmp     dword ptr [esi+4], 1
+jz      short loc_471D2
+mov     eax, [esi+28h]
+lea     eax, ds:0[eax*4]
+add     eax, esi
+cmp     dword ptr [eax+10h], 0
+jz      short loc_471D2
+cmp     dword ptr [eax+8], 0
+jz      short loc_471D2
+mov     dword ptr [eax+18h], 0
+mov     dword ptr [esi+4], 4
+mov     esi, [esi]
+mov     edi, [esi+54h]
+test    edi, edi
+jnz     short loc_471D2
+mov     ax, [esi+18h]
+mov     [esp+18h+var_12], ax
+mov     ax, [esi+14h]
+push    edi
+mov     [esp+1Ch+var_14], ax
+lea     eax, [esp+1Ch+var_18]
+push    eax
+push    401h
+mov     ebp, [esi]
+push    ebp
+call    sub_3DA33
+add     esp, 10h
+mov     dword ptr [esi+54h], 1
+add     esp, 0Ch
+pop     ebp
+pop     edi
+pop     esi
+retn

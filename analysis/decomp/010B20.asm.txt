@@ -1,0 +1,39 @@
+; sub_10B20  @0x10B20-0x10B8E
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+cmp     dword_60144, 0
+jz      short loc_10B87
+mov     eax, dword_60144
+add     eax, 4
+mov     [ebp+var_4], eax
+mov     eax, dword_60144
+movsx   eax, word ptr [eax]
+mov     [ebp+var_10], eax
+mov     eax, dword_60144
+movsx   eax, word ptr [eax+2]
+mov     [ebp+var_C], eax
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_10]
+imul    eax, [ebp+var_C]
+cmp     eax, [ebp+var_8]
+jg      short loc_10B74
+jmp     short loc_10B87
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_10B5E
+mov     eax, [ebp+var_4]
+and     byte ptr [eax], 3Fh
+mov     eax, [ebp+var_4]
+mov     byte ptr [eax+1], 0FFh
+add     [ebp+var_4], 2
+jmp     short loc_10B6C
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,132 @@
+; sub_4A980  @0x4A980-0x4AB1F
+push    esi
+push    edi
+push    ebp
+sub     esp, 0Ch
+mov     eax, [esp+18h+arg_0]
+mov     ebp, 0FFFFFFFFh
+mov     edi, 7FFFFFFFh
+mov     edx, [eax+14h]
+add     eax, 20h ; ' '
+inc     edx
+mov     esi, 8
+mov     [eax-0Ch], edx
+mov     edx, 1
+cmp     esi, 9
+jz      short loc_4A9C7
+mov     ebx, [eax+20h]
+cmp     edx, ebx
+jz      short loc_4A9C7
+cmp     ebx, 2
+jz      short loc_4A9C7
+mov     ebx, [eax+160h]
+cmp     edi, ebx
+jle     short loc_4A9C7
+mov     edi, ebx
+mov     ebp, esi
+dec     esi
+sub     eax, 4
+cmp     esi, 1
+jge     short loc_4A9A8
+cmp     ebp, 0FFFFFFFFh
+jnz     short loc_4AA07
+mov     eax, [esp+18h+arg_0]
+mov     esi, 8
+add     eax, 20h ; ' '
+mov     edx, 1
+cmp     esi, 9
+jz      short loc_4A9FE
+cmp     edx, [eax+20h]
+jz      short loc_4A9FE
+mov     ebx, [eax+160h]
+cmp     edi, ebx
+jle     short loc_4A9FE
+mov     edi, ebx
+mov     ebp, esi
+dec     esi
+sub     eax, 4
+cmp     esi, 1
+jge     short loc_4A9E6
+cmp     ebp, 0FFFFFFFFh
+jnz     short loc_4AA1E
+mov     esi, [esp+18h+arg_0]
+mov     edi, [esi+14h]
+dec     edi
+xor     eax, eax
+mov     [esi+14h], edi
+jmp     loc_4AB18
+push    0
+mov     eax, ebp
+push    40h ; '@'
+or      al, 0B0h
+push    eax
+mov     ecx, [esp+24h+arg_0]
+push    ecx
+call    sub_47D50
+add     esp, 10h
+mov     eax, [esp+18h+arg_0]
+mov     edi, [esp+18h+arg_0]
+mov     eax, [eax+1Ch]
+mov     edi, [edi+18h]
+mov     [esp+18h+var_14], eax
+test    eax, eax
+jz      loc_4AADE
+lea     eax, [edi+80h]
+mov     [esp+18h+var_18], eax
+cmp     dword ptr [edi+4], 1
+jz      short loc_4AABB
+mov     eax, [esp+18h+var_18]
+mov     esi, edi
+mov     [esp+18h+var_10], eax
+lea     eax, [eax+0]
+lea     edx, [edx+0]
+mov     ebx, [esi+514h]
+cmp     ebx, 0FFFFFFFFh
+jz      short loc_4AAB0
+mov     eax, ebx
+cmp     ebp, [edi+eax*4+90h]
+jnz     short loc_4AAB0
+push    0
+push    0
+mov     eax, [esi+594h]
+push    eax
+mov     eax, ebx
+or      al, 80h
+push    eax
+push    edi
+call    sub_48410
+add     esp, 14h
+mov     dword ptr [esi+514h], 0FFFFFFFFh
+lea     eax, [eax+0]
+nop
+mov     edx, [esp+18h+var_10]
+add     esi, 4
+cmp     esi, edx
+jnz     short loc_4AA70
+mov     eax, [esp+18h+var_14]
+mov     edx, [esp+18h+var_18]
+add     edi, 6D4h
+dec     eax
+add     edx, 6D4h
+mov     [esp+18h+var_14], eax
+mov     [esp+18h+var_18], edx
+test    eax, eax
+jnz     loc_4AA57
+mov     ecx, [esp+18h+arg_0]
+lea     eax, ds:0[ebp*4]
+add     eax, ecx
+mov     dword ptr [eax+60h], 0
+mov     esi, [eax+20h]
+mov     dword ptr [eax+20h], 1
+mov     [eax+120h], esi
+mov     esi, [eax+0E0h]
+mov     [eax+0A0h], esi
+mov     esi, [ecx+14h]
+dec     esi
+lea     eax, [ebp+1]
+mov     [ecx+14h], esi
+add     esp, 0Ch
+pop     ebp
+pop     edi
+pop     esi
+retn

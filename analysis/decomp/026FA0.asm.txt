@@ -1,0 +1,58 @@
+; sub_26FA0  @0x26FA0-0x27037
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+mov     eax, offset aPosionSaf_0; "Posion.saf"
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_26DD0
+add     esp, 0Ch
+push    0FFh
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_1F8E0
+add     esp, 0Ch
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, [ebp+arg_0]
+jl      short loc_26FF0
+jmp     short loc_2702B
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_26FDE
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+add     eax, [ebp+var_8]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+call    sub_27040
+add     esp, 8
+mov     [ebp+var_4], eax
+mov     eax, [ebp+arg_4]
+add     eax, [ebp+var_8]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+push    27h ; '''
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_1F4E0
+add     esp, 0Ch
+jmp     short loc_26FE8
+call    sub_1F310
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

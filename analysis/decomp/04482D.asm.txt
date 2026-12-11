@@ -1,0 +1,27 @@
+; sub_4482D  @0x4482D-0x44859
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+mov     eax, [ebp+arg_0]
+push    eax
+mov     ebx, eax
+mov     eax, 200h
+int     31h; DPMI Services   ax=func xxxxh
+shl     ecx, 10h
+mov     cx, dx
+pop     eax
+push    ecx
+mov     ah, 35h ; '5'
+push    es
+int     21h; DOS - 2+ - GET INTERRUPT VECTOR
+mov     dx, es
+pop     es
+pop     ecx
+mov     eax, ecx
+pop     edi
+pop     esi
+pop     ebx
+leave
+retn

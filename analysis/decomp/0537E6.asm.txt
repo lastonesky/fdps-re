@@ -1,0 +1,16 @@
+; sub_537E6  @0x537E6-0x5381A
+cmp     esi, dword_61500
+jnb     short locret_53819
+mov     bx, [esi]
+mov     ax, [esi+2]
+xor     eax, 8000h
+xor     ebx, 8000h
+add     esi, 4
+movsx   ebp, ax
+add     [edi], ebp
+movsx   ebp, bx
+add     [edi+4], ebp
+add     edi, 8
+cmp     edi, dword_61508
+jb      short sub_537E6
+retn

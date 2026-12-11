@@ -1,0 +1,36 @@
+; sub_565A7  @0x565A7-0x56608
+sti
+push    edx
+push    ecx
+push    ebx
+push    eax
+push    ds
+mov     ax, seg dseg03
+mov     ds, eax
+in      al, 60h; 8042 keyboard controller data register
+mov     bl, al
+in      al, 61h; PC/XT PPI port B bits:
+or      al, 80h
+out     61h, al; PC/XT PPI port B bits:
+and     al, 7Fh
+out     61h, al; PC/XT PPI port B bits:
+mov     byte_70006, bl
+cmp     bl, byte_70021
+jz      short loc_565FE
+mov     byte_70021, bl
+cmp     bl, 80h
+jnb     short loc_565FE
+mov     eax, dword_7001D
+mov     byte_7000F[eax], bl
+inc     dword_7001D
+cmp     dword_7001D, 0Ah
+jnz     short loc_565FE
+mov     dword_7001D, 0
+mov     al, 20h ; ' '
+out     20h, al; Interrupt controller, 8259A.
+pop     ds
+pop     eax
+pop     ebx
+pop     ecx
+pop     edx
+iret

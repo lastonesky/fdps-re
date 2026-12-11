@@ -1,0 +1,22 @@
+; sub_4466C  @0x4466C-0x4469F
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+mov     eax, 0
+cmp     [ebp+arg_0], 0D68Dh
+jnb     short loc_44691
+mov     eax, [ebp+arg_0]
+mov     ebx, 20BCh
+mov     ecx, 2710h
+mul     ecx
+div     ebx
+push    eax
+call    sub_4463C
+add     esp, 4
+pop     edi
+pop     esi
+pop     ebx
+leave
+retn

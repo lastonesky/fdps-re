@@ -1,0 +1,20 @@
+; sub_55D20  @0x55D20-0x55D43
+cmp     byte_6044E, 9
+jnz     short locret_55D42
+push    eax
+push    ebx
+push    ecx
+push    esi
+push    edi
+mov     ah, 2Fh ; '/'
+int     21h; DOS - GET DISK TRANSFER AREA ADDRESS
+mov     esi, ebx
+mov     edi, edx
+mov     ecx, 2Bh ; '+'
+rep movsb
+pop     edi
+pop     esi
+pop     ecx
+pop     ebx
+pop     eax
+retn

@@ -1,0 +1,254 @@
+; __prtf  @0x4C193-0x4C44A
+push    ebx
+push    esi
+push    edi
+push    es
+push    ebp
+sub     esp, 4Ch
+mov     ebx, [esp+60h+arg_8]
+mov     edi, [esp+60h+arg_4]
+xor     ah, ah
+xor     dl, dl
+mov     [esp+60h+var_18], ah
+mov     [esp+60h+var_24], dl
+mov     eax, [esp+60h+arg_C]
+xor     edx, edx
+mov     [esp+60h+var_1C], eax
+mov     eax, [esp+60h+arg_0]
+mov     [esp+60h+var_28], edx
+mov     [esp+60h+var_38], eax
+jmp     short loc_4C231
+lea     esi, [esp+60h+var_38]
+push    esi
+push    ebx
+push    eax
+call    getprintspecs
+mov     edi, eax
+add     esp, 0Ch
+mov     al, [eax]
+inc     edi
+mov     [esp+60h+var_23], al
+test    al, al
+jz      loc_4C43D
+cmp     al, 6Eh ; 'n'
+jnz     loc_4C2C5
+mov     dh, [esp+60h+var_24]
+test    dh, 20h
+jz      short loc_4C257
+test    dh, 80h
+jz      short loc_4C210
+mov     eax, [ebx]
+add     eax, 8
+mov     [ebx], eax
+les     esi, [eax-8]
+mov     eax, [esp+60h+var_28]
+mov     es:[esi], eax
+jmp     short loc_4C231
+test    dh, 40h
+jz      short loc_4C221
+mov     ebp, [ebx]
+add     ebp, 4
+mov     [ebx], ebp
+mov     esi, [ebp-4]
+jmp     short loc_4C22B
+mov     esi, [ebx]
+add     esi, 4
+mov     [ebx], esi
+mov     esi, [esi-4]
+mov     eax, [esp+60h+var_28]
+mov     [esi], eax
+mov     dh, [edi]
+test    dh, dh
+jz      loc_4C43D
+lea     eax, [edi+1]
+cmp     dh, 25h ; '%'
+jz      short loc_4C1C7
+movzx   esi, dh
+push    esi
+lea     esi, [esp+64h+var_38]
+push    esi
+mov     edi, eax
+call    [esp+68h+var_1C]
+add     esp, 8
+jmp     short loc_4C231
+test    dh, 10h
+jz      short loc_4C299
+test    dh, 80h
+jz      short loc_4C275
+mov     ecx, [ebx]
+add     ecx, 8
+mov     [ebx], ecx
+les     esi, [ecx-8]
+mov     eax, [esp+60h+var_28]
+mov     es:[esi], ax
+jmp     short loc_4C231
+test    dh, 40h
+jz      short loc_4C28D
+mov     edx, [ebx]
+add     edx, 4
+mov     [ebx], edx
+mov     esi, [edx-4]
+mov     eax, [esp+60h+var_28]
+mov     [esi], ax
+jmp     short loc_4C231
+mov     eax, [ebx]
+add     eax, 4
+mov     [ebx], eax
+mov     esi, [eax-4]
+jmp     short loc_4C284
+test    dh, 80h
+jz      short loc_4C2AD
+mov     ebp, [ebx]
+add     ebp, 8
+mov     [ebx], ebp
+les     esi, [ebp-8]
+jmp     loc_4C207
+test    dh, 40h
+jnz     loc_4C221
+mov     ecx, [ebx]
+add     ecx, 4
+mov     [ebx], ecx
+mov     esi, [ecx-4]
+jmp     loc_4C22B
+lea     eax, [esp+60h+var_18]
+push    eax
+lea     eax, [esp+64h+var_38]
+push    eax
+push    ebx
+lea     eax, [esp+6Ch+var_60]
+push    eax
+call    formstring
+add     esp, 10h
+mov     esi, eax
+mov     ah, [esp+60h+var_24]
+mov     es, edx
+test    ah, 8
+jnz     short loc_4C313
+cmp     [esp+60h+var_22], 20h ; ' '
+jnz     short loc_4C313
+mov     edx, [esp+60h+var_34]
+dec     edx
+mov     [esp+60h+var_34], edx
+test    edx, edx
+jl      short loc_4C313
+xor     eax, eax
+mov     al, [esp+60h+var_22]
+push    eax
+lea     eax, [esp+64h+var_38]
+push    eax
+call    [esp+68h+var_1C]
+add     esp, 8
+jmp     short loc_4C2F1
+lea     ebp, [esp+60h+var_21]
+mov     ch, [ebp+0]
+test    ch, ch
+jz      short loc_4C332
+xor     eax, eax
+mov     al, ch
+push    eax
+lea     eax, [esp+64h+var_38]
+push    eax
+inc     ebp
+call    [esp+68h+var_1C]
+add     esp, 8
+jmp     short loc_4C317
+mov     eax, [esp+60h+var_2C]
+lea     ebp, [eax-1]
+mov     [esp+60h+var_2C], ebp
+test    eax, eax
+jz      short loc_4C351
+push    30h ; '0'
+lea     eax, [esp+64h+var_38]
+push    eax
+call    [esp+68h+var_1C]
+add     esp, 8
+jmp     short loc_4C332
+test    [esp+60h+var_24], 8
+jnz     short loc_4C381
+cmp     [esp+60h+var_22], 20h ; ' '
+jz      short loc_4C381
+mov     eax, [esp+60h+var_34]
+dec     eax
+mov     [esp+60h+var_34], eax
+test    eax, eax
+jl      short loc_4C381
+xor     eax, eax
+mov     al, [esp+60h+var_22]
+push    eax
+lea     eax, [esp+64h+var_38]
+push    eax
+call    [esp+68h+var_1C]
+add     esp, 8
+jmp     short loc_4C35F
+mov     dl, [esp+60h+var_23]
+cmp     dl, 73h ; 's'
+jz      short loc_4C38F
+cmp     dl, 53h ; 'S'
+jnz     short loc_4C3E0
+test    [esp+60h+var_24], 20h
+jz      short loc_4C3BC
+mov     eax, [esp+60h+var_30]
+lea     edx, [eax-1]
+mov     [esp+60h+var_30], edx
+test    eax, eax
+jz      short loc_4C404
+xor     eax, eax
+mov     al, es:[esi]
+push    eax
+lea     eax, [esp+64h+var_38]
+push    eax
+add     esi, 2
+call    [esp+68h+var_1C]
+add     esp, 8
+jmp     short loc_4C396
+mov     eax, [esp+60h+var_30]
+lea     ebp, [eax-1]
+mov     [esp+60h+var_30], ebp
+test    eax, eax
+jz      short loc_4C404
+xor     eax, eax
+mov     al, es:[esi]
+push    eax
+lea     eax, [esp+64h+var_38]
+push    eax
+inc     esi
+call    [esp+68h+var_1C]
+add     esp, 8
+jmp     short loc_4C3BC
+mov     eax, [esp+60h+var_30]
+lea     ecx, [eax-1]
+mov     [esp+60h+var_30], ecx
+test    eax, eax
+jz      short loc_4C404
+xor     eax, eax
+mov     al, es:[esi]
+push    eax
+lea     eax, [esp+64h+var_38]
+push    eax
+inc     esi
+call    [esp+68h+var_1C]
+add     esp, 8
+jmp     short loc_4C3E0
+test    [esp+60h+var_24], 8
+jz      loc_4C231
+cmp     [esp+60h+var_34], 0
+jle     loc_4C231
+mov     eax, [esp+60h+var_34]
+lea     esi, [eax-1]
+mov     [esp+60h+var_34], esi
+test    eax, eax
+jz      loc_4C231
+push    20h ; ' '
+lea     eax, [esp+64h+var_38]
+push    eax
+call    [esp+68h+var_1C]
+add     esp, 8
+jmp     short loc_4C41A
+mov     eax, [esp+60h+var_28]
+add     esp, 4Ch
+pop     ebp
+pop     es
+pop     edi
+pop     esi
+pop     ebx
+retn

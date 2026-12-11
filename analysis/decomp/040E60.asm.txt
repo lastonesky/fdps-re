@@ -1,0 +1,74 @@
+; sub_40E60  @0x40E60-0x40F59
+push    esi
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_40EA0
+cmp     edx, 1
+jz      short loc_40E87
+cmp     dword_69E84, 0
+jz      short loc_40EA0
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_40EA0
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_40EA0
+mov     eax, 1
+jmp     short loc_40EA2
+xor     eax, eax
+test    eax, eax
+jz      short loc_40EC9
+mov     edi, [esp+0Ch+arg_8]
+push    edi
+mov     ebp, [esp+10h+arg_4]
+push    ebp
+mov     eax, [esp+14h+arg_0]
+push    eax
+push    offset aAilTimbreStatu; "AIL_timbre_status(0x%X,%d,%d)\n"
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 14h
+mov     ebx, [esp+0Ch+arg_8]
+push    ebx
+mov     ecx, [esp+10h+arg_4]
+push    ecx
+mov     esi, [esp+14h+arg_0]
+push    esi
+call    sub_4A530
+add     esp, 0Ch
+mov     esi, eax
+cmp     dword_69E80, 0
+jz      loc_3E8B4
+cmp     dword_69E6C, 1
+jz      short loc_40F05
+cmp     dword_69E84, 0
+jz      loc_3E8B4
+call    sub_44CB2
+test    eax, eax
+jnz     loc_3E8B4
+xor     ebx, ebx
+jmp     short loc_40F2B
+push    offset asc_62277; " "
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_40F16
+mov     ebx, 1
+jmp     short loc_40F4C
+push    offset unk_62279
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_40F37
+jmp     loc_3EDCC

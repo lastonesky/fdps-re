@@ -1,0 +1,31 @@
+; stricmp  @0x56231-0x56272
+push    ebx
+mov     eax, [esp+4+arg_0]
+mov     edx, [esp+4+arg_4]
+mov     bl, [eax]
+mov     bh, [edx]
+cmp     bl, 41h ; 'A'
+jb      short loc_5624B
+cmp     bl, 5Ah ; 'Z'
+ja      short loc_5624B
+add     bl, 20h ; ' '
+cmp     bh, 41h ; 'A'
+jb      short loc_56258
+cmp     bh, 5Ah ; 'Z'
+ja      short loc_56258
+add     bh, 20h ; ' '
+cmp     bl, bh
+jnz     short loc_56264
+test    bh, bh
+jz      short loc_56264
+inc     eax
+inc     edx
+jmp     short loc_5623A
+xor     edx, edx
+xor     eax, eax
+mov     dl, bl
+mov     al, bh
+sub     edx, eax
+mov     eax, edx
+pop     ebx
+retn

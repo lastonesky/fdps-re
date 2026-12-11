@@ -1,0 +1,9 @@
+; __doserror_  @0x564F6-0x56509
+jnb     short loc_56506
+and     eax, 0FFFFh
+push    eax
+call    __set_errno_dos
+pop     eax
+jmp     short locret_56508
+sub     eax, eax
+retn

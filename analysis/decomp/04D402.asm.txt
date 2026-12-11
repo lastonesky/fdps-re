@@ -1,0 +1,104 @@
+; scan_string  @0x4D402-0x4D51B
+push    ebx
+push    esi
+push    edi
+push    es
+push    ebp
+sub     esp, 8
+mov     ebx, [esp+1Ch+arg_0]
+mov     eax, [esp+1Ch+arg_4]
+mov     dl, [ebx+10h]
+test    dl, 20h
+jz      short loc_4D421
+mov     [esp+1Ch+var_18], 2
+jmp     short loc_4D429
+test    dl, 10h
+mov     [esp+1Ch+var_18], 1
+mov     dh, [ebx+10h]
+test    dh, 1
+jz      short loc_4D465
+test    dh, 4
+jz      short loc_4D442
+mov     esi, [eax]
+add     esi, 8
+mov     [eax], esi
+les     esi, [esi-8]
+jmp     short loc_4D465
+test    dh, 8
+jz      short loc_4D457
+mov     ecx, [eax]
+add     ecx, 4
+mov     [eax], ecx
+mov     eax, ds
+mov     es, eax
+mov     esi, [ecx-4]
+jmp     short loc_4D465
+mov     edx, [eax]
+add     edx, 4
+mov     [eax], edx
+mov     eax, ds
+mov     es, eax
+mov     esi, [edx-4]
+xor     edi, edi
+push    ebx
+call    dword ptr [ebx]
+add     esp, 4
+mov     [esp+1Ch+var_1C], eax
+mov     al, byte ptr [esp+1Ch+var_1C]
+inc     al
+and     eax, 0FFh
+test    _IsTable[eax], 2
+jz      short loc_4D486
+inc     edi
+jmp     short loc_4D467
+test    byte ptr [ebx+10h], 2
+jz      short loc_4D490
+xor     edi, edi
+jmp     short loc_4D4F4
+mov     eax, [ebx+0Ch]
+lea     edx, [eax-1]
+mov     [ebx+0Ch], edx
+test    eax, eax
+jz      short loc_4D4E8
+mov     cl, [ebx+10h]
+inc     edi
+test    cl, 1
+jz      short loc_4D4C4
+cmp     [esp+1Ch+var_18], 1
+jnz     short loc_4D4B5
+mov     al, byte ptr [esp+1Ch+var_1C]
+mov     es:[esi], al
+jmp     short loc_4D4BC
+mov     eax, [esp+1Ch+var_1C]
+mov     es:[esi], ax
+xor     eax, eax
+mov     al, [esp+1Ch+var_18]
+add     esi, eax
+push    ebx
+call    cgetw
+add     esp, 4
+mov     [esp+1Ch+var_1C], eax
+cmp     eax, 0FFFFFFFFh
+jz      short loc_4D4F4
+mov     al, byte ptr [esp+1Ch+var_1C]
+inc     al
+and     eax, 0FFh
+test    _IsTable[eax], 2
+jz      short loc_4D49D
+push    ebx
+mov     ebp, [esp+20h+var_1C]
+push    ebp
+call    dword ptr [ebx+4]
+add     esp, 8
+test    byte ptr [ebx+10h], 1
+jz      short loc_4D511
+test    edi, edi
+jle     short loc_4D511
+cmp     [esp+1Ch+var_18], 1
+jnz     short loc_4D50B
+mov     byte ptr es:[esi], 0
+jmp     short loc_4D511
+mov     word ptr es:[esi], 0
+mov     eax, edi
+add     esp, 8
+jmp     loc_4D3FC

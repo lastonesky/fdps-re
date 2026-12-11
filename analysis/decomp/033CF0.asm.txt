@@ -1,0 +1,43 @@
+; sub_33CF0  @0x33CF0-0x33D63
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+mov     [ebp+var_4], 0
+cmp     [ebp+var_4], 0FFFFFFFFh
+jz      short loc_33D5C
+xor     eax, eax
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_322E0
+add     esp, 8
+call    sub_33440
+mov     [ebp+var_4], eax
+mov     eax, 1
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_322E0
+add     esp, 8
+cmp     [ebp+var_4], 0FFFFFFFFh
+jz      short loc_33D5A
+push    0FA00h
+mov     eax, [ebp+arg_0]
+push    eax
+push    0A0000h
+call    memmove
+add     esp, 0Ch
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_16A90
+add     esp, 4
+jmp     short loc_33D03
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

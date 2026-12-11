@@ -1,0 +1,101 @@
+; sub_22E00  @0x22E00-0x22F10
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+mov     eax, [ebp+arg_4]
+cmp     dword ptr [eax], 0
+jz      short loc_22E21
+mov     eax, [ebp+arg_4]
+push    dword ptr [eax]
+call    free
+add     esp, 4
+mov     eax, (offset aRb_2+1); "rb"
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_4], eax
+cmp     [ebp+var_4], 0
+jnz     short loc_22E58
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, offset aFileNotFoundS_0; "\n\n File not found %s!!! \a\n"
+push    eax
+call    printf
+add     esp, 8
+push    1; status
+call    exit
+add     esp, 4
+push    8
+call    malloc
+add     esp, 4
+mov     edx, [ebp+arg_4]
+mov     [edx], eax
+push    0
+mov     eax, [ebp+arg_8]
+lea     eax, ds:0[eax*4]
+add     eax, 6
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+call    fseek
+add     esp, 0Ch
+mov     eax, [ebp+var_4]
+push    eax
+push    8
+push    1
+mov     eax, [ebp+arg_4]
+push    dword ptr [eax]
+call    fread
+add     esp, 10h
+mov     eax, [ebp+arg_4]
+mov     eax, [eax]
+mov     eax, [eax]
+mov     [ebp+var_10], eax
+mov     eax, [ebp+arg_4]
+mov     eax, [eax]
+mov     eax, [eax+4]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_C]
+sub     eax, [ebp+var_10]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+arg_4]
+push    dword ptr [eax]
+call    free
+add     esp, 4
+mov     eax, [ebp+var_8]
+push    eax
+call    malloc
+add     esp, 4
+mov     edx, [ebp+arg_4]
+mov     [edx], eax
+push    0
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+call    fseek
+add     esp, 0Ch
+mov     eax, [ebp+var_4]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+push    1
+mov     eax, [ebp+arg_4]
+push    dword ptr [eax]
+call    fread
+add     esp, 10h
+mov     eax, [ebp+var_4]
+push    eax
+call    fclose
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

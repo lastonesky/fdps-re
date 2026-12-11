@@ -1,0 +1,27 @@
+; __CmpBigInt  @0x562B4-0x562EE
+push    edi
+push    ecx
+call    loc_563C3
+inc     eax
+lea     edi, [edi+eax*8]
+mov     ecx, [edx]
+mov     edx, [edx+4]
+sub     eax, eax
+cmp     edx, cs:[edi]
+jnz     short loc_562CF
+cmp     ecx, cs:[edi+4]
+jb      short loc_562D7
+add     edi, 8
+inc     eax
+jmp     short loc_562C6
+sub     edi, 8
+cmp     edx, cs:[edi]
+jnz     short loc_562E3
+cmp     ecx, cs:[edi+4]
+jnb     short loc_562EB
+sub     edi, 8
+dec     eax
+jmp     short loc_562DA
+pop     ecx
+pop     edi
+retn

@@ -1,0 +1,35 @@
+; frexp  @0x5647A-0x564F5
+push    ebx
+sub     esp, 10h
+mov     eax, [esp+14h+arg_0]
+mov     ecx, [esp+14h+arg_0]
+mov     [esp+14h+var_14], eax
+mov     eax, [esp+14h+arg_4]
+xor     edx, edx
+mov     [esp+14h+var_10], eax
+test    eax, 7FFFFFFFh
+jnz     short loc_5649E
+test    ecx, ecx
+jz      short loc_564D3
+mov     edx, [esp+14h+var_10+2]
+and     edx, 7FF0h
+mov     ebx, [esp+14h+var_10+2]
+and     edx, 0FFFFh
+and     ebx, 800Fh
+sar     edx, 4
+mov     ecx, ebx
+mov     word ptr [esp+14h+var_10+2], bx
+or      ecx, 3FE0h
+sub     edx, 3FEh
+mov     word ptr [esp+14h+var_10+2], cx
+mov     eax, [esp+14h+arg_8]
+mov     [eax], edx
+mov     eax, [esp+14h+var_14]
+mov     [esp+14h+var_C], eax
+mov     eax, [esp+14h+var_10]
+mov     [esp+14h+var_8], eax
+mov     eax, [esp+14h+var_C]
+mov     edx, [esp+14h+var_8]
+add     esp, 10h
+pop     ebx
+retn

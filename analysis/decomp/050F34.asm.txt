@@ -1,0 +1,12 @@
+; sub_50F34  @0x50F34-0x50F4D
+push    ebx
+push    edx
+push    eax
+push    3FFFh
+push    80000000h
+push    0
+mov     ebx, eax
+call    sub_500FA
+pop     eax
+pop     edx
+pop     ebx

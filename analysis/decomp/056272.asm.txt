@@ -1,0 +1,14 @@
+; spawnl  @0x56272-0x56293
+push    ebx
+mov     edx, dword_61454
+push    edx
+lea     eax, [esp+8+arg_8]
+push    eax
+mov     ebx, [esp+0Ch+arg_4]
+push    ebx
+mov     ecx, [esp+10h+arg_0]
+push    ecx
+call    spawnve
+add     esp, 10h
+pop     ebx
+retn

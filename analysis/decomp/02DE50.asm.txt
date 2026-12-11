@@ -1,0 +1,48 @@
+; sub_2DE50  @0x2DE50-0x2DEE2
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+mov     [ebp+var_4], 0
+cmp     [ebp+var_4], 10h
+jl      short loc_2DE76
+jmp     loc_2DEDB
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_2DE63
+mov     eax, [ebp+var_4]
+lea     eax, [eax+eax*2]
+mov     edx, dword_6013C
+add     eax, edx
+mov     al, [eax+3]
+and     eax, 0FFh
+cmp     eax, dword_69CE8
+jnz     short loc_2DEAF
+mov     eax, [ebp+var_4]
+lea     eax, [eax+eax*2]
+mov     edx, dword_6013C
+add     eax, edx
+mov     al, [eax+5]
+and     eax, 0FFh
+cmp     eax, [ebp+arg_0]
+jz      short loc_2DEB1
+jmp     short loc_2DED9
+mov     eax, [ebp+var_4]
+lea     eax, [eax+eax*2]
+mov     edx, dword_6013C
+add     eax, edx
+mov     al, [eax+4]
+and     eax, 0FFh
+lea     eax, ds:0[eax*4]
+push    0
+call    funcs_12A33[eax]
+add     esp, 4
+jmp     short loc_2DE6E
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

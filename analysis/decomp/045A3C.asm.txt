@@ -1,0 +1,85 @@
+; _asctime  @0x45A3C-0x45B2C
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 8
+mov     esi, [esp+18h+timeptr]
+mov     ebx, [esp+18h+arg_4]
+mov     eax, [esi+18h]
+mov     dl, byte_63720[eax]
+mov     [ebx], dl
+mov     dl, byte_63727[eax]
+mov     [ebx+1], dl
+mov     al, byte_6372E[eax]
+mov     byte ptr [ebx+3], 20h ; ' '
+mov     [ebx+2], al
+mov     eax, [esi+10h]
+mov     dl, byte_636FC[eax]
+mov     [ebx+4], dl
+mov     dl, byte_63708[eax]
+mov     [ebx+5], dl
+mov     al, byte_63714[eax]
+mov     byte ptr [ebx+7], 20h ; ' '
+push    ebx
+mov     [ebx+6], al
+push    8
+mov     edx, [esi+0Ch]
+push    edx
+call    convDec
+mov     ah, [ebx+8]
+add     esp, 0Ch
+cmp     ah, 30h ; '0'
+jnz     short loc_45AA9
+mov     byte ptr [ebx+8], 20h ; ' '
+push    ebx
+mov     byte ptr [ebx+0Ah], 20h ; ' '
+push    0Bh
+mov     ecx, [esi+8]
+push    ecx
+call    convDec
+add     esp, 0Ch
+push    ebx
+mov     byte ptr [ebx+0Dh], 3Ah ; ':'
+push    0Eh
+mov     edi, [esi+4]
+push    edi
+call    convDec
+add     esp, 0Ch
+push    ebx
+mov     byte ptr [ebx+10h], 3Ah ; ':'
+push    11h
+mov     ebp, [esi]
+push    ebp
+call    convDec
+mov     ecx, 64h ; 'd'
+mov     byte ptr [ebx+13h], 20h ; ' '
+add     esp, 0Ch
+mov     eax, [esi+14h]
+mov     esi, esp
+cdq
+idiv    ecx
+mov     [esi], eax
+mov     [esi+4], edx
+push    ebx
+mov     eax, [esp+1Ch+var_18]
+push    14h
+add     eax, 13h
+push    eax
+call    convDec
+add     esp, 0Ch
+push    ebx
+push    16h
+mov     eax, [esp+20h+var_14]
+push    eax
+call    convDec
+add     esp, 0Ch
+mov     byte ptr [ebx+18h], 0Ah
+mov     eax, ebx
+mov     byte ptr [ebx+19h], 0
+add     esp, 8
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

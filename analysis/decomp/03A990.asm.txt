@@ -1,0 +1,43 @@
+; sub_3A990  @0x3A990-0x3AA11
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+cmp     byte_640E8, 0
+jz      short loc_3A9E8
+mov     [ebp+var_8], 0
+cmp     [ebp+var_8], 9
+jl      short loc_3A9BC
+jmp     short loc_3A9D4
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_3A9AC
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     byte ptr [eax+5], 0
+jmp     short loc_3A9B4
+push    34h ; '4'
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     byte ptr [eax+34h], 0
+call    sub_23950
+mov     eax, (offset aCwin14Dat+2); "Win14.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+call    sub_39BE0
+mov     dword_69CF4, 0Fh
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

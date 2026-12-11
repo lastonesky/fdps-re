@@ -1,0 +1,29 @@
+; sub_3B7F0  @0x3B7F0-0x3B84E
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+call    sub_39B80
+call    sub_23950
+mov     eax, (offset aDawin29Dat+2); "Win29.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+mov     byte_60158, 1
+mov     byte_60159, 1
+call    sub_1BA10
+push    7530h
+call    j___delay
+add     esp, 4
+mov     eax, (offset aDagoodendDat+2); "GoodEnd.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+mov     byte_643EB, 1
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

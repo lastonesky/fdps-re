@@ -1,0 +1,99 @@
+; scan_arb  @0x4D5CA-0x4D6D0
+push    ebx
+push    esi
+push    edi
+push    es
+push    ebp
+sub     esp, 2Ch
+mov     ebx, [esp+40h+arg_0]
+mov     edi, [esp+40h+arg_4]
+mov     ebp, [esp+40h+arg_8]
+mov     eax, [ebp+0]
+cmp     byte ptr [eax], 5Eh ; '^'
+setz    dl
+and     edx, 0FFh
+mov     [esp+40h+var_1C], edx
+jz      short loc_4D5F7
+inc     eax
+mov     [ebp+0], eax
+mov     eax, esp
+push    eax
+mov     edx, [ebp+0]
+push    edx
+call    makelist
+mov     [ebp+0], eax
+mov     cl, [ebx+10h]
+add     esp, 8
+test    cl, 1
+jz      short loc_4D645
+test    cl, 4
+jz      short loc_4D622
+mov     ebp, [edi]
+add     ebp, 8
+mov     [edi], ebp
+les     esi, [ebp-8]
+jmp     short loc_4D645
+test    cl, 8
+jz      short loc_4D637
+mov     esi, [edi]
+add     esi, 4
+mov     eax, ds
+mov     [edi], esi
+mov     es, eax
+mov     esi, [esi-4]
+jmp     short loc_4D645
+mov     ecx, [edi]
+add     ecx, 4
+mov     eax, ds
+mov     [edi], ecx
+mov     es, eax
+mov     esi, [ecx-4]
+mov     edi, [ebx+0Ch]
+xor     ebp, ebp
+test    edi, edi
+jbe     short loc_4D6B8
+push    ebx
+call    dword ptr [ebx]
+add     esp, 4
+mov     dl, [ebx+10h]
+mov     [esp+40h+var_18], eax
+test    dl, 2
+jnz     short loc_4D6B8
+mov     edx, eax
+sar     edx, 3
+mov     dl, [esp+edx+40h+var_40]
+and     edx, 0FFh
+mov     [esp+40h+var_20], edx
+mov     edx, eax
+and     edx, 7
+mov     dl, byte_63738[edx]
+mov     ecx, [esp+40h+var_20]
+and     edx, 0FFh
+test    edx, ecx
+setz    dl
+mov     ecx, [esp+40h+var_1C]
+and     edx, 0FFh
+cmp     edx, ecx
+jz      short loc_4D6A4
+push    ebx
+push    eax
+call    dword ptr [ebx+4]
+add     esp, 8
+jmp     short loc_4D6B8
+inc     ebp
+mov     dh, [ebx+10h]
+dec     edi
+test    dh, 1
+jz      short loc_4D64A
+mov     al, byte ptr [esp+40h+var_18]
+mov     es:[esi], al
+inc     esi
+jmp     short loc_4D64A
+test    byte ptr [ebx+10h], 1
+jz      short loc_4D6C6
+test    ebp, ebp
+jle     short loc_4D6C6
+mov     byte ptr es:[esi], 0
+mov     eax, ebp
+add     esp, 2Ch
+jmp     loc_4D3FC

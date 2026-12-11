@@ -1,0 +1,3 @@
+; sub_54B2C  @0x54B2C-0x54B37
+mov     dword_613C4, 8000h
+retn

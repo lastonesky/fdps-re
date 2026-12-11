@@ -1,0 +1,56 @@
+; sub_47E70  @0x47E70-0x47F35
+push    esi
+push    edi
+push    ebp
+sub     esp, 18h
+mov     esi, [esp+24h+arg_0]
+cmp     dword ptr [esi+1A8h], 0
+jle     short loc_47EBA
+mov     ax, [esi+1A8h]
+push    0
+mov     [esp+28h+var_14], ax
+lea     eax, [esp+28h+var_18]
+push    eax
+push    502h
+mov     ebx, [esi]
+push    ebx
+call    sub_3DA33
+mov     dword ptr [esi+1A8h], 0
+add     esp, 10h
+mov     dword ptr [esi+1ACh], 0
+mov     ecx, [esp+24h+arg_8]
+cmp     ecx, 200h
+jbe     short loc_47ECD
+mov     eax, 200h
+jmp     short loc_47ECF
+mov     eax, ecx
+push    eax
+mov     edi, [esp+28h+arg_4]
+mov     eax, [esi+8]
+push    edi
+add     eax, 100h
+push    eax
+call    memmove
+mov     ebp, [esi+1A8h]
+inc     ebp
+add     esp, 0Ch
+mov     [esi+1A8h], ebp
+test    ebp, ebp
+jle     short loc_47F2E
+mov     ax, [esi+1A8h]
+push    0
+mov     [esp+28h+var_20], ax
+lea     eax, [esp+28h+var_24]
+push    eax
+push    502h
+mov     edx, [esi]
+push    edx
+call    sub_3DA33
+mov     dword ptr [esi+1A8h], 0
+add     esp, 10h
+mov     dword ptr [esi+1ACh], 0
+add     esp, 18h
+pop     ebp
+pop     edi
+pop     esi
+retn

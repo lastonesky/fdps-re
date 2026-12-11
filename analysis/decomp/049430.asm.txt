@@ -1,0 +1,66 @@
+; sub_49430  @0x49430-0x494FE
+push    esi
+push    edi
+push    ebp
+sub     esp, 18h
+mov     ebp, [esp+24h+arg_0]
+mov     esi, [esp+24h+arg_4]
+mov     ecx, 6
+mov     edi, esp
+rep movsd
+mov     eax, [ebp+0]
+mov     eax, [eax+0Ch]
+cmp     word ptr [eax+10h], 0
+jbe     loc_494CE
+mov     edx, [eax+0Ch]
+mov     ebx, [eax+0Ch]
+shr     edx, 10h
+and     ebx, 0FFFFh
+shl     edx, 4
+movsx   eax, [esp+24h+var_24]
+add     ebx, edx
+cmp     eax, 1
+jge     short loc_4947C
+mov     ax, [ebx]
+mov     [esp+24h+var_24], ax
+movsx   eax, [esp+24h+var_22]
+cmp     eax, 1
+jge     short loc_4948F
+mov     ax, [ebx+2]
+mov     [esp+24h+var_22], ax
+movsx   eax, [esp+24h+var_20]
+cmp     eax, 1
+jge     short loc_494A2
+mov     ax, [ebx+4]
+mov     [esp+24h+var_20], ax
+movsx   eax, [esp+24h+var_1E]
+cmp     eax, 1
+jge     short loc_494B5
+mov     ax, [ebx+6]
+mov     [esp+24h+var_1E], ax
+xor     eax, eax
+cmp     [esp+eax+24h+var_1C], 1
+jge     short loc_494C6
+mov     edx, [ebx+eax+8]
+mov     [esp+eax+24h+var_1C], edx
+add     eax, 4
+cmp     eax, 10h
+jnz     short loc_494B7
+mov     eax, [ebp+0]
+mov     esi, [eax+0Ch]
+mov     ecx, 6
+push    0
+lea     edi, [esi+16h]
+lea     esi, [esp+28h+var_24]
+push    0
+rep movsd
+push    304h
+mov     ebx, [ebp+0]
+push    ebx
+call    sub_3DA33
+add     esp, 10h
+add     esp, 18h
+pop     ebp
+pop     edi
+pop     esi
+retn

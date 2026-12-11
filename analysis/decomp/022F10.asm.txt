@@ -1,0 +1,83 @@
+; sub_22F10  @0x22F10-0x23017
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+mov     eax, [ebp+arg_4]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+cmp     eax, [ebp+arg_8]
+jle     short loc_22F37
+jmp     loc_23010
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_22F22
+mov     eax, [ebp+var_8]
+push    eax
+push    3C8h
+call    outp
+add     esp, 8
+mov     eax, [ebp+arg_0]
+mov     al, [eax]
+and     eax, 0FFh
+mov     edx, [ebp+arg_C]
+add     edx, eax
+mov     [ebp+var_4], edx
+cmp     [ebp+var_4], 3Fh ; '?'
+jle     short loc_22F69
+mov     [ebp+var_4], 3Fh ; '?'
+jmp     short loc_22F76
+cmp     [ebp+var_4], 0
+jge     short loc_22F76
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+push    eax
+push    3C9h
+call    outp
+add     esp, 8
+mov     eax, [ebp+arg_0]
+mov     al, [eax+1]
+and     eax, 0FFh
+mov     edx, [ebp+arg_10]
+add     edx, eax
+mov     [ebp+var_4], edx
+cmp     [ebp+var_4], 3Fh ; '?'
+jle     short loc_22FA9
+mov     [ebp+var_4], 3Fh ; '?'
+jmp     short loc_22FB6
+cmp     [ebp+var_4], 0
+jge     short loc_22FB6
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+push    eax
+push    3C9h
+call    outp
+add     esp, 8
+mov     eax, [ebp+arg_0]
+mov     al, [eax+2]
+and     eax, 0FFh
+mov     edx, [ebp+arg_14]
+add     edx, eax
+mov     [ebp+var_4], edx
+cmp     [ebp+var_4], 3Fh ; '?'
+jle     short loc_22FE9
+mov     [ebp+var_4], 3Fh ; '?'
+jmp     short loc_22FF6
+cmp     [ebp+var_4], 0
+jge     short loc_22FF6
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+push    eax
+push    3C9h
+call    outp
+add     esp, 8
+add     [ebp+arg_0], 3
+jmp     loc_22F2F
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

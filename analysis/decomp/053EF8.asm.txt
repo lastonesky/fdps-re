@@ -1,0 +1,12 @@
+; sub_53EF8  @0x53EF8-0x53F19
+cmp     esi, dword_61500
+jnb     short locret_53F18
+mov     al, [esi]
+mov     bl, [esi+1]
+add     esi, 2
+mov     ebp, [edx+eax*4]
+add     [edi], ebp
+add     edi, 4
+cmp     edi, dword_61508
+jb      short sub_53EF8
+retn

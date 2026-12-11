@@ -1,0 +1,31 @@
+; sub_3C1C2  @0x3C1C2-0x3C217
+push    28h
+call    __CHK
+sub     esp, 18h
+mov     [esp+18h+var_18], 16h
+mov     [esp+18h+var_17], 0
+mov     [esp+18h+var_16], 84h
+mov     [esp+18h+var_B], 0
+mov     eax, [esp+18h+arg_0]
+mov     [esp+18h+var_A], eax
+mov     eax, [esp+18h+arg_4]
+sub     eax, [esp+18h+arg_0]
+mov     [esp+18h+var_6], eax
+push    16h
+lea     eax, [esp+1Ch+var_18]
+push    eax
+push    dword_69DE8
+call    memcpy
+add     esp, 0Ch
+call    sub_3B8ED
+push    16h
+jmp     loc_3BC10
+push    dword_69DE8
+lea     eax, [esp+20h+var_18]
+push    eax
+call    memcpy
+add     esp, 0Ch
+mov     eax, [esp+18h+var_15]
+mov     word_69E20, ax
+add     esp, 18h
+retn

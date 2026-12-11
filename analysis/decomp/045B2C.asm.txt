@@ -1,0 +1,7 @@
+; asctime  @0x45B2C-0x45B3F
+push    offset unk_6A090
+mov     edx, [esp+4+timeptr]
+push    edx; timeptr
+call    _asctime
+add     esp, 8
+retn

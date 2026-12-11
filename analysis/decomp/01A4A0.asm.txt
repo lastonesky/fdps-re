@@ -1,0 +1,1485 @@
+; sub_1A4A0  @0x1A4A0-0x1BA0B
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 26Ch
+mov     [ebp+var_10], 0
+mov     [ebp+var_50], 0
+mov     [ebp+var_40], 0
+mov     ecx, 6
+lea     edi, [ebp+var_108]
+mov     esi, offset dword_18C80
+rep movsd
+mov     ecx, 6
+lea     edi, [ebp+var_F0]
+mov     esi, offset dword_18C98
+rep movsd
+mov     ecx, 28h ; '('
+lea     edi, [ebp+var_26C]
+mov     esi, offset dword_18CB0
+rep movsd
+cmp     [ebp+arg_4], 0Eh
+jl      short loc_1A503
+cmp     [ebp+arg_4], 16h
+jle     short loc_1A509
+cmp     [ebp+arg_4], 0Ah
+jnz     short loc_1A50B
+jmp     short loc_1A511
+cmp     [ebp+arg_4], 0Bh
+jnz     short loc_1A513
+jmp     short loc_1A519
+cmp     [ebp+arg_4], 18h
+jnz     short loc_1A51B
+jmp     short loc_1A521
+cmp     [ebp+arg_4], 21h ; '!'
+jnz     short loc_1A53E
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_288C0
+add     esp, 10h
+jmp     loc_1BA04
+mov     [ebp+var_8C], offset dword_653F0
+mov     [ebp+var_84], offset byte_643F0
+mov     eax, offset aRb; "rb"
+push    eax
+mov     eax, (offset aNfmer1Tmp+1); "FMer1.tmp"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_24], eax
+mov     eax, [ebp+var_24]
+push    eax
+push    4800h
+push    1
+mov     eax, offset dword_653F0
+push    eax
+call    fread
+add     esp, 10h
+mov     eax, [ebp+var_24]
+push    eax
+call    fclose
+add     esp, 4
+mov     eax, offset aRb; "rb"
+push    eax
+mov     eax, (offset aNnfmer2Tmp+2); "FMer2.tmp"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_24], eax
+mov     eax, [ebp+var_24]
+push    eax
+push    1000h
+push    1
+mov     eax, offset byte_643F0
+push    eax
+call    fread
+add     esp, 10h
+mov     eax, [ebp+var_24]
+push    eax
+call    fclose
+add     esp, 4
+mov     eax, (offset aNnfigbarCel+2); "FigBar.cel"
+push    eax
+mov     eax, offset aMiscVfs; "MISC.VFS"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     dword_64004, eax
+push    9C4h
+call    malloc
+add     esp, 4
+mov     dword_64000, eax
+mov     [ebp+var_C], 0
+cmp     [ebp+var_C], 4
+jl      short loc_1A60C
+jmp     short loc_1A638
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_1A5FC
+push    0
+push    0
+mov     eax, [ebp+var_C]
+lea     eax, [eax+eax*4]
+push    eax
+push    0
+push    7Dh ; '}'
+push    dword_64000
+mov     eax, [ebp+var_C]
+add     eax, 4
+push    eax
+push    dword_64004
+call    sub_2D930
+add     esp, 20h
+jmp     short loc_1A604
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_68], eax
+xor     eax, eax
+mov     edx, [ebp+var_68]
+mov     al, [edx+7]
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_68]
+cmp     byte ptr [eax+6], 0
+jnz     short loc_1A664
+mov     [ebp+var_34], 0FFFFFFFFh
+jmp     short loc_1A66B
+mov     [ebp+var_34], 1
+mov     eax, [ebp+var_68]
+cmp     byte ptr [eax+6], 0
+jz      short loc_1A67F
+mov     ax, word_61704
+mov     [ebp+var_8], eax
+jmp     short loc_1A688
+mov     ax, word_61708
+mov     [ebp+var_8], eax
+mov     eax, [ebp+arg_4]
+push    eax
+lea     eax, [ebp+var_8]
+push    eax
+mov     eax, offset aSb02dSaf; "%sB%02d.saf"
+push    eax
+lea     eax, [ebp+var_D8]
+push    eax
+call    sprintf
+add     esp, 10h
+lea     eax, [ebp+var_D8]
+push    eax
+mov     eax, offset aMiscVfs; "MISC.VFS"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     [ebp+var_28], eax
+mov     eax, [ebp+arg_4]
+push    eax
+lea     eax, [ebp+var_8]
+push    eax
+mov     eax, offset aSl02dSaf; "%sL%02d.saf"
+push    eax
+lea     eax, [ebp+var_D8]
+push    eax
+call    sprintf
+add     esp, 10h
+lea     eax, [ebp+var_D8]
+push    eax
+mov     eax, offset aMiscVfs; "MISC.VFS"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     [ebp+var_20], eax
+mov     eax, [ebp+arg_4]
+push    eax
+lea     eax, [ebp+var_8]
+push    eax
+mov     eax, offset aSe02dSaf; "%sE%02d.saf"
+push    eax
+lea     eax, [ebp+var_D8]
+push    eax
+call    sprintf
+add     esp, 10h
+lea     eax, [ebp+var_D8]
+push    eax
+mov     eax, offset aMiscVfs; "MISC.VFS"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     [ebp+var_1C], eax
+cmp     [ebp+arg_4], 1Ah
+jl      short loc_1A733
+cmp     [ebp+arg_4], 1Fh
+jle     short loc_1A741
+cmp     [ebp+arg_4], 21h ; '!'
+jl      short loc_1A73F
+cmp     [ebp+arg_4], 24h ; '$'
+jle     short loc_1A741
+jmp     short loc_1A743
+jmp     short loc_1A751
+cmp     [ebp+arg_4], 26h ; '&'
+jl      short loc_1A74F
+cmp     [ebp+arg_4], 27h ; '''
+jle     short loc_1A751
+jmp     short loc_1A753
+jmp     short loc_1A759
+cmp     [ebp+arg_4], 0Dh
+jnz     short loc_1A7AC
+mov     eax, [ebp+arg_4]
+push    eax
+lea     eax, [ebp+var_8]
+push    eax
+mov     eax, offset aSs02dSaf; "%sS%02d.saf"
+push    eax
+lea     eax, [ebp+var_D8]
+push    eax
+call    sprintf
+add     esp, 10h
+lea     eax, [ebp+var_D8]
+push    eax
+mov     eax, offset aMiscVfs; "MISC.VFS"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+mov     [ebp+var_C0], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_C8]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     eax, [ebp+var_14]
+push    eax
+mov     eax, (offset aNstand03dSaf+1); "Stand%03d.saf"
+push    eax
+lea     eax, [ebp+var_D8]
+push    eax
+call    sprintf
+add     esp, 0Ch
+lea     eax, [ebp+var_D8]
+push    eax
+mov     eax, offset aFightVfs; "Fight.vfs"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     [ebp+var_70], eax
+mov     eax, [ebp+var_70]
+mov     [ebp+var_B4], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_BC]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     eax, [ebp+var_14]
+push    eax
+mov     eax, offset aMagic03dSaf; "Magic%03d.saf"
+push    eax
+lea     eax, [ebp+var_D8]
+push    eax
+call    sprintf
+add     esp, 0Ch
+lea     eax, [ebp+var_D8]
+push    eax
+mov     eax, offset aFightVfs; "Fight.vfs"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     [ebp+var_74], eax
+mov     eax, [ebp+var_74]
+mov     [ebp+var_9C], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_A4]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     eax, [ebp+var_68]
+mov     al, [eax+1]
+and     eax, 0FFh
+push    eax
+mov     eax, [ebp+var_68]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+call    sub_2B790
+add     esp, 8
+cmp     byte_69D0B, 0
+jbe     short loc_1A878
+dec     byte_69D0B
+xor     eax, eax
+mov     al, byte_69D0B
+push    eax
+mov     eax, offset aBack02dSaf; "Back%02d.saf"
+push    eax
+lea     eax, [ebp+var_D8]
+push    eax
+call    sprintf
+add     esp, 0Ch
+lea     eax, [ebp+var_D8]
+push    eax
+mov     eax, offset aBackgrndVfs; "BackGrnd.vfs"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     [ebp+var_2C], eax
+mov     [ebp+var_C], 0
+mov     eax, [ebp+var_C]
+cmp     eax, [ebp+arg_8]
+jl      short loc_1A8C6
+jmp     short loc_1A928
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_1A8B4
+mov     eax, [ebp+arg_C]
+add     eax, [ebp+var_C]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_64], eax
+mov     eax, [ebp+var_64]
+mov     al, [eax+7]
+and     eax, 0FFh
+push    eax
+mov     eax, (offset aNstand03dSaf+1); "Stand%03d.saf"
+push    eax
+lea     eax, [ebp+var_D8]
+push    eax
+call    sprintf
+add     esp, 0Ch
+lea     eax, [ebp+var_D8]
+push    eax
+mov     eax, offset aFightVfs; "Fight.vfs"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     edx, [ebp+var_C]
+lea     edx, ds:0[edx*4]
+mov     [edx+ebp-1CCh], eax
+jmp     short loc_1A8BE
+mov     eax, [ebp+var_1CC]
+mov     [ebp+var_A8], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_B0]
+push    eax
+call    sub_14540
+add     esp, 8
+push    0
+push    0
+push    0
+push    0FFh
+push    0
+push    dword_643E4
+call    sub_22F10
+add     esp, 18h
+mov     eax, [ebp+var_2C]
+push    eax
+lea     eax, [ebp+var_B0]
+push    eax
+lea     eax, [ebp+var_BC]
+push    eax
+push    0
+mov     eax, [ebp+arg_C]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_194C0
+add     esp, 18h
+push    0
+mov     eax, [ebp+var_20]
+push    eax
+call    sub_140E0
+add     esp, 8
+mov     [ebp+var_6C], eax
+xor     eax, eax
+mov     edx, [ebp+var_6C]
+mov     al, [edx+4]
+mov     [ebp+var_30], eax
+push    0
+mov     eax, [ebp+var_74]
+push    eax
+call    sub_140E0
+add     esp, 8
+mov     [ebp+var_6C], eax
+xor     eax, eax
+mov     edx, [ebp+var_6C]
+mov     al, [edx+4]
+mov     [ebp+var_60], eax
+push    offset loc_16480
+call    malloc
+add     esp, 4
+mov     [ebp+var_12C], eax
+mov     [ebp+var_128], 170h
+mov     [ebp+var_124], 0F8h
+mov     [ebp+var_110], 0
+mov     [ebp+var_10C], 0
+mov     [ebp+var_120], 18h
+mov     [ebp+var_11C], 18h
+mov     eax, [ebp+var_A4]
+cmp     eax, [ebp+var_60]
+jz      loc_1AB7C
+push    offset loc_16480
+push    0
+mov     eax, [ebp+var_12C]
+push    eax
+call    memset
+add     esp, 0Ch
+mov     [ebp+var_114], 0
+mov     eax, [ebp+var_2C]
+mov     [ebp+var_118], eax
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+var_A8]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_B0]
+mov     [ebp+var_114], eax
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+var_9C]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_A4]
+mov     [ebp+var_114], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_B0]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     eax, 2
+push    eax
+lea     eax, [ebp+var_A4]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     eax, [ebp+arg_0]
+push    eax
+push    170h
+mov     eax, [ebp+var_12C]
+push    eax
+call    sub_192F0
+add     esp, 0Ch
+mov     eax, [ebp+arg_C]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+push    170h
+mov     eax, [ebp+var_12C]
+push    eax
+call    sub_192F0
+add     esp, 0Ch
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_1AB15
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jnz     short loc_1AB26
+push    0C8h
+push    140h
+push    140h
+push    0A0000h
+push    170h
+mov     eax, [ebp+var_12C]
+add     eax, 2298h
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+var_5C]
+cmp     eax, dword_69D64
+jz      short loc_1AB64
+mov     eax, dword_69D64
+mov     [ebp+var_5C], eax
+jmp     loc_1AA16
+mov     eax, [ebp+var_28]
+mov     [ebp+var_90], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_98]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     [ebp+var_58], 0
+cmp     [ebp+var_58], 0
+jnz     loc_1AD44
+push    offset loc_16480
+push    0
+mov     eax, [ebp+var_12C]
+push    eax
+call    memset
+add     esp, 0Ch
+mov     [ebp+var_114], 0
+mov     eax, [ebp+var_2C]
+mov     [ebp+var_118], eax
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+var_A8]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_B0]
+mov     [ebp+var_114], eax
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+var_9C]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_A4]
+mov     [ebp+var_114], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+var_90]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_98]
+mov     [ebp+var_114], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_B0]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     eax, 2
+push    eax
+lea     eax, [ebp+var_A4]
+push    eax
+call    sub_14540
+add     esp, 8
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_98]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     [ebp+var_58], eax
+mov     eax, [ebp+arg_0]
+push    eax
+push    170h
+mov     eax, [ebp+var_12C]
+push    eax
+call    sub_192F0
+add     esp, 0Ch
+mov     eax, [ebp+arg_C]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+push    170h
+mov     eax, [ebp+var_12C]
+push    eax
+call    sub_192F0
+add     esp, 0Ch
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_1ACDD
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jnz     short loc_1ACEE
+push    0C8h
+push    140h
+push    140h
+push    0A0000h
+push    170h
+mov     eax, [ebp+var_12C]
+add     eax, 2298h
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+var_5C]
+cmp     eax, dword_69D64
+jz      short loc_1AD2C
+mov     eax, dword_69D64
+mov     [ebp+var_5C], eax
+jmp     loc_1ABA1
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_28590
+add     esp, 8
+mov     eax, [ebp+var_20]
+push    eax
+call    sub_144D0
+add     esp, 4
+mov     [ebp+var_54], eax
+mov     [ebp+var_C], 0
+mov     eax, [ebp+var_C]
+cmp     eax, [ebp+var_54]
+jl      short loc_1AD7C
+jmp     short loc_1ADA0
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_1AD6A
+mov     eax, [ebp+var_C]
+push    eax
+mov     eax, [ebp+var_20]
+push    eax
+call    sub_140E0
+add     esp, 8
+mov     [ebp+var_6C], eax
+mov     eax, [ebp+var_6C]
+cmp     byte ptr [eax+5], 0
+jz      short loc_1AD9E
+mov     eax, [ebp+var_50]
+inc     [ebp+var_50]
+jmp     short loc_1AD74
+cmp     [ebp+var_50], 0
+jnz     short loc_1ADBE
+mov     eax, (offset aNnerrorNoHitPo+2); "ERROR: No Hit Point !!!\n"
+push    eax
+call    printf
+add     esp, 4
+push    1; status
+call    exit
+add     esp, 4
+mov     eax, [ebp+var_20]
+mov     [ebp+var_90], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_98]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     [ebp+var_C], 0
+mov     eax, [ebp+var_C]
+cmp     eax, [ebp+arg_8]
+jl      short loc_1ADF8
+jmp     loc_1B4E8
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_1ADE3
+mov     [ebp+var_4C], 0
+mov     [ebp+var_48], 0FFFFFFFFh
+mov     eax, [ebp+arg_C]
+add     eax, [ebp+var_C]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_18], eax
+mov     eax, [ebp+var_18]
+movsx   eax, word ptr [eax+40h]
+mov     [ebp+var_3C], eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_C]
+add     eax, [ebp+var_C]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_282F0
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_1AE51
+mov     [ebp+var_4], 1
+jmp     short loc_1AE55
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_18]
+movsx   eax, word ptr [eax+40h]
+mov     [ebp+var_38], eax
+mov     eax, [ebp+var_3C]
+mov     edx, [ebp+var_18]
+mov     [edx+40h], ax
+cmp     [ebp+arg_4], 0Dh
+jnz     short loc_1AE75
+cmp     [ebp+var_4], 0
+jz      short loc_1AE77
+jmp     short loc_1AE8D
+mov     eax, [ebp+arg_C]
+add     eax, [ebp+var_C]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+call    sub_28EB0
+add     esp, 4
+mov     eax, [ebp+var_4C]
+cmp     eax, [ebp+var_50]
+jge     loc_1B1C7
+mov     edx, [ebp+var_40]
+inc     edx
+mov     ebx, 8
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+mov     [ebp+var_40], edx
+cmp     [ebp+var_94], 0
+jnz     short loc_1AF05
+mov     eax, [ebp+var_98]
+push    eax
+mov     eax, [ebp+var_20]
+push    eax
+call    sub_140E0
+add     esp, 8
+mov     [ebp+var_6C], eax
+mov     eax, [ebp+var_6C]
+cmp     byte ptr [eax+5], 0
+jz      short loc_1AF05
+mov     eax, [ebp+var_4C]
+inc     [ebp+var_4C]
+cmp     [ebp+var_4], 0
+jnz     short loc_1AF05
+mov     [ebp+var_48], 5
+mov     edx, [ebp+var_3C]
+sub     edx, [ebp+var_38]
+imul    edx, [ebp+var_4C]
+mov     eax, edx
+sar     edx, 1Fh
+idiv    [ebp+var_50]
+mov     edx, [ebp+var_3C]
+sub     edx, eax
+mov     eax, [ebp+var_18]
+mov     [eax+40h], dx
+push    offset loc_16480
+push    0
+mov     eax, [ebp+var_12C]
+push    eax
+call    memset
+add     esp, 0Ch
+mov     [ebp+var_114], 0
+mov     eax, [ebp+var_2C]
+mov     [ebp+var_118], eax
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+cmp     [ebp+var_10], 0
+jz      short loc_1AF82
+mov     eax, [ebp+var_C0]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_C8]
+mov     [ebp+var_114], eax
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_C8]
+push    eax
+call    sub_14540
+add     esp, 8
+cmp     [ebp+var_48], 0FFFFFFFFh
+jnz     short loc_1AF9E
+mov     [ebp+var_120], 18h
+mov     [ebp+var_11C], 18h
+jmp     short loc_1AFE2
+mov     eax, [ebp+var_48]
+lea     eax, ds:0[eax*4]
+mov     eax, [eax+ebp-108h]
+imul    eax, [ebp+var_34]
+mov     edx, 18h
+sub     edx, eax
+mov     [ebp+var_120], edx
+mov     eax, [ebp+var_48]
+lea     eax, ds:0[eax*4]
+mov     eax, [eax+ebp-0F0h]
+imul    eax, [ebp+var_34]
+mov     edx, 18h
+sub     edx, eax
+mov     [ebp+var_11C], edx
+mov     eax, [ebp+arg_4]
+lea     eax, ds:0[eax*4]
+mov     eax, [eax+ebp-26Ch]
+shl     eax, 8
+add     eax, (offset loc_2FFFE+2)
+mov     edx, [ebp+var_40]
+add     edx, eax
+mov     [ebp+var_44], edx
+mov     eax, [ebp+var_44]
+mov     [ebp+var_110], eax
+mov     eax, [ebp+var_A8]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_B0]
+mov     [ebp+var_114], eax
+cmp     [ebp+var_4], 0
+jnz     short loc_1B036
+mov     [ebp+var_10C], 3
+jmp     short loc_1B040
+mov     [ebp+var_10C], 0
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     [ebp+var_110], 0
+mov     [ebp+var_10C], 0
+mov     [ebp+var_120], 18h
+mov     [ebp+var_11C], 18h
+mov     eax, [ebp+var_9C]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_A4]
+mov     [ebp+var_114], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+var_90]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_98]
+mov     [ebp+var_114], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+arg_0]
+push    eax
+push    170h
+mov     eax, [ebp+var_12C]
+push    eax
+call    sub_192F0
+add     esp, 0Ch
+mov     eax, [ebp+arg_C]
+add     eax, [ebp+var_C]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+push    170h
+mov     eax, [ebp+var_12C]
+push    eax
+call    sub_192F0
+add     esp, 0Ch
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_B0]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     eax, 2
+push    eax
+lea     eax, [ebp+var_A4]
+push    eax
+call    sub_14540
+add     esp, 8
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_98]
+push    eax
+call    sub_14540
+add     esp, 8
+test    eax, eax
+jz      short loc_1B154
+mov     eax, [ebp+var_30]
+mov     [ebp+var_98], eax
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_1B154
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jnz     short loc_1B165
+push    0C8h
+push    140h
+push    140h
+push    0A0000h
+push    170h
+mov     eax, [ebp+var_12C]
+add     eax, 2298h
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+var_5C]
+cmp     eax, dword_69D64
+jz      short loc_1B1A3
+mov     eax, dword_69D64
+mov     [ebp+var_5C], eax
+cmp     [ebp+var_48], 0FFFFFFFFh
+jz      short loc_1B1C2
+mov     eax, [ebp+var_48]
+dec     [ebp+var_48]
+jmp     loc_1AE8D
+mov     eax, [ebp+arg_8]
+dec     eax
+cmp     eax, [ebp+var_C]
+jz      loc_1B4E3
+mov     eax, [ebp+var_A8]
+mov     [ebp+var_78], eax
+mov     eax, [ebp+var_B0]
+mov     [ebp+var_80], eax
+mov     eax, [ebp+var_AC]
+mov     [ebp+var_7C], eax
+mov     eax, [ebp+var_C]
+lea     eax, ds:0[eax*4]
+mov     eax, [eax+ebp-1C8h]
+mov     [ebp+var_A8], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_B0]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     [ebp+var_4C], 0Fh
+cmp     [ebp+var_4C], 0
+jge     short loc_1B235
+jmp     loc_1B4E3
+mov     eax, [ebp+var_4C]
+dec     [ebp+var_4C]
+jmp     short loc_1B222
+push    offset loc_16480
+push    0
+mov     eax, [ebp+var_12C]
+push    eax
+call    memset
+add     esp, 0Ch
+mov     [ebp+var_120], 18h
+mov     [ebp+var_114], 0
+mov     eax, [ebp+var_2C]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+arg_0]
+push    eax
+push    170h
+mov     eax, [ebp+var_12C]
+push    eax
+call    sub_192F0
+add     esp, 0Ch
+mov     eax, [ebp+arg_C]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+push    170h
+mov     eax, [ebp+var_12C]
+push    eax
+call    sub_192F0
+add     esp, 0Ch
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+cmp     [ebp+var_10], 0
+jz      short loc_1B2F3
+mov     eax, [ebp+var_C0]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_C8]
+mov     [ebp+var_114], eax
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_C8]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     eax, 10h
+sub     eax, [ebp+var_4C]
+mov     [ebp+var_88], eax
+lea     eax, [ebp+var_8C]
+mov     [ebp+var_110], eax
+mov     [ebp+var_10C], 9
+mov     [ebp+var_120], 18h
+mov     eax, [ebp+var_78]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_80]
+mov     [ebp+var_114], eax
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     [ebp+var_110], 0
+mov     [ebp+var_10C], 0
+imul    eax, [ebp+var_4C], 0Eh
+imul    eax, [ebp+var_34]
+mov     edx, 18h
+sub     edx, eax
+mov     [ebp+var_120], edx
+mov     eax, [ebp+var_A8]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_B0]
+mov     [ebp+var_114], eax
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     [ebp+var_120], 18h
+mov     eax, [ebp+var_90]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_98]
+mov     [ebp+var_114], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+var_9C]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_A4]
+mov     [ebp+var_114], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_B0]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     eax, 2
+push    eax
+lea     eax, [ebp+var_A4]
+push    eax
+call    sub_14540
+add     esp, 8
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_98]
+push    eax
+call    sub_14540
+add     esp, 8
+test    eax, eax
+jz      short loc_1B442
+mov     eax, [ebp+var_30]
+mov     [ebp+var_98], eax
+mov     eax, [ebp+arg_0]
+push    eax
+push    170h
+mov     eax, [ebp+var_12C]
+push    eax
+call    sub_192F0
+add     esp, 0Ch
+mov     eax, [ebp+arg_C]
+add     eax, [ebp+var_C]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+push    170h
+mov     eax, [ebp+var_12C]
+push    eax
+call    sub_192F0
+add     esp, 0Ch
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_1B47C
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jnz     short loc_1B48D
+push    0C8h
+push    140h
+push    140h
+push    0A0000h
+push    170h
+mov     eax, [ebp+var_12C]
+add     eax, 2298h
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+var_5C]
+cmp     eax, dword_69D64
+jz      short loc_1B4CB
+mov     eax, dword_69D64
+mov     [ebp+var_5C], eax
+jmp     loc_1B22D
+jmp     loc_1ADF0
+mov     [ebp+var_58], 0
+cmp     [ebp+var_58], 0
+jnz     loc_1B6D8
+push    offset loc_16480
+push    0
+mov     eax, [ebp+var_12C]
+push    eax
+call    memset
+add     esp, 0Ch
+mov     [ebp+var_114], 0
+mov     eax, [ebp+var_2C]
+mov     [ebp+var_118], eax
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+cmp     [ebp+var_10], 0
+jz      short loc_1B576
+mov     eax, [ebp+var_C0]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_C8]
+mov     [ebp+var_114], eax
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_C8]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     eax, [ebp+var_A8]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_B0]
+mov     [ebp+var_114], eax
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+var_9C]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_A4]
+mov     [ebp+var_114], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+var_90]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_98]
+mov     [ebp+var_114], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_B0]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     eax, 2
+push    eax
+lea     eax, [ebp+var_A4]
+push    eax
+call    sub_14540
+add     esp, 8
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_98]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     [ebp+var_58], eax
+mov     eax, [ebp+arg_0]
+push    eax
+push    170h
+mov     eax, [ebp+var_12C]
+push    eax
+call    sub_192F0
+add     esp, 0Ch
+mov     eax, [ebp+arg_C]
+add     eax, [ebp+arg_8]
+mov     al, [eax-1]
+and     eax, 0FFh
+push    eax
+push    170h
+mov     eax, [ebp+var_12C]
+push    eax
+call    sub_192F0
+add     esp, 0Ch
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_1B671
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jnz     short loc_1B682
+push    0C8h
+push    140h
+push    140h
+push    0A0000h
+push    170h
+mov     eax, [ebp+var_12C]
+add     eax, 2298h
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+var_5C]
+cmp     eax, dword_69D64
+jz      short loc_1B6C0
+mov     eax, dword_69D64
+mov     [ebp+var_5C], eax
+jmp     loc_1B4EF
+mov     [ebp+var_58], 0
+mov     eax, [ebp+var_1C]
+mov     [ebp+var_90], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_98]
+push    eax
+call    sub_14540
+add     esp, 8
+cmp     [ebp+var_58], 0
+jnz     loc_1B8A4
+push    offset loc_16480
+push    0
+mov     eax, [ebp+var_12C]
+push    eax
+call    memset
+add     esp, 0Ch
+mov     [ebp+var_114], 0
+mov     eax, [ebp+var_2C]
+mov     [ebp+var_118], eax
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+var_A8]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_B0]
+mov     [ebp+var_114], eax
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+var_9C]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_A4]
+mov     [ebp+var_114], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+var_90]
+mov     [ebp+var_118], eax
+mov     eax, [ebp+var_98]
+mov     [ebp+var_114], eax
+mov     eax, 1
+push    eax
+lea     eax, [ebp+var_12C]
+push    eax
+call    sub_14140
+add     esp, 8
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_B0]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     eax, 2
+push    eax
+lea     eax, [ebp+var_A4]
+push    eax
+call    sub_14540
+add     esp, 8
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_98]
+push    eax
+call    sub_14540
+add     esp, 8
+mov     [ebp+var_58], eax
+mov     eax, [ebp+arg_0]
+push    eax
+push    170h
+mov     eax, [ebp+var_12C]
+push    eax
+call    sub_192F0
+add     esp, 0Ch
+mov     eax, [ebp+arg_C]
+add     eax, [ebp+arg_8]
+mov     al, [eax-1]
+and     eax, 0FFh
+push    eax
+push    170h
+mov     eax, [ebp+var_12C]
+push    eax
+call    sub_192F0
+add     esp, 0Ch
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_1B83D
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jnz     short loc_1B84E
+push    0C8h
+push    140h
+push    140h
+push    0A0000h
+push    170h
+mov     eax, [ebp+var_12C]
+add     eax, 2298h
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+var_5C]
+cmp     eax, dword_69D64
+jz      short loc_1B88C
+mov     eax, dword_69D64
+mov     [ebp+var_5C], eax
+jmp     loc_1B6FD
+mov     eax, [ebp+var_2C]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_70]
+push    eax
+call    free
+add     esp, 4
+push    dword_64004
+call    free
+add     esp, 4
+push    dword_64000
+call    free
+add     esp, 4
+mov     eax, [ebp+var_74]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_12C]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_28]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_20]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_1C]
+push    eax
+call    free
+add     esp, 4
+cmp     [ebp+var_10], 0
+jz      short loc_1B929
+mov     eax, [ebp+var_10]
+push    eax
+call    free
+add     esp, 4
+mov     [ebp+var_C], 0
+mov     eax, [ebp+var_C]
+cmp     eax, [ebp+arg_8]
+jl      short loc_1B942
+jmp     short loc_1B95D
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_1B930
+mov     eax, [ebp+var_C]
+lea     eax, ds:0[eax*4]
+push    dword ptr [eax+ebp-1CCh]
+call    free
+add     esp, 4
+jmp     short loc_1B93A
+push    0FA00h
+push    0
+push    0A0000h
+call    memset
+add     esp, 0Ch
+push    0
+push    0
+push    0
+push    0FFh
+push    0
+push    dword_643CC
+call    sub_22F10
+add     esp, 18h
+mov     eax, offset aRb; "rb"
+push    eax
+mov     eax, (offset aNnnmer1Tmp+3); "Mer1.tmp"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_24], eax
+mov     eax, [ebp+var_24]
+push    eax
+push    4800h
+push    1
+mov     eax, offset dword_653F0
+push    eax
+call    fread
+add     esp, 10h
+mov     eax, [ebp+var_24]
+push    eax
+call    fclose
+add     esp, 4
+mov     eax, offset aRb; "rb"
+push    eax
+mov     eax, (offset aNnnmer2Tmp+3); "Mer2.tmp"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_24], eax
+mov     eax, [ebp+var_24]
+push    eax
+push    1000h
+push    1
+mov     eax, offset byte_643F0
+push    eax
+call    fread
+add     esp, 10h
+mov     eax, [ebp+var_24]
+push    eax
+call    fclose
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

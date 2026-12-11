@@ -1,0 +1,45 @@
+; __AdjustAmount  @0x4419B-0x44211
+push    ebx
+push    esi
+mov     esi, [esp+8+arg_0]
+mov     ebx, [esi]
+add     ebx, 3
+and     bl, 0FCh
+test    ebx, ebx
+jnz     short loc_441B2
+xor     eax, eax
+pop     esi
+pop     ebx
+retn
+cmp     byte_6044E, 1
+jnz     short loc_441C4
+cmp     byte_6044F, 0
+jz      short loc_441CD
+cmp     byte_6044E, 9
+jnz     short loc_441D2
+add     ebx, 8
+jmp     short loc_441D9
+call    __LastFree
+sub     ebx, eax
+mov     [esi], ebx
+add     ebx, 3Ch ; '<'
+cmp     ebx, [esi]
+jb      short loc_441AD
+mov     ecx, dword_613C4
+cmp     ebx, ecx
+jnb     short loc_441F1
+mov     ebx, ecx
+and     bl, 0FEh
+mov     [esi], ebx
+add     ebx, 0FFFh
+cmp     ebx, [esi]
+jb      short loc_441AD
+and     bh, 0F0h
+xor     bl, bl
+mov     [esi], ebx
+test    ebx, ebx
+setnz   al
+and     eax, 0FFh
+pop     esi
+pop     ebx
+retn

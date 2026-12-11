@@ -1,0 +1,229 @@
+; sub_450F4  @0x450F4-0x453F1
+push    esi
+push    edi
+push    ebp
+sub     esp, 16Ch
+push    118h
+push    0
+lea     eax, [esp+180h+var_178]
+push    eax
+call    memset
+add     esp, 0Ch
+push    18h
+push    0FFFFFFFFh
+lea     eax, [esp+180h+var_78]
+push    eax
+call    memset
+add     esp, 0Ch
+push    offset aRt; "rt"
+mov     edx, [esp+17Ch+arg_4]
+push    edx
+call    fopen
+add     esp, 8
+mov     ebp, eax
+test    eax, eax
+jnz     loc_45280
+jmp     loc_453E7
+mov     al, [esp+esi+178h+var_60]
+inc     al
+and     eax, 0FFh
+mov     al, _IsTable[eax]
+and     al, 2
+and     eax, 0FFh
+jz      short loc_45174
+xor     dl, dl
+mov     [esp+esi+178h+var_60], dl
+dec     esi
+test    esi, esi
+jge     short loc_45149
+xor     esi, esi
+jmp     short loc_45196
+mov     al, [esp+esi+178h+var_60]
+inc     al
+and     eax, 0FFh
+mov     al, _IsTable[eax]
+and     al, 2
+and     eax, 0FFh
+jz      short loc_451AA
+inc     esi
+lea     eax, [esp+178h+var_60]
+push    eax
+call    strlen
+add     esp, 4
+cmp     esi, eax
+jb      short loc_45178
+lea     ebx, [esp+178h+var_60]
+add     ebx, esi
+jmp     short loc_451D3
+mov     al, [esp+esi+178h+var_60]
+inc     al
+and     eax, 0FFh
+mov     al, _IsTable[eax]
+and     al, 2
+and     eax, 0FFh
+jnz     short loc_451E7
+inc     esi
+lea     eax, [esp+178h+var_60]
+push    eax
+call    strlen
+add     esp, 4
+cmp     esi, eax
+jb      short loc_451B5
+lea     eax, [esp+178h+var_60]
+add     eax, esi
+mov     [esp+178h+var_10], eax
+jmp     short loc_45217
+mov     al, [esp+esi+178h+var_60]
+inc     al
+and     eax, 0FFh
+mov     al, _IsTable[eax]
+and     al, 2
+and     eax, 0FFh
+jz      short loc_4522B
+inc     esi
+lea     eax, [esp+178h+var_60]
+push    eax
+call    strlen
+add     esp, 4
+cmp     esi, eax
+jb      short loc_451F9
+lea     edi, [esp+178h+var_60]
+add     edi, esi
+lea     eax, [esp+178h+var_60]
+push    eax
+call    strlen
+add     esp, 4
+cmp     esi, eax
+jnb     short loc_45280
+mov     eax, [esp+178h+var_10]
+mov     byte ptr [eax], 0
+xor     eax, eax
+mov     al, [ebx]
+cmp     eax, 3Bh ; ';'
+jz      short loc_45280
+push    7
+push    offset aDriver; "DRIVER"
+push    ebx
+call    strnicmp
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_452BD
+push    edi
+lea     eax, [esp+17Ch+var_F8]
+push    eax
+call    strcpy
+add     esp, 8
+push    ebp
+push    50h ; 'P'
+lea     eax, [esp+180h+var_60]
+push    eax
+call    fgets
+add     esp, 0Ch
+test    eax, eax
+jz      loc_45390
+test    byte ptr [ebp+0Ch], 10h
+jnz     loc_45390
+lea     eax, [esp+178h+var_60]
+push    eax
+call    strlen
+add     esp, 4
+lea     esi, [eax-1]
+jmp     loc_45170
+push    7
+push    offset aDevice; "DEVICE"
+push    ebx
+call    strnicmp
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_452D8
+push    edi
+lea     eax, [esp+17Ch+var_178]
+jmp     short loc_45277
+push    8
+push    offset aIoAddr; "IO_ADDR"
+push    ebx
+call    strnicmp
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_45305
+push    eax
+push    10h
+push    edi
+call    sub_45047
+add     esp, 0Ch
+mov     [esp+178h+var_78], ax
+jmp     loc_45280
+push    4
+push    offset aIrq; "IRQ"
+push    ebx
+call    strnicmp
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_45332
+push    eax
+push    0Ah
+push    edi
+call    sub_45047
+add     esp, 0Ch
+mov     [esp+178h+var_76], ax
+jmp     loc_45280
+push    0Ah
+push    offset aDma8Bit; "DMA_8_bit"
+push    ebx
+call    strnicmp
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_4535F
+push    eax
+push    0Ah
+push    edi
+call    sub_45047
+add     esp, 0Ch
+mov     [esp+178h+var_74], ax
+jmp     loc_45280
+push    0Bh
+push    offset aDma16Bit; "DMA_16_bit"
+push    ebx
+call    strnicmp
+add     esp, 0Ch
+test    eax, eax
+jnz     loc_45280
+push    eax
+push    0Ah
+push    edi
+call    sub_45047
+add     esp, 0Ch
+mov     [esp+178h+var_72], ax
+jmp     loc_45280
+push    ebp
+call    fclose
+add     esp, 4
+lea     eax, [esp+178h+var_F8]
+push    eax
+call    strlen
+add     esp, 4
+test    eax, eax
+jz      short loc_453BC
+mov     eax, esp
+push    eax
+call    strlen
+add     esp, 4
+test    eax, eax
+jnz     short loc_453D2
+mov     ecx, 5
+mov     edi, offset byte_69EF0
+mov     esi, offset aCorruptedIniFi; "Corrupted .INI file\n"
+rep movsd; "Corrupted .INI file\n"
+movsb
+xor     eax, eax
+jmp     short loc_453E7
+mov     ecx, 46h ; 'F'
+mov     edi, [esp+178h+arg_0]
+mov     esi, esp
+rep movsd
+mov     eax, 1
+add     esp, 16Ch
+pop     ebp
+pop     edi
+pop     esi
+retn

@@ -1,0 +1,12 @@
+; spawnlp  @0x43312-0x4332C
+push    ebx
+lea     eax, [esp+4+arg_8]
+push    eax
+mov     edx, [esp+8+arg_4]
+push    edx
+mov     ebx, [esp+0Ch+arg_0]
+push    ebx
+call    spawnvp
+add     esp, 0Ch
+pop     ebx
+retn

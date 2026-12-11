@@ -1,0 +1,21 @@
+; far_strlen  @0x4C5ED-0x4C613
+push    ebx
+push    esi
+push    es
+mov     ebx, [esp+0Ch+arg_0]
+mov     esi, [esp+0Ch+arg_8]
+mov     es, [esp+0Ch+arg_4]
+xor     eax, eax
+mov     edx, ebx
+mov     cl, es:[edx]
+inc     ebx
+test    cl, cl
+jz      short loc_4C60F
+cmp     eax, esi
+jz      short loc_4C60F
+inc     eax
+jmp     short loc_4C5FE
+pop     es
+pop     esi
+pop     ebx
+retn

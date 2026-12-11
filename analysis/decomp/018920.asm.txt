@@ -1,0 +1,84 @@
+; sub_18920  @0x18920-0x18A09
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+mov     eax, offset dword_63FD8
+push    eax
+mov     eax, offset aFriaprdaDat; "Friaprda.dat"
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_293D0
+add     esp, 0Ch
+mov     eax, offset dword_63FEC
+push    eax
+mov     eax, (offset aPfrilevupDat+3); "FriLevUp.dat"
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_293D0
+add     esp, 0Ch
+mov     eax, offset dword_63FE0
+push    eax
+mov     eax, offset aItemDat; "Item.dat"
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_293D0
+add     esp, 0Ch
+mov     eax, offset dword_63FD4
+push    eax
+mov     eax, offset aEnemydatDat; "EnemyDat.dat"
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_293D0
+add     esp, 0Ch
+mov     eax, offset dword_63FD0
+push    eax
+mov     eax, offset aPromapDat; "ProMap.dat"
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_293D0
+add     esp, 0Ch
+mov     eax, offset dword_63FE4
+push    eax
+mov     eax, offset aProequDat; "ProEqu.dat"
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_293D0
+add     esp, 0Ch
+mov     eax, offset dword_63FF0
+push    eax
+mov     eax, (offset aImagicdatDat+1); "MagicDat.dat"
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_293D0
+add     esp, 0Ch
+mov     eax, offset dword_63FE8
+push    eax
+mov     eax, offset aGetmgtabDat; "GetMgTab.dat"
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_293D0
+add     esp, 0Ch
+mov     eax, offset dword_63FDC
+push    eax
+mov     eax, offset aRankupDat; "RankUp.dat"
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_293D0
+add     esp, 0Ch
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

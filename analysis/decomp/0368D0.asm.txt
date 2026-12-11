@@ -1,0 +1,35 @@
+; sub_368D0  @0x368D0-0x36920
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+mov     eax, [ebp+arg_0]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+cmp     eax, [ebp+arg_4]
+jle     short loc_368F4
+jmp     short loc_36919
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_368E2
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     dl, [eax+34h]
+and     dl, 0F0h
+mov     eax, [ebp+var_4]
+mov     dh, [ebp+arg_8]
+or      dh, dl
+mov     [eax+34h], dh
+jmp     short loc_368EC
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

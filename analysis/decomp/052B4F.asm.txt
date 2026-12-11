@@ -1,0 +1,10 @@
+; sub_52B4F  @0x52B4F-0x52B65
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+mov     [edi], dx
+mov     [edi+2], ax
+add     edi, 4
+dec     ecx
+jnz     short sub_52B4F
+retn

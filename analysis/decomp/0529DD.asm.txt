@@ -1,0 +1,8 @@
+; sub_529DD  @0x529DD-0x529E9
+mov     eax, [esi]
+add     esi, 4
+mov     [edi], ah
+inc     edi
+dec     ecx
+jnz     short sub_529DD
+retn

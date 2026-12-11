@@ -1,0 +1,87 @@
+; sub_4B360  @0x4B360-0x4B465
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 4
+mov     eax, [esp+14h+arg_4]
+shl     eax, 2
+add     eax, [esp+14h+arg_0]
+mov     esi, [eax+4D8h]
+mov     edx, [eax+558h]
+mov     [esp+14h+var_14], edx
+mov     ebx, [eax+598h]
+mov     edi, [eax+518h]
+mov     eax, esi
+shl     eax, 2
+add     eax, [esp+14h+arg_0]
+mov     edx, [eax+94h]
+shl     edx, 7
+mov     eax, [eax+54h]
+or      eax, edx
+cmp     eax, 2000h
+jle     short loc_4B3B7
+mov     edx, 1
+sub     eax, 1FFFh
+jmp     short loc_4B3CD
+jge     short loc_4B3C9
+mov     edx, 2000h
+sub     edx, eax
+mov     eax, edx
+mov     edx, 0FFFFFFFFh
+jmp     short loc_4B3CD
+xor     eax, eax
+xor     edx, edx
+mov     ecx, esi
+shl     ecx, 2
+add     ecx, [esp+14h+arg_0]
+imul    edx, [ecx+414h]
+add     edx, edi
+test    edx, edx
+jge     short loc_4B3E5
+xor     edx, edx
+cmp     edx, 7Fh
+jle     short loc_4B3EF
+mov     edx, 7Fh
+mov     ecx, [esp+14h+var_14]
+mov     ebp, ds:dword_4AEE0[ecx*4]
+mov     ecx, ds:dword_4AEE0[edi*4]
+mov     edx, ds:dword_4AEE0[edx*4]
+sub     edx, ecx
+imul    edx, eax
+mov     eax, edx
+sar     edx, 1Fh
+shl     edx, 0Dh
+sbb     eax, edx
+sar     eax, 0Dh
+lea     edi, [ecx+eax]
+cmp     esi, 9
+jz      short loc_4B434
+mov     edx, ebx
+imul    edx, ecx
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebp
+imul    eax, edi
+mov     edx, eax
+jmp     short loc_4B43B
+mov     edx, ebx
+imul    edx, edi
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ecx
+mov     ebx, eax
+push    ebx
+mov     eax, [esp+18h+arg_4]
+shl     eax, 2
+add     eax, [esp+18h+arg_0]
+mov     ebx, [eax+494h]
+push    ebx
+call    sub_3F096
+add     esp, 8
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

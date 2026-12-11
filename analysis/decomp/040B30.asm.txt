@@ -1,0 +1,68 @@
+; sub_40B30  @0x40B30-0x40C15
+push    esi
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_40B70
+cmp     edx, 1
+jz      short loc_40B57
+cmp     dword_69E84, 0
+jz      short loc_40B70
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_40B70
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_40B70
+mov     eax, 1
+jmp     short loc_40B72
+xor     eax, eax
+test    eax, eax
+jz      short loc_40B8F
+mov     edi, [esp+0Ch+arg_0]
+push    edi
+push    offset aAilSequenceVol; "AIL_sequence_volume(0x%X)\n"
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 0Ch
+mov     eax, [esp+0Ch+arg_0]
+push    eax
+call    sub_4A520
+add     esp, 4
+mov     esi, eax
+cmp     dword_69E80, 0
+jz      loc_3E8B4
+cmp     dword_69E6C, 1
+jz      short loc_40BC1
+cmp     dword_69E84, 0
+jz      loc_3E8B4
+call    sub_44CB2
+test    eax, eax
+jnz     loc_3E8B4
+xor     ebx, ebx
+jmp     short loc_40BE7
+push    offset asc_62277; " "
+mov     edi, dword_69E7C
+push    edi
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_40BD2
+mov     ebx, 1
+jmp     short loc_40C08
+push    offset unk_62279
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_40BF3
+jmp     loc_3F433
+push    esi
+push    offset aResultD; "Result = %d\n"

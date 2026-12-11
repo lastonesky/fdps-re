@@ -1,0 +1,21 @@
+; __EnterWVIDEO  @0x54C96-0x54CC1
+cmp     byte_61520, 0
+jz      short loc_54CBE
+xor     eax, eax
+mov     ax, [esp+arg_4]
+push    eax
+mov     edx, [esp+4+arg_0]
+push    edx
+int     3; Trap to Debugger
+jmp     short loc_54CB5
+push    edi
+push    esi
+dec     ecx
+inc     esp
+inc     ebp
+dec     edi
+mov     eax, 1
+add     esp, 8
+retn
+xor     eax, eax
+retn

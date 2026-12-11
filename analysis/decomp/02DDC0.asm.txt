@@ -1,0 +1,48 @@
+; sub_2DDC0  @0x2DDC0-0x2DE4A
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2B790
+add     esp, 8
+mov     al, byte_69D08
+and     al, 60h
+and     eax, 0FFh
+test    eax, eax
+jnz     short loc_2DE43
+cmp     word_69D06, 0
+jz      short loc_2DE43
+movsx   eax, word_69D06
+add     eax, eax
+mov     edx, dword_6013C
+add     edx, eax
+xor     eax, eax
+mov     al, [edx+31h]
+mov     [ebp+var_8], eax
+movsx   eax, word_69D06
+add     eax, eax
+mov     edx, dword_6013C
+add     edx, eax
+xor     eax, eax
+mov     al, [edx+32h]
+mov     [ebp+var_4], eax
+cmp     [ebp+var_8], 0FFh
+jz      short loc_2DE39
+mov     eax, [ebp+var_4]
+cmp     eax, [ebp+arg_8]
+jz      short loc_2DE3B
+jmp     short loc_2DE43
+mov     eax, [ebp+var_8]
+mov     dword_69D90, eax
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

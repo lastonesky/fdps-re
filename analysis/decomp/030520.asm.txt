@@ -1,0 +1,12 @@
+; sub_30520  @0x30520-0x3053A
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+inc     dword_69D64
+call    rand
+pop     ebp
+pop     edi
+pop     esi
+retn

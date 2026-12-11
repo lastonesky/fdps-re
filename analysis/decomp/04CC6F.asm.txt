@@ -1,0 +1,16 @@
+; file_putc  @0x4CC6F-0x4CC8F
+push    ebx
+push    esi
+mov     ebx, [esp+8+arg_0]
+mov     edx, [ebx]
+push    edx
+mov     ecx, [esp+0Ch+arg_4]
+push    ecx
+call    fputc
+mov     esi, [ebx+10h]
+inc     esi
+add     esp, 8
+mov     [ebx+10h], esi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,69 @@
+; __fill_buffer  @0x4BE17-0x4BED2
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebx, [esp+10h+arg_0]
+cmp     dword ptr [ebx+8], 0
+jnz     short loc_4BE2E
+push    ebx
+call    __ioalloc
+add     esp, 4
+mov     ah, [ebx+0Dh]
+test    ah, 20h
+jz      short loc_4BE48
+test    ah, 6
+jz      short loc_4BE48
+push    2000h
+call    __flushall
+add     esp, 4
+mov     edx, [ebx+8]
+mov     [ebx], edx
+mov     dh, [ebx+0Ch]
+mov     eax, [ebx+0Ch]
+and     dh, 0FBh
+and     eax, 2400h
+mov     [ebx+0Ch], dh
+cmp     eax, 2400h
+jnz     short loc_4BE88
+mov     ecx, [ebx+10h]
+test    ecx, ecx
+jnz     short loc_4BE88
+mov     [ebx+4], ecx
+call    getche
+mov     ecx, eax
+cmp     eax, 0FFFFFFFFh
+jz      short loc_4BEAB
+mov     eax, [ebx]
+mov     [eax], cl
+mov     dword ptr [ebx+4], 1
+jmp     short loc_4BEAB
+test    byte ptr [ebx+0Dh], 4
+jz      short loc_4BE95
+mov     eax, 1
+jmp     short loc_4BE98
+mov     eax, [ebx+14h]
+push    eax
+mov     esi, [ebx]
+push    esi
+mov     edi, [ebx+10h]
+push    edi
+call    __qread
+add     esp, 0Ch
+mov     [ebx+4], eax
+mov     ebp, [ebx+4]
+test    ebp, ebp
+jg      short loc_4BECA
+jnz     short loc_4BEBA
+or      byte ptr [ebx+0Ch], 10h
+jmp     short loc_4BECA
+mov     ch, [ebx+0Ch]
+mov     dword ptr [ebx+4], 0
+or      ch, 20h
+mov     [ebx+0Ch], ch
+mov     eax, [ebx+4]
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

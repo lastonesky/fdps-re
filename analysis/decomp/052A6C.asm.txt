@@ -1,0 +1,11 @@
+; sub_52A6C  @0x52A6C-0x52A7E
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+mov     [edi], ah
+mov     [ebx], dh
+inc     edi
+inc     ebx
+dec     ecx
+jnz     short sub_52A6C
+retn

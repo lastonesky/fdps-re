@@ -1,0 +1,10 @@
+; sub_56588  @0x56588-0x565A7
+push    ds
+mov     edx, ds:dword_70002
+mov     ax, ds:word_70000
+mov     ds, eax
+mov     eax, 2509h
+int     21h; DOS - SET INTERRUPT VECTOR
+pop     ds
+mov     ds:byte_70006, 0FFh
+retn

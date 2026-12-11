@@ -1,0 +1,6 @@
+; _strupr  @0x43355-0x43363
+mov     edx, [esp+string]
+push    edx
+call    strupr
+add     esp, 4
+retn

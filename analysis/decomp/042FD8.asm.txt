@@ -1,0 +1,20 @@
+; int386  @0x42FD8-0x43006
+push    ebx
+sub     esp, 0Ch
+mov     eax, esp
+push    eax
+call    segread
+add     esp, 4
+mov     eax, esp
+push    eax
+mov     edx, [esp+14h+arg_8]
+push    edx
+mov     ebx, [esp+18h+arg_4]
+push    ebx
+mov     ecx, [esp+1Ch+arg_0]
+push    ecx
+call    int386x
+add     esp, 10h
+add     esp, 0Ch
+pop     ebx
+retn

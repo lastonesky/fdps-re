@@ -1,0 +1,47 @@
+; sub_3C7B9  @0x3C7B9-0x3C842
+push    esi
+sub     esp, 38h
+mov     ebx, [esp+3Ch+arg_8]
+mov     [esp+3Ch+var_3C], 100h
+mov     eax, [esp+3Ch+arg_0]
+mov     [esp+3Ch+var_38], eax
+lea     eax, [esp+3Ch+var_20]
+push    eax
+lea     eax, [esp+40h+var_3C]
+push    eax
+push    31h ; '1'
+call    int386
+add     esp, 0Ch
+cmp     [esp+3Ch+var_8], 0
+jz      short loc_3C7EF
+xor     esi, esi
+jmp     short loc_3C81E
+mov     eax, [esp+3Ch+var_20]
+shl     eax, 10h
+mov     [ebx], eax
+mov     eax, [esp+3Ch+var_20]
+and     eax, 0FFFFh
+shl     eax, 4
+mov     edx, [esp+3Ch+arg_4]
+mov     [edx], eax
+mov     eax, [esp+3Ch+var_14]
+and     eax, 0FFFFh
+mov     edx, [esp+3Ch+arg_C]
+mov     [edx], eax
+mov     esi, 1
+test    esi, esi
+jz      short loc_3C83B
+mov     eax, [ebx]
+shr     eax, 0Ch
+mov     edx, [esp+3Ch+arg_0]
+shl     edx, 4
+add     edx, eax
+dec     edx
+push    edx
+push    eax
+call    sub_3C871
+add     esp, 8
+mov     eax, esi
+add     esp, 38h
+pop     esi
+retn

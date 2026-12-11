@@ -1,0 +1,137 @@
+; main  @0x291F0-0x293C4
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 3Ch
+push    0
+mov     eax, offset aDiskNo; "DISK.NO"
+push    eax
+call    access
+add     esp, 8
+test    eax, eax
+jz      short loc_29236
+mov     eax, offset aCanTFoundFileD; "\nCan't found file 'Disk.No' !!!\a\n"
+push    eax
+call    printf
+add     esp, 4
+mov     eax, offset aPleaseUseInsta; "Please use install function.\n"
+push    eax
+call    printf
+add     esp, 4
+push    1; status
+call    exit
+add     esp, 4
+mov     eax, offset unk_61C2C
+push    eax
+mov     eax, offset aDiskNo_0; "Disk.no"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_4], eax
+lea     eax, [ebp+var_1C]
+push    eax
+mov     eax, offset aS; "%s"
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+call    fscanf
+add     esp, 0Ch
+lea     eax, [ebp+var_1C]
+push    eax
+mov     eax, offset aS; "%s"
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+call    fscanf
+add     esp, 0Ch
+mov     eax, offset byte_643E8
+push    eax
+mov     eax, offset aS; "%s"
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+call    fscanf
+add     esp, 0Ch
+mov     eax, [ebp+var_4]
+push    eax
+call    fclose
+add     esp, 4
+mov     dword_69D54, 0FFFFFFFFh
+call    sub_3C3A6
+cwde
+mov     [ebp+var_8], eax
+cmp     [ebp+var_8], 1
+jz      short loc_292DC
+mov     eax, offset aFatalErrorCdro; "Fatal error: CDROM is not install!!!\a"...
+push    eax
+call    printf
+add     esp, 4
+mov     eax, offset aCheckYourCdrom; "Check your CDROM please!!!\n"
+push    eax
+call    printf
+add     esp, 4
+push    1; status
+call    exit
+add     esp, 4
+push    19h
+call    sub_30270
+add     esp, 4
+call    sub_29630
+mov     [ebp+var_38], 13h
+lea     eax, [ebp+var_38]
+push    eax
+lea     eax, [ebp+var_38]
+push    eax
+push    10h
+call    int386
+add     esp, 0Ch
+mov     dword_69CF0, 0
+mov     dword_69CDC, 0
+mov     byte_643EB, 0
+mov     dword_69DA0, 0
+call    sub_2A280
+cmp     byte_643EB, 0
+jnz     short loc_29388
+call    sub_2B870
+mov     eax, dword_69DA0
+mov     [ebp+var_3C], eax
+cmp     [ebp+var_3C], 1
+jb      short loc_29357
+cmp     [ebp+var_3C], 1
+jbe     short loc_29359
+cmp     [ebp+var_3C], 2
+jz      short loc_29365
+jmp     short loc_2937C
+jmp     short loc_2937C
+call    sub_2A920
+call    sub_2A280
+jmp     short loc_2937C
+mov     eax, dword_69CF4
+lea     eax, ds:0[eax*4]
+call    funcs_29371[eax]
+call    sub_30F80
+mov     dword_69DA0, 0
+jmp     short loc_2932D
+call    sub_29410
+call    sub_30330
+call    sub_3C217
+mov     [ebp+var_38], 3
+lea     eax, [ebp+var_38]
+push    eax
+lea     eax, [ebp+var_38]
+push    eax
+push    10h
+call    int386
+add     esp, 0Ch
+mov     eax, offset aThankYouForPla; "\nThank you for playing Flame Dragon Pl"...
+push    eax
+call    printf
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

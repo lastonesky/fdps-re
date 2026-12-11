@@ -1,0 +1,46 @@
+; sub_25CF0  @0x25CF0-0x25D6B
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_10], eax
+mov     [ebp+var_8], 0
+cmp     [ebp+var_8], 8
+jl      short loc_25D22
+jmp     short loc_25D5A
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_25D12
+mov     eax, [ebp+var_8]
+add     eax, eax
+add     eax, [ebp+var_10]
+add     eax, 0Ah
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_C]
+mov     al, [eax]
+and     al, 80h
+and     eax, 0FFh
+test    eax, eax
+jz      short loc_25D58
+mov     edx, [ebp+var_C]
+mov     byte ptr [edx], 0
+mov     al, [ebp+arg_4]
+mov     edx, [ebp+var_C]
+mov     [edx+1], al
+mov     [ebp+var_4], 1
+jmp     short loc_25D61
+jmp     short loc_25D1A
+mov     [ebp+var_4], 0FFFFFFFFh
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

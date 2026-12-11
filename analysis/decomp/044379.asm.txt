@@ -1,0 +1,10 @@
+; sub_44379  @0x44379-0x44399
+xor     ebx, ebx
+lea     edx, dword_603D0
+mov     ax, 2535h
+int     21h; DOS - SET INTERRUPT VECTOR
+or      dword_603D0, 4
+and     dword_603D0, 0FFFFFFFDh
+inc     ebx
+int     21h; DOS -
+retn

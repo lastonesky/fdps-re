@@ -1,0 +1,19 @@
+; sub_4E062  @0x4E062-0x4E096
+and     eax, 0FFh
+lea     eax, [eax+eax*2]
+lea     eax, word_4E096[eax]
+push    eax
+mov     ebx, edx
+push    dword ptr [ebx+1Ch]
+mov     eax, [ebx]
+mov     ecx, [ebx+8]
+mov     edx, [ebx+0Ch]
+mov     esi, [ebx+14h]
+mov     edi, [ebx+18h]
+mov     ebp, [ebx+10h]
+mov     es, word ptr [ebx+1Eh]
+mov     fs, word ptr [ebx+20h]
+mov     gs, word ptr [ebx+22h]
+mov     ebx, [ebx+4]
+pop     ds
+retn

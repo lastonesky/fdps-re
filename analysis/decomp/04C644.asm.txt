@@ -1,0 +1,52 @@
+; fmt4hex  @0x4C644-0x4C6A6
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, [esp+10h+arg_4]
+push    10h
+push    ebp
+mov     edx, [esp+18h+arg_0]
+push    edx
+call    itoa
+add     esp, 0Ch
+mov     edi, ebp
+push    es
+mov     eax, ds
+mov     es, eax
+sub     ecx, ecx
+dec     ecx
+xor     eax, eax
+repne scasb
+not     ecx
+dec     ecx
+pop     es
+mov     eax, [esp+10h+arg_8]
+mov     esi, ecx
+mov     edi, ebp
+dec     eax
+lea     edx, [ecx+ebp]
+lea     ebx, [eax+ebp]
+jmp     short loc_4C687
+dec     edx
+dec     esi
+mov     cl, [edx]
+dec     eax
+mov     [ebx], cl
+dec     ebx
+cmp     edx, edi
+jnz     short loc_4C67F
+lea     edx, [eax+ebp]
+test    eax, eax
+jl      short loc_4C699
+dec     eax
+mov     byte ptr [edx], 30h ; '0'
+dec     edx
+jmp     short loc_4C68E
+add     ebp, [esp+10h+arg_8]
+mov     byte ptr [ebp+0], 0
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

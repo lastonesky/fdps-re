@@ -1,0 +1,297 @@
+; sub_338F0  @0x338F0-0x33CEB
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 38h
+mov     [ebp+var_34], 0
+mov     eax, 1
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_322E0
+add     esp, 8
+cmp     [ebp+var_34], 0FFFFFFFFh
+jz      loc_33CE4
+xor     eax, eax
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_322E0
+add     esp, 8
+push    140h
+push    0A8208h
+call    sub_320E0
+add     esp, 8
+xor     eax, eax
+mov     al, [ebp+arg_4]
+push    eax
+call    sub_32480
+add     esp, 4
+mov     [ebp+var_34], eax
+cmp     [ebp+var_34], 0FFFFFFFFh
+jz      loc_33CDF
+mov     eax, [ebp+var_34]
+push    eax
+call    sub_18B30
+add     esp, 4
+mov     [ebp+var_38], eax
+xor     eax, eax
+mov     edx, [ebp+var_38]
+mov     al, [edx]
+mov     [ebp+var_2C], eax
+xor     eax, eax
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_322E0
+add     esp, 8
+push    140h
+push    0A8208h
+call    sub_320E0
+add     esp, 8
+mov     eax, [ebp+var_34]
+push    eax
+call    sub_329B0
+add     esp, 4
+mov     [ebp+var_30], eax
+mov     [ebp+var_18], 0
+cmp     [ebp+var_30], 0FFFFFFFFh
+jz      loc_33CDF
+mov     eax, [ebp+var_34]
+push    eax
+mov     eax, [ebp+var_30]
+push    eax
+call    sub_25FB0
+add     esp, 8
+test    eax, eax
+jz      short loc_339CF
+mov     [ebp+var_8], 1
+jmp     short loc_339D3
+mov     [ebp+var_8], 0
+xor     eax, eax
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_322E0
+add     esp, 8
+push    140h
+push    0A8208h
+call    sub_320E0
+add     esp, 8
+cmp     [ebp+var_2C], 15h
+jg      short loc_33A03
+mov     [ebp+var_28], 0
+jmp     short loc_33A0A
+mov     [ebp+var_28], 1
+mov     eax, [ebp+var_28]
+push    eax
+mov     eax, [ebp+var_30]
+push    eax
+call    sub_25110
+add     esp, 8
+mov     [ebp+var_24], eax
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_38]
+mov     ax, [eax+13h]
+and     eax, 0FFFFh
+mov     dword_64038, eax
+cmp     [ebp+var_24], 0FFFFFFFFh
+jz      short loc_33A4C
+mov     eax, [ebp+var_34]
+push    eax
+mov     eax, [ebp+var_30]
+push    eax
+call    sub_25FB0
+add     esp, 8
+test    eax, eax
+jnz     short loc_33A51
+jmp     loc_33AF9
+mov     [ebp+var_18], 26h ; '&'
+mov     eax, [ebp+var_24]
+push    eax
+mov     eax, [ebp+var_30]
+push    eax
+call    sub_251D0
+add     esp, 8
+mov     [ebp+var_20], eax
+mov     eax, [ebp+var_20]
+push    eax
+call    sub_18B30
+add     esp, 4
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_30]
+push    eax
+call    sub_23920
+add     esp, 4
+mov     [ebp+var_1C], eax
+mov     eax, [ebp+var_1C]
+mov     al, [eax+8]
+and     eax, 0FFh
+inc     eax
+mov     dword_64030, eax
+mov     eax, [ebp+var_20]
+add     eax, 0C9h
+mov     dword_64034, eax
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0AA3D4h
+push    1F6h
+push    dword_643D0
+call    sub_1FF30
+add     esp, 1Ch
+call    sub_17980
+test    eax, eax
+jnz     short loc_33AF9
+mov     [ebp+var_4], 1
+mov     eax, [ebp+var_10]
+xor     edx, edx
+mov     dx, [eax+13h]
+lea     edx, [edx+edx*2]
+mov     eax, edx
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+sub     dword_64038, eax
+cmp     [ebp+var_4], 0
+jnz     short loc_33B10
+mov     eax, [ebp+var_30]
+push    eax
+call    sub_25210
+add     esp, 4
+cmp     eax, 8
+jz      short loc_33B12
+jmp     short loc_33B45
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+imul    eax, [ebp+var_18], 140h
+add     eax, 0AA3D4h
+push    eax
+push    1FAh
+push    dword_643D0
+call    sub_1FF30
+add     esp, 1Ch
+jmp     loc_33CDF
+mov     [ebp+var_C], 0
+cmp     dword_64038, 0
+jle     loc_33C08
+mov     eax, dword_64038
+cmp     eax, dword_643B8
+jg      short loc_33BD8
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+imul    eax, [ebp+var_18], 140h
+add     eax, 0AA3D4h
+push    eax
+push    1F8h
+push    dword_643D0
+call    sub_1FF30
+add     esp, 1Ch
+call    sub_17980
+test    eax, eax
+jnz     short loc_33BD6
+mov     eax, offset aIncomWav; "Incom.wav"
+push    eax
+call    sub_2A1C0
+add     esp, 4
+mov     eax, dword_64038
+sub     dword_643B8, eax
+push    140h
+push    0A8208h
+call    sub_320E0
+add     esp, 8
+push    0C8h
+call    j___delay
+add     esp, 4
+mov     [ebp+var_C], 1
+jmp     short loc_33C06
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+imul    eax, [ebp+var_18], 140h
+add     eax, 0AA3D4h
+push    eax
+push    213h
+push    dword_643D0
+call    sub_1FF30
+add     esp, 1Ch
+jmp     short loc_33C81
+neg     dword_64038
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+imul    eax, [ebp+var_18], 140h
+add     eax, 0AA3D4h
+push    eax
+push    1F9h
+push    dword_643D0
+call    sub_1FF30
+add     esp, 1Ch
+call    sub_17980
+test    eax, eax
+jnz     short loc_33C81
+mov     eax, offset aIncomWav; "Incom.wav"
+push    eax
+call    sub_2A1C0
+add     esp, 4
+mov     eax, dword_64038
+add     dword_643B8, eax
+push    140h
+push    0A8208h
+call    sub_320E0
+add     esp, 8
+push    0C8h
+call    j___delay
+add     esp, 4
+mov     [ebp+var_C], 1
+cmp     [ebp+var_C], 0
+jz      short loc_33CDF
+cmp     [ebp+var_4], 0
+jz      short loc_33C9D
+mov     eax, [ebp+var_24]
+push    eax
+mov     eax, [ebp+var_30]
+push    eax
+call    sub_25C90
+add     esp, 8
+mov     eax, [ebp+var_34]
+push    eax
+mov     eax, [ebp+var_30]
+push    eax
+call    sub_25CF0
+add     esp, 8
+cmp     [ebp+var_8], 0
+jz      short loc_33CD3
+mov     eax, [ebp+var_30]
+push    eax
+call    sub_25210
+add     esp, 4
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_14]
+dec     eax
+push    eax
+mov     eax, [ebp+var_30]
+push    eax
+call    sub_26040
+add     esp, 8
+mov     eax, [ebp+var_30]
+push    eax
+call    sub_24D40
+add     esp, 4
+jmp     loc_33915
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

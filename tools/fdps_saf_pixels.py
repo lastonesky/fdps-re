@@ -3,10 +3,11 @@
 
 像素算法来自 IDA 反编译 sub_5677D（压缩模式 0），与 FD2 同为 2-bit token：
   n = (token & 0x3F) + 1
-  token >> 6 == 0 : solid   1 字节颜色，连续写 n 像素
-  token >> 6 == 1 : odd     1 字节颜色，隔列写 n 像素（消耗 2n 格）
-  token >> 6 == 2 : literal 读 n 字节，连续写
+  token >> 6 == 0 : solid   1 字节颜色，连续写 n 像素（rep stosb）
+  token >> 6 == 1 : odd     1 字节颜色，写在 dst+1,dst+3,...（inc edi; stosb; loop）
+  token >> 6 == 2 : literal 读 n 字节，连续写（rep movsb，0x567D6: F3 A4）
   token >> 6 == 3 : skip    不读数据，前进 n 像素
+odd 的 +1 偏移由 reconstruct/game_rle.c 的逐字节比对证实（FACE.CEL frame 0）。
 
 调色板默认用 FDE.PAL（MISC.VFS，768 B，6-bit DAC），已由 FACE.CEL 目测确认。
 
@@ -29,7 +30,8 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fdps_saf import SAFError, parse  # noqa: E402
 
-DEFAULT_PAL = "/home/ted/Games/FDPS/fdps-re/extracted/palettes/FDE.PAL"
+REPO = Path(__file__).resolve().parent.parent
+DEFAULT_PAL = str(REPO / "extracted" / "palettes" / "FDE.PAL")
 
 
 def write_rgb_png(path: Path, width: int, height: int, rows: list[bytearray]) -> None:
@@ -76,8 +78,11 @@ def rle_decode(buf: bytes, width: int, height: int) -> tuple[bytearray, int]:
                     raise PixelError(f"odd run {n} invalid (left={bx})")
                 c = buf[pos]
                 pos += 1
+                # Original sub_5677D does `inc edi; stosb; loop`: the first
+                # pixel of an odd run is at dst+1, not dst. Confirmed by the
+                # byte-exact C port against FACE.CEL frame 0 (3 odd tokens).
                 for k in range(n):
-                    out[dst + 2 * k] = c
+                    out[dst + 2 * k + 1] = c
                 dst += 2 * n
                 bx -= 2 * n
             elif cls == 2:
@@ -244,8 +249,8 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_sequence)
 
     p = sub.add_parser("previewall")
-    p.add_argument("--root", default="/home/ted/Games/FDPS/fdps-re/extracted/saf")
-    p.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/saf_preview")
+    p.add_argument("--root", default=str(REPO / "extracted" / "saf"))
+    p.add_argument("--out", default=str(REPO / "analysis" / "saf_preview"))
     p.add_argument("--scale", type=int, default=2)
     p.add_argument("-v", "--verbose", action="store_true")
     p.set_defaults(func=cmd_previewall)

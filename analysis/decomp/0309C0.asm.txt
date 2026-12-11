@@ -1,0 +1,35 @@
+; sub_309C0  @0x309C0-0x30A30
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+mov     eax, dword_69D74
+cmp     eax, dword_69D64
+jz      short loc_30A2B
+inc     dword_60170
+cmp     dword_60170, 4Bh ; 'K'
+jnz     short loc_30A21
+cmp     dword_69D54, 0FFFFFFFFh
+jz      short loc_309FA
+cmp     byte_60008, 0
+jnz     short loc_309FC
+jmp     short loc_30A06
+call    sub_3C458
+test    ax, ax
+jnz     short loc_30A08
+jmp     short loc_30A17
+mov     eax, dword_69D54
+inc     eax
+push    eax
+call    sub_3C5CB
+add     esp, 4
+mov     dword_60170, 0
+mov     eax, dword_69D64
+mov     dword_69D74, eax
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

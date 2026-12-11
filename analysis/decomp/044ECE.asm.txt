@@ -1,0 +1,10 @@
+; sub_44ECE  @0x44ECE-0x44EF3
+push    offset dword_61010
+push    offset dword_60460
+call    sub_3C871
+add     esp, 8
+push    offset sub_44ECE
+push    offset sub_444FC
+call    sub_3C871
+add     esp, 8
+retn

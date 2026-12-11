@@ -1,0 +1,55 @@
+; sub_16830  @0x16830-0x168C9
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 14h
+mov     eax, offset aMiscVfs; "MISC.VFS"
+push    eax
+call    sub_39820
+add     esp, 4
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_14]
+push    eax
+mov     eax, offset aStatusCel; "Status.cel"
+push    eax
+call    sub_39940
+add     esp, 8
+mov     [ebp+var_C], eax
+push    0FA00h
+call    malloc
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_14]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_C]
+mov     edx, [ebp+var_C]
+add     eax, [edx+0Fh]
+mov     [ebp+var_10], eax
+push    0
+push    0
+push    140h
+push    0C8h
+push    140h
+mov     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+call    sub_5664B
+add     esp, 1Ch
+mov     eax, [ebp+var_C]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

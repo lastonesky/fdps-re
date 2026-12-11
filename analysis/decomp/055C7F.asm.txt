@@ -1,0 +1,27 @@
+; sub_55C7F  @0x55C7F-0x55CD0
+sub     esi, esi
+or      esi, eax
+or      esi, edx
+jz      short locret_55CCF
+test    edx, 0FFF00000h
+jnz     short loc_55CA3
+sub     edi, 100000h
+add     eax, eax
+adc     edx, edx
+test    edx, 0FFF00000h
+jz      short loc_55C8F
+jmp     short loc_55CC7
+test    edx, 0FFE00000h
+jz      short loc_55CC7
+add     edi, 100000h
+shr     edx, 1
+rcr     eax, 1
+rcr     esi, 1
+test    edx, 0FFE00000h
+jnz     short loc_55CAB
+adc     esi, esi
+adc     eax, 0
+adc     edx, 0
+and     edx, 0FFFFFh
+or      edx, edi
+retn

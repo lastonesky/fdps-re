@@ -1,0 +1,27 @@
+; __delay  @0x43A20-0x43A5C
+push    ebx
+push    esi
+mov     edx, [esp+8+arg_0]
+test    edx, edx
+jz      short loc_43A59
+mov     ebx, dword_69EA8
+mov     eax, edx
+imul    eax, ebx
+mov     esi, 3E8h
+xor     edx, edx
+add     eax, 1F4h
+div     esi
+mov     esi, eax
+test    eax, eax
+jnz     short loc_43A4C
+lea     esi, [eax+1]
+xor     eax, eax
+mov     bl, al
+mov     ah, 2Ch ; ','
+int     21h; DOS - GET CURRENT TIME
+cmp     bl, dh
+dec     esi
+jnz     short loc_43A50
+pop     esi
+pop     ebx
+retn

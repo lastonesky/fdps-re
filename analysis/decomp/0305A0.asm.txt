@@ -1,0 +1,14 @@
+; sub_305A0  @0x305A0-0x305B9
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+mov     eax, [ebp+arg_0]
+mov     dword_69D58, eax
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

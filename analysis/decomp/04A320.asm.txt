@@ -1,0 +1,50 @@
+; sub_4A320  @0x4A320-0x4A3AE
+push    esi
+push    edi
+push    ebp
+sub     esp, 4
+mov     ebp, [esp+10h+arg_0]
+test    ebp, ebp
+jz      loc_4A3A7
+cmp     dword ptr [ebp+4], 8
+jnz     loc_4A3A7
+mov     edi, ebp
+mov     eax, [ebp+0]
+xor     esi, esi
+mov     [esp+10h+var_10], eax
+lea     eax, [eax+0]
+lea     edx, [edx+0]
+cmp     dword ptr [edi+190h], 40h ; '@'
+jl      short loc_4A380
+mov     ecx, [esp+10h+var_10]
+push    ecx
+call    sub_41C25
+dec     eax
+add     esp, 4
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_4A36D
+mov     eax, esi
+mov     [edi+90h], eax
+lea     eax, [eax+0]
+lea     edx, [edx+0]
+nop
+inc     esi
+add     edi, 4
+cmp     esi, 10h
+jl      short loc_4A350
+xor     esi, esi
+lea     eax, [eax+0]
+mov     ecx, ecx
+push    esi
+push    ebp
+call    sub_489E0
+inc     esi
+add     esp, 8
+cmp     esi, 10h
+jl      short loc_4A390
+mov     dword ptr [ebp+4], 4
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+retn

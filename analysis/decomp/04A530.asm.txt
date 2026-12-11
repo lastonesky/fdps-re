@@ -1,0 +1,18 @@
+; sub_4A530  @0x4A530-0x4A564
+sub     esp, 0Ch
+mov     eax, [esp+0Ch+arg_4]
+mov     edx, [esp+0Ch+arg_8]
+shl     eax, 8
+push    0
+or      edx, eax
+lea     eax, [esp+10h+var_C]
+push    eax
+mov     eax, [esp+14h+arg_0]
+mov     [esp+14h+var_8], dx
+push    504h
+mov     edx, [eax]
+push    edx
+call    sub_3DA33
+add     esp, 10h
+add     esp, 0Ch
+retn

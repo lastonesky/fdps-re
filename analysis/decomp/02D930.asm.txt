@@ -1,0 +1,48 @@
+; sub_2D930  @0x2D930-0x2D9A5
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+mov     eax, [ebp+arg_0]
+movsx   eax, word ptr [eax+7]
+mov     [ebp+var_10], eax
+mov     eax, [ebp+arg_0]
+movsx   eax, word ptr [eax+9]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+arg_4]
+lea     eax, ds:0[eax*4]
+mov     edx, [ebp+arg_0]
+add     edx, eax
+mov     eax, [ebp+arg_0]
+add     eax, [edx+0Fh]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+arg_14]
+imul    eax, [ebp+arg_C]
+add     eax, [ebp+arg_8]
+mov     edx, [ebp+arg_10]
+add     edx, eax
+mov     [ebp+var_4], edx
+mov     eax, [ebp+arg_1C]
+push    eax
+mov     eax, [ebp+arg_18]
+push    eax
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+var_C]
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_5664B
+add     esp, 1Ch
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

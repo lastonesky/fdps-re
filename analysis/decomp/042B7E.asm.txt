@@ -1,0 +1,2 @@
+; __null_int23_exit  @0x42B7E-0x42B7F
+retn

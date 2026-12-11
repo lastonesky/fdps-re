@@ -1,0 +1,10 @@
+; _expand  @0x4CD5E-0x4CD73
+push    ebx
+mov     edx, [esp+4+arg_4]
+push    edx
+mov     ebx, [esp+8+arg_0]
+push    ebx
+call    _nexpand
+add     esp, 8
+pop     ebx
+retn

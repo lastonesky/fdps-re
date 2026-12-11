@@ -1,0 +1,44 @@
+; sub_39660  @0x39660-0x396CE
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+mov     [ebp+var_8], 0
+mov     eax, offset aRb_0; "rb"
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_C], eax
+cmp     [ebp+var_C], 0
+jz      short loc_396BE
+push    0
+push    7
+mov     eax, [ebp+var_C]
+push    eax
+call    fseek
+add     esp, 0Ch
+mov     eax, [ebp+var_C]
+push    eax
+push    1
+push    4
+lea     eax, [ebp+var_8]
+push    eax
+call    fread
+add     esp, 10h
+mov     eax, [ebp+var_C]
+push    eax
+call    fclose
+add     esp, 4
+mov     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

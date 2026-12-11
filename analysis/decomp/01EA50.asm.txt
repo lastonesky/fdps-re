@@ -1,0 +1,46 @@
+; sub_1EA50  @0x1EA50-0x1EAC7
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+push    dword_69CE8
+mov     eax, offset aD_0; "%d"
+push    eax
+lea     eax, [ebp+var_C]
+push    eax
+call    sprintf
+add     esp, 0Ch
+mov     [ebp+var_4], 0
+lea     eax, [ebp+var_C]
+push    eax
+call    strlen
+add     esp, 4
+cmp     eax, [ebp+var_4]
+ja      short loc_1EA96
+jmp     short loc_1EAC0
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_1EA7B
+mov     eax, [ebp+var_4]
+xor     edx, edx
+mov     dl, [eax+ebp-0Ch]
+mov     eax, [ebp+arg_0]
+sub     edx, 2Fh ; '/'
+mov     [eax+18h], edx
+xor     eax, eax
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+arg_0]
+add     dword ptr [eax+0Ch], 1Ch
+jmp     short loc_1EA8E
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

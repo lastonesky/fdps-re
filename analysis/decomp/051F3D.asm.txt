@@ -1,0 +1,54 @@
+; __parse_tz  @0x51F3D-0x51FDF
+push    ebx
+push    esi
+sub     esp, 4
+push    offset dword_614A4
+push    offset unk_614B0
+mov     ebx, [esp+14h+arg_0]
+xor     edx, edx
+push    ebx
+mov     dword_614AC, edx
+call    parse_offset
+mov     edx, eax
+mov     ah, [eax]
+add     esp, 0Ch
+test    ah, ah
+jnz     short loc_51F71
+mov     byte_614CF, ah
+jmp     short loc_51FD9
+mov     eax, dword_614A4
+sub     eax, 0E10h
+mov     [esp+0Ch+var_C], eax
+mov     eax, esp
+push    eax
+push    offset byte_614CF
+mov     ecx, 1
+push    edx
+mov     dword_614AC, ecx
+call    parse_offset
+add     esp, 0Ch
+mov     ebx, dword_614A4
+mov     esi, [esp+0Ch+var_C]
+sub     ebx, esi
+mov     dword_614A8, ebx
+mov     bl, [eax]
+mov     edx, eax
+cmp     bl, 2Ch ; ','
+jnz     short loc_51FC5
+push    offset dword_6145C
+inc     eax
+push    eax
+call    parse_rule
+add     esp, 8
+mov     edx, eax
+cmp     byte ptr [edx], 2Ch ; ','
+jnz     short loc_51FD9
+push    offset dword_61480
+inc     edx
+push    edx
+call    parse_rule
+add     esp, 8
+add     esp, 4
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,43 @@
+; sub_25210  @0x25210-0x2527F
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 14h
+mov     [ebp+var_8], 0
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_14], eax
+mov     [ebp+var_C], 0
+cmp     [ebp+var_C], 8
+jl      short loc_25249
+jmp     short loc_2526F
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_25239
+mov     eax, [ebp+var_C]
+add     eax, eax
+add     eax, [ebp+var_14]
+add     eax, 0Ah
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+mov     al, [eax]
+and     al, 80h
+and     eax, 0FFh
+test    eax, eax
+jnz     short loc_2526D
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_25241
+mov     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

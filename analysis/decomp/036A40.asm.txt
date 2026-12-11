@@ -1,0 +1,14 @@
+; sub_36A40  @0x36A40-0x36A62
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+mov     [ebp+arg_0], 0
+mov     dword_69DA0, 1
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

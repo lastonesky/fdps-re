@@ -1,0 +1,9 @@
+; sub_470F0  @0x470F0-0x47103
+mov     edx, [esp+arg_0]
+test    edx, edx
+jnz     short loc_470FB
+xor     eax, eax
+retn
+mov     eax, [edx+28h]
+mov     eax, [edx+eax*4+18h]
+retn

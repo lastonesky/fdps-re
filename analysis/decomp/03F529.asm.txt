@@ -1,0 +1,68 @@
+; sub_3F529  @0x3F529-0x3F60E
+push    esi
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3F569
+cmp     edx, 1
+jz      short loc_3F550
+cmp     dword_69E84, 0
+jz      short loc_3F569
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3F569
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3F569
+mov     eax, 1
+jmp     short loc_3F56B
+xor     eax, eax
+test    eax, eax
+jz      short loc_3F588
+mov     edi, [esp+0Ch+arg_0]
+push    edi
+push    offset aAilSamplePan0x; "AIL_sample_pan(0x%X)\n"
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 0Ch
+mov     eax, [esp+0Ch+arg_0]
+push    eax
+call    sub_470C0
+add     esp, 4
+mov     esi, eax
+cmp     dword_69E80, 0
+jz      loc_3E8B4
+cmp     dword_69E6C, 1
+jz      short loc_3F5BA
+cmp     dword_69E84, 0
+jz      loc_3E8B4
+call    sub_44CB2
+test    eax, eax
+jnz     loc_3E8B4
+xor     ebx, ebx
+jmp     short loc_3F5E0
+push    offset asc_62277; " "
+mov     edi, dword_69E7C
+push    edi
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_3F5CB
+mov     ebx, 1
+jmp     short loc_3F601
+push    offset unk_62279
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_3F5EC
+jmp     loc_3F433
+push    esi
+push    offset aResultD; "Result = %d\n"

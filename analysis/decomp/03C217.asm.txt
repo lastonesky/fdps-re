@@ -1,0 +1,24 @@
+; sub_3C217  @0x3C217-0x3C26F
+push    20h
+call    __CHK
+sub     esp, 10h
+mov     [esp+10h+var_10], 0Dh
+mov     [esp+10h+var_F], 0
+mov     [esp+10h+var_E], 85h
+push    0Dh
+lea     eax, [esp+14h+var_10]
+push    eax
+push    dword_69DE8
+call    memcpy
+add     esp, 0Ch
+call    sub_3B8ED
+push    0Dh
+push    dword_69DE8
+lea     eax, [esp+18h+var_10]
+push    eax
+call    memcpy
+add     esp, 0Ch
+mov     eax, [esp+10h+var_D]
+mov     word_69E20, ax
+add     esp, 10h
+retn

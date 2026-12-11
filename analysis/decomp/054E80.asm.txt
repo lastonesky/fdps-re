@@ -1,0 +1,62 @@
+; DoFFormat  @0x54E80-0x54EF3
+push    ebx
+push    esi
+mov     eax, [esp+8+arg_0]
+mov     edx, [esp+8+arg_4]
+mov     esi, [esp+8+arg_8]
+mov     ebx, [esp+8+arg_C]
+test    ebx, ebx
+jnz     short loc_54EA5
+test    esi, esi
+jg      short loc_54EA5
+mov     byte ptr [eax], 30h ; '0'
+inc     eax
+mov     byte ptr [eax], 2Eh ; '.'
+inc     eax
+pop     esi
+pop     ebx
+retn
+test    esi, esi
+jle     short loc_54EB6
+mov     cl, [edx]
+test    cl, cl
+jz      short loc_54EB6
+inc     edx
+dec     esi
+mov     [eax], cl
+inc     eax
+jmp     short loc_54EA5
+test    esi, esi
+jle     short loc_54EC3
+dec     esi
+mov     byte ptr [eax], 30h ; '0'
+inc     eax
+test    esi, esi
+jg      short loc_54EBA
+mov     byte ptr [eax], 2Eh ; '.'
+inc     eax
+test    ebx, ebx
+jle     short loc_54ED7
+test    esi, esi
+jz      short loc_54ED7
+inc     esi
+mov     byte ptr [eax], 30h ; '0'
+inc     eax
+dec     ebx
+jnz     short loc_54ECB
+test    ebx, ebx
+jle     short loc_54E7D
+mov     ch, [edx]
+test    ch, ch
+jz      short loc_54EE8
+inc     edx
+mov     [eax], ch
+inc     eax
+dec     ebx
+jnz     short loc_54EDB
+test    ebx, ebx
+jz      short loc_54E7D
+dec     ebx
+mov     byte ptr [eax], 30h ; '0'
+inc     eax
+jmp     short loc_54EE8

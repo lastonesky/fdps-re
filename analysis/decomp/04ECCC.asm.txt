@@ -1,0 +1,25 @@
+; sub_4ECCC  @0x4ECCC-0x4ED04
+mov     bl, [esi]
+inc     esi
+push    ebx
+and     bl, 7
+mov     bh, ah
+shr     bh, 3
+and     bh, 18h
+or      bl, bh
+mov     bh, 0
+call    cs:funcs_4ECDF[ebx*4]
+pop     edx
+push    ecx
+mov     ecx, edx
+and     dl, 38h
+cmp     dl, 20h ; ' '
+jz      short loc_4ED02
+shr     edx, 1
+neg     edx
+mov     edx, [ebp+edx+28h]
+shr     cl, 6
+shl     edx, cl
+add     ebx, edx
+pop     ecx
+retn

@@ -1,0 +1,17 @@
+; sub_4EAE0  @0x4EAE0-0x4EB1C
+lea     ebx, [edi+ebp+1Ch]
+mov     edx, 0FFFFFF00h
+mov     eax, [ebx+4]
+shl     eax, 19h
+jnb     short loc_4EB0E
+jnz     short loc_4EAFA
+cmp     dword ptr [ebx], 0
+jnz     short loc_4EAFA
+add     edx, edx
+add     dword ptr [ebx+4], 100h
+jnb     short loc_4EB0E
+mov     dword ptr [ebx+4], 80000000h
+inc     word ptr [ebx+8]
+and     [ebx+4], edx
+mov     dword ptr [ebx], 0
+jmp     sub_4E9AC

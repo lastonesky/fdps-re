@@ -1,0 +1,5 @@
+; sub_4EC4C  @0x4EC4C-0x4EC54
+movsx   ebx, byte ptr [esi]
+inc     esi
+add     ebx, [ebp+20h]
+retn

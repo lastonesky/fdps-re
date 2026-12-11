@@ -1,0 +1,7 @@
+; __hex  @0x42681-0x42691
+mov     eax, [esp+arg_0]
+add     eax, 30h ; '0'
+cmp     eax, 39h ; '9'
+jle     short locret_42690
+add     eax, 27h ; '''
+retn

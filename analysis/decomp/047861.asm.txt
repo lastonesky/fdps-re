@@ -1,0 +1,7 @@
+; sub_47861  @0x47861-0x47871
+push    1
+mov     edx, [esp+4+arg_0]
+push    edx
+call    sub_475F4
+add     esp, 8
+retn

@@ -1,0 +1,31 @@
+; sub_37610  @0x37610-0x37660
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+cmp     byte_640E8, 0
+jnz     short loc_3763D
+mov     eax, [ebp+var_4]
+cmp     byte ptr [eax+6], 0
+ja      short loc_3763F
+jmp     short loc_37659
+mov     byte_640E8, 1
+xor     eax, eax
+push    eax
+push    0Ah
+push    dword_69CF4
+call    sub_23800
+add     esp, 0Ch
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

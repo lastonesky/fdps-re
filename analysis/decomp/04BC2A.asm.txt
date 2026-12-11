@@ -1,0 +1,22 @@
+; __freefp  @0x4BC2A-0x4BC61
+push    ebx
+mov     ebx, [esp+4+arg_0]
+mov     edx, offset dword_6A300
+mov     eax, [edx]
+test    eax, eax
+jz      short loc_4BC5F
+mov     ecx, [eax+4]
+cmp     ebx, ecx
+jz      short loc_4BC45
+mov     edx, eax
+jmp     short loc_4BC34
+mov     cl, [ecx+0Ch]
+or      cl, 3
+mov     [ebx+0Ch], cl
+mov     ebx, [eax]
+mov     [edx], ebx
+mov     edx, dword_6A2FC
+mov     dword_6A2FC, eax
+mov     [eax], edx
+pop     ebx
+retn

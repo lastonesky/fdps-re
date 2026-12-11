@@ -1,0 +1,49 @@
+; sub_30270  @0x30270-0x30327
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+call    sub_3D488
+mov     byte_69D72, 0
+mov     byte_69D71, 0
+mov     byte_69D70, 1
+call    sub_401BC
+mov     dword_69D6C, eax
+cmp     dword_69D6C, 0
+jz      short loc_302C3
+mov     byte_69D72, 1
+push    dword_69D6C
+call    sub_403ED
+add     esp, 4
+mov     dword_69D5C, eax
+call    sub_3E7D5
+mov     dword_69D68, eax
+cmp     dword_69D68, 0
+jz      short loc_30314
+mov     byte_69D71, 1
+mov     [ebp+var_4], 0
+cmp     [ebp+var_4], 8
+jl      short loc_302F4
+jmp     short loc_30314
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_302E4
+push    dword_69D68
+call    sub_3EA1A
+add     esp, 4
+mov     edx, [ebp+var_4]
+lea     edx, ds:0[edx*4]
+mov     dword_69D30[edx], eax
+jmp     short loc_302EC
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_30540
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

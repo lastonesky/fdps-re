@@ -1,0 +1,7 @@
+; sub_47000  @0x47000-0x4700D
+mov     eax, [esp+arg_0]
+test    eax, eax
+jnz     short loc_47009
+retn
+mov     eax, [eax+4]
+retn

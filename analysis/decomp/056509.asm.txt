@@ -1,0 +1,3 @@
+; sub_56509  @0x56509-0x56510
+lea     eax, byte_70006
+retn

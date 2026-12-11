@@ -1,0 +1,17 @@
+; sub_4EE75  @0x4EE75-0x4EEB5
+mov     ax, es:[esi]
+mov     ds:[ebp+0], ax
+and     ax, 300h
+cmp     ax, 300h
+jnz     short loc_4EE94
+lea     edx, sub_4E9AC
+mov     ds:[ebp+76h], edx
+jmp     short loc_4EEB0
+cmp     ax, 200h
+jnz     short loc_4EEA6
+lea     edx, sub_4EB1C
+mov     ds:[ebp+76h], edx
+jmp     short loc_4EEB0
+lea     edx, sub_4EAE0
+mov     ds:[ebp+76h], edx
+jmp     sub_4E9AC

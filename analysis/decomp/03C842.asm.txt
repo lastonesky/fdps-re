@@ -1,0 +1,15 @@
+; sub_3C842  @0x3C842-0x3C871
+sub     esp, 38h
+mov     [esp+38h+var_38], 101h
+mov     eax, [esp+38h+arg_8]
+and     eax, 0FFFFh
+mov     [esp+38h+var_2C], eax
+lea     eax, [esp+38h+var_1C]
+push    eax
+lea     eax, [esp+3Ch+var_38]
+push    eax
+push    31h ; '1'
+call    int386
+add     esp, 0Ch
+add     esp, 38h
+retn

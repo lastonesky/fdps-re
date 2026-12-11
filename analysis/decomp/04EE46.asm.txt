@@ -1,0 +1,5 @@
+; sub_4EE46  @0x4EE46-0x4EE57
+lea     eax, [edi+ebp+1Ch]
+call    sub_507B4
+mov     es:[esi], eax
+jmp     loc_4EB65

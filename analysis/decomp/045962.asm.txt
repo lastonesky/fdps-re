@@ -1,0 +1,23 @@
+; time  @0x45962-0x45999
+push    ebx
+sub     esp, 24h
+mov     ebx, [esp+28h+arg_0]
+mov     eax, esp
+push    eax
+call    __getctime
+add     esp, 4
+cmp     eax, 1F4h
+jl      short loc_4597F
+inc     [esp+28h+var_28]
+mov     eax, esp
+push    eax
+call    mktime
+add     esp, 4
+mov     edx, eax
+test    ebx, ebx
+jz      short loc_45992
+mov     [ebx], eax
+mov     eax, edx
+add     esp, 24h
+pop     ebx
+retn

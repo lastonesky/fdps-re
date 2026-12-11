@@ -1,0 +1,42 @@
+; sub_473C0  @0x473C0-0x47444
+push    esi
+sub     esp, 0Ch
+mov     eax, [esp+10h+arg_0]
+mov     ebx, [esp+10h+arg_C]
+test    eax, eax
+jz      short loc_4743F
+test    ebx, ebx
+setz    dl
+movzx   esi, dl
+mov     edx, esi
+mov     esi, [esp+10h+arg_4]
+mov     dword ptr [eax+esi*4+18h], 0
+mov     [eax+esi*4+20h], edx
+mov     [eax+esi*4+10h], ebx
+mov     edx, [esp+10h+arg_8]
+mov     [eax+esi*4+8], edx
+test    ebx, ebx
+jz      short loc_4743F
+cmp     dword ptr [eax+4], 4
+jz      short loc_4743F
+mov     esi, [eax]
+mov     dword ptr [eax+4], 4
+mov     ebx, [esi+54h]
+test    ebx, ebx
+jnz     short loc_4743F
+mov     ax, [esi+18h]
+mov     [esp+10h+var_A], ax
+mov     ax, [esi+14h]
+push    ebx
+mov     [esp+14h+var_C], ax
+lea     eax, [esp+14h+var_10]
+push    eax
+push    401h
+mov     ecx, [esi]
+push    ecx
+call    sub_3DA33
+add     esp, 10h
+mov     dword ptr [esi+54h], 1
+add     esp, 0Ch
+pop     esi
+retn

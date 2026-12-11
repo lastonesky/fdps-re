@@ -1,0 +1,11 @@
+; sub_53EB6  @0x53EB6-0x53ED2
+cmp     esi, dword_61500
+jnb     short locret_53ED1
+mov     al, [esi]
+inc     esi
+mov     ebp, [edx+eax*4]
+add     [edi], ebp
+add     edi, 4
+cmp     edi, dword_61508
+jb      short sub_53EB6
+retn

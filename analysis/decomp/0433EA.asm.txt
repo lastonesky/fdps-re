@@ -1,0 +1,12 @@
+; _lseek  @0x433EA-0x43404
+push    ebx
+mov     edx, [esp+4+origin]
+push    edx
+mov     ebx, [esp+8+offset]
+push    ebx
+mov     ecx, [esp+0Ch+handle]
+push    ecx
+call    lseek
+add     esp, 0Ch
+pop     ebx
+retn

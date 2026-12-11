@@ -1,0 +1,9 @@
+; sub_4A950  @0x4A950-0x4A967
+mov     edx, [esp+arg_0]
+test    edx, edx
+jnz     short loc_4A95B
+xor     eax, eax
+retn
+mov     eax, [esp+arg_4]
+mov     eax, [edx+eax*4+694h]
+retn

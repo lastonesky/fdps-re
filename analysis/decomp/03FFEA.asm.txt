@@ -1,0 +1,70 @@
+; sub_3FFEA  @0x3FFEA-0x400D7
+push    esi
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_4002A
+cmp     edx, 1
+jz      short loc_40011
+cmp     dword_69E84, 0
+jz      short loc_4002A
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_4002A
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_4002A
+mov     eax, 1
+jmp     short loc_4002C
+xor     eax, eax
+test    eax, eax
+jz      short loc_4004D
+mov     edi, [esp+0Ch+arg_4]
+push    edi
+mov     ebp, [esp+10h+arg_0]
+push    ebp
+push    offset aAilSampleUserD; "AIL_sample_user_data(0x%X,%u)\n"
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 10h
+mov     edx, [esp+0Ch+arg_4]
+push    edx
+mov     ebx, [esp+10h+arg_0]
+push    ebx
+call    sub_472F0
+mov     esi, eax
+add     esp, 8
+cmp     dword_69E80, 0
+jz      loc_3E8B4
+cmp     dword_69E6C, 1
+jz      short loc_40084
+cmp     dword_69E84, 0
+jz      loc_3E8B4
+call    sub_44CB2
+test    eax, eax
+jnz     loc_3E8B4
+xor     ebx, ebx
+jmp     short loc_400A9
+push    offset asc_62277; " "
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_40095
+mov     ebx, 1
+jmp     short loc_400CA
+push    offset unk_62279
+mov     ecx, dword_69E7C
+push    ecx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_400B5
+jmp     loc_3D7A2

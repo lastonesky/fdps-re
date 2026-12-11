@@ -1,0 +1,44 @@
+; sub_320E0  @0x320E0-0x3214F
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+mov     [ebp+var_4], 0
+cmp     [ebp+var_4], 3
+jl      short loc_32103
+jmp     short loc_32120
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_320F3
+mov     eax, [ebp+var_4]
+add     eax, 34h ; '4'
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+imul    eax, [ebp+var_4], 19h
+add     eax, [ebp+arg_0]
+push    eax
+call    sub_15B80
+add     esp, 0Ch
+jmp     short loc_320FB
+xor     eax, eax
+push    eax
+push    8
+push    dword_643B8
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_4]
+lea     eax, ds:0[eax*4]
+add     eax, [ebp+arg_0]
+add     eax, 13h
+push    eax
+call    sub_17520
+add     esp, 14h
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

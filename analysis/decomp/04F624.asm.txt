@@ -1,0 +1,35 @@
+; sub_4F624  @0x4F624-0x4F6A5
+jmp     cs:jpt_4F624[ebx*4]; switch 8 cases
+dd offset loc_4F64C; jump table for switch statement
+dd offset loc_4F659
+dd offset sub_4F4E0
+dd offset sub_4F4E0
+dd offset loc_4F666
+dd offset loc_4F697
+dd offset sub_4F4E0
+dd offset sub_4F4E0
+lea     eax, [edi+ebp+1Ch]; jumptable 0004F624 case 0
+xor     byte ptr [eax+9], 80h
+jmp     sub_4E9AC
+lea     eax, [edi+ebp+1Ch]; jumptable 0004F624 case 1
+and     byte ptr [eax+9], 7Fh
+jmp     sub_4E9AC
+mov     eax, cs:dword_4E5A0; jumptable 0004F624 case 4
+mov     ds:[ebp+6Ch], eax
+mov     eax, cs:dword_4E5A0+4
+mov     ds:[ebp+70h], eax
+mov     ax, word ptr cs:dword_4E5A8
+mov     ds:[ebp+74h], ax
+lea     eax, [edi+ebp+1Ch]
+lea     edx, [ebp+6Ch]
+call    sub_50296
+jmp     loc_4EBA0
+lea     eax, [edi+ebp+1Ch]; jumptable 0004F624 case 5
+call    sub_50E46
+jmp     sub_4E9AC
+inc     eax
+mov     dx, ds:[ebp+4]
+and     dx, 0B8FFh
+or      dh, byte ptr cs:(dword_4E5B4+96h)[eax]
+mov     ds:[ebp+4], dx
+jmp     sub_4E9AC

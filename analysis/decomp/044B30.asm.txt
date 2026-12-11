@@ -1,0 +1,5 @@
+; sub_44B30  @0x44B30-0x44B34
+pushf
+pop     eax
+cli
+retn

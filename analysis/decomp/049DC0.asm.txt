@@ -1,0 +1,41 @@
+; sub_49DC0  @0x49DC0-0x49E31
+push    esi
+push    edi
+mov     esi, [esp+8+arg_0]
+call    sub_3D7B4
+mov     edx, [esi+1Ch]
+xor     eax, eax
+test    edx, edx
+jle     short loc_49DEB
+mov     edx, [esi+18h]
+cmp     dword ptr [edx+4], 1
+jz      short loc_49DEB
+inc     eax
+mov     ebx, [esi+1Ch]
+add     edx, 6D4h
+cmp     eax, ebx
+jl      short loc_49DD7
+cmp     eax, [esi+1Ch]
+jnz     short loc_49E0C
+mov     ecx, 6
+mov     edi, offset byte_69EF0
+mov     esi, (offset aNooutOfSequenc+3); "Out of sequence handles\n"
+rep movsd; "Out of sequence handles\n"
+movsb
+call    sub_3D7B9
+xor     eax, eax
+pop     edi
+pop     esi
+retn
+imul    eax, 6D4h
+mov     esi, [esi+18h]
+add     esi, eax
+push    esi
+mov     dword ptr [esi+4], 2
+call    sub_48BF0
+add     esp, 4
+call    sub_3D7B9
+mov     eax, esi
+pop     edi
+pop     esi
+retn

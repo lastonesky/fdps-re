@@ -1,0 +1,117 @@
+; sub_1F4E0  @0x1F4E0-0x1F656
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 20h
+lea     edi, [ebp+var_20]
+mov     esi, offset asc_1C29D; "    "
+movsd; "    "
+movsb
+mov     [ebp+var_8], 3
+mov     [ebp+var_4], 0
+mov     eax, [ebp+arg_8]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_18], eax
+xor     eax, eax
+mov     ebx, [ebp+var_18]
+mov     al, [ebx]
+mov     [ebp+var_14], eax
+xor     eax, eax
+mov     ebx, [ebp+var_18]
+mov     al, [ebx+1]
+mov     [ebp+var_10], eax
+mov     ebx, 18h
+mov     eax, dword_69CE4
+mov     edx, dword_69CE4
+sar     edx, 1Fh
+idiv    ebx
+dec     eax
+cmp     eax, [ebp+var_14]
+jge     short loc_1F560
+mov     ebx, 18h
+mov     eax, dword_69CE4
+mov     edx, dword_69CE4
+sar     edx, 1Fh
+idiv    ebx
+add     eax, 0Dh
+cmp     eax, [ebp+var_14]
+jg      short loc_1F562
+jmp     short loc_1F57D
+mov     ebx, 18h
+mov     eax, dword_69CE0
+mov     edx, dword_69CE0
+sar     edx, 1Fh
+idiv    ebx
+dec     eax
+cmp     eax, [ebp+var_10]
+jle     short loc_1F57F
+jmp     short loc_1F59C
+mov     ebx, 18h
+mov     eax, dword_69CE0
+mov     edx, dword_69CE0
+sar     edx, 1Fh
+idiv    ebx
+add     eax, 8
+cmp     eax, [ebp+var_10]
+jge     short loc_1F5A1
+jmp     loc_1F64F
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, offset aD_0; "%d"
+push    eax
+lea     eax, [ebp+var_20]
+push    eax
+call    sprintf
+add     esp, 0Ch
+mov     [ebp+var_C], 0
+cmp     [ebp+var_C], 4
+jl      short loc_1F5D1
+jmp     loc_1F648
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_1F5BE
+mov     al, byte ptr [ebp+var_C]
+mov     ah, 6
+mul     ah
+add     al, 2
+mov     edx, dword_64378
+add     edx, [ebp+var_C]
+mov     byte_64120[edx], al
+mov     edx, dword_64378
+add     edx, [ebp+var_C]
+mov     al, byte ptr [ebp+arg_8]
+mov     byte_641E8[edx], al
+lea     eax, [ebp+var_20]
+push    eax
+call    strlen
+add     esp, 4
+cmp     eax, [ebp+var_8]
+jbe     short loc_1F631
+mov     eax, [ebp+var_4]
+mov     dl, [ebp+arg_4]
+add     dl, [eax+ebp-20h]
+mov     al, dl
+sub     al, 30h ; '0'
+mov     edx, dword_64378
+add     edx, [ebp+var_C]
+mov     byte_642B0[edx], al
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_1F640
+mov     eax, dword_64378
+add     eax, [ebp+var_C]
+mov     byte_642B0[eax], 0FFh
+mov     eax, [ebp+var_8]
+dec     [ebp+var_8]
+jmp     short loc_1F5C9
+add     dword_64378, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

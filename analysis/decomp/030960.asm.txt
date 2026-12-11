@@ -1,0 +1,28 @@
+; sub_30960  @0x30960-0x309B1
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+cmp     byte_60008, 0
+jnz     short loc_3097C
+mov     [ebp+arg_0], 0FFFFFFFFh
+mov     eax, [ebp+arg_0]
+mov     dword_69D54, eax
+cmp     dword_69D54, 0FFFFFFFFh
+jnz     short loc_30994
+call    sub_3C217
+jmp     short loc_309AC
+cmp     byte_60008, 0
+jz      short loc_309AC
+mov     eax, dword_69D54
+inc     eax
+push    eax
+call    sub_3C5CB
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

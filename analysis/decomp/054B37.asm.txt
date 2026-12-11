@@ -1,0 +1,111 @@
+; spawnvpe  @0x54B37-0x54C96
+push    0C4h
+call    __CHK
+push    ebx
+push    esi
+push    edi
+enter   0A0h, 0
+sub     ebp, 72h
+mov     esi, [ebp+72h+arg_4]
+push    [ebp+72h+arg_C]
+push    [ebp+72h+arg_8]
+push    esi
+push    [ebp+72h+arg_0]
+call    spawnve
+mov     edi, eax
+add     esp, 10h
+mov     [ebp+72h+var_4], eax
+cmp     eax, 0FFFFFFFFh
+jnz     loc_54C8B
+call    sub_545F7
+cmp     dword ptr [eax], 1
+jnz     loc_54C8B
+cmp     byte ptr [esi], 5Ch ; '\'
+jz      loc_54C8B
+cmp     byte ptr [esi], 0
+jz      loc_54C8B
+cmp     byte ptr [esi+1], 3Ah ; ':'
+jz      loc_54C8B
+push    offset aPath
+call    getenv
+add     esp, 4
+mov     ebx, eax
+test    eax, eax
+jnz     short loc_54BBE
+mov     eax, edi
+jmp     loc_54C8E
+push    esi
+call    strlen
+inc     eax
+mov     [ebp+72h+var_C], eax
+mov     eax, 90h
+sub     eax, [ebp+72h+var_C]
+add     esp, 4
+mov     [ebp+72h+var_10], eax
+cmp     byte ptr [ebx], 0
+jz      loc_54C8B
+push    3Bh ; ';'
+push    ebx
+call    strchr
+add     esp, 8
+mov     edi, eax
+test    eax, eax
+jnz     short loc_54BFC
+push    ebx
+call    strlen
+add     esp, 4
+lea     edi, [ebx+eax]
+mov     eax, edi
+sub     eax, ebx
+mov     [ebp+72h+var_8], eax
+cmp     eax, [ebp+72h+var_10]
+jbe     short loc_54C23
+push    2
+call    __set_errno
+add     esp, 4
+push    0Ah
+call    __set_doserrno
+mov     eax, 0FFFFFFFFh
+add     esp, 4
+jmp     short loc_54C8E
+push    eax
+push    ebx
+lea     eax, [ebp+72h+var_A0]
+push    eax
+call    memcpy
+lea     eax, [ebp+72h+var_A0]
+add     eax, [ebp+72h+var_8]
+add     esp, 0Ch
+cmp     byte ptr [eax-1], 5Ch ; '\'
+jz      short loc_54C41
+mov     byte ptr [eax], 5Ch ; '\'
+inc     eax
+push    [ebp+72h+var_C]
+push    esi
+push    eax
+call    memcpy
+add     esp, 0Ch
+push    [ebp+72h+arg_C]
+push    [ebp+72h+arg_8]
+lea     eax, [ebp+72h+var_A0]
+push    eax
+push    [ebp+72h+arg_0]
+call    spawnve
+add     esp, 10h
+mov     [ebp+72h+var_4], eax
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_54C8B
+call    sub_545F7
+cmp     dword ptr [eax], 1
+jnz     short loc_54C8B
+cmp     byte ptr [edi], 3Bh ; ';'
+jnz     short loc_54C8B
+lea     ebx, [edi+1]
+jmp     loc_54BD6
+mov     eax, [ebp+72h+var_4]
+lea     esp, [ebp+72h]
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

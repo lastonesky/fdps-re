@@ -1,0 +1,2 @@
+; sub_4ED04  @0x4ED04-0x4ED09
+jmp     sub_4E9AC

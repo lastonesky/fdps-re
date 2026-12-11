@@ -1,0 +1,21 @@
+; sub_429BE  @0x429BE-0x429EA
+push    ebp
+mov     ebp, esp
+push    eax
+fstsw   [ebp+var_2]
+mov     ah, byte ptr [ebp+var_2+1]
+or      ah, 1
+sahf
+jnp     short loc_429E7
+fld     cs:tbyte_429A0
+fxch    st(1)
+fprem
+fstsw   [ebp+var_2]
+mov     ah, byte ptr [ebp+var_2+1]
+sahf
+jp      short loc_429D8
+fstp    st(1)
+clc
+pop     eax
+pop     ebp
+retn

@@ -1,0 +1,3 @@
+; sub_43382  @0x43382-0x4338A
+mov     word_603BC, ss
+retn

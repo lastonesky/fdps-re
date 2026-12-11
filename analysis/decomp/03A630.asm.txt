@@ -1,0 +1,50 @@
+; sub_3A630  @0x3A630-0x3A6C2
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+mov     [ebp+var_4], 0
+mov     [ebp+var_8], 0
+cmp     [ebp+var_8], 8
+jl      short loc_3A65A
+jmp     short loc_3A691
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_3A64A
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_C]
+mov     al, [eax+1]
+and     eax, 0FFh
+cmp     eax, 17h
+jz      short loc_3A689
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jz      short loc_3A68F
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_3A652
+push    0
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jz      short loc_3A6AB
+mov     dword_69DA0, 1
+jmp     short loc_3A6BB
+cmp     [ebp+var_4], 8
+jnz     short loc_3A6BB
+mov     dword_69DA0, 2
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

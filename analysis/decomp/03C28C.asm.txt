@@ -1,0 +1,36 @@
+; sub_3C28C  @0x3C28C-0x3C316
+push    2Ch
+call    __CHK
+sub     esp, 1Ch
+mov     al, [esp+1Ch+arg_0]
+mov     [esp+1Ch+var_4], al
+mov     [esp+1Ch+var_1C], 18h
+mov     [esp+1Ch+var_1B], 0
+mov     [esp+1Ch+var_1A], 0Ch
+mov     [esp+1Ch+var_F], 0
+mov     eax, dword_69DA8
+mov     [esp+1Ch+var_E], eax
+mov     [esp+1Ch+var_A], 1
+push    18h
+lea     eax, [esp+20h+var_1C]
+push    eax
+push    dword_69DE8
+call    memcpy
+add     esp, 0Ch
+push    1
+lea     eax, [esp+20h+var_4]
+push    eax
+push    dword_69DA4
+call    memcpy
+add     esp, 0Ch
+call    sub_3B8ED
+push    18h
+push    dword_69DE8
+lea     eax, [esp+24h+var_1C]
+push    eax
+call    memcpy
+add     esp, 0Ch
+mov     eax, [esp+1Ch+var_19]
+mov     word_69E20, ax
+add     esp, 1Ch
+retn

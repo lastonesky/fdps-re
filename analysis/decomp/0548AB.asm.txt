@@ -1,0 +1,6 @@
+; W?_no_support_loaded$n()v  @0x548AB-0x548BB
+push    1
+push    offset aFloatingPointS
+call    __fatal_runtime_error
+add     esp, 8
+retn

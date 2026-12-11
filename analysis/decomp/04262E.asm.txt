@@ -1,0 +1,20 @@
+; fclose  @0x4262E-0x4265B
+push    ebx
+mov     edx, [esp+4+arg_0]
+mov     eax, dword_6A300
+test    eax, eax
+jnz     short loc_42643
+mov     eax, 0FFFFFFFFh
+pop     ebx
+retn
+mov     ebx, [eax+4]
+cmp     edx, ebx
+jz      short loc_4264E
+mov     eax, [eax]
+jmp     short loc_42638
+push    1
+push    ebx
+call    __shutdown_stream
+add     esp, 8
+pop     ebx
+retn

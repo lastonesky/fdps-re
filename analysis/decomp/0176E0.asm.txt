@@ -1,0 +1,34 @@
+; sub_176E0  @0x176E0-0x1772D
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+cmp     [ebp+arg_C], 0
+jg      short loc_176FB
+mov     [ebp+var_4], 0
+jmp     short loc_1770E
+imul    edx, [ebp+arg_10], 75h ; 'u'
+add     edx, [ebp+arg_C]
+dec     edx
+mov     eax, edx
+sar     edx, 1Fh
+idiv    [ebp+arg_C]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_17730
+add     esp, 10h
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

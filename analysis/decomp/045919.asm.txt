@@ -1,0 +1,13 @@
+; isatty  @0x45919-0x45935
+push    ebx
+mov     ebx, [esp+4+arg_0]
+mov     al, 0
+mov     ah, 44h ; 'D'
+int     21h; DOS - 2+ - IOCTL - GET DEVICE INFORMATION
+rcl     edx, 1
+ror     edx, 1
+test    dl, 80h
+setnz   al
+and     eax, 0FFh
+pop     ebx
+retn

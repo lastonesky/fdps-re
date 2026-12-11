@@ -1,0 +1,69 @@
+; sub_3A8A0  @0x3A8A0-0x3A985
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+cmp     byte_640E8, 0
+jnz     short loc_3A8BF
+call    sub_3A050
+jmp     loc_3A980
+push    4
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jnz     short loc_3A8DF
+push    35h ; '5'
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jz      loc_3A980
+push    4
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jz      short loc_3A912
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0A0000h
+push    16h
+push    dword_60124
+call    sub_1FF30
+add     esp, 1Ch
+jmp     short loc_3A976
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0A0000h
+push    17h
+push    dword_60124
+call    sub_1FF30
+add     esp, 1Ch
+push    4
+call    sub_25210
+add     esp, 4
+cmp     eax, 8
+jz      short loc_3A976
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0A0000h
+push    18h
+push    dword_60124
+call    sub_1FF30
+add     esp, 1Ch
+push    0A5h
+push    4
+call    sub_25CF0
+add     esp, 8
+mov     dword_69DA0, 2
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,29 @@
+; sub_3E52E  @0x3E52E-0x3E590
+push    edi
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3E56C
+cmp     edx, 1
+jz      short loc_3E553
+cmp     dword_69E84, 0
+jz      short loc_3E56C
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3E56C
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3E56C
+mov     eax, 1
+jmp     short loc_3E56E
+xor     eax, eax
+test    eax, eax
+jz      short loc_3E586
+push    offset aAilReleaseAllT; "AIL_release_all_timers()\n"
+mov     edi, dword_69E7C
+push    edi
+call    fprintf
+add     esp, 8
+call    sub_44D54
+jmp     loc_3D6B2

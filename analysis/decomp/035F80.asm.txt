@@ -1,0 +1,185 @@
+; sub_35F80  @0x35F80-0x361CC
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 24h
+mov     [ebp+var_8], 0
+mov     ecx, 6
+lea     edi, [ebp+var_24]
+mov     esi, offset dword_30F38
+rep movsd
+mov     eax, (offset aDsecretCel+1); "Secret.cel"
+push    eax
+mov     eax, offset aMiscVfs; "MISC.VFS"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     [ebp+var_4], eax
+push    0FA00h
+call    malloc
+add     esp, 4
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_C]
+mov     dword_63FB4, eax
+push    0
+push    0
+push    0
+push    0
+push    140h
+mov     eax, [ebp+var_C]
+push    eax
+push    0
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_2D930
+add     esp, 20h
+mov     eax, [ebp+var_4]
+push    eax
+call    free
+add     esp, 4
+mov     eax, 1
+push    eax
+push    63h ; 'c'
+push    9Fh
+mov     eax, [ebp+var_C]
+push    eax
+call    sub_314F0
+add     esp, 10h
+xor     eax, eax
+push    eax
+mov     eax, [ebp+var_C]
+push    eax
+call    sub_322E0
+add     esp, 8
+push    140h
+push    0A8208h
+call    sub_320E0
+add     esp, 8
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0AA3D4h
+push    202h
+push    dword_643D0
+call    sub_1FF30
+add     esp, 1Ch
+cmp     [ebp+var_8], 0FFFFFFFFh
+jnz     short loc_36080
+jmp     loc_361A3
+align 4
+dd offset loc_360AD; jump table for switch statement
+dd offset loc_360F3
+dd offset loc_36107
+dd offset loc_36115
+dd offset loc_36123
+dd offset loc_36131
+lea     eax, [ebp+var_8]
+push    eax
+push    6
+lea     eax, [ebp+var_24]
+push    eax
+call    sub_32150
+add     esp, 0Ch
+cmp     [ebp+var_8], 5; switch 6 cases
+ja      def_360A6; jumptable 000360A6 default case
+mov     eax, [ebp+var_8]
+lea     eax, ds:0[eax*4]
+jmp     cs:jpt_360A6[eax]; switch jump
+mov     eax, 2; jumptable 000360A6 case 0
+push    eax
+mov     eax, [ebp+var_C]
+push    eax
+call    sub_322E0
+add     esp, 8
+xor     eax, eax
+push    eax
+mov     eax, [ebp+var_C]
+push    eax
+call    sub_322E0
+add     esp, 8
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0AA3D4h
+push    8
+push    dword_60124
+call    sub_1FF30
+add     esp, 1Ch
+jmp     short def_360A6; jumptable 000360A6 default case
+mov     eax, 2; jumptable 000360A6 case 1
+push    eax
+mov     eax, [ebp+var_C]
+push    eax
+call    sub_338F0
+add     esp, 8
+jmp     short def_360A6; jumptable 000360A6 default case
+mov     eax, [ebp+var_C]; jumptable 000360A6 case 2
+push    eax
+call    sub_33D70
+add     esp, 4
+jmp     short def_360A6; jumptable 000360A6 default case
+mov     eax, [ebp+var_C]; jumptable 000360A6 case 3
+push    eax
+call    sub_33F80
+add     esp, 4
+jmp     short def_360A6; jumptable 000360A6 default case
+mov     eax, [ebp+var_C]; jumptable 000360A6 case 4
+push    eax
+call    sub_34190
+add     esp, 4
+jmp     short def_360A6; jumptable 000360A6 default case
+mov     eax, [ebp+var_C]; jumptable 000360A6 case 5
+push    eax
+call    sub_33CF0
+add     esp, 4
+cmp     [ebp+var_8], 0FFFFFFFFh; jumptable 000360A6 default case
+jnz     short loc_36157
+mov     eax, 1
+push    eax
+mov     eax, [ebp+var_C]
+push    eax
+call    sub_322E0
+add     esp, 8
+jmp     short loc_3619E
+xor     eax, eax
+push    eax
+mov     eax, [ebp+var_C]
+push    eax
+call    sub_322E0
+add     esp, 8
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0AA3D4h
+push    1F5h
+push    dword_643D0
+call    sub_1FF30
+add     esp, 1Ch
+push    140h
+push    0A8208h
+call    sub_320E0
+add     esp, 8
+jmp     loc_3605C
+xor     eax, eax
+push    eax
+push    63h ; 'c'
+push    9Fh
+mov     eax, [ebp+var_C]
+push    eax
+call    sub_314F0
+add     esp, 10h
+mov     eax, [ebp+var_C]
+push    eax
+call    free
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

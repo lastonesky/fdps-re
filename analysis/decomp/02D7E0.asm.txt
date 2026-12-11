@@ -1,0 +1,29 @@
+; sub_2D7E0  @0x2D7E0-0x2D827
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+imul    eax, [ebp+arg_0], 50h ; 'P'
+mov     edx, dword_69CD8
+add     edx, eax
+mov     [ebp+var_4], edx
+mov     eax, [ebp+var_4]
+mov     al, [eax+1]
+and     eax, 0FFh
+imul    eax, 18h
+push    eax
+mov     eax, [ebp+var_4]
+mov     al, [eax]
+and     eax, 0FFh
+imul    eax, 18h
+push    eax
+call    sub_2D550
+add     esp, 8
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

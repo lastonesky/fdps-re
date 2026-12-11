@@ -1,0 +1,3 @@
+; sub_4BED2  @0x4BED2-0x4BED8
+mov     eax, dword_6042C
+retn

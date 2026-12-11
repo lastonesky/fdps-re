@@ -1,0 +1,88 @@
+; sub_51640  @0x51640-0x5170C
+push    edi
+push    esi
+push    edx
+push    ecx
+push    ebx
+mov     cx, [eax+8]
+mov     edx, [eax+4]
+mov     ebx, [eax]
+or      ebx, ebx
+jnz     short loc_51686
+or      edx, edx
+jnz     short loc_5167B
+add     cx, cx
+jz      loc_51706
+mov     word ptr [eax+8], 0FFFFh
+mov     dword ptr [eax+4], 0
+mov     dword ptr [eax], 0
+or      byte ptr [eax+7], 0C0h
+jmp     loc_51706
+cmp     cx, 7FFFh
+jz      loc_51706
+mov     edx, ecx
+and     dh, 7Fh
+cmp     dx, 7FFFh
+jz      short loc_51672
+add     cx, cx
+jb      short loc_51672
+shr     cx, 1
+jz      short loc_516A3
+mov     edx, [eax+4]
+add     edx, edx
+jnb     short loc_5165F
+mov     edx, [eax+4]
+sub     edi, edi
+push    eax
+sub     cx, 3FFFh
+sar     cx, 1
+jb      short loc_516B9
+shr     edx, 1
+rcr     ebx, 1
+rcr     edi, 1
+add     cx, 3FFFh
+mov     [eax+8], cx
+mov     ecx, edx
+mov     eax, ebx
+mov     esi, edx
+stc
+rcr     esi, 1
+inc     edx
+jz      short loc_516EC
+dec     edx
+div     esi
+dec     esi
+cmp     esi, eax
+jbe     short loc_516E1
+inc     esi
+add     esi, eax
+rcr     esi, 1
+mov     edx, ecx
+mov     eax, ebx
+jmp     short loc_516CF
+inc     esi
+mov     ecx, eax
+mov     eax, edi
+div     esi
+add     esi, ecx
+jmp     short loc_516F5
+cmp     eax, esi
+jz      short loc_516FE
+xchg    eax, edx
+mov     eax, edi
+div     esi
+sub     edx, edx
+stc
+rcr     esi, 1
+rcr     eax, 1
+adc     eax, edx
+adc     edx, esi
+pop     esi
+mov     [esi], eax
+mov     [esi+4], edx
+pop     ebx
+pop     ecx
+pop     edx
+pop     esi
+pop     edi
+retn

@@ -1,0 +1,43 @@
+; sub_223E0  @0x223E0-0x2244E
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+mov     [ebp+var_4], 0
+cmp     [ebp+var_4], 40h ; '@'
+jl      short loc_22401
+jmp     short loc_22447
+add     [ebp+var_4], 4
+jmp     short loc_223F3
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_22401
+mov     eax, [ebp+var_4]
+neg     eax
+push    eax
+mov     eax, [ebp+var_4]
+neg     eax
+push    eax
+mov     eax, [ebp+var_4]
+neg     eax
+push    eax
+push    0FFh
+push    0
+push    dword_643CC
+call    sub_22F10
+add     esp, 18h
+mov     eax, [ebp+arg_0]
+push    eax
+call    j___delay
+add     esp, 4
+jmp     short loc_223FB
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

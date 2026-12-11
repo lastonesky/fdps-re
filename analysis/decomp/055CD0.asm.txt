@@ -1,0 +1,23 @@
+; unknown_libname_3  @0x55CD0-0x55CFD
+push    ebx
+push    edx
+mov     eax, [esp+8+arg_0]
+mov     edx, [esp+8+arg_4]
+mov     ebx, [esp+8+arg_8]
+push    ecx
+push    eax
+push    edx
+mov     edx, ebx
+mov     ah, 1Ah
+int     21h; DOS - SET DISK TRANSFER AREA ADDRESS
+pop     ecx
+pop     edx
+mov     ah, 4Eh ; 'N'
+int     21h; DOS - 2+ - FIND FIRST ASCIZ (FINDFIRST)
+call    __doserror_
+mov     edx, ebx
+call    sub_55D20
+pop     ecx
+pop     edx
+pop     ebx
+retn

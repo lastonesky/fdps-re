@@ -1,0 +1,17 @@
+; sub_47F70  @0x47F70-0x47FA4
+mov     eax, [esp+arg_0]
+mov     ebx, eax
+mov     edx, eax
+and     ebx, 0FFh
+and     edx, 0FF00h
+shl     ebx, 18h
+shl     edx, 8
+add     edx, ebx
+mov     ebx, eax
+and     ebx, 0FF0000h
+and     eax, 0FF000000h
+shr     ebx, 8
+shr     eax, 18h
+add     edx, ebx
+add     eax, edx
+retn

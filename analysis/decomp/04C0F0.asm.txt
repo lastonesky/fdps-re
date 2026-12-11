@@ -1,0 +1,25 @@
+; __STOSB  @0x4C0F0-0x4C121
+or      ecx, ecx
+jz      short locret_4C120
+cmp     [eax], dl
+test    al, 3
+jz      short loc_4C103
+mov     [eax], dl
+inc     eax
+ror     edx, 8
+dec     ecx
+jnz     short loc_4C0F6
+push    ecx
+shr     ecx, 2
+call    __STOSD
+pop     ecx
+and     ecx, 3
+jz      short locret_4C120
+mov     [eax], dl
+dec     ecx
+jz      short locret_4C120
+mov     [eax+1], dh
+dec     ecx
+jz      short locret_4C120
+mov     [eax+2], dl
+retn

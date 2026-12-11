@@ -1,0 +1,72 @@
+; __Init_Argv  @0x4DDB0-0x4DE74
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 8
+mov     eax, esp
+push    eax
+push    0
+mov     edx, dword_60424
+push    edx
+call    _SplitParms
+mov     ecx, dword_60424
+add     esp, 0Ch
+lea     ebp, [eax+1]
+mov     ebx, [esp+18h+var_18]
+mov     eax, ebp
+sub     ebx, ecx
+shl     eax, 2
+inc     ebx
+mov     [esp+18h+var_14], eax
+add     eax, 4
+add     eax, ebx
+push    eax
+call    malloc
+mov     edx, eax
+add     esp, 4
+test    eax, eax
+jz      short loc_4DE52
+mov     esi, dword_60424
+mov     edi, edx
+add     eax, ebx
+mov     ecx, ebx
+mov     dword_603B8, eax
+push    es
+mov     eax, ds
+mov     es, eax
+push    edi
+mov     eax, ecx
+shr     ecx, 2
+repne movsd
+mov     cl, al
+and     cl, 3
+repne movsb
+pop     edi
+pop     es
+mov     ebx, dword_603B8
+mov     eax, dword_60428
+mov     [ebx], eax
+mov     eax, esp
+push    eax
+add     ebx, 4
+push    ebx
+push    edx
+call    _SplitParms
+add     esp, 0Ch
+mov     eax, dword_603B8
+add     eax, [esp+18h+var_14]
+mov     dword_603B4, ebp
+mov     dword ptr [eax], 0
+jmp     short loc_4DE5C
+mov     dword_603B8, eax
+mov     dword_603B4, eax
+mov     eax, dword_603B8
+mov     argc, ebp
+mov     argv, eax
+add     esp, 8
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

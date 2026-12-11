@@ -1,0 +1,7 @@
+; sub_46E90  @0x46E90-0x46EA0
+mov     eax, [esp+arg_0]
+mov     edx, [eax]
+push    edx
+call    sub_3E768
+add     esp, 4
+retn

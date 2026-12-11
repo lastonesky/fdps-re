@@ -1,0 +1,38 @@
+; sub_49500  @0x49500-0x49560
+push    esi
+push    edi
+push    ebp
+mov     ebp, [esp+0Ch+arg_0]
+mov     edx, [ebp+1Ch]
+xor     edi, edi
+test    edx, edx
+jle     short loc_4952E
+xor     esi, esi
+mov     eax, [ebp+18h]
+add     eax, esi
+push    eax
+inc     edi
+call    sub_4077F
+add     esi, 6D4h
+mov     ebx, [ebp+1Ch]
+add     esp, 4
+cmp     edi, ebx
+jl      short loc_49512
+mov     ecx, [ebp+0Ch]
+push    ecx
+call    sub_3E4C1
+imul    eax, [ebp+1Ch], 6D4h
+add     esp, 4
+push    eax
+mov     edi, [ebp+18h]
+push    edi
+call    sub_3C792
+add     esp, 8
+push    1D0h
+push    ebp
+call    sub_3C792
+add     esp, 8
+pop     ebp
+pop     edi
+pop     esi
+retn

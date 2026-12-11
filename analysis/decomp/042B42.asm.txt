@@ -1,0 +1,16 @@
+; strlen  @0x42B42-0x42B5B
+push    edi
+mov     edi, [esp+4+arg_0]
+push    es
+mov     eax, ds
+mov     es, eax
+sub     ecx, ecx
+dec     ecx
+xor     eax, eax
+repne scasb
+not     ecx
+dec     ecx
+pop     es
+mov     eax, ecx
+pop     edi
+retn

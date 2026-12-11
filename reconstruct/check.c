@@ -1,0 +1,183 @@
+/* Verification of the reconstructed pure-logic slices. */
+
+#include "fdps_orig.h"
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+int main(int argc, char **argv, char **envp) {
+    (void)argc; (void)argv; (void)envp;
+
+    fdps_platform_init("../analysis");
+
+    /* --- sub_56627 / sub_56608 --- */
+    u8 buf[64];
+    for (int i = 0; i < 64; ++i) buf[i] = (u8)(i * 7 + 3);
+    sub_56627(buf, 64);
+    sub_56627(buf, 64);
+    for (int i = 0; i < 64; ++i) assert(buf[i] == (u8)(i * 7 + 3));
+    for (int i = 0; i < 64; ++i) buf[i] = (u8)i;
+    int expected = 0;
+    for (int i = 0; i < 60; ++i) expected += buf[i];
+    assert(sub_56608(buf, 64) == expected);
+
+    /* --- sub_2CFA0 / sub_109B0 / sub_2D8E0 --- */
+    FDPS_AT(u32, 0x69CD8) = 0x60000u + 0x1000u;
+    FDPS_AT(i32, A_MAN_COUNT) = 2;
+    u8 *rec = FDPS_PTR(u8, 0x61000);
+    memset(rec, 0, 160);
+    rec[5] = 1;
+    assert(sub_2CFA0(0) == 0x61000);
+    assert(sub_109B0(0) == 1);
+    rec[5] = 0;
+    assert(sub_109B0(0) == 0);
+    FDPS_PTR(u8, 0x61050)[5] = 0x80; /* record 1 = 0x61000 + 80 */
+    sub_2D8E0();
+    assert((FDPS_PTR(u8, 0x61050)[5] & 0x80) == 0);
+
+    /* --- sub_25CF0 --- */
+    memset(rec, 0, 80);
+    rec[10] = 0x80;
+    assert(sub_25CF0(0, 42) == 1);
+    assert(rec[10] == 0 && rec[11] == 42);
+
+    /* --- Stage 1 byte helpers --- */
+    assert(sub_2AC20(0x123456) == 0x12);
+    assert(sub_2AC50((i16)0x1234) == 0x12);
+    assert(sub_2AC80((u8)0x123) == 0x23);
+    assert(sub_2ACB0(1, 2, 3) == 0x010203); /* a3 | a2<<8 | a1<<16 */
+
+    /* --- Stage 1 record-base helpers --- */
+    FDPS_AT(i32, 0x64108) = 0x62000;
+    assert(sub_23920(3) == 0x62000 + 240);
+    FDPS_AT(i32, 0x63FD8) = 0x63000;
+    assert(sub_18AA0(2) == 0x63000 + 48);
+
+    /* --- keyboard ring buffer --- */
+    FDPS_AT(i32, 0x70019) = 3;
+    FDPS_AT(i32, 0x7001D) = 2;
+    assert(sub_56523(0) == 3 && FDPS_AT(i32, 0x7001D) == 3);
+    assert(sub_56509() == FDPS_PTR(char, 0x70006));
+    FDPS_PTR(char, 0x7000F)[3] = (char)72;
+    FDPS_AT(i32, 0x70019) = 3;
+    FDPS_AT(i32, 0x7001D) = 2;
+    assert(sub_5652E() == 72 && FDPS_AT(i32, 0x70019) == 4);
+
+    /* --- Stage 2 VFS layer against original MISC.VFS ---
+     * The original reads only 13 bytes of the VFS filename, so callers must
+     * pass a short name from the game directory (as FDPS.EXE does). */
+    /* <GAME_DIR>: override with FDPS_GAME_DIR, default is the parent of <REPO>. */
+    const char *game_dir = getenv("FDPS_GAME_DIR");
+    assert(chdir(game_dir != NULL ? game_dir : "../..") == 0);
+    u32 *idx = sub_39820((intptr_t)"MISC.VFS");
+    assert(idx != NULL);
+    assert(idx[0] == 208); /* MISC.VFS u32 LE count at +7 */
+    {
+        char name[16] = "FDE.PAL"; /* original callers pass writable buffers */
+        int n = sub_39700((intptr_t)name, (u8 *)idx);
+        assert(n >= 0);
+        int size = (int)*(u32 *)((u8 *)idx + 26 * n + 30);
+        assert(size == 768);
+        char name2[16] = "FDE.PAL";
+        intptr_t data = sub_39940(name2, (intptr_t)idx);
+        assert(data != 0);
+        assert(size == 768);
+        free((void *)data);
+    }
+    free(idx);
+
+    /* --- Stage 3 DAC palette --- */
+    u8 rgb[9] = {10, 20, 30, 40, 50, 60, 70, 80, 90};
+    assert(sub_22F10(rgb, 0, 2, 0, 0, 0) == 3);
+    assert(fdps_dac[0] == 10 && fdps_dac[1] == 20 && fdps_dac[2] == 30);
+    assert(fdps_dac[6] == 63 && fdps_dac[7] == 63 && fdps_dac[8] == 63); /* clamp at 63 */
+
+    /* --- Stage 3 font blitter: 16x16 glyph, bit15 = leftmost pixel ---
+     * Glyph with only bit15 set in the first row byte must light pixel 0. */
+    FDPS_AT(u8, 0x6403C) = 16;   /* width in pixels */
+    FDPS_AT(u8, 0x6403D) = 1;    /* rows to draw */
+    u8 glyph[32] = {0};
+    glyph[0] = 0x80;             /* bit15 of row 0 -> pixel (0,0) */
+    u8 screen[16 * 16] = {0};
+    sub_1FEA0((intptr_t)screen, 16, glyph, 7);
+    assert(screen[0] == 7);
+    assert(screen[1] == 0 && screen[15] == 0);
+    FDPS_AT(u8, 0x6403D) = 16;   /* restore for other code */
+
+    /* --- Stage 3 dialogue stream: plain glyphs + newline + number ---
+     * A TXT entry is a u16 offset table; entry 0 points to the glyph stream. */
+    FDPS_AT(i32, 0x6404F) = 1;   /* line height multiplier */
+    FDPS_AT(i32, 0x6404B) = 16;  /* glyph advance */
+    FDPS_AT(i32, 0x643D4) = 0;   /* no font data needed: a5=color 0 skips draw */
+    u8 txt[32] = {0};
+    *(u16 *)(txt + 0) = 4;       /* offset of entry 0 stream */
+    *(u16 *)(txt + 2) = 8;       /* offset of entry 1 */
+    *(i16 *)(txt + 4) = 65;      /* glyph 'A' */
+    *(i16 *)(txt + 6) = -1;      /* end */
+    int end = sub_1FF30((intptr_t)txt, 0, 0x70000, 320, 0, 0, 0);
+    assert(end == 0x70000 + 16); /* one glyph advanced by 0x6404B */
+
+    /* --- RLE mapped variants: one row 8px, solid n=3 raw colour 5 --- */
+    {
+        /* Palette lives in the emulated DOS address space (original flat
+         * pointer semantics); gfx+28 holds that 32-bit address. */
+        const u32 PAL_ADDR = 0x71000;
+        u8 *pal = FDPS_PTR(u8, PAL_ADDR);
+        for (int i = 0; i < 256; ++i) pal[i] = (u8)(i + 1);
+        u8 gfx[64] = {0};
+        *(u32 *)(gfx + 28) = PAL_ADDR;
+        u8 tok[4] = {0x02, 5, 0, 0}; /* token 0x02: solid n=3, raw colour 5 */
+        u8 dst[8] = {0};
+        FDPS_AT(i16, 0x70024) = 3; /* one solid run of 3 fills the row */
+        FDPS_AT(i16, 0x70022) = 1;
+        sub_567FD(tok, dst, 0, (uintptr_t)gfx);
+        assert(dst[0] == 6 && dst[1] == 6 && dst[2] == 6); /* pal[5]=6 */
+        assert(dst[3] == 0);
+
+        u8 tok3[4] = {0x02, 5, 0, 0};
+        u8 dst3[8] = {0};
+        gfx[28] = 0x10; gfx[29] = 0x20; gfx[30] = 0x0F;
+        FDPS_AT(i16, 0x70024) = 3;
+        FDPS_AT(i16, 0x70022) = 1;
+        sub_56927(tok3, dst3, 0, (uintptr_t)gfx);
+        u8 expect = (u8)(0x20 + (0x0F & (0x10 + 5)));
+        assert(dst3[0] == expect && dst3[1] == expect && dst3[2] == expect);
+    }
+
+    /* --- Stage 2 exact port: sub_14540 SAF playback advance --- */
+    {
+        u8 *saf = (u8 *)calloc(256, 1);
+        memcpy(saf, "SAF\x06", 4);
+        *(u16 *)(saf + 12) = 2;              /* two frames */
+        *(u32 *)(saf + 14) = 52;             /* frame table */
+        *(u32 *)(saf + 52) = 60;
+        *(u32 *)(saf + 56) = 80;
+        *(u16 *)(saf + 60 + 2) = 1;          /* frame 0 cells */
+        *(u16 *)(saf + 80 + 2) = 1;          /* frame 1 cells */
+        intptr_t st[3] = {0, 0, (intptr_t)saf};
+        assert(sub_14540(st, 1) == 0 && st[0] == 0 && st[1] == 0);
+        assert(sub_14540(st, 0) == 0 && st[0] == 1 && st[1] == 0);
+        assert(sub_14540(st, 0) == 1 && st[0] == 0 && st[1] == 0);
+        free(saf);
+    }
+
+    /* --- CD-audio device request: sub_3B8ED / sub_3C217 --- */
+    memset(FDPS_PTR(void, 0x69DE8), 0xAA, 13);
+    FDPS_AT(u8, 0x69DFE) = 0x5A;
+    FDPS_AT(i16, 0x69E54) = 0x1234;
+    (void)sub_3C217();
+    assert(*(u8 *)FDPS_PTR(void, 0x69DE8) == 13);
+    assert(*(u8 *)(FDPS_PTR(void, 0x69DE8) + 2) == 0x85);
+    assert(FDPS_AT(i32, 0x69E3E) == 5392);
+    assert(FDPS_AT(i32, 0x69E3A) == 0x5A);
+    assert(FDPS_AT(i16, 0x69E44) == 0x1234);
+    assert(FDPS_AT(i16, 0x69DC8) == 768);
+    assert(FDPS_AT(u8, 0x69DCC) == '/' && FDPS_AT(u8, 0x69DCD) == 0);
+    assert(FDPS_AT(u32, 0x69DDC) == 0x69E22);
+    /* sub_3C217 copies the response back and extracts word_69E20 */
+
+    printf("FDPS reconstruction checks passed\n");
+    return 0;
+}

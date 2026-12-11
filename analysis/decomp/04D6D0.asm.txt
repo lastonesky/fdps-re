@@ -1,0 +1,260 @@
+; scan_float  @0x4D6D0-0x4DA13
+push    ebx
+push    esi
+push    edi
+push    es
+push    ebp
+sub     esp, 6Ch
+mov     esi, [esp+80h+arg_0]
+mov     ebx, esp
+xor     edi, edi
+xor     ebp, ebp
+push    esi
+call    dword ptr [esi]
+add     esp, 4
+mov     [esp+80h+var_20], eax
+mov     cl, byte ptr [esp+80h+var_20]
+inc     cl
+and     ecx, 0FFh
+test    _IsTable[ecx], 2
+jz      short loc_4D707
+inc     ebp
+jmp     short loc_4D6E5
+test    byte ptr [esi+10h], 2
+jnz     loc_4D946
+mov     ecx, [esi+0Ch]
+lea     edx, [ecx-1]
+mov     [esi+0Ch], edx
+test    ecx, ecx
+jz      loc_4D93A
+cmp     eax, 2Bh ; '+'
+jz      short loc_4D72C
+cmp     eax, 2Dh ; '-'
+jnz     short loc_4D74A
+mov     al, byte ptr [esp+80h+var_20]
+push    esi
+inc     ebp
+mov     [ebx], al
+call    cgetw
+add     esp, 4
+inc     ebx
+mov     [esp+80h+var_20], eax
+cmp     eax, 0FFFFFFFFh
+jz      loc_4D946
+mov     al, byte ptr [esp+80h+var_20]
+inc     al
+and     eax, 0FFh
+test    _IsTable[eax], 20h
+jnz     short loc_4D769
+cmp     [esp+80h+var_20], 2Eh ; '.'
+jnz     loc_4D93A
+xor     ecx, ecx
+mov     al, byte ptr [esp+80h+var_20]
+mov     [esp+80h+var_28], ecx
+mov     [esp+80h+var_1C], ecx
+inc     al
+and     eax, 0FFh
+test    _IsTable[eax], 20h
+jz      short loc_4D7D9
+mov     [esp+80h+var_1C], 1
+mov     al, byte ptr [esp+80h+var_20]
+mov     [ebx], al
+mov     al, [esi+10h]
+inc     ebx
+test    al, 10h
+jz      short loc_4D7AE
+imul    eax, [esp+80h+var_28+2], 0Ah
+add     eax, [esp+80h+var_20]
+sub     eax, 30h ; '0'
+mov     word ptr [esp+80h+var_28+2], ax
+push    esi
+call    cgetw
+add     esp, 4
+inc     edi
+mov     [esp+80h+var_20], eax
+cmp     eax, 0FFFFFFFFh
+jz      loc_4D946
+mov     al, byte ptr [esp+80h+var_20]
+inc     al
+and     eax, 0FFh
+test    _IsTable[eax], 20h
+jnz     short loc_4D78F
+cmp     [esp+80h+var_20], 2Eh ; '.'
+jnz     loc_4D896
+mov     al, byte ptr [esp+80h+var_20]
+push    esi
+mov     [ebx], al
+call    cgetw
+add     esp, 4
+inc     ebx
+mov     [esp+80h+var_20], eax
+cmp     eax, 0FFFFFFFFh
+jz      loc_4D946
+cmp     [esp+80h+var_1C], 0
+jnz     short loc_4D820
+mov     al, byte ptr [esp+80h+var_20]
+inc     al
+and     eax, 0FFh
+test    _IsTable[eax], 20h
+jz      loc_4D93A
+inc     edi
+mov     al, byte ptr [esp+80h+var_20]
+inc     al
+and     eax, 0FFh
+test    _IsTable[eax], 20h
+jz      short loc_4D84F
+mov     al, byte ptr [esp+80h+var_20]
+push    esi
+inc     edi
+mov     [ebx], al
+call    cgetw
+add     esp, 4
+inc     ebx
+mov     [esp+80h+var_20], eax
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_4D821
+test    byte ptr [esi+10h], 10h
+jz      short loc_4D88B
+xor     edx, edx
+mov     ecx, ebx
+mov     [esp+80h+var_24], edx
+dec     ecx
+mov     al, [ecx]
+cmp     al, 2Eh ; '.'
+jz      short loc_4D882
+sub     al, 30h ; '0'
+mov     [esp+80h+var_18], 0Ah
+mov     byte ptr [esp+80h+var_24+2], al
+xor     edx, edx
+mov     eax, [esp+80h+var_24]
+div     [esp+80h+var_18]
+mov     [esp+80h+var_24], eax
+jmp     short loc_4D85D
+mov     eax, [esp+80h+var_24]
+mov     word ptr [esp+80h+var_28], ax
+cmp     [esp+80h+var_20], 0FFFFFFFFh
+jz      loc_4D946
+test    byte ptr [esi+10h], 10h
+jnz     loc_4D93A
+mov     eax, [esp+80h+var_20]
+cmp     eax, 65h ; 'e'
+jz      short loc_4D8B2
+cmp     eax, 45h ; 'E'
+jnz     loc_4D93A
+mov     al, byte ptr [esp+80h+var_20]
+push    esi
+inc     edi
+mov     [ebx], al
+call    cgetw
+add     esp, 4
+inc     ebx
+mov     [esp+80h+var_20], eax
+cmp     eax, 0FFFFFFFFh
+jz      loc_4D946
+cmp     eax, 2Bh ; '+'
+jz      short loc_4D8DA
+cmp     eax, 2Dh ; '-'
+jnz     short loc_4D8F4
+mov     al, byte ptr [esp+80h+var_20]
+push    esi
+inc     edi
+mov     [ebx], al
+call    cgetw
+add     esp, 4
+inc     ebx
+mov     [esp+80h+var_20], eax
+cmp     eax, 0FFFFFFFFh
+jz      short loc_4D946
+mov     al, byte ptr [esp+80h+var_20]
+inc     al
+and     eax, 0FFh
+test    _IsTable[eax], 20h
+jnz     short loc_4D90C
+xor     edi, edi
+jmp     short loc_4D93A
+mov     al, byte ptr [esp+80h+var_20]
+push    esi
+inc     edi
+mov     [ebx], al
+call    cgetw
+add     esp, 4
+inc     ebx
+mov     [esp+80h+var_20], eax
+cmp     eax, 0FFFFFFFFh
+jz      short loc_4D946
+mov     al, byte ptr [esp+80h+var_20]
+inc     al
+and     eax, 0FFh
+test    _IsTable[eax], 20h
+jnz     short loc_4D90C
+push    esi
+mov     ecx, [esp+84h+var_20]
+push    ecx
+call    dword ptr [esi+4]
+add     esp, 8
+test    edi, edi
+jle     loc_4DA09
+mov     cl, [esi+10h]
+add     edi, ebp
+test    cl, 1
+jz      loc_4DA09
+mov     byte ptr [ebx], 0
+test    byte ptr [esi+10h], 10h
+jz      short loc_4D971
+cmp     [esp+80h+var_80], 2Dh ; '-'
+jnz     short loc_4D984
+neg     [esp+80h+var_28]
+jmp     short loc_4D984
+lea     eax, [esp+80h+var_30]
+push    eax
+lea     eax, [esp+84h+var_80]
+push    eax
+call    off_6151C; _no_support_loaded
+add     esp, 8
+mov     ah, [esi+10h]
+test    ah, 4
+jz      short loc_4D99F
+mov     eax, [esp+80h+arg_4]
+mov     ecx, [eax]
+add     ecx, 8
+mov     [eax], ecx
+les     ebx, [ecx-8]
+jmp     short loc_4D9D0
+test    ah, 8
+jz      short loc_4D9BB
+mov     eax, [esp+80h+arg_4]
+mov     ebx, [eax]
+add     ebx, 4
+mov     [eax], ebx
+mov     eax, ds
+mov     es, eax
+mov     ebx, [ebx-4]
+jmp     short loc_4D9D0
+mov     eax, [esp+80h+arg_4]
+mov     edx, [eax]
+add     edx, 4
+mov     [eax], edx
+mov     eax, ds
+mov     es, eax
+mov     ebx, [edx-4]
+mov     dh, [esi+10h]
+test    dh, 10h
+jz      short loc_4D9DE
+mov     eax, [esp+80h+var_28]
+jmp     short loc_4DA06
+test    dh, 20h
+jnz     short loc_4D9E8
+test    dh, 40h
+jz      short loc_4D9F9
+mov     eax, [esp+80h+var_30]
+mov     es:[ebx], eax
+mov     eax, [esp+80h+var_2C]
+mov     es:[ebx+4], eax
+jmp     short loc_4DA09
+mov     eax, [esp+80h+var_30]
+mov     edx, [esp+80h+var_2C]
+call    __FDFS
+mov     es:[ebx], eax
+mov     eax, edi
+add     esp, 6Ch
+jmp     loc_4D3FC

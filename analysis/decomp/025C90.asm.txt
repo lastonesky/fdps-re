@@ -1,0 +1,36 @@
+; sub_25C90  @0x25C90-0x25CE4
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, 7
+sub     eax, [ebp+arg_4]
+add     eax, eax
+push    eax
+mov     eax, [ebp+arg_4]
+add     eax, eax
+add     eax, [ebp+var_4]
+add     eax, 0Ch
+push    eax
+mov     eax, [ebp+arg_4]
+add     eax, eax
+add     eax, [ebp+var_4]
+add     eax, 0Ah
+push    eax
+call    memmove
+add     esp, 0Ch
+mov     eax, [ebp+var_4]
+mov     byte ptr [eax+18h], 80h
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

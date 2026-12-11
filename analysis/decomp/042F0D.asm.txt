@@ -1,0 +1,35 @@
+; cget_file  @0x42F0D-0x42F5F
+push    ebx
+push    esi
+mov     ebx, [esp+8+arg_0]
+mov     eax, [ebx+8]
+cmp     dword ptr [eax+4], 0
+jle     short loc_42F30
+test    byte ptr [eax+0Ch], 4
+jnz     short loc_42F30
+mov     edx, [eax]
+mov     cl, [edx]
+cmp     cl, 0Dh
+jz      short loc_42F30
+cmp     cl, 1Ah
+jnz     short loc_42F3E
+mov     esi, [ebx+8]
+push    esi
+call    fgetc
+add     esp, 4
+jmp     short loc_42F4F
+dec     dword ptr [eax+4]
+mov     eax, [ebx+8]
+mov     edx, [eax]
+lea     ecx, [edx+1]
+mov     [eax], ecx
+xor     eax, eax
+mov     al, [edx]
+mov     edx, eax
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_42F5A
+or      byte ptr [ebx+10h], 2
+mov     eax, edx
+pop     esi
+pop     ebx
+retn

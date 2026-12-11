@@ -1,0 +1,122 @@
+; sub_12960  @0x12960-0x12B19
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, dword_60150
+jl      short loc_1298B
+jmp     loc_12A60
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_12973
+mov     dword_69CD0, 0
+call    sub_2DD20
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     dword_69D90, 0FFh
+mov     eax, [ebp+var_4]
+cmp     byte ptr [eax+6], 0
+jnz     short loc_129CD
+mov     eax, [ebp+var_4]
+mov     al, [eax+5]
+and     al, 81h
+and     eax, 0FFh
+test    eax, eax
+jz      short loc_129CF
+jmp     short loc_129D8
+mov     eax, [ebp+var_4]
+cmp     byte ptr [eax+26h], 0
+jz      short loc_129DA
+jmp     short loc_12A16
+push    0
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_13420
+add     esp, 8
+push    0
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_13040
+add     esp, 8
+cmp     dword_63F88, 6
+jge     short loc_12A08
+cmp     dword_63F8C, 6
+jl      short loc_12A16
+push    0
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_10010
+add     esp, 8
+cmp     dword_69D90, 0FFh
+jz      short loc_12A3C
+mov     edx, dword_69D90
+lea     edx, ds:0[edx*4]
+mov     eax, [ebp+var_8]
+push    eax
+call    funcs_12A33[edx]
+add     esp, 4
+mov     eax, dword_69CF4
+lea     eax, ds:0[eax*4]
+call    funcs_12A48[eax]
+cmp     dword_69DA0, 0
+jnz     loc_12B12
+jmp     loc_12983
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, dword_60150
+jl      short loc_12A7F
+jmp     loc_12B12
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_12A67
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     dword_69D90, 0FFh
+mov     eax, [ebp+var_4]
+cmp     byte ptr [eax+6], 0
+jnz     short loc_12AB2
+mov     eax, [ebp+var_4]
+mov     al, [eax+5]
+and     al, 81h
+and     eax, 0FFh
+test    eax, eax
+jz      short loc_12AB4
+jmp     short loc_12ABD
+mov     eax, [ebp+var_4]
+cmp     byte ptr [eax+26h], 0
+jz      short loc_12ABF
+jmp     short loc_12ACD
+push    0
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_10010
+add     esp, 8
+cmp     dword_69D90, 0FFh
+jz      short loc_12AF3
+mov     edx, dword_69D90
+lea     edx, ds:0[edx*4]
+mov     eax, [ebp+var_8]
+push    eax
+call    funcs_12A33[edx]
+add     esp, 4
+mov     eax, dword_69CF4
+lea     eax, ds:0[eax*4]
+call    funcs_12A48[eax]
+cmp     dword_69DA0, 0
+jz      loc_12A77
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

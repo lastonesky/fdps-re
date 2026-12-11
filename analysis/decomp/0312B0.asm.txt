@@ -1,0 +1,122 @@
+; sub_312B0  @0x312B0-0x31466
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 1Ch
+cmp     dword_60124, 0
+jz      short loc_312D3
+push    dword_60124
+call    free
+add     esp, 4
+mov     eax, dword_69CF4
+inc     eax
+push    eax
+mov     eax, offset aFdetxt02dTxt_0; "fdetxt%02d.txt"
+push    eax
+lea     eax, [ebp+var_1C]
+push    eax
+call    sprintf
+add     esp, 0Ch
+lea     eax, [ebp+var_1C]
+push    eax
+mov     eax, offset aFieldVfs; "Field.vfs"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     dword_60124, eax
+push    dword_69CF4
+mov     eax, offset aShop02dDat; "Shop%02d.dat"
+push    eax
+lea     eax, [ebp+var_1C]
+push    eax
+call    sprintf
+add     esp, 0Ch
+lea     eax, [ebp+var_1C]
+push    eax
+mov     eax, offset aFieldVfs; "Field.vfs"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     dword_69D80, eax
+cmp     dword_60150, 0
+jz      short loc_31348
+mov     eax, dword_69CD8
+cmp     eax, dword_64108
+jnz     short loc_3134A
+jmp     short loc_31358
+push    dword_69CD8
+call    free
+add     esp, 4
+mov     eax, dword_64114
+mov     dword_60150, eax
+mov     eax, dword_64108
+mov     dword_69CD8, eax
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, dword_69CDC
+jl      short loc_31388
+jmp     short loc_313D2
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_31373
+mov     eax, [ebp+var_8]
+lea     eax, ds:0[eax*4]
+push    dword_69CB0[eax]
+call    free
+add     esp, 4
+mov     eax, [ebp+var_8]
+lea     eax, ds:0[eax*4]
+push    dword_69C20[eax]
+call    free
+add     esp, 4
+mov     eax, [ebp+var_8]
+lea     eax, ds:0[eax*4]
+push    dword_69C98[eax]
+call    free
+add     esp, 4
+jmp     short loc_31380
+mov     dword_69CDC, 0
+cmp     dword_69CF0, 0
+jz      short loc_313F3
+push    dword_60138
+call    free
+add     esp, 4
+mov     dword_69CF0, 0
+mov     eax, offset unk_61F30
+push    eax
+mov     eax, offset aIconCel_0; "ICON.CEL"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_4], eax
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, dword_64114
+jl      short loc_31430
+jmp     short loc_31453
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_3141B
+mov     eax, [ebp+var_4]
+push    eax
+imul    eax, [ebp+var_8], 50h ; 'P'
+mov     edx, dword_64108
+add     eax, edx
+mov     al, [eax+7]
+and     eax, 0FFh
+push    eax
+call    sub_23020
+add     esp, 8
+jmp     short loc_31428
+mov     eax, [ebp+var_4]
+push    eax
+call    fclose
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

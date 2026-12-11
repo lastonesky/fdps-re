@@ -1,0 +1,93 @@
+; sub_13FD0  @0x13FD0-0x140D6
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 48h
+mov     eax, [ebp+arg_0]
+mov     eax, [eax+14h]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_C]
+xor     edx, edx
+mov     dx, [eax+16h]
+mov     eax, [ebp+arg_0]
+cmp     edx, [eax+18h]
+jle     short loc_14005
+mov     eax, [ebp+arg_0]
+cmp     dword ptr [eax+18h], 0
+jge     short loc_1400A
+jmp     loc_140CF
+xor     eax, eax
+mov     edx, [ebp+var_C]
+mov     ax, [edx+7]
+mov     [ebp+var_24], eax
+xor     eax, eax
+mov     edx, [ebp+var_C]
+mov     ax, [edx+9]
+mov     [ebp+var_20], eax
+mov     eax, [ebp+var_C]
+mov     edx, [ebp+var_8]
+add     edx, [eax+18h]
+mov     eax, [ebp+arg_0]
+mov     eax, [eax+18h]
+lea     eax, ds:0[eax*4]
+add     edx, eax
+mov     eax, [ebp+var_8]
+add     eax, [edx]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+movsx   eax, word ptr [eax]
+mov     [ebp+var_1C], eax
+mov     eax, [ebp+var_4]
+movsx   eax, word ptr [eax+2]
+mov     [ebp+var_18], eax
+add     [ebp+var_4], 4
+push    24h ; '$'
+mov     eax, [ebp+arg_0]
+push    eax
+lea     eax, [ebp+var_48]
+push    eax
+call    memmove
+add     esp, 0Ch
+mov     [ebp+var_10], 0
+mov     eax, [ebp+var_10]
+cmp     eax, [ebp+var_18]
+jl      short loc_14084
+jmp     short loc_140CF
+mov     eax, [ebp+var_10]
+inc     [ebp+var_10]
+jmp     short loc_14072
+mov     eax, [ebp+arg_0]
+mov     eax, [eax+0Ch]
+mov     [ebp+var_3C], eax
+mov     [ebp+var_14], 0
+mov     eax, [ebp+var_14]
+cmp     eax, [ebp+var_1C]
+jl      short loc_140A6
+jmp     short loc_140C7
+mov     eax, [ebp+var_14]
+inc     [ebp+var_14]
+jmp     short loc_14094
+mov     eax, [ebp+var_4]
+movsx   eax, word ptr [eax]
+mov     [ebp+var_30], eax
+lea     eax, [ebp+var_48]
+push    eax
+call    sub_13ED0
+add     esp, 4
+add     [ebp+var_4], 2
+mov     eax, [ebp+var_24]
+add     [ebp+var_3C], eax
+jmp     short loc_1409E
+mov     eax, [ebp+var_20]
+add     [ebp+var_38], eax
+jmp     short loc_1407C
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

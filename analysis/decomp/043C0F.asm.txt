@@ -1,0 +1,23 @@
+; __unlink  @0x43C0F-0x43C50
+push    ebx
+mov     eax, [esp+4+arg_0]
+mov     edx, dword_6038C
+cmp     eax, edx
+jnz     short loc_43C27
+mov     edx, [edx+8]
+mov     dword_6038C, edx
+mov     ebx, dword_60388
+cmp     eax, ebx
+jnz     short loc_43C3A
+mov     edx, [ebx+8]
+mov     dword_60388, edx
+mov     edx, [eax+4]
+mov     eax, [eax+8]
+test    edx, edx
+jz      short loc_43C47
+mov     [edx+8], eax
+test    eax, eax
+jz      short loc_43C4E
+mov     [eax+4], edx
+pop     ebx
+retn

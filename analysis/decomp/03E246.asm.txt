@@ -1,0 +1,63 @@
+; sub_3E246  @0x3E246-0x3E323
+push    esi
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3E286
+cmp     edx, 1
+jz      short loc_3E26D
+cmp     dword_69E84, 0
+jz      short loc_3E286
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3E286
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3E286
+mov     eax, 1
+jmp     short loc_3E288
+xor     eax, eax
+test    eax, eax
+jz      short loc_3E2A0
+push    offset aAilInterruptDi; "AIL_interrupt_divisor()\n"
+mov     edi, dword_69E7C
+push    edi
+call    fprintf
+add     esp, 8
+call    sub_44EC2
+mov     esi, eax
+cmp     dword_69E80, 0
+jz      loc_3E8B4
+cmp     dword_69E6C, 1
+jz      short loc_3E2CA
+cmp     dword_69E84, 0
+jz      loc_3E8B4
+call    sub_44CB2
+test    eax, eax
+jnz     loc_3E8B4
+xor     ebx, ebx
+jmp     short loc_3E2F0
+push    offset asc_62277; " "
+mov     ecx, dword_69E7C
+push    ecx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_3E2DB
+mov     ebx, 1
+jmp     short loc_3E310
+push    offset unk_62279
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_3E2FC
+push    esi
+push    offset aResultU; "Result = %u\n"
+jmp     loc_3E8A5

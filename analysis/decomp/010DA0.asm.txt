@@ -1,0 +1,24 @@
+; sub_10DA0  @0x10DA0-0x10DD8
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+mov     eax, dword_60144
+movsx   eax, word ptr [eax]
+imul    eax, [ebp+arg_4]
+add     eax, [ebp+arg_0]
+add     eax, eax
+mov     edx, dword_60144
+add     eax, edx
+add     eax, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+or      byte ptr [eax], 80h
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

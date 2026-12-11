@@ -1,0 +1,13 @@
+; sub_5735D  @0x5735D-0x5738B
+xor     eax, eax
+xor     edx, edx
+mov     ax, ds:word_7002E
+mov     dx, ds:word_70022
+dec     dx
+mul     edx
+add     edi, eax
+xor     edx, edx
+mov     dx, ds:word_7002E
+add     dx, ds:word_70024
+neg     edx
+jmp     sub_5677D

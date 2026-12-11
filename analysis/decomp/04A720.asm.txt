@@ -1,0 +1,17 @@
+; sub_4A720  @0x4A720-0x4A74B
+mov     edx, [esp+arg_0]
+test    edx, edx
+jnz     short loc_4A72E
+mov     eax, 0FFFFFFFFh; W?seekoff$:streambuf$n(lii)l
+retn
+mov     eax, [esp+arg_4]
+mov     ebx, [esp+arg_8]
+dec     eax
+push    ebx
+or      al, 0B0h
+push    eax
+lea     eax, [edx+0D0h]
+push    eax
+call    sub_480D0
+add     esp, 0Ch
+retn

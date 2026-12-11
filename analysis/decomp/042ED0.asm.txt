@@ -1,0 +1,17 @@
+; _dos_getdate  @0x42ED0-0x42EEF
+mov     eax, [esp+arg_0]
+push    edx
+push    ecx
+push    ebx
+mov     ebx, eax
+mov     ah, 2Ah ; '*'
+int     21h; DOS - GET CURRENT DATE
+mov     [ebx+2], cx
+mov     [ebx+1], dh
+mov     [ebx], dl
+mov     [ebx+4], al
+sub     eax, eax
+pop     ebx
+pop     ecx
+pop     edx
+retn

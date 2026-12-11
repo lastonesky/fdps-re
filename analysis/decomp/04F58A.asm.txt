@@ -1,0 +1,6 @@
+; sub_4F58A  @0x4F58A-0x4F59F
+lea     eax, [edi+ebp+1Ch]
+lea     edx, [esi+ebp+1Ch]
+lea     ebx, [edi+ebp+1Ch]
+call    sub_5032F
+jmp     dword ptr ds:[ebp+76h]

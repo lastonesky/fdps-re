@@ -1,0 +1,34 @@
+; sub_3F029  @0x3F029-0x3F096
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3F068
+cmp     edx, 1
+jz      short loc_3F04F
+cmp     dword_69E84, 0
+jz      short loc_3F068
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3F068
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3F068
+mov     eax, 1
+jmp     short loc_3F06A
+xor     eax, eax
+test    eax, eax
+jz      short loc_3F087
+mov     edi, [esp+8+arg_0]
+push    edi
+push    offset aAilEndSample0x; "AIL_end_sample(0x%X)\n"
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 0Ch
+mov     eax, [esp+8+arg_0]
+push    eax
+call    sub_47220
+jmp     loc_3DA14

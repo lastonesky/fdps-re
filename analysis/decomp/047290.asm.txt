@@ -1,0 +1,10 @@
+; sub_47290  @0x47290-0x472AC
+mov     eax, [esp+arg_0]
+test    eax, eax
+jnz     short loc_47299
+retn
+mov     ebx, [esp+arg_4]
+mov     edx, [eax+84Ch]
+mov     [eax+84Ch], ebx
+mov     eax, edx
+retn

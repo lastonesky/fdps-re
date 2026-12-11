@@ -1,0 +1,11 @@
+; __purgefp  @0x4BC61-0x4BC7F
+push    ebx
+mov     edx, dword_6A2FC
+test    edx, edx
+jz      short loc_4BC5F
+push    edx
+mov     ebx, [edx]
+call    free
+add     esp, 4
+mov     dword_6A2FC, ebx
+jmp     short loc_4BC62

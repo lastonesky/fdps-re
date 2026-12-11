@@ -1,0 +1,55 @@
+; sub_2BC40  @0x2BC40-0x2BCEF
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+push    15180h
+call    malloc
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_2BCF0
+add     esp, 4
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_2DA80
+add     esp, 4
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_2BC74
+call    sub_2E840
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jnz     short loc_2BC8A
+push    0C0h
+push    138h
+push    140h
+push    0A0504h
+push    168h
+mov     eax, [ebp+var_4]
+add     eax, 21D8h
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, dword_69D10
+cmp     eax, dword_69D64
+jz      short loc_2BCC5
+mov     eax, dword_69D64
+mov     dword_69D10, eax
+mov     eax, [ebp+var_4]
+push    eax
+call    free
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

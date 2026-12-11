@@ -1,0 +1,18 @@
+; sub_18B90  @0x18B90-0x18BB5
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+imul    eax, [ebp+arg_0], 6
+mov     edx, dword_63FE4
+add     edx, eax
+mov     [ebp+var_4], edx
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

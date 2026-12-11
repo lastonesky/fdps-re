@@ -1,0 +1,24 @@
+; sub_21320  @0x21320-0x2135D
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+push    0Bh
+call    sub_23B90
+add     esp, 4
+call    sub_22720
+mov     eax, (offset a3icon18Dat+1); "Icon18.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+call    sub_20C30
+push    0
+call    sub_2D7E0
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

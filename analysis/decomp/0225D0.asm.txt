@@ -1,0 +1,91 @@
+; sub_225D0  @0x225D0-0x22714
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+mov     [ebp+var_C], 3
+push    7Ah ; 'z'
+call    sub_20580
+add     esp, 4
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0AA44Ah
+push    10h
+push    dword_60124
+call    sub_1FF30
+add     esp, 1Ch
+call    sub_17980
+mov     [ebp+var_8], eax
+call    sub_207F0
+cmp     [ebp+var_8], 0
+jnz     short loc_22652
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0A0000h
+push    11h
+push    dword_60124
+call    sub_1FF30
+add     esp, 1Ch
+mov     [ebp+var_C], 1
+jmp     loc_226E1
+push    7Ah ; 'z'
+call    sub_20580
+add     esp, 4
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0AA44Ah
+push    13h
+push    dword_60124
+call    sub_1FF30
+add     esp, 1Ch
+call    sub_17980
+mov     [ebp+var_8], eax
+call    sub_207F0
+cmp     [ebp+var_8], 0
+jnz     short loc_226BE
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0A0000h
+push    14h
+push    dword_60124
+call    sub_1FF30
+add     esp, 1Ch
+mov     [ebp+var_C], 2
+jmp     short loc_226E1
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0A0000h
+push    15h
+push    dword_60124
+call    sub_1FF30
+add     esp, 1Ch
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0A0000h
+push    12h
+push    dword_60124
+call    sub_1FF30
+add     esp, 1Ch
+mov     eax, [ebp+var_C]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,10 @@
+; sub_472D0  @0x472D0-0x472F0
+mov     edx, [esp+arg_0]
+test    edx, edx
+jz      short locret_472EF
+mov     eax, [esp+arg_4]
+lea     eax, ds:0[eax*4]
+add     eax, edx
+mov     edx, [esp+arg_8]
+mov     [eax+854h], edx
+retn

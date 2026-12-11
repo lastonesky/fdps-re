@@ -1,0 +1,5 @@
+; IF@SIN  @0x429B4-0x429BE
+fsin
+call    sub_429BE
+jnb     short IF@SIN
+retn

@@ -1,0 +1,11 @@
+; sub_47010  @0x47010-0x47035
+mov     eax, [esp+arg_0]
+test    eax, eax
+jz      short locret_47034
+mov     dword ptr [eax+0Ch], 0
+mov     edx, [esp+arg_4]
+mov     dword ptr [eax+14h], 0
+mov     [eax+8], edx
+mov     edx, [esp+arg_8]
+mov     [eax+10h], edx
+retn

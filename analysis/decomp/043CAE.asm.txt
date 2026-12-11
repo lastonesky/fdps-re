@@ -1,0 +1,106 @@
+; __ReAllocDPMIBlock  @0x43CAE-0x43DE0
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 4
+mov     esi, [esp+14h+arg_0]
+mov     ebp, [esp+14h+arg_4]
+call    __FreeDPMIBlocks
+mov     ebx, dword_60388
+jmp     loc_43DCE
+cmp     ebx, esi
+ja      loc_43DD6
+lea     eax, [ebx+2Ch]
+cmp     eax, esi
+jnz     loc_43DCB
+cmp     dword ptr [ebx+18h], 1
+jnz     loc_43DCB
+push    ebx
+call    __unlink
+lea     eax, [ebx-8]
+mov     ecx, [eax+4]
+add     esp, 4
+test    ecx, ecx
+jnz     loc_43DD6
+mov     ebx, [ebx]
+add     ebx, 0Ch
+mov     [esp+14h+var_14], ebx
+mov     ebx, [esi]
+sub     ebx, 4
+mov     esi, ebp
+sub     esi, ebx
+mov     ebx, esi
+mov     esi, [esp+14h+var_14]
+add     esi, ebx
+mov     [esp+14h+var_14], esi
+lea     edi, [esi+0FFFh]
+mov     [esp+14h+var_14], edi
+mov     edx, [esp+14h+var_14]
+and     dh, 0F0h
+xor     dl, dl
+mov     word ptr [esp+14h+var_14], dx
+mov     ebx, [esp+14h+var_14]
+mov     ecx, edx
+shr     ebx, 10h
+mov     di, [eax]
+mov     si, [eax+2]
+mov     ah, 5
+mov     al, 3
+int     31h; DPMI Services   ax=func xxxxh
+sbb     eax, eax
+inc     eax
+jz      short loc_43D5B
+mov     ax, bx
+shl     eax, 10h
+mov     ax, cx
+mov     [eax], di
+mov     [eax+2], si
+test    eax, eax
+jz      loc_43DD8
+lea     ebx, [eax+8]
+mov     dword ptr [eax+4], 0
+mov     eax, [esp+14h+var_14]
+push    ebx
+sub     eax, 0Ch
+inc     ebp
+mov     [ebx], eax
+call    __LinkUpNewMHeap
+mov     dword ptr [ebx+18h], 1
+and     ebp, 0FFFFFFFEh
+mov     edx, [eax]
+add     esp, 4
+sub     edx, ebp
+mov     esi, eax
+mov     [esp+14h+var_14], edx
+cmp     edx, 0Ch
+jb      short loc_43DC4
+mov     edx, ebp
+or      dl, 1
+mov     [eax], edx
+mov     edx, [esp+14h+var_14]
+add     eax, ebp
+or      dl, 1
+mov     [eax], edx
+add     eax, 4
+mov     ecx, [ebx+18h]
+mov     dword ptr [ebx+14h], 0FFFFFFFFh
+inc     ecx
+push    eax
+mov     [ebx+18h], ecx
+call    _nfree
+add     esp, 4
+jmp     short loc_43DC7
+or      byte ptr [eax], 1
+mov     eax, esi
+jmp     short loc_43DD8
+mov     ebx, [ebx+8]
+test    ebx, ebx
+jnz     loc_43CCD
+xor     eax, eax
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

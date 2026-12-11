@@ -1,0 +1,9 @@
+; cos  @0x429EA-0x429FD
+fld     [esp+arg_0]
+call    IF@COS
+sub     esp, 8
+fstp    [esp+8+var_8]
+wait
+pop     eax
+pop     edx
+retn

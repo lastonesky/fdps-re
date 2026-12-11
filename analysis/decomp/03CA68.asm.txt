@@ -1,0 +1,297 @@
+; sub_3CA68  @0x3CA68-0x3CEE7
+push    esi
+push    edi
+push    ebp
+sub     esp, 2C0h
+mov     edi, [esp+2CCh+arg_0]
+mov     eax, ds:dword_3C6F0
+mov     [esp+2CCh+var_40], eax
+xor     edx, edx
+mov     [esp+2CCh+var_34], edx
+test    byte ptr [esp+2CCh+arg_4], 1
+jz      short loc_3CA9B
+mov     esi, edi
+jmp     short loc_3CAB0
+push    200h
+push    edi
+call    open
+add     esp, 8
+mov     esi, eax
+cmp     eax, 0FFFFFFFFh
+jz      short loc_3CAF5
+mov     ebx, [esp+2CCh+arg_4]
+push    ebx
+push    edi
+call    sub_3C931
+add     esp, 8
+mov     edi, eax
+test    byte ptr [esp+2CCh+arg_4], 4
+jz      short loc_3CAFC
+push    eax
+call    off_60380
+add     esp, 4
+mov     [esp+2CCh+arg_8], eax
+test    eax, eax
+jnz     short loc_3CAFC
+test    byte ptr [esp+2CCh+arg_4], 1
+jnz     short loc_3CAF5
+push    esi
+call    close
+add     esp, 4
+xor     eax, eax
+jmp     loc_3CEDD
+push    edi
+push    0
+mov     ecx, [esp+2D4h+arg_8]
+push    ecx
+call    memset
+add     esp, 0Ch
+mov     eax, [esp+2CCh+arg_8]
+mov     [esp+2CCh+var_24], eax
+push    4
+lea     eax, [esp+2D0h+var_3C]
+push    eax
+mov     edi, [esp+2D4h+arg_4]
+push    edi
+push    3Ch ; '<'
+push    esi
+call    sub_3C6F4
+add     esp, 14h
+push    2
+lea     eax, [esp+2D0h+var_40]
+push    eax
+push    edi
+mov     eax, [esp+2D8h+var_3C]
+push    eax
+push    esi
+call    sub_3C6F4
+add     esp, 14h
+push    offset aLx; "LX"
+lea     eax, [esp+2D0h+var_40]
+push    eax
+call    strcmp
+add     esp, 8
+test    eax, eax
+jnz     loc_3CAE2
+push    0ACh
+lea     eax, [esp+2D0h+var_13C]
+push    eax
+push    edi
+mov     ebx, [esp+2D8h+var_3C]
+push    ebx
+push    esi
+call    sub_3C6F4
+add     esp, 14h
+mov     ecx, [esp+2CCh+var_3C]
+add     ecx, [esp+2CCh+var_FC]
+xor     edi, edi
+jmp     loc_3CD01
+push    18h
+lea     eax, [esp+2D0h+var_68]
+push    eax
+mov     ebx, [esp+2D4h+arg_4]
+push    ebx
+push    ecx
+push    esi
+call    sub_3C6F4
+add     esp, 14h
+mov     [esp+2CCh+var_2C], eax
+mov     ecx, [esp+2CCh+var_3C]
+add     ecx, [esp+2CCh+var_F4]
+xor     ebp, ebp
+jmp     loc_3CCEC
+push    8
+lea     eax, [esp+2D0h+var_50]
+push    eax
+mov     edx, [esp+2D4h+arg_4]
+push    edx
+push    ecx
+push    esi
+call    sub_3C6F4
+add     esp, 14h
+mov     ecx, eax
+test    ebp, ebp
+jnz     short loc_3CC46
+mov     bh, [esp+2CCh+var_60]
+test    bh, 2
+jz      short loc_3CC38
+test    bh, 1
+jz      short loc_3CC38
+test    byte ptr [esp+2CCh+var_24], 0Fh
+jz      short loc_3CC38
+test    edi, edi
+jz      short loc_3CC38
+mov     eax, [esp+2CCh+arg_8]
+and     eax, 0Fh
+mov     edx, 10h
+sub     edx, eax
+add     [esp+2CCh+var_24], edx
+mov     edx, [esp+2CCh+var_24]
+mov     [esp+edi*4+2CCh+var_8C], edx
+mov     eax, [esp+2CCh+var_34]
+mov     edx, [esp+2CCh+var_24]
+mov     [esp+eax*4+2CCh+var_2CC], edx
+mov     [esp+2CCh+var_38], ecx
+lea     ecx, [eax+1]
+mov     [esp+2CCh+var_34], ecx
+mov     ecx, edx
+sub     ecx, [esp+edi*4+2CCh+var_8C]
+mov     eax, [esp+2CCh+var_68]
+sub     eax, ecx
+mov     ecx, eax
+xor     eax, eax
+mov     ax, [esp+2CCh+var_4C]
+cmp     ecx, eax
+jnb     short loc_3CC93
+mov     [esp+2CCh+var_28], ecx
+jmp     short loc_3CC9A
+mov     [esp+2CCh+var_28], eax
+mov     cl, [esp+2CCh+var_110]
+mov     eax, [esp+2CCh+var_50]
+shl     eax, cl
+mov     ebx, [esp+2CCh+var_BC]
+lea     ecx, [eax+ebx]
+mov     eax, [esp+2CCh+var_28]
+push    eax
+mov     edx, [esp+2D0h+var_24]
+push    edx
+mov     ebx, [esp+2D4h+arg_4]
+push    ebx
+push    ecx
+push    esi
+call    sub_3C6F4
+add     esp, 14h
+mov     eax, [esp+2CCh+var_28]
+add     [esp+2CCh+var_24], eax
+mov     ecx, [esp+2CCh+var_38]
+inc     ebp
+cmp     ebp, [esp+2CCh+var_58]
+jb      loc_3CBDF
+mov     ecx, [esp+2CCh+var_2C]
+inc     edi
+cmp     edi, [esp+2CCh+var_F8]
+jb      loc_3CBA7
+mov     ecx, [esp+2CCh+var_3C]
+add     ecx, [esp+2CCh+var_D4]
+push    4
+lea     eax, [esp+2D0h+var_44]
+push    eax
+mov     edx, [esp+2D4h+arg_4]
+push    edx
+push    ecx
+push    esi
+call    sub_3C6F4
+add     esp, 14h
+mov     ecx, eax
+xor     edi, edi
+jmp     loc_3CEB6
+push    4
+lea     eax, [esp+2D0h+var_48]
+push    eax
+mov     eax, [esp+2D4h+arg_4]
+push    eax
+push    ecx
+push    esi
+call    sub_3C6F4
+mov     edx, eax
+add     esp, 14h
+mov     ecx, eax
+mov     eax, [esp+2CCh+var_44]
+cmp     eax, [esp+2CCh+var_48]
+jz      loc_3CEA7
+mov     [esp+2CCh+var_30], edx
+mov     ebp, [esp+2CCh+var_3C]
+lea     ecx, [eax+ebp]
+add     ecx, [esp+2CCh+var_D0]
+push    1
+lea     eax, [esp+2D0h+var_14]
+push    eax
+mov     edx, [esp+2D4h+arg_4]
+push    edx
+push    ecx
+push    esi
+call    sub_3C6F4
+add     esp, 14h
+push    1
+lea     edx, [esp+2D0h+var_10]
+push    edx
+mov     ebx, [esp+2D4h+arg_4]
+push    ebx
+push    eax
+push    esi
+call    sub_3C6F4
+add     esp, 14h
+mov     ecx, eax
+test    [esp+2CCh+var_14], 7
+jz      loc_3CAE2
+mov     bl, [esp+2CCh+var_10]
+test    bl, 4
+jz      short loc_3CDEA
+test    bl, 20h
+jz      loc_3CAE2
+test    [esp+2CCh+var_14], 20h
+jnz     loc_3CAE2
+push    2
+lea     eax, [esp+2D0h+var_20]
+push    eax
+mov     ebp, [esp+2D4h+arg_4]
+push    ebp
+push    ecx
+push    esi
+call    sub_3C6F4
+add     esp, 14h
+push    1
+lea     edx, [esp+2D0h+var_18]
+push    edx
+push    ebp
+push    eax
+push    esi
+call    sub_3C6F4
+add     esp, 14h
+push    2
+lea     edx, [esp+2D0h+var_1C]
+push    edx
+push    ebp
+push    eax
+push    esi
+call    sub_3C6F4
+add     esp, 14h
+mov     ecx, eax
+xor     eax, eax
+mov     ax, [esp+2CCh+var_20]
+cmp     eax, [esp+2CCh+var_114]
+ja      short loc_3CE83
+mov     eax, edi
+xor     edx, edx
+mov     dx, [esp+2CCh+var_20]
+mov     ebp, [esp+edi*4+2CCh+var_2CC]
+add     ebp, edx
+xor     eax, edi
+mov     al, [esp+2CCh+var_18]
+xor     edx, edx
+mov     dx, [esp+2CCh+var_1C]
+mov     eax, [esp+eax*4+2CCh+var_90]
+add     eax, edx
+mov     [ebp+0], eax
+mov     eax, [esp+2CCh+var_48]
+add     eax, [esp+2CCh+var_3C]
+add     eax, [esp+2CCh+var_D0]
+cmp     ecx, eax
+jb      loc_3CD8D
+mov     ecx, [esp+2CCh+var_30]
+mov     eax, [esp+2CCh+var_48]
+mov     [esp+2CCh+var_44], eax
+inc     edi
+cmp     edi, [esp+2CCh+var_128]
+jb      loc_3CD41
+test    byte ptr [esp+2CCh+arg_4], 1
+jnz     short loc_3CED6
+push    esi
+call    close
+add     esp, 4
+mov     eax, [esp+2CCh+arg_8]
+add     esp, 2C0h
+pop     ebp
+pop     edi
+pop     esi
+retn

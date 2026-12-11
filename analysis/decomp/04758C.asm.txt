@@ -1,0 +1,5 @@
+; sub_4758C  @0x4758C-0x47596
+mov     eax, [esp+arg_0]
+mov     eax, [eax]
+shr     eax, 8
+retn

@@ -1,0 +1,53 @@
+; sub_3D3E6  @0x3D3E6-0x3D488
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 4
+call    sub_444FC
+mov     ebx, dword_69E64
+mov     [esp+14h+var_14], ebx
+mov     ebp, dword_69E74
+mov     edi, dword_69E70
+mov     esi, dword_69E78
+call    sub_44509
+cmp     dword_69E6C, 1
+jnz     short loc_3D439
+push    esi
+push    edi
+push    ebp
+mov     ebx, [esp+20h+var_14]
+push    ebx
+push    offset a02u02u02u02u; "[%.02u:%.02u:%.02u.%.02u] "
+mov     ecx, dword_69E7C
+push    ecx
+call    fprintf
+add     esp, 18h
+jmp     short loc_3D457
+xor     ebx, ebx
+jmp     short loc_3D452
+push    offset asc_62277; " "
+mov     esi, dword_69E7C
+push    esi
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_3D43D
+mov     ebx, 1
+jmp     short loc_3D473
+push    offset unk_62279
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_3D45E
+mov     eax, 1
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

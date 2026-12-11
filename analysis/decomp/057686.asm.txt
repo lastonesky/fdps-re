@@ -1,0 +1,132 @@
+; sub_57686  @0x57686-0x577E4
+mov     ds:dword_70030, edx
+mov     eax, [ebp+1Ch]
+mov     ebx, [eax+0Ch]
+mov     [ebp+1Ch], ebx
+mov     ebx, [eax+8]
+mov     [ebp+8], ebx
+mov     ebx, [eax]
+mov     ecx, [eax+4]
+mov     edx, 2400h
+mov     eax, 0
+cmp     ecx, 8
+jbe     short loc_576B9
+nop
+nop
+nop
+nop
+sub     ecx, 10h
+neg     ecx
+xchg    eax, edx
+shl     ecx, 0Ah
+add     ecx, ebx
+add     eax, ecx
+mov     [ebp+0Ch], eax
+add     edx, ecx
+mov     [ebp+10h], edx
+mov     eax, 0F0F0Fh
+mov     [ebp+14h], eax
+mov     eax, 0FFFFh
+mov     [ebp+18h], eax
+mov     eax, [ebp+1Ch]
+shl     eax, 2
+add     eax, [ebp+0Ch]
+mov     edx, [eax]
+mov     [ebp+1Ch], edx
+xor     ecx, ecx
+mov     bx, ds:word_70024
+lodsb
+mov     cl, al
+shl     cl, 1
+jb      loc_57779
+shl     cl, 1
+jb      short loc_57739
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+sub     bx, cx
+xor     eax, eax
+lodsb
+shl     eax, 2
+add     eax, [ebp+10h]
+mov     eax, [eax]
+add     eax, [ebp+1Ch]
+shr     eax, 4
+and     eax, [ebp+14h]
+mov     edx, eax
+and     edx, [ebp+18h]
+shr     eax, 0Ch
+or      eax, edx
+add     eax, [ebp+8]
+mov     al, [eax]
+rep stosb
+or      bx, bx
+jnz     short loc_576EF
+jmp     loc_577D0
+shr     cl, 2
+inc     cl
+sub     bx, cx
+sub     bx, cx
+xor     eax, eax
+lodsb
+shl     eax, 2
+add     eax, [ebp+10h]
+mov     eax, [eax]
+add     eax, [ebp+1Ch]
+shr     eax, 4
+and     eax, [ebp+14h]
+mov     edx, eax
+and     edx, [ebp+18h]
+shr     eax, 0Ch
+or      eax, edx
+add     eax, [ebp+8]
+mov     al, [eax]
+inc     edi
+stosb
+loop    loc_57767
+or      bx, bx
+jnz     loc_576EF
+jmp     short loc_577D0
+db 3 dup(90h)
+shl     cl, 1
+jb      short loc_577BD
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+sub     bx, cx
+xor     eax, eax
+lodsb
+shl     eax, 2
+add     eax, [ebp+10h]
+mov     eax, [eax]
+add     eax, [ebp+1Ch]
+shr     eax, 4
+and     eax, [ebp+14h]
+mov     edx, eax
+and     edx, [ebp+18h]
+shr     eax, 0Ch
+or      eax, edx
+add     eax, [ebp+8]
+mov     al, [eax]
+stosb
+loop    loc_57789
+or      bx, bx
+jnz     loc_576EF
+jmp     short loc_577D0
+db 3 dup(90h)
+shr     cl, 2
+inc     cl
+add     edi, ecx
+sub     bx, cx
+or      bx, bx
+jnz     loc_576EF
+add     edi, ds:dword_70030
+dec     ds:word_70022
+jnz     loc_576E8
+retn

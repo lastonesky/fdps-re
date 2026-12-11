@@ -1,0 +1,31 @@
+; sub_30540  @0x30540-0x3059B
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+mov     eax, offset sub_30520
+push    eax
+call    sub_3DF06
+add     esp, 4
+mov     dword_69D50, eax
+cmp     dword_69D50, 0FFFFFFFFh
+jnz     short loc_30576
+mov     eax, offset aTimerFail; " Timer fail !!!\n"
+push    eax
+call    printf
+add     esp, 4
+mov     eax, [ebp+arg_0]
+push    eax
+push    dword_69D50
+call    sub_3E15A
+add     esp, 8
+push    dword_69D50
+call    sub_3E323
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

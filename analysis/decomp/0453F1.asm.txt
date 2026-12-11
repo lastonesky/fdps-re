@@ -1,0 +1,7 @@
+; sub_453F1  @0x453F1-0x4540A
+mov     eax, [esp+arg_0]
+mov     edx, dword_69FF0[eax*4]
+mov     ebx, [esp+arg_4]
+mov     dword_69FF0[eax*4], ebx
+mov     eax, edx
+retn

@@ -1,0 +1,18 @@
+; sub_2AC20  @0x2AC20-0x2AC44
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+mov     eax, [ebp+arg_0]
+shr     eax, 10h
+and     eax, 0FFh
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

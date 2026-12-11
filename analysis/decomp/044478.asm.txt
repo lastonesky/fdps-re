@@ -1,0 +1,5 @@
+; __rest_8087  @0x44478-0x44480
+mov     eax, [esp+4]
+frstor  byte ptr [eax]
+wait
+retn

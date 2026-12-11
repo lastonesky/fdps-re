@@ -1,0 +1,45 @@
+; sub_35510  @0x35510-0x355C9
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0C4h
+mov     ecx, 30h ; '0'
+lea     edi, [ebp+var_C4]
+mov     esi, offset dword_30E30
+rep movsd
+mov     eax, dword_69CF4
+lea     eax, ds:0[eax*8]
+add     eax, dword_601C0
+mov     al, [eax+ebp-0CCh]
+and     eax, 0FFh
+cmp     eax, [ebp+arg_0]
+jnz     short loc_35587
+inc     dword_601C0
+mov     eax, dword_69CF4
+lea     eax, ds:0[eax*8]
+add     eax, dword_601C0
+cmp     byte ptr [eax+ebp-0CCh], 0
+jz      short loc_3557C
+cmp     dword_601C0, 8
+jnz     short loc_35585
+mov     [ebp+var_4], 1
+jmp     short loc_355BF
+jmp     short loc_355B8
+mov     dword_601C0, 0
+mov     eax, dword_69CF4
+lea     eax, ds:0[eax*8]
+mov     al, [eax+ebp-0CCh]
+and     eax, 0FFh
+cmp     eax, [ebp+arg_0]
+jnz     short loc_355B8
+mov     dword_601C0, 1
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

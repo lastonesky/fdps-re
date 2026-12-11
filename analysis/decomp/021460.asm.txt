@@ -1,0 +1,24 @@
+; sub_21460  @0x21460-0x2149D
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+call    sub_22720
+push    0Ah
+call    sub_23B90
+add     esp, 4
+mov     eax, offset aIcon23Dat; "Icon23.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+call    sub_20C30
+push    0
+call    sub_2D7E0
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

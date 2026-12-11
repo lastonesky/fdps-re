@@ -1,0 +1,25 @@
+; sub_4F242  @0x4F242-0x4F289
+mov     ecx, 7
+push    ds
+push    es
+mov     ax, es
+mov     dx, ds
+mov     es, dx
+mov     ds, ax
+mov     edi, ebp
+rep movsd
+mov     ebx, es:[ebp+4]
+and     ebx, 3800h
+shr     ebx, 0Bh
+lea     ebx, [ebx+ebx*4]
+add     ebx, ebx
+mov     ecx, 8
+lea     edi, [ebp+ebx+1Ch]
+movsd
+movsd
+movsw
+movzx   ebx, word ptr cs:(dword_4E5A8+2)[ebx]
+loop    loc_4F270
+pop     es
+pop     ds
+jmp     sub_4E9AC

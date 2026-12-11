@@ -1,0 +1,290 @@
+; sub_49E60  @0x49E60-0x4A20D
+push    esi
+push    edi
+push    ebp
+sub     esp, 18h
+mov     edx, [esp+24h+arg_0]
+test    edx, edx
+jnz     short loc_49E75
+xor     eax, eax
+jmp     loc_4A206
+mov     ebx, [esp+24h+arg_8]
+push    ebx
+mov     ecx, [esp+28h+arg_4]
+push    ecx
+mov     dword ptr [edx+4], 2
+call    sub_47FB0
+add     esp, 8
+test    eax, eax
+jnz     short loc_49EAA
+mov     ecx, 6
+mov     edi, offset byte_69EF0
+mov     esi, (offset aLizinvalidXmid+3); "Invalid XMIDI sequence\n"
+rep movsd; "Invalid XMIDI sequence\n"
+add     esp, 18h
+pop     ebp
+pop     edi
+pop     esi
+retn
+mov     edx, [eax+4]
+mov     esi, edx
+mov     ebx, edx
+and     esi, 0FFh
+and     ebx, 0FF00h
+shl     esi, 18h
+shl     ebx, 8
+add     esi, ebx
+mov     ebx, edx
+and     ebx, 0FF0000h
+and     edx, 0FF000000h
+shr     ebx, 8
+shr     edx, 18h
+add     ebx, esi
+add     ebx, edx
+mov     edx, [esp+24h+arg_0]
+add     ebx, 8
+mov     dword ptr [edx+8], 0
+lea     edi, [eax+ebx]
+mov     dword ptr [edx+0Ch], 0
+lea     esi, [eax+0Ch]
+mov     dword ptr [edx+10h], 0
+cmp     esi, edi
+jnb     loc_49F97
+push    4
+push    offset aTimb; "TIMB"
+push    esi
+call    strncmp
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_49F22
+mov     eax, [esp+24h+arg_0]
+mov     [eax+8], esi
+push    4
+push    (offset aPucrbrn+3); "RBRN"
+push    esi
+call    strncmp
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_49F3D
+mov     eax, [esp+24h+arg_0]
+mov     [eax+0Ch], esi
+push    4
+push    (offset aNotevnt+3); "EVNT"
+push    esi
+call    strncmp
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_49F58
+mov     eax, [esp+24h+arg_0]
+mov     [eax+10h], esi
+mov     eax, [esi+4]
+mov     edx, eax
+mov     ebx, eax
+and     edx, 0FFh
+and     ebx, 0FF00h
+shl     edx, 18h
+shl     ebx, 8
+add     ebx, edx
+mov     edx, eax
+and     edx, 0FF0000h
+and     eax, 0FF000000h
+shr     edx, 8
+shr     eax, 18h
+add     edx, ebx
+add     edx, eax
+add     edx, 8
+add     esi, edx
+cmp     esi, edi
+jb      loc_49F07
+mov     eax, [esp+24h+arg_0]
+cmp     dword ptr [eax+10h], 0
+jnz     short loc_49FBB
+mov     ecx, 6
+mov     edi, offset byte_69EF0
+mov     esi, (offset aLizinvalidXmid+3); "Invalid XMIDI sequence\n"
+xor     eax, eax
+rep movsd; "Invalid XMIDI sequence\n"
+add     esp, 18h
+pop     ebp
+pop     edi
+pop     esi
+retn
+mov     dword ptr [eax+18h], 0
+mov     dword ptr [eax+1Ch], 0
+mov     dword ptr [eax+20h], 0
+push    eax
+mov     dword ptr [eax+24h], 0
+mov     edi, eax
+mov     dword ptr [eax+28h], 1
+call    sub_48BF0
+mov     eax, edi
+mov     eax, [eax+10h]
+mov     edx, edi
+add     eax, 8
+mov     [edx+14h], eax
+mov     eax, dword_6A020
+mov     [edx+34h], eax
+mov     [edx+38h], eax
+mov     dword ptr [edi+40h], 0
+mov     dword ptr [edi+3Ch], 0
+mov     dword ptr [edi+44h], 64h ; 'd'
+mov     dword ptr [edi+48h], 64h ; 'd'
+mov     dword ptr [edi+50h], 0
+mov     dword ptr [edi+4Ch], 0
+add     esp, 4
+mov     ebp, [edi+8]
+mov     dword ptr [edi+54h], 0
+test    ebp, ebp
+jz      loc_4A201
+push    200h
+push    ebp
+push    offset byte_6A0FC
+call    memmove
+mov     eax, edi
+mov     eax, [eax]
+mov     ebp, offset byte_6A0FC
+mov     ebx, [eax+1A4h]
+add     esp, 0Ch
+test    ebx, ebx
+jz      loc_4A106
+mov     edi, ebp
+xor     esi, esi
+xor     eax, eax
+mov     ax, [ebp+8]
+cmp     esi, eax
+jnb     loc_4A106
+xor     eax, eax
+mov     ax, [edi+0Ah]
+mov     ebx, eax
+mov     edx, eax
+and     ebx, 0FFh
+and     edx, 0FF00h
+push    ebx
+shr     edx, 8
+mov     eax, [esp+28h+arg_0]
+push    edx
+mov     eax, [eax]
+push    eax
+call    dword ptr [eax+1A4h]
+add     esp, 0Ch
+lea     ebx, [esi+1]
+test    eax, eax
+jnz     short loc_4A0B2
+add     edi, 2
+mov     esi, ebx
+jmp     short loc_4A06B
+mov     edx, ebx
+lea     eax, ds:0[ebx*2]
+add     eax, offset byte_6A0FC
+jmp     short loc_4A0CE
+add     eax, 2
+mov     bx, [eax+8]
+inc     edx
+mov     [eax+6], bx
+xor     ebx, ebx
+mov     bx, [ebp+8]
+cmp     edx, ebx
+jb      short loc_4A0C2
+mov     edx, ebx
+xor     eax, eax
+dec     edx
+mov     al, [ebp+5]
+mov     [ebp+8], dx
+cmp     eax, 2
+jge     short loc_4A0F9
+mov     dl, al
+sub     dl, 2
+mov     [ebp+5], dl
+dec     byte ptr [ebp+4]
+jmp     loc_4A06B
+mov     ah, al
+sub     ah, 2
+mov     [ebp+5], ah
+jmp     loc_4A06B
+cmp     word ptr [ebp+8], 0
+jz      loc_4A201
+call    sub_3DBA8
+test    eax, eax
+jz      short loc_4A137
+mov     edi, offset byte_69EF0
+mov     esi, (offset aCatnoTimbresLo+3); "No timbres loaded\n"
+mov     eax, 0FFFFFFFFh
+movsd; "No timbres loaded\n"
+movsd
+movsd
+movsd
+movsw
+movsb
+add     esp, 18h
+pop     ebp
+pop     edi
+pop     esi
+retn
+mov     eax, [esp+24h+arg_0]
+mov     eax, [eax]
+mov     ecx, [eax+14h]
+inc     ecx
+mov     esi, [esp+24h+arg_0]
+mov     [eax+14h], ecx
+mov     esi, [esi]
+cmp     dword ptr [esi+1A8h], 0
+jle     short loc_4A18A
+mov     ax, [esi+1A8h]
+push    0
+mov     [esp+28h+var_14], ax
+lea     eax, [esp+28h+var_18]
+push    eax
+push    502h
+mov     eax, [esi]
+push    eax
+call    sub_3DA33
+mov     dword ptr [esi+1A8h], 0
+add     esp, 10h
+mov     dword ptr [esi+1ACh], 0
+mov     eax, [esp+24h+arg_0]
+mov     eax, [eax]
+push    200h
+mov     eax, [eax+8]
+push    ebp
+add     eax, 100h
+push    eax
+call    memmove
+add     esp, 0Ch
+mov     eax, esp
+push    eax
+mov     eax, [esp+28h+arg_0]
+push    0
+mov     eax, [eax]
+push    503h
+mov     edx, [eax]
+push    edx
+call    sub_3DA33
+add     esp, 10h
+mov     eax, [esp+24h+arg_0]
+mov     eax, [eax]
+dec     dword ptr [eax+14h]
+cmp     [esp+24h+var_24], 0
+jnz     short loc_4A201
+mov     eax, [esp+24h+var_22]
+xor     ah, ah
+cwde
+push    eax
+movsx   eax, word ptr [esp+28h+var_22]
+sar     eax, 8
+push    eax
+push    (offset aEdriverCouldNo+1); "Driver could not install timbre bank %u"...
+push    offset byte_69EF0
+call    sprintf
+mov     eax, 0FFFFFFFFh
+add     esp, 10h
+add     esp, 18h
+pop     ebp
+pop     edi
+pop     esi
+retn
+mov     eax, 1
+add     esp, 18h
+pop     ebp
+pop     edi
+pop     esi
+retn

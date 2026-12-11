@@ -1,0 +1,12 @@
+; _itoa  @0x54891-0x548AB
+push    ebx
+mov     edx, [esp+4+radix]
+push    edx
+mov     ebx, [esp+8+buf]
+push    ebx
+mov     ecx, [esp+0Ch+value]
+push    ecx
+call    itoa
+add     esp, 0Ch
+pop     ebx
+retn

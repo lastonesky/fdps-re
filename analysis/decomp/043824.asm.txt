@@ -1,0 +1,174 @@
+; write  @0x43824-0x439F2
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 18h
+mov     edx, [ebp+arg_0]
+push    edx
+call    __IOMode
+add     esp, 4
+mov     [ebp+var_14], eax
+test    eax, eax
+jnz     short loc_4384E
+push    4
+call    __set_errno
+mov     eax, 0FFFFFFFFh
+jmp     short loc_43889
+test    al, 2
+jnz     short loc_43856
+push    6
+jmp     short loc_43842
+test    al, 80h
+jz      short loc_43891
+mov     ebx, [ebp+arg_0]
+mov     al, 2
+xor     edx, edx
+mov     ah, 42h ; 'B'
+mov     ecx, edx
+shr     ecx, 10h
+int     21h; DOS - 2+ - MOVE FILE READ/WRITE POINTER (LSEEK)
+rcl     dx, 1
+ror     dx, 1
+shl     edx, 10h
+mov     dx, ax
+mov     [ebp+var_8], edx
+test    edx, edx
+jge     short loc_43891
+xor     eax, eax
+mov     ax, word ptr [ebp+var_8]
+push    eax
+call    __set_errno_dos
+add     esp, 4
+jmp     loc_439EB
+test    byte ptr [ebp+var_14], 40h
+jz      short loc_438CC
+mov     ebx, [ebp+arg_0]
+mov     edx, [ebp+arg_4]
+mov     ecx, [ebp+arg_8]
+mov     ah, 40h ; '@'
+int     21h; DOS - 2+ - WRITE TO FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+mov     esi, eax
+mov     [ebp+var_8], eax
+test    eax, eax
+jl      short loc_4387D
+cmp     eax, [ebp+arg_8]
+jz      loc_439E8
+push    0Ch
+call    __set_errno
+mov     [ebp+arg_8], esi
+add     esp, 4
+jmp     loc_439E8
+call    sub_4E402
+mov     ebx, eax
+cmp     eax, 0B0h
+jnb     short loc_438DF
+call    __STKOVERFLOW
+mov     edi, 200h
+cmp     ebx, 230h
+jnb     short loc_438F1
+mov     edi, 80h
+lea     eax, [edi+3]
+xor     ebx, ebx
+and     al, 0FCh
+xor     esi, esi
+sub     esp, eax
+mov     [ebp+var_4], ebx
+mov     [ebp+var_18], ebx
+mov     eax, [ebp+arg_4]
+mov     [ebp+var_C], esp
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_4]
+cmp     eax, [ebp+arg_8]
+jnb     loc_439B2
+mov     eax, [ebp+var_10]
+cmp     byte ptr [eax], 0Ah
+jnz     short loc_43967
+mov     eax, [ebp+var_C]
+mov     byte ptr [esi+eax], 0Dh
+inc     esi
+cmp     esi, edi
+jnz     short loc_43967
+mov     ebx, [ebp+arg_0]
+mov     edx, eax
+mov     ecx, edi
+mov     ah, 40h ; '@'
+int     21h; DOS - 2+ - WRITE TO FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+mov     esi, eax
+mov     [ebp+var_8], eax
+test    eax, eax
+jl      loc_4387D
+cmp     eax, edi
+jz      short loc_4395F
+push    0Ch
+call    __set_errno
+mov     eax, [ebp+var_18]
+add     esp, 4
+add     eax, esi
+jmp     loc_439EB
+mov     eax, [ebp+var_4]
+xor     esi, edi
+mov     [ebp+var_18], eax
+mov     eax, [ebp+var_C]
+mov     edx, [ebp+var_10]
+mov     ebx, [ebp+var_10]
+mov     ecx, [ebp+var_4]
+inc     ebx
+inc     ecx
+mov     dl, [edx]
+mov     [ebp+var_10], ebx
+mov     [esi+eax], dl
+inc     esi
+mov     [ebp+var_4], ecx
+cmp     esi, edi
+jnz     short loc_4390B
+mov     ebx, [ebp+arg_0]
+mov     edx, eax
+mov     ecx, edi
+mov     ah, 40h ; '@'
+int     21h; DOS - 2+ - WRITE TO FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+mov     esi, eax
+mov     [ebp+var_8], eax
+test    eax, eax
+jl      loc_4387D
+cmp     eax, edi
+jnz     short loc_4394B
+mov     eax, [ebp+var_4]
+xor     esi, edi
+mov     [ebp+var_18], eax
+jmp     loc_4390B
+test    esi, esi
+jz      short loc_439E8
+mov     ebx, [ebp+arg_0]
+mov     edx, [ebp+var_C]
+mov     ecx, esi
+mov     ah, 40h ; '@'
+int     21h; DOS - 2+ - WRITE TO FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+mov     edi, eax
+mov     [ebp+var_8], eax
+test    eax, eax
+jl      loc_4387D
+cmp     eax, esi
+jz      short loc_439E8
+push    0Ch
+call    __set_errno
+mov     eax, [ebp+var_18]
+add     esp, 4
+add     eax, edi
+jmp     short loc_439EB
+mov     eax, [ebp+arg_8]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

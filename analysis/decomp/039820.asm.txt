@@ -1,0 +1,106 @@
+; sub_39820  @0x39820-0x3993A
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 14h
+mov     [ebp+var_8], 0
+mov     eax, offset aRb_0; "rb"
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_14], eax
+cmp     [ebp+var_14], 0
+jz      loc_3992A
+push    0
+push    7
+mov     eax, [ebp+var_14]
+push    eax
+call    fseek
+add     esp, 0Ch
+mov     eax, [ebp+var_14]
+push    eax
+push    1
+push    4
+lea     eax, [ebp+var_10]
+push    eax
+call    fread
+add     esp, 10h
+push    0
+push    5
+mov     eax, [ebp+var_14]
+push    eax
+call    fseek
+add     esp, 0Ch
+mov     eax, [ebp+var_14]
+push    eax
+push    1
+push    2
+lea     eax, [ebp+var_4]
+push    eax
+call    fread
+add     esp, 10h
+imul    eax, [ebp+var_10], 1Ah
+add     eax, 11h
+push    eax
+call    malloc
+add     esp, 4
+mov     [ebp+var_8], eax
+cmp     [ebp+var_8], 0
+jz      short loc_39918
+push    11h
+push    0
+mov     eax, [ebp+var_8]
+push    eax
+call    memset
+add     esp, 0Ch
+mov     eax, [ebp+var_10]
+mov     edx, [ebp+var_8]
+mov     [edx], eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    strlen
+add     esp, 4
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, [ebp+var_8]
+add     eax, 4
+push    eax
+call    memcpy
+add     esp, 0Ch
+push    0
+movsx   eax, [ebp+var_4]
+push    eax
+mov     eax, [ebp+var_14]
+push    eax
+call    fseek
+add     esp, 0Ch
+mov     eax, [ebp+var_14]
+push    eax
+push    1
+imul    eax, [ebp+var_10], 1Ah
+push    eax
+mov     eax, [ebp+var_8]
+add     eax, 11h
+push    eax
+call    fread
+add     esp, 10h
+cmp     [ebp+var_14], 0
+jz      short loc_3992A
+mov     eax, [ebp+var_14]
+push    eax
+call    fclose
+add     esp, 4
+mov     eax, [ebp+var_8]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_C]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

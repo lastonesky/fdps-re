@@ -1,0 +1,11 @@
+; fopen  @0x423CE-0x423E5
+push    ebx
+push    0
+mov     edx, [esp+8+arg_4]
+push    edx
+mov     ebx, [esp+0Ch+arg_0]
+push    ebx
+call    _fsopen
+add     esp, 0Ch
+pop     ebx
+retn

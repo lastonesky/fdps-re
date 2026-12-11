@@ -1,0 +1,6 @@
+; close  @0x437D2-0x437E0
+mov     edx, [esp+arg_0]
+push    edx
+call    __close
+add     esp, 4
+retn

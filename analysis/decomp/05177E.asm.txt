@@ -1,0 +1,31 @@
+; sub_5177E  @0x5177E-0x517C6
+push    edi
+push    esi
+push    ecx
+push    ebx
+push    edx
+mov     edi, eax
+mov     eax, [edi]
+mov     edx, [edi+4]
+mov     si, [edi+8]
+shl     esi, 10h
+mov     si, [edi+8]
+mov     ebx, eax
+mov     ecx, edx
+call    sub_5052E
+pop     ecx
+pop     ebx
+call    sub_5172C
+rol     esi, 10h
+mov     ebx, [edi]
+mov     ecx, [edi+4]
+mov     si, [edi+8]
+rol     esi, 10h
+call    sub_5052E
+mov     [edi], eax
+mov     [edi+4], edx
+mov     [edi+8], si
+pop     ecx
+pop     esi
+pop     edi
+retn

@@ -1,0 +1,15 @@
+; sub_4EB1C  @0x4EB1C-0x4EB4E
+lea     ebx, [edi+ebp+1Ch]
+mov     edx, 0FFFFF800h
+mov     eax, [ebx]
+shl     eax, 16h
+jnb     short loc_4EB47
+jnz     short loc_4EB30
+add     edx, edx
+add     dword ptr [ebx], 800h
+adc     dword ptr [ebx+4], 0
+jnb     short loc_4EB47
+mov     dword ptr [ebx+4], 80000000h
+inc     word ptr [ebx+8]
+and     [ebx], edx
+jmp     sub_4E9AC

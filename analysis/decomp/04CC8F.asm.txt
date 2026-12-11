@@ -1,0 +1,60 @@
+; __fprtf  @0x4CC8F-0x4CD26
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebx, [esp+10h+arg_0]
+mov     ebp, [ebx+0Ch]
+mov     ah, [ebx+0Ch]
+mov     edx, [ebx+8]
+and     ah, 0CFh
+and     ebp, 30h
+mov     [ebx+0Ch], ah
+test    edx, edx
+jnz     short loc_4CCB6
+push    ebx
+call    __ioalloc
+add     esp, 4
+mov     dl, [ebx+0Dh]
+xor     edi, edi
+test    dl, 4
+jz      short loc_4CCD5
+mov     dh, dl
+and     dh, 0FAh
+mov     cl, dh
+mov     [ebx+0Dh], dh
+or      cl, 1
+mov     edi, 1
+mov     [ebx+0Dh], cl
+push    offset file_putc
+mov     ecx, [esp+14h+arg_8]
+push    ecx
+mov     esi, [esp+18h+arg_4]
+push    esi
+push    ebx
+call    __prtf
+mov     esi, eax
+add     esp, 10h
+test    edi, edi
+jz      short loc_4CD0C
+mov     ch, [ebx+0Dh]
+and     ch, 0FAh
+mov     al, ch
+mov     [ebx+0Dh], ch
+or      al, 4
+push    ebx
+mov     [ebx+0Dh], al
+call    __flush
+add     esp, 4
+test    byte ptr [ebx+0Ch], 20h
+jz      short loc_4CD17
+mov     esi, 0FFFFFFFFh
+mov     edi, [ebx+0Ch]
+or      edi, ebp
+mov     eax, esi
+mov     [ebx+0Ch], edi
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,26 @@
+; sub_44CBE  @0x44CBE-0x44D05
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+call    sub_3D7B4
+mov     eax, 0
+cmp     dword_604A0[eax], 0
+jz      short loc_44CE6
+add     eax, 4
+cmp     eax, 3Ch ; '<'
+jb      short loc_44CCE
+mov     eax, 0FFFFFFFFh
+jmp     short loc_44CF9
+mov     dword_604A0[eax], 1
+mov     esi, [ebp+arg_0]
+mov     dword_60460[eax], esi
+push    eax
+call    sub_3D7B9
+pop     eax
+pop     edi
+pop     esi
+pop     ebx
+leave
+retn

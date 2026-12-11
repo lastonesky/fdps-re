@@ -1,0 +1,13 @@
+; file_exists  @0x553CB-0x553EA
+enter   2Ch, 0
+lea     eax, [ebp+var_2C]
+push    eax
+push    7
+push    [ebp+arg_0]
+call    unknown_libname_3; Watcom v9-*1.5  32bit DOS runtime
+add     esp, 0Ch
+test    eax, eax
+setz    al
+movzx   eax, al
+leave
+retn

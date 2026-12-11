@@ -1,0 +1,30 @@
+; sub_4463C  @0x4463C-0x4466C
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+pushf
+cli
+mov     al, 36h ; '6'
+out     43h, al; Timer 8253-5 (AT: 8254.2).
+mov     eax, [ebp+arg_0]
+mov     dword_605EA, eax
+jmp     short $+2
+out     40h, al; Timer 8253-5 (AT: 8254.2).
+mov     al, ah
+jmp     short $+2
+out     40h, al; Timer 8253-5 (AT: 8254.2).
+push    ebp
+mov     ebp, esp
+test    byte ptr [ebp+5], 2
+cli
+jz      short loc_44665
+sti
+pop     ebp
+popf
+pop     edi
+pop     esi
+pop     ebx
+leave
+retn

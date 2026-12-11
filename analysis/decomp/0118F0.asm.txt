@@ -1,0 +1,66 @@
+; sub_118F0  @0x118F0-0x119AD
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 14h
+mov     eax, dword_60144
+movsx   eax, word ptr [eax]
+mov     [ebp+var_C], eax
+mov     eax, dword_69CD8
+mov     [ebp+var_4], eax
+mov     [ebp+var_14], 0
+mov     eax, [ebp+var_14]
+cmp     eax, dword_60150
+jl      short loc_1192E
+jmp     loc_119A6
+mov     eax, [ebp+var_14]
+inc     [ebp+var_14]
+jmp     short loc_11916
+mov     eax, [ebp+var_14]
+cmp     eax, [ebp+arg_0]
+jz      short loc_119A0
+mov     eax, [ebp+var_4]
+mov     al, [eax+1]
+and     eax, 0FFh
+mov     edx, [ebp+var_C]
+imul    edx, eax
+mov     eax, [ebp+var_4]
+mov     al, [eax]
+and     eax, 0FFh
+add     eax, edx
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+add     eax, eax
+mov     edx, dword_60144
+add     eax, edx
+add     eax, 5
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_4]
+mov     al, [eax+5]
+and     al, 1
+and     eax, 0FFh
+test    eax, eax
+jnz     short loc_119A0
+cmp     [ebp+arg_4], 0
+jnz     short loc_11991
+mov     eax, [ebp+var_4]
+cmp     byte ptr [eax+6], 0
+jnz     short loc_1198F
+mov     eax, [ebp+var_8]
+mov     byte ptr [eax], 0FFh
+jmp     short loc_119A0
+mov     eax, [ebp+var_4]
+cmp     byte ptr [eax+6], 0
+jz      short loc_119A0
+mov     eax, [ebp+var_8]
+mov     byte ptr [eax], 0FFh
+add     [ebp+var_4], 50h ; 'P'
+jmp     short loc_11926
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

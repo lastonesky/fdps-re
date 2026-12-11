@@ -1,0 +1,6 @@
+; sub_46F40  @0x46F40-0x46F50
+mov     eax, [esp+arg_0]
+test    eax, eax
+jz      short locret_46F4F
+mov     dword ptr [eax+4], 1
+retn

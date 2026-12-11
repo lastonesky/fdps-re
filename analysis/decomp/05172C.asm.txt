@@ -1,0 +1,33 @@
+; sub_5172C  @0x5172C-0x5177E
+push    ebp
+push    edi
+push    ecx
+push    ebx
+push    esi
+push    edx
+push    eax
+mov     ebp, esp
+mov     edi, ecx
+mov     eax, cs:[edi]
+mov     edx, cs:[edi+4]
+mov     si, cs:[edi+8]
+rol     esi, 10h
+mov     si, [ebp+var_s8]
+rol     esi, 10h
+mov     ebx, [ebp+var_s0]
+mov     ecx, [ebp+var_s4]
+call    sub_5052E
+lea     edi, [edi+0Ah]
+mov     ebx, cs:[edi]
+mov     ecx, cs:[edi+4]
+rol     esi, 10h
+mov     si, cs:[edi+8]
+rol     esi, 10h
+call    sub_5012A
+dec     [ebp+var_sC]
+jnz     short loc_51743
+add     esp, 10h
+pop     ecx
+pop     edi
+pop     ebp
+retn

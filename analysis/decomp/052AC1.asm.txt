@@ -1,0 +1,8 @@
+; sub_52AC1  @0x52AC1-0x52AD0
+mov     eax, [esi]
+add     esi, 4
+mov     [edi], ax
+add     edi, 2
+dec     ecx
+jnz     short sub_52AC1
+retn

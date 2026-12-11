@@ -1,0 +1,12 @@
+; memset  @0x42A40-0x42A62
+mov     eax, [esp+arg_0]
+mov     edx, [esp+arg_4]
+mov     ecx, [esp+arg_8]
+mov     dh, dl
+shl     edx, 8
+mov     dl, dh
+shl     edx, 8
+mov     dl, dh
+call    __STOSB
+mov     eax, [esp+arg_0]
+retn

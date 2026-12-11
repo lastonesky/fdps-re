@@ -1,0 +1,5 @@
+; inp  @0x3D254-0x3D25C
+mov     edx, [esp+arg_0]
+sub     eax, eax
+in      al, dx
+retn

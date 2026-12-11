@@ -1,0 +1,5 @@
+; __full_io_exit  @0x54678-0x54687
+push    0
+call    docloseall
+add     esp, 4
+jmp     __purgefp

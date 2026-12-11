@@ -1,0 +1,6 @@
+; remove  @0x4C005-0x4C013
+mov     edx, [esp+arg_0]
+push    edx
+call    unlink
+add     esp, 4
+retn

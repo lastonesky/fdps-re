@@ -1,0 +1,183 @@
+; strtod  @0x551B3-0x5539E
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+sub     esp, 34h
+mov     eax, [ebp+arg_0]
+mov     [ebp+var_14], eax
+mov     dl, [eax]
+cmp     dl, 20h ; ' '
+jz      short loc_551D2
+cmp     dl, 9
+jb      short loc_551D5
+cmp     dl, 0Dh
+ja      short loc_551D5
+inc     eax
+jmp     short loc_551C1
+xor     dh, dh
+lea     ebx, [eax+1]
+mov     [ebp+var_10], dh
+cmp     dl, 2Bh ; '+'
+jnz     short loc_551E6
+mov     eax, ebx
+jmp     short loc_551F2
+cmp     dl, 2Dh ; '-'
+jnz     short loc_551F2
+mov     cl, 1
+mov     eax, ebx
+mov     [ebp+var_10], cl
+mov     bl, 30h ; '0'
+xor     edx, edx
+xor     esi, esi
+mov     cl, [eax]
+inc     eax
+cmp     cl, 2Eh ; '.'
+jnz     short loc_55212
+mov     ch, [ebp+var_10]
+test    ch, 8
+jnz     short loc_5523A
+mov     bh, ch
+or      bh, 8
+mov     [ebp+var_10], bh
+jmp     short loc_551F8
+cmp     cl, 30h ; '0'
+jb      short loc_5523A
+cmp     cl, 39h ; '9'
+ja      short loc_5523A
+test    [ebp+var_10], 8
+jz      short loc_55223
+inc     esi
+or      bl, cl
+cmp     bl, 30h ; '0'
+jz      short loc_55234
+cmp     edx, 11h
+jge     short loc_55233
+mov     [edx+ebp-3Ch], cl
+inc     edx
+or      [ebp+var_10], 4
+jmp     short loc_551F8
+mov     ch, [ebp+var_10]
+xor     ebx, ebx
+test    ch, 4
+jz      loc_552C9
+cmp     cl, 65h ; 'e'
+jz      short loc_55260
+cmp     cl, 45h ; 'E'
+jz      short loc_55260
+cmp     cl, 64h ; 'd'
+jz      short loc_55260
+cmp     cl, 44h ; 'D'
+jnz     loc_552C5
+lea     ecx, [eax-1]
+mov     [ebp+var_18], ecx
+mov     cl, [eax]
+mov     [ebp+var_C], cl
+lea     ecx, [eax+1]
+cmp     [ebp+var_C], 2Bh ; '+'
+jz      short loc_5527E
+cmp     [ebp+var_C], 2Dh ; '-'
+jnz     short loc_55280
+or      [ebp+var_10], 2
+mov     eax, ecx
+and     [ebp+var_10], 0FBh
+mov     cl, [eax]
+cmp     cl, 30h ; '0'
+jb      short loc_552B2
+cmp     cl, 39h ; '9'
+ja      short loc_552B2
+cmp     ebx, 3E8h
+jge     short loc_552A6
+imul    ebx, 0Ah
+and     ecx, 0FFh
+add     ebx, ecx
+sub     ebx, 30h ; '0'
+mov     ch, [ebp+var_10]
+or      ch, 4
+inc     eax
+mov     [ebp+var_10], ch
+jmp     short loc_55284
+test    [ebp+var_10], 2
+jz      short loc_552BA
+neg     ebx
+test    [ebp+var_10], 4
+jnz     short loc_552C6
+mov     eax, [ebp+var_18]
+jmp     short loc_552C6
+dec     eax
+mov     [ebp+var_14], eax
+sub     ebx, esi
+cmp     edx, 11h
+jle     short loc_552DA
+sub     edx, 11h
+add     ebx, edx
+mov     edx, 11h
+test    edx, edx
+jle     short loc_552E9
+cmp     byte ptr [edx+ebp-3Dh], 30h ; '0'
+jnz     short loc_552E9
+inc     ebx
+dec     edx
+jmp     short loc_552DA
+test    edx, edx
+jnz     short loc_552F8
+mov     dword ptr [ebp+var_20], edx
+mov     dword ptr [ebp+var_20+4], edx
+jmp     loc_55385
+xor     ah, ah
+mov     [edx+ebp-3Ch], ah
+lea     eax, [ebp+var_3C]
+lea     edx, [ebp+var_20]
+call    unknown_libname_2; Watcom v9-*1.5  32bit DOS runtime
+cmp     ebx, 134h
+jle     short loc_5533D
+mov     bl, [ebp+var_10]
+call    __set_ERANGE
+test    bl, 1
+jz      short loc_5532B
+fld     dbl_63898
+fchs
+fstp    [ebp+var_20]
+jmp     short loc_55385
+mov     eax, dword ptr dbl_63898
+mov     dword ptr [ebp+var_20], eax
+mov     eax, dword ptr dbl_63898+4
+mov     dword ptr [ebp+var_20+4], eax
+jmp     short loc_55385
+cmp     ebx, 0FFFFFEBBh
+jge     short loc_55354
+call    __set_ERANGE
+xor     ecx, ecx
+mov     dword ptr [ebp+var_20], ecx
+mov     dword ptr [ebp+var_20+4], ecx
+jmp     short loc_55385
+test    ebx, ebx
+jz      short loc_5537B
+push    ebx; int
+mov     edx, dword ptr [ebp+var_20+4]
+push    edx
+mov     ebx, dword ptr [ebp+var_20]
+push    ebx; double
+call    _Scale10V
+mov     [ebp+var_28], eax
+mov     [ebp+var_24], edx
+add     esp, 0Ch
+mov     eax, [ebp+var_28]
+mov     dword ptr [ebp+var_20], eax
+mov     eax, [ebp+var_24]
+mov     dword ptr [ebp+var_20+4], eax
+test    [ebp+var_10], 1
+jz      short loc_55385
+xor     byte ptr [ebp+var_20+7], 80h
+mov     edx, [ebp+arg_4]
+test    edx, edx
+jz      short loc_55391
+mov     eax, [ebp+var_14]
+mov     [edx], eax
+mov     eax, dword ptr [ebp+var_20]
+mov     edx, dword ptr [ebp+var_20+4]
+lea     esp, [ebp-8]
+pop     esi
+pop     ebx
+pop     ebp
+retn

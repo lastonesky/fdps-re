@@ -1,0 +1,106 @@
+; sub_300F0  @0x300F0-0x30230
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 20h
+mov     eax, [ebp+arg_4]
+mov     [ebp+var_10], eax
+mov     eax, [ebp+arg_0]
+mov     [ebp+var_4], eax
+cmp     [ebp+arg_28], 8
+jle     short loc_3013D
+mov     eax, [ebp+arg_0]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+arg_8]
+mov     [ebp+arg_0], eax
+mov     eax, [ebp+var_8]
+mov     [ebp+arg_8], eax
+mov     eax, [ebp+arg_4]
+mov     [ebp+var_18], eax
+mov     eax, [ebp+arg_C]
+mov     [ebp+arg_4], eax
+mov     eax, [ebp+var_18]
+mov     [ebp+arg_C], eax
+mov     eax, 10h
+sub     eax, [ebp+arg_28]
+mov     [ebp+arg_28], eax
+mov     eax, [ebp+arg_28]
+shl     eax, 0Ah
+mov     edx, [ebp+arg_20]
+add     edx, eax
+mov     [ebp+var_C], edx
+mov     [ebp+var_20], 0
+mov     eax, [ebp+var_20]
+cmp     eax, [ebp+arg_1C]
+jl      short loc_30167
+jmp     loc_30229
+mov     eax, [ebp+var_20]
+inc     [ebp+var_20]
+jmp     short loc_30152
+mov     [ebp+var_1C], 0
+mov     eax, [ebp+var_1C]
+cmp     eax, [ebp+arg_18]
+jl      short loc_30183
+jmp     loc_3020C
+mov     eax, [ebp+var_1C]
+inc     [ebp+var_1C]
+jmp     short loc_3016E
+mov     edx, [ebp+arg_0]
+add     edx, [ebp+var_1C]
+xor     eax, eax
+mov     al, [edx]
+mov     [ebp+var_18], eax
+mov     eax, [ebp+var_4]
+add     eax, [ebp+var_1C]
+cmp     byte ptr [eax], 0
+jz      short loc_30207
+mov     edx, [ebp+arg_8]
+add     edx, [ebp+var_1C]
+xor     eax, eax
+mov     al, [edx]
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_18]
+lea     eax, ds:0[eax*4]
+add     eax, [ebp+var_C]
+mov     eax, [eax]
+mov     [ebp+var_18], eax
+mov     eax, [ebp+var_14]
+lea     eax, ds:0[eax*4]
+add     eax, [ebp+var_C]
+mov     eax, [eax+2400h]
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_18]
+add     eax, [ebp+var_14]
+sar     eax, 4
+mov     [ebp+var_14], eax
+and     [ebp+var_14], 0F0F0Fh
+mov     edx, [ebp+var_14]
+and     edx, 0FFFFh
+mov     eax, [ebp+var_14]
+sar     eax, 0Ch
+or      edx, eax
+mov     [ebp+var_14], edx
+mov     eax, [ebp+arg_24]
+add     eax, [ebp+var_14]
+mov     edx, [ebp+arg_10]
+add     edx, [ebp+var_1C]
+mov     al, [eax]
+mov     [edx], al
+jmp     loc_3017B
+mov     eax, [ebp+arg_4]
+add     [ebp+arg_0], eax
+mov     eax, [ebp+arg_C]
+add     [ebp+arg_8], eax
+mov     eax, [ebp+var_10]
+add     [ebp+var_4], eax
+mov     eax, [ebp+arg_14]
+add     [ebp+arg_10], eax
+jmp     loc_3015F
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

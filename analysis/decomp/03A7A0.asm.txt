@@ -1,0 +1,20 @@
+; sub_3A7A0  @0x3A7A0-0x3A7D8
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+call    sub_39B80
+call    sub_23950
+mov     eax, offset aWin11Dat; "Win11.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+call    sub_39BE0
+mov     dword_69CF4, 0Ch
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

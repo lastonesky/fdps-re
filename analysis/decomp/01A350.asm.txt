@@ -1,0 +1,108 @@
+; sub_1A350  @0x1A350-0x1A49B
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+mov     eax, [ebp+arg_C]
+mov     dword ptr [eax+10h], 18h
+mov     [ebp+var_8], 1
+cmp     [ebp+var_8], 8
+jle     short loc_1A380
+jmp     loc_1A494
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_1A36D
+push    offset loc_16480
+push    0
+mov     eax, [ebp+arg_C]
+push    dword ptr [eax]
+call    memset
+add     esp, 0Ch
+mov     eax, [ebp+arg_C]
+mov     dword ptr [eax+18h], 0
+imul    eax, [ebp+var_8], 28h ; '('
+mov     edx, [ebp+arg_10]
+imul    edx, eax
+mov     eax, [ebp+arg_C]
+add     edx, 18h
+mov     [eax+0Ch], edx
+mov     eax, [ebp+arg_0]
+mov     edx, [ebp+arg_C]
+mov     [edx+14h], eax
+xor     eax, eax
+push    eax
+mov     eax, [ebp+arg_C]
+push    eax
+call    sub_14140
+add     esp, 8
+imul    eax, [ebp+var_8], 28h ; '('
+sub     eax, 140h
+mov     edx, [ebp+arg_10]
+imul    edx, eax
+mov     eax, [ebp+arg_C]
+add     edx, 18h
+mov     [eax+0Ch], edx
+mov     eax, [ebp+arg_4]
+mov     edx, [ebp+arg_C]
+mov     [edx+14h], eax
+xor     eax, eax
+push    eax
+mov     eax, [ebp+arg_C]
+push    eax
+call    sub_14140
+add     esp, 8
+mov     eax, [ebp+arg_8]
+mov     edx, [eax+8]
+mov     eax, [ebp+arg_C]
+mov     [eax+14h], edx
+mov     eax, [ebp+arg_8]
+mov     edx, [eax]
+mov     eax, [ebp+arg_C]
+mov     [eax+18h], edx
+xor     eax, eax
+push    eax
+mov     eax, [ebp+arg_C]
+push    eax
+call    sub_14140
+add     esp, 8
+xor     eax, eax
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+call    sub_14540
+add     esp, 8
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_1A42E
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jnz     short loc_1A43F
+push    0C8h
+push    140h
+push    140h
+push    0A0000h
+push    170h
+mov     eax, [ebp+arg_C]
+mov     eax, [eax]
+add     eax, 2298h
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+var_4]
+cmp     eax, dword_69D64
+jz      short loc_1A47C
+mov     eax, dword_69D64
+mov     [ebp+var_4], eax
+jmp     loc_1A378
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

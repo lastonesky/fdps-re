@@ -1,0 +1,3 @@
+; sub_56478  @0x56478-0x5647A
+pop     edi
+retn

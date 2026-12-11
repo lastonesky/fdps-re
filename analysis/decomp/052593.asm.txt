@@ -1,0 +1,26 @@
+; time_less  @0x52593-0x525C9
+push    ebx
+push    esi
+push    ebp
+mov     edx, [esp+0Ch+arg_0]
+mov     eax, [esp+0Ch+arg_4]
+mov     ecx, [edx+8]
+mov     esi, [eax+8]
+xor     ebx, ebx
+cmp     ecx, esi
+jl      short loc_525BE
+jnz     short loc_525C3
+mov     ecx, [edx+4]
+mov     ebp, [eax+4]
+cmp     ecx, ebp
+jl      short loc_525BE
+jnz     short loc_525C3
+mov     edx, [edx]
+cmp     edx, [eax]
+jge     short loc_525C3
+mov     ebx, 1
+mov     eax, ebx
+pop     ebp
+pop     esi
+pop     ebx
+retn

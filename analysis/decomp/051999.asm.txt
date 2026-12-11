@@ -1,0 +1,50 @@
+; fgets  @0x51999-0x51A0E
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 8
+mov     ebp, [esp+18h+arg_0]
+mov     esi, [esp+18h+arg_4]
+mov     edi, [esp+18h+arg_8]
+mov     eax, [edi+0Ch]
+and     eax, 30h
+mov     [esp+18h+var_14], eax
+mov     ah, [edi+0Ch]
+and     ah, 0CFh
+mov     ebx, ebp
+mov     [edi+0Ch], ah
+dec     esi
+test    esi, esi
+jle     short loc_519E1
+push    edi
+call    fgetc
+add     esp, 4
+mov     [esp+18h+var_18], eax
+cmp     eax, 0FFFFFFFFh
+jz      short loc_519E1
+mov     al, byte ptr [esp+18h+var_18]
+mov     [ebx], al
+inc     ebx
+cmp     al, 0Ah
+jnz     short loc_519C1
+cmp     [esp+18h+var_18], 0FFFFFFFFh
+jnz     short loc_519F5
+cmp     ebx, ebp
+jz      short loc_519F1
+test    byte ptr [edi+0Ch], 20h
+jz      short loc_519F5
+xor     ebp, ebp
+jmp     short loc_519F8
+mov     byte ptr [ebx], 0
+mov     eax, [esp+18h+var_14]
+mov     ebx, [edi+0Ch]
+or      ebx, eax
+mov     eax, ebp
+mov     [edi+0Ch], ebx
+add     esp, 8
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

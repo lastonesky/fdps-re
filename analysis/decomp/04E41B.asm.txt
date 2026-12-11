@@ -1,0 +1,69 @@
+; sbrk  @0x4E41B-0x4E4DD
+push    ebx
+push    esi
+push    edi
+mov     ecx, [esp+0Ch+arg_0]
+cmp     byte_6044E, 1
+jnz     short loc_4E434
+cmp     byte_6044F, 0
+jz      short loc_4E443
+mov     dh, byte_6044E
+cmp     dh, 9
+jnz     loc_4E4B3
+test    ecx, ecx
+jle     short loc_4E49F
+add     ecx, 0FFFh
+mov     al, byte_6044E
+and     cx, 0F000h
+cmp     al, 1
+jnz     short loc_4E47F
+mov     eax, ecx
+sar     eax, 10h
+mov     ebx, eax
+mov     ah, 5
+mov     al, 1
+int     31h; DPMI Services   ax=func xxxxh
+sbb     eax, eax
+inc     eax
+jz      short loc_4E47D
+mov     ax, bx
+shl     eax, 10h
+mov     ax, cx
+mov     [eax], di
+mov     [eax+2], si
+jmp     short loc_4E48E
+mov     ebx, ecx
+mov     eax, 80004800h
+int     21h; DOS - 2+ - ALLOCATE MEMORY
+sbb     ebx, ebx
+not     ebx
+and     eax, ebx
+test    eax, eax
+jnz     short loc_4E4D9
+call    sub_545F7
+mov     dword ptr [eax], 5
+jmp     short loc_4E4AA
+call    sub_545F7
+mov     dword ptr [eax], 9
+mov     eax, 0FFFFFFFFh
+pop     edi
+pop     esi
+pop     ebx
+retn
+cmp     dh, 2
+jb      short loc_4E4CA
+cmp     dh, 8
+ja      short loc_4E4CA
+xor     eax, eax
+mov     eax, ds
+lsl     eax, eax
+inc     eax
+mov     dword_60420, eax
+add     ecx, dword_60420
+push    ecx
+call    __brk
+add     esp, 4
+pop     edi
+pop     esi
+pop     ebx
+retn

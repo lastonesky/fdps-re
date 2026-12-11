@@ -1,0 +1,55 @@
+; fgetc  @0x4BD5D-0x4BDE8
+push    ebx
+push    esi
+mov     ebx, [esp+8+arg_0]
+test    byte ptr [ebx+0Ch], 1
+jnz     short loc_4BD83
+push    4
+call    __set_errno
+mov     dl, [ebx+0Ch]
+mov     eax, 0FFFFFFFFh
+or      dl, 20h
+add     esp, 4
+mov     [ebx+0Ch], dl
+jmp     short loc_4BDA5
+mov     edx, [ebx+4]
+dec     edx
+mov     [ebx+4], edx
+test    edx, edx
+jge     short loc_4BD99
+push    ebx
+call    __filbuf
+add     esp, 4
+jmp     short loc_4BDA5
+mov     edx, [ebx]
+mov     al, [edx]
+inc     edx
+and     eax, 0FFh
+mov     [ebx], edx
+test    byte ptr [ebx+0Ch], 40h
+jnz     short loc_4BDE5
+cmp     eax, 0Dh
+jnz     short loc_4BDD2
+mov     esi, [ebx+4]
+dec     esi
+mov     [ebx+4], esi
+test    esi, esi
+jge     short loc_4BDC6
+push    ebx
+call    __filbuf
+add     esp, 4
+jmp     short loc_4BDD2
+mov     edx, [ebx]
+mov     al, [edx]
+inc     edx
+and     eax, 0FFh
+mov     [ebx], edx
+cmp     eax, 1Ah
+jnz     short loc_4BDE5
+mov     cl, [ebx+0Ch]
+or      cl, 10h
+mov     eax, 0FFFFFFFFh
+mov     [ebx+0Ch], cl
+pop     esi
+pop     ebx
+retn

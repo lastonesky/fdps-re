@@ -1,0 +1,3 @@
+; sub_3CEE7  @0x3CEE7-0x3CEED
+mov     eax, dword_6037C
+retn

@@ -1,0 +1,26 @@
+; _dos_setvect  @0x54CC1-0x54CF6
+push    ebx
+mov     eax, [esp+4+arg_0]
+mov     ecx, [esp+4+arg_8]
+mov     edx, [esp+4+arg_4]
+mov     bl, byte_6044E
+cmp     bl, 2
+jb      short loc_54CEC
+cmp     bl, 8
+ja      short loc_54CEC
+push    ds
+mov     ds, ecx
+mov     cl, al
+mov     al, 4
+mov     ah, 25h ; '%'
+int     21h; DOS - SET INTERRUPT VECTOR
+pop     ds
+pop     ebx
+retn
+push    ds
+mov     ds, ecx
+mov     ah, 25h ; '%'
+int     21h; DOS - SET INTERRUPT VECTOR
+pop     ds
+pop     ebx
+retn

@@ -1,0 +1,21 @@
+; __filbuf  @0x4BDE8-0x4BE17
+push    ebx
+mov     ebx, [esp+4+arg_0]
+push    ebx
+call    __fill_buffer
+add     esp, 4
+test    eax, eax
+jnz     short loc_4BE01
+mov     eax, 0FFFFFFFFh
+pop     ebx
+retn
+mov     edx, [ebx+4]
+mov     ecx, [ebx]
+dec     edx
+inc     ecx
+mov     [ebx+4], edx
+mov     [ebx], ecx
+mov     al, [ecx-1]
+and     eax, 0FFh
+pop     ebx
+retn

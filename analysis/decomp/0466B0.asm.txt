@@ -1,0 +1,63 @@
+; sub_466B0  @0x466B0-0x4675A
+push    esi
+push    edi
+push    ebp
+mov     esi, [esp+0Ch+arg_0]
+mov     edx, [esi+54h]
+test    edx, edx
+jz      short loc_46704
+jz      short loc_466DB
+push    0
+push    0
+push    402h
+mov     ecx, [esi]
+push    ecx
+call    sub_3DA33
+add     esp, 10h
+mov     dword ptr [esi+54h], 0
+push    esi
+call    sub_54567
+add     esp, 4
+push    0
+push    esi
+call    sub_544D5
+add     esp, 8
+push    1
+push    esi
+call    sub_544D5
+add     esp, 8
+push    0Ah
+call    sub_3DB3B
+add     esp, 4
+mov     edi, [esi+0Ch]
+push    edi
+call    sub_3E4C1
+add     esp, 4
+mov     ebp, [esi+24h]
+push    ebp
+mov     eax, [esi+20h]
+push    eax
+mov     edx, [esi+28h]
+push    edx
+call    sub_3C842
+imul    eax, [esi+60h], 894h
+add     esp, 0Ch
+push    eax
+mov     ecx, [esi+5Ch]
+push    ecx
+call    sub_3C792
+add     esp, 8
+mov     edi, [esi+4Ch]
+push    edi
+mov     ebp, [esi+50h]
+push    ebp
+call    sub_3C792
+add     esp, 8
+push    88h
+push    esi
+call    sub_3C792
+add     esp, 8
+pop     ebp
+pop     edi
+pop     esi
+retn

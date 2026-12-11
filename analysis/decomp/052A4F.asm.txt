@@ -1,0 +1,13 @@
+; sub_52A4F  @0x52A4F-0x52A6C
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+xor     eax, 8000h
+xor     edx, 8000h
+mov     [edi], ah
+mov     [ebx], dh
+inc     edi
+inc     ebx
+dec     ecx
+jnz     short sub_52A4F
+retn

@@ -1,0 +1,71 @@
+; __getctime  @0x51AC1-0x51B82
+push    ebx
+push    esi
+sub     esp, 0Ch
+mov     ebx, [esp+14h+arg_0]
+mov     ah, 2Ah ; '*'
+int     21h; DOS - GET CURRENT DATE
+sub     cx, 76Ch
+mov     ch, al
+shl     ecx, 10h
+mov     cx, dx
+mov     [esp+14h+var_10], ecx
+xor     eax, eax
+mov     al, byte ptr [esp+14h+var_10+2]
+mov     [ebx+14h], eax
+xor     eax, eax
+mov     al, byte ptr [esp+14h+var_10+1]
+dec     eax
+mov     [ebx+10h], eax
+xor     eax, eax
+mov     al, byte ptr [esp+14h+var_10]
+mov     [ebx+0Ch], eax
+mov     ah, 2Ch ; ','
+int     21h; DOS - GET CURRENT TIME
+shl     ecx, 10h
+mov     cx, dx
+mov     [esp+14h+var_14], ecx
+xor     eax, eax
+mov     al, byte ptr [esp+14h+var_14+3]
+xor     edx, edx
+mov     [ebx+8], eax
+xor     eax, eax
+mov     dl, byte ptr [esp+14h+var_14]
+mov     al, byte ptr [esp+14h+var_14+2]
+mov     esi, edx
+mov     [ebx+4], eax
+xor     eax, eax
+shl     esi, 2
+mov     al, byte ptr [esp+14h+var_14+1]
+add     esi, edx
+mov     [ebx], eax
+mov     ah, 2Ah ; '*'
+int     21h; DOS - GET CURRENT DATE
+sub     cx, 76Ch
+mov     ch, al
+shl     ecx, 10h
+mov     cx, dx
+mov     [esp+14h+var_C], ecx
+mov     ah, byte ptr [esp+14h+var_10]
+mov     al, byte ptr [esp+14h+var_C]
+add     esi, esi
+cmp     al, ah
+jz      short loc_51B73
+cmp     dword ptr [ebx+8], 17h
+jz      short loc_51B73
+xor     eax, eax
+mov     al, byte ptr [esp+14h+var_C+2]
+mov     [ebx+14h], eax
+xor     eax, eax
+mov     al, byte ptr [esp+14h+var_C+1]
+dec     eax
+mov     [ebx+10h], eax
+xor     eax, eax
+mov     al, byte ptr [esp+14h+var_C]
+mov     [ebx+0Ch], eax
+mov     eax, esi
+mov     dword ptr [ebx+20h], 0FFFFFFFFh
+add     esp, 0Ch
+pop     esi
+pop     ebx
+retn

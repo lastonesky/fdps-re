@@ -1,0 +1,28 @@
+; sub_54567  @0x54567-0x54593
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+push    ds
+push    es
+cld
+push    ds
+pop     es
+mov     ebx, [ebp+arg_0]
+mov     edi, [ebx+50h]
+mov     ecx, [ebx+4Ch]
+mov     eax, 0
+push    ecx
+and     ecx, 3
+rep stosb
+pop     ecx
+shr     ecx, 2
+rep stosd
+pop     es
+pop     ds
+pop     edi
+pop     esi
+pop     ebx
+leave
+retn

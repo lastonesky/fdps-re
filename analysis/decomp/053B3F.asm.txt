@@ -1,0 +1,16 @@
+; sub_53B3F  @0x53B3F-0x53B74
+cmp     esi, dword_61500
+jnb     short locret_53B73
+mov     ax, [esi]
+xor     eax, 8000h
+xor     ebp, ebp
+add     ecx, dword ptr qword_6150C
+adc     ebp, ebp
+add     esi, dword ptr (qword_6150C+4)[ebp*4]
+movsx   ebp, ax
+add     [edi], ebp
+add     [edi+4], ebp
+add     edi, 8
+cmp     edi, dword_61508
+jb      short sub_53B3F
+retn

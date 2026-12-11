@@ -1,0 +1,77 @@
+; __open_flags  @0x421E6-0x4229C
+push    ebx
+push    esi
+mov     esi, [esp+8+arg_0]
+xor     eax, eax
+mov     al, [esi]
+push    eax
+xor     ebx, ebx
+call    tolower
+add     esp, 4
+mov     cl, al
+cmp     al, 72h ; 'r'
+jz      short loc_42218
+cmp     al, 77h ; 'w'
+jz      short loc_42218
+cmp     al, 61h ; 'a'
+jz      short loc_42218
+push    9
+call    __set_errno
+add     esp, 4
+xor     eax, eax
+pop     esi
+pop     ebx
+retn
+mov     eax, ebx
+mov     dl, [esi+1]
+or      al, 3
+cmp     dl, 2Bh ; '+'
+jnz     short loc_42245
+mov     ebx, eax
+mov     dl, [esi+2]
+or      al, 40h
+cmp     dl, 62h ; 'b'
+jz      short loc_42241
+cmp     dl, 74h ; 't'
+jz      short loc_4227A
+cmp     dword_61359, 200h
+jnz     short loc_4227A
+mov     ebx, eax
+jmp     short loc_4227A
+mov     edx, ebx
+mov     ch, [esi+1]
+or      dl, 40h
+cmp     ch, 62h ; 'b'
+jnz     short loc_42261
+mov     ch, [esi+2]
+mov     ebx, edx
+cmp     ch, 2Bh ; '+'
+jnz     short loc_4227A
+or      dl, 3
+jmp     short loc_42278
+cmp     ch, 74h ; 't'
+jnz     short loc_4226C
+cmp     byte ptr [esi+2], 2Bh ; '+'
+jmp     short loc_4223F
+cmp     dword_61359, 200h
+jnz     short loc_4227A
+mov     ebx, edx
+cmp     cl, 77h ; 'w'
+jnz     short loc_42287
+or      bl, 2
+mov     eax, ebx
+pop     esi
+pop     ebx
+retn
+cmp     cl, 61h ; 'a'
+jnz     short loc_42294
+or      bl, 82h
+mov     eax, ebx
+pop     esi
+pop     ebx
+retn
+or      bl, 1
+mov     eax, ebx
+pop     esi
+pop     ebx
+retn

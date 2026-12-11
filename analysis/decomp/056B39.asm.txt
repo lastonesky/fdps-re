@@ -1,0 +1,50 @@
+; sub_56B39  @0x56B39-0x56B9A
+mov     bx, ds:word_70024
+lodsb
+mov     cl, al
+shl     cl, 1
+jb      short loc_56B74
+nop
+nop
+nop
+nop
+shl     cl, 1
+jb      short loc_56B62
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+sub     bx, cx
+inc     esi
+or      bx, bx
+jnz     short loc_56B40
+retn
+shr     cl, 2
+inc     cl
+inc     esi
+sub     bx, cx
+sub     bx, cx
+or      bx, bx
+jnz     short loc_56B40
+retn
+shl     cl, 1
+jb      short loc_56B8C
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+sub     bx, cx
+add     esi, ecx
+or      bx, bx
+jnz     short loc_56B40
+retn
+shr     cl, 2
+inc     cl
+sub     bx, cx
+or      bx, bx
+jnz     short loc_56B40
+retn

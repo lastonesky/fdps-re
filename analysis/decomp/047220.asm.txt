@@ -1,0 +1,24 @@
+; sub_47220  @0x47220-0x47266
+push    esi
+mov     esi, [esp+4+arg_0]
+test    esi, esi
+jz      short loc_47264
+mov     edx, [esi+4]
+cmp     edx, 1
+jz      short loc_47264
+cmp     edx, 2
+jz      short loc_47264
+mov     ecx, [esi+84Ch]
+mov     dword ptr [esi+4], 2
+test    ecx, ecx
+jz      short loc_47251
+push    esi
+call    dword ptr [esi+84Ch]
+add     esp, 4
+cmp     dword ptr [esi+850h], 0
+jz      short loc_47264
+push    esi
+call    dword ptr [esi+850h]
+add     esp, 4
+pop     esi
+retn

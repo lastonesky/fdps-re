@@ -1,0 +1,41 @@
+; __sys_fini_387_emulator  @0x44399-0x44413
+cmp     byte_60418, 1
+jz      short loc_443A3
+retn
+push    ecx
+push    ebx
+push    edx
+mov     al, byte_6044E
+cmp     byte_60450, 0
+jz      short loc_443BB
+call    sub_4444E
+jmp     short loc_44408
+cmp     al, 9
+jnz     short loc_443D4
+mov     eax, 0E02h
+mov     ebx, 0
+mov     ecx, dword_603AC
+call    dword ptr [ecx+30h]
+jmp     short loc_44408
+cmp     al, 0
+jnz     short loc_443E4
+mov     ax, word_60416
+mov     ah, 0F3h
+int     21h; DOS - Novell Advanced NetWare 2.0+ - FILE SERVER FILE COPY
+jmp     short loc_44408
+cmp     al, 1
+jnz     short loc_443F8
+mov     dx, word_603B0
+sub     eax, eax
+call    __unhook387
+jmp     short loc_44408
+sub     edx, edx
+call    __unhook387
+cmp     al, 1
+jz      short loc_44408
+call    sub_44413
+mov     byte_60418, 0
+pop     edx
+pop     ebx
+pop     ecx
+retn

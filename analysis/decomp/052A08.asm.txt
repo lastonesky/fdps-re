@@ -1,0 +1,10 @@
+; sub_52A08  @0x52A08-0x52A1C
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+mov     dl, ah
+mov     [edi], dx
+add     edi, 2
+dec     ecx
+jnz     short sub_52A08
+retn

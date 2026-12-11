@@ -1,0 +1,10 @@
+; sub_4FCB2  @0x4FCB2-0x4FCDE
+mov     eax, [edi+ebp+1Ch]
+mov     [esi+ebp+1Ch], eax
+mov     eax, [edi+ebp+20h]
+mov     [esi+ebp+20h], eax
+mov     ax, [edi+ebp+24h]
+mov     [esi+ebp+24h], ax
+mov     bx, word ptr cs:(dword_4E5B4+46h)[esi]
+and     ds:[ebp+8], bx
+jmp     loc_4EB65

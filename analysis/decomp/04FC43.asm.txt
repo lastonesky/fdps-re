@@ -1,0 +1,6 @@
+; sub_4FC43  @0x4FC43-0x4FC62
+mov     bx, word ptr cs:(dword_4E5B4+46h)[esi]
+and     ds:[ebp+8], bx
+mov     bx, word ptr cs:(dword_4E5B4+4Eh)[esi]
+or      ds:[ebp+8], bx
+jmp     sub_4E9AC

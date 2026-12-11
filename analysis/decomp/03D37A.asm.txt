@@ -1,0 +1,27 @@
+; sub_3D37A  @0x3D37A-0x3D3E6
+mov     edx, dword_69E64
+cmp     edx, 63h ; 'c'
+jnz     short loc_3D3A0
+mov     ebx, dword_69E74
+cmp     ebx, 3Bh ; ';'
+jnz     short loc_3D3A0
+cmp     ebx, dword_69E70
+jnz     short loc_3D3A0
+cmp     edx, dword_69E78
+jz      short locret_3D3E5
+inc     dword_69E78
+cmp     dword_69E78, 64h ; 'd'
+jnz     short locret_3D3E5
+xor     eax, eax
+mov     dword_69E78, eax
+inc     dword_69E70
+mov     ebx, dword_69E70
+cmp     ebx, 3Ch ; '<'
+jnz     short locret_3D3E5
+mov     dword_69E70, eax
+inc     dword_69E74
+cmp     ebx, dword_69E74
+jnz     short locret_3D3E5
+mov     dword_69E74, eax
+inc     dword_69E64
+retn

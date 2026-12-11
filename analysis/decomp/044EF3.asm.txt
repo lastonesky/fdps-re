@@ -1,0 +1,16 @@
+; fprintf  @0x44EF3-0x44F18
+push    ebx
+sub     esp, 4
+lea     eax, [esp+8+arg_8]
+mov     [esp+8+var_8], eax
+mov     eax, esp
+push    eax
+mov     edx, [esp+0Ch+arg_4]
+push    edx
+mov     ebx, [esp+10h+arg_0]
+push    ebx
+call    __fprtf
+add     esp, 0Ch
+add     esp, 4
+pop     ebx
+retn

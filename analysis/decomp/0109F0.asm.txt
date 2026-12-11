@@ -1,0 +1,105 @@
+; sub_109F0  @0x109F0-0x10B1B
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 1Ch
+mov     [ebp+var_C], 0
+mov     [ebp+var_1C], 0
+mov     eax, [ebp+var_1C]
+cmp     eax, dword_60150
+jl      short loc_10A22
+jmp     loc_10B0B
+mov     eax, [ebp+var_1C]
+inc     [ebp+var_1C]
+jmp     short loc_10A0A
+imul    ebx, [ebp+var_1C], 50h ; 'P'
+mov     eax, dword_69CD8
+add     eax, ebx
+mov     [ebp+var_8], eax
+xor     eax, eax
+mov     ebx, [ebp+var_8]
+mov     al, [ebx]
+mov     [ebp+var_18], eax
+xor     eax, eax
+mov     ebx, [ebp+var_8]
+mov     al, [ebx+1]
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_18]
+sub     eax, [ebp+arg_0]
+push    eax
+call    abs
+mov     ebx, eax
+add     esp, 4
+mov     eax, [ebp+var_14]
+sub     eax, [ebp+arg_4]
+push    eax
+call    abs
+add     esp, 4
+add     ebx, eax
+mov     [ebp+var_10], ebx
+mov     eax, [ebp+var_8]
+mov     al, [eax+5]
+and     al, 1
+and     eax, 0FFh
+test    eax, eax
+jnz     short loc_10A83
+mov     eax, [ebp+var_10]
+cmp     eax, [ebp+arg_8]
+jl      short loc_10A88
+jmp     loc_10B06
+cmp     [ebp+arg_10], 0
+jnz     short loc_10A97
+mov     eax, [ebp+var_8]
+cmp     byte ptr [eax+6], 0
+jz      short loc_10AA8
+cmp     [ebp+arg_10], 1
+jnz     short loc_10AA6
+mov     eax, [ebp+var_8]
+cmp     byte ptr [eax+6], 0
+jnz     short loc_10AA8
+jmp     short loc_10AAA
+jmp     short loc_10AD5
+cmp     [ebp+arg_10], 2
+jnz     short loc_10AC0
+mov     eax, [ebp+var_8]
+mov     al, [eax+6]
+and     eax, 0FFh
+cmp     eax, 2
+jz      short loc_10AC2
+jmp     short loc_10AD3
+mov     eax, [ebp+var_8]
+mov     al, [eax+5]
+and     al, 80h
+and     eax, 0FFh
+test    eax, eax
+jnz     short loc_10AD5
+jmp     short loc_10AD7
+jmp     short loc_10AEF
+cmp     [ebp+arg_10], 3
+jnz     short loc_10AED
+mov     eax, [ebp+var_8]
+mov     al, [eax+6]
+and     eax, 0FFh
+cmp     eax, 2
+jz      short loc_10AEF
+jmp     short loc_10B06
+cmp     [ebp+arg_C], 0
+jz      short loc_10B00
+mov     edx, [ebp+arg_C]
+add     edx, [ebp+var_C]
+mov     al, byte ptr [ebp+var_1C]
+mov     [edx], al
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     loc_10A1A
+mov     eax, [ebp+var_C]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

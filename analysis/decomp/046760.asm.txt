@@ -1,0 +1,511 @@
+; sub_46760  @0x46760-0x46D6B
+push    esi
+push    edi
+push    ebp
+sub     esp, 44h
+call    sub_45B80
+push    88h
+call    sub_3C76B
+mov     ebp, eax
+add     esp, 4
+test    eax, eax
+jnz     short loc_46796
+mov     ecx, 9
+mov     edi, offset byte_69EF0
+mov     esi, (offset aCouldNotAlloca+1); "Could not allocate memory for driver\n"
+rep movsd; "Could not allocate memory for driver\n"
+movsw
+jmp     loc_46D64
+mov     edx, [esp+50h+arg_0]
+mov     [eax], edx
+mov     ebx, [edx+10h]
+mov     eax, edx
+test    ebx, ebx
+jz      short loc_467D1
+mov     ecx, 5
+mov     edi, offset byte_69EF0
+mov     esi, (offset aDeDigDriverReq+2); ".DIG driver required\n"
+rep movsd; ".DIG driver required\n"
+movsw
+push    88h
+mov     edi, ebp
+push    edi
+call    sub_3C792
+add     esp, 8
+xor     eax, eax
+add     esp, 44h
+pop     ebp
+pop     edi
+pop     esi
+retn
+lea     edx, [esp+50h+var_38]
+push    edx
+push    ebx
+push    301h
+push    eax
+call    sub_3DA33
+add     esp, 10h
+xor     eax, eax
+xor     edx, edx
+mov     ax, [esp+50h+var_32]
+mov     dx, [esp+50h+var_38]
+shl     eax, 4
+add     eax, edx
+mov     edx, ebp
+mov     [edx+4], eax
+xor     eax, eax
+mov     ax, [esp+50h+var_34]
+mov     edx, eax
+xor     eax, eax
+shl     edx, 4
+mov     ax, [esp+50h+var_36]
+add     edx, eax
+mov     eax, ebp
+mov     [eax+8], edx
+lea     eax, [edx+8]
+mov     edx, ebp
+mov     dword ptr [edx+38h], 0FFFFFFFFh
+mov     dword ptr [edx+54h], 0
+push    18h
+mov     dword ptr [edx+58h], 0
+push    0FFFFFFFFh
+mov     dword ptr [edx+64h], 0
+push    offset unk_6A038
+mov     [edx+34h], eax
+call    memset
+add     esp, 0Ch
+xor     ecx, ecx
+mov     esi, [esp+50h+arg_4]
+mov     [esp+50h+var_14], ecx
+test    esi, esi
+jz      short loc_46890
+mov     ecx, 6
+mov     edi, offset unk_6A038
+rep movsd
+mov     edi, [esp+50h+arg_4]
+push    edi
+mov     eax, ebp
+push    eax
+call    sub_465B0
+add     esp, 8
+test    eax, eax
+jz      short loc_46890
+mov     edx, 1
+mov     ecx, 6
+mov     edi, esp
+mov     esi, [esp+50h+arg_4]
+mov     [esp+50h+var_14], edx
+rep movsd
+cmp     [esp+50h+var_14], 0
+jnz     short loc_468DD
+mov     ecx, [ebp+0]
+push    ecx
+call    sub_3E590
+mov     [esp+54h+var_18], eax
+add     esp, 4
+test    eax, eax
+jz      short loc_468DD
+mov     ecx, 6
+push    eax
+mov     edi, offset unk_6A038
+mov     esi, eax
+push    ebp
+rep movsd
+call    sub_465B0
+add     esp, 8
+test    eax, eax
+jz      short loc_468DD
+mov     eax, 1
+mov     ecx, 6
+mov     edi, esp
+mov     esi, [esp+50h+var_18]
+mov     [esp+50h+var_14], eax
+rep movsd
+mov     edx, [esp+50h+var_14]
+test    edx, edx
+jnz     loc_46989
+cmp     dword_6A030, 1
+jnz     loc_46989
+mov     [esp+50h+var_10], edx
+mov     [esp+50h+var_20], edx
+jmp     short loc_46971
+mov     ecx, [eax+0Ch]
+shr     ecx, 10h
+mov     eax, [eax+0Ch]
+shl     ecx, 4
+and     eax, 0FFFFh
+mov     edx, [esp+50h+var_20]
+add     eax, ecx
+add     edx, eax
+mov     ebx, [esp+50h+var_10]
+mov     [esp+50h+var_1C], edx
+test    ebx, ebx
+jnz     short loc_46933
+mov     ecx, 6
+mov     edi, offset unk_6A038
+mov     esi, edx
+rep movsd
+mov     ecx, [esp+50h+var_1C]
+push    ecx
+push    ebp
+call    sub_465B0
+add     esp, 8
+test    eax, eax
+jz      short loc_4695D
+mov     eax, 1
+mov     ecx, 6
+mov     edi, esp
+mov     esi, [esp+50h+var_1C]
+mov     [esp+50h+var_14], eax
+rep movsd
+jmp     short loc_46989
+mov     esi, [esp+50h+var_20]
+mov     edi, [esp+50h+var_10]
+add     esi, 18h
+inc     edi
+mov     [esp+50h+var_20], esi
+mov     [esp+50h+var_10], edi
+mov     eax, [ebp+0]
+mov     eax, [eax+0Ch]
+xor     ecx, ecx
+mov     edx, [esp+50h+var_10]
+mov     cx, [eax+10h]
+cmp     ecx, edx
+jg      loc_46900
+cmp     [esp+50h+var_14], 0
+jnz     short loc_469BA
+mov     ecx, 8
+push    88h
+mov     edi, offset byte_69EF0
+mov     esi, (offset aOudigitalSound+2); "Digital sound hardware not found\n"
+push    ebp
+rep movsd; "Digital sound hardware not found\n"
+movsw
+call    sub_3C792
+add     esp, 8
+xor     eax, eax
+add     esp, 44h
+pop     ebp
+pop     edi
+pop     esi
+retn
+mov     ecx, 6
+mov     esi, esp
+mov     edi, offset unk_6A038
+mov     ebx, dword_6A034
+rep movsd
+test    ebx, ebx
+jz      short loc_469D9
+mov     esi, 2000h
+jmp     short loc_469DF
+mov     esi, dword_69FF8
+lea     edx, [esi+0Fh]
+mov     eax, edx
+sar     edx, 1Fh
+shl     edx, 4
+sbb     eax, edx
+sar     eax, 4
+mov     dword ptr [ebp+28h], 0
+mov     edi, eax
+lea     eax, [esp+50h+var_2C]
+push    eax
+lea     eax, [esp+54h+var_28]
+push    eax
+lea     eax, [esp+58h+var_24]
+push    eax
+push    edi
+call    sub_3C7B9
+add     esp, 10h
+test    eax, eax
+jnz     short loc_46A3C
+mov     ecx, 8
+push    88h
+mov     edi, offset byte_69EF0
+mov     esi, (offset aCouldNotAlloca_0+2); "Could not allocate DMA buffers\n"
+push    ebp
+rep movsd; "Could not allocate DMA buffers\n"
+call    sub_3C792
+add     esp, 8
+xor     eax, eax
+add     esp, 44h
+pop     ebp
+pop     edi
+pop     esi
+retn
+mov     ecx, [ebp+28h]
+test    ecx, ecx
+jz      short loc_46A54
+mov     eax, [ebp+24h]
+push    eax
+mov     edx, [ebp+20h]
+push    edx
+push    ecx
+call    sub_3C842
+add     esp, 0Ch
+mov     eax, [esp+50h+var_24]
+mov     [ebp+28h], eax
+mov     eax, [esp+50h+var_28]
+mov     [ebp+20h], eax
+mov     eax, [esp+50h+var_2C]
+mov     [ebp+24h], eax
+mov     eax, [esp+50h+var_28]
+shr     eax, 0Ch
+mov     edx, eax
+add     eax, esi
+dec     eax
+and     edx, 0F0000h
+and     eax, 0F0000h
+cmp     edx, eax
+jnz     loc_469F8
+push    ebp
+call    sub_46130
+add     esp, 4
+test    eax, eax
+jnz     short loc_46AC0
+mov     ebx, [ebp+24h]
+push    ebx
+mov     ecx, [ebp+20h]
+push    ecx
+mov     esi, [ebp+28h]
+push    esi
+call    sub_3C842
+add     esp, 0Ch
+push    88h
+push    ebp
+call    sub_3C792
+add     esp, 8
+xor     eax, eax
+add     esp, 44h
+pop     ebp
+pop     edi
+pop     esi
+retn
+push    0
+push    0
+push    305h
+mov     ecx, [ebp+0]
+push    ecx
+call    sub_3DA33
+mov     eax, [ebp+0]
+mov     dword ptr [eax+14h], 1
+mov     ecx, [ebp+3Ch]
+imul    ecx, [ebp+40h]
+mov     edx, [ebp+10h]
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ecx
+mov     edi, [ebp+40h]
+mov     edx, [ebp+10h]
+mov     [ebp+48h], eax
+mov     eax, edx
+sar     edx, 1Fh
+idiv    edi
+add     esp, 10h
+mov     [ebp+44h], eax
+lea     eax, ds:0[eax*4]
+push    eax
+mov     [ebp+4Ch], eax
+call    sub_3C76B
+add     esp, 4
+mov     [ebp+50h], eax
+test    eax, eax
+jnz     short loc_46B8E
+mov     ecx, 8
+mov     edi, offset byte_69EF0
+mov     esi, offset aCouldNotAlloca_1; "Could not allocate build buffer\n"
+mov     eax, [esp+50h+arg_0]
+rep movsd; "Could not allocate build buffer\n"
+movsb
+mov     ebx, [eax+18h]
+cmp     ebx, 0FFFFFFFFh
+jz      short loc_46B44
+push    ebx
+call    sub_3D9AC
+add     esp, 4
+push    0
+push    0
+push    306h
+mov     esi, [ebp+0]
+push    esi
+call    sub_3DA33
+mov     eax, [ebp+0]
+mov     dword ptr [eax+14h], 0
+add     esp, 10h
+mov     edi, [ebp+24h]
+push    edi
+mov     eax, [ebp+20h]
+push    eax
+mov     edx, [ebp+28h]
+push    edx
+call    sub_3C842
+add     esp, 0Ch
+push    88h
+push    ebp
+call    sub_3C792
+add     esp, 8
+xor     eax, eax
+add     esp, 44h
+pop     ebp
+pop     edi
+pop     esi
+retn
+mov     eax, dword_6A000
+mov     [ebp+60h], eax
+imul    eax, 894h
+push    eax
+call    sub_3C76B
+add     esp, 4
+mov     [ebp+5Ch], eax
+test    eax, eax
+jnz     loc_46C32
+mov     ecx, 9
+mov     edi, offset byte_69EF0
+mov     esi, (offset aRVcouldNotAllo+3); "Could not allocate SAMPLE structures\n"
+mov     eax, [esp+50h+arg_0]
+rep movsd; "Could not allocate SAMPLE structures\n"
+movsw
+mov     edi, [eax+18h]
+cmp     edi, 0FFFFFFFFh
+jz      short loc_46BD8
+push    edi
+call    sub_3D9AC
+add     esp, 4
+push    0
+push    0
+push    306h
+mov     ebx, [ebp+0]
+push    ebx
+call    sub_3DA33
+mov     eax, [ebp+0]
+mov     dword ptr [eax+14h], 0
+add     esp, 10h
+mov     ecx, [ebp+24h]
+push    ecx
+mov     esi, [ebp+20h]
+push    esi
+mov     edi, [ebp+28h]
+push    edi
+call    sub_3C842
+add     esp, 0Ch
+mov     eax, [ebp+4Ch]
+push    eax
+mov     edx, [ebp+50h]
+push    edx
+call    sub_3C792
+add     esp, 8
+push    88h
+push    ebp
+call    sub_3C792
+add     esp, 8
+xor     eax, eax
+add     esp, 44h
+pop     ebp
+pop     edi
+pop     esi
+retn
+mov     esi, [ebp+60h]
+xor     ecx, ecx
+test    esi, esi
+jle     short loc_46C5B
+xor     eax, eax
+mov     edx, [ebp+5Ch]
+mov     dword ptr [edx+eax+4], 1
+mov     edx, [ebp+5Ch]
+mov     [edx+eax], ebp
+inc     ecx
+mov     edi, [ebp+60h]
+add     eax, 894h
+cmp     ecx, edi
+jl      short loc_46C3D
+push    offset sub_45F40
+call    sub_3DF06
+add     esp, 4
+mov     [ebp+0Ch], eax
+cmp     eax, 0FFFFFFFFh
+jnz     loc_46D0A
+mov     ecx, 5
+mov     edi, offset byte_69EF0
+mov     esi, (offset aVeoutOfTimerHa+2); "Out of timer handles\n"
+mov     eax, [esp+50h+arg_0]
+rep movsd; "Out of timer handles\n"
+movsw
+mov     edi, [eax+18h]
+cmp     edi, 0FFFFFFFFh
+jz      short loc_46C9C
+push    edi
+call    sub_3D9AC
+add     esp, 4
+push    0
+push    0
+push    306h
+mov     ebx, [ebp+0]
+push    ebx
+call    sub_3DA33
+mov     eax, [ebp+0]
+mov     dword ptr [eax+14h], 0
+add     esp, 10h
+mov     ecx, [ebp+24h]
+push    ecx
+mov     esi, [ebp+20h]
+push    esi
+mov     edi, [ebp+28h]
+push    edi
+call    sub_3C842
+imul    eax, [ebp+60h], 894h
+add     esp, 0Ch
+push    eax
+mov     ebx, [ebp+5Ch]
+push    ebx
+call    sub_3C792
+add     esp, 8
+mov     ecx, [ebp+4Ch]
+push    ecx
+mov     esi, [ebp+50h]
+push    esi
+call    sub_3C792
+add     esp, 8
+push    88h
+push    ebp
+call    sub_3C792
+add     esp, 8
+xor     eax, eax
+add     esp, 44h
+pop     ebp
+pop     edi
+pop     esi
+retn
+push    ebp
+push    eax
+call    sub_3DFF1
+add     esp, 8
+mov     ebx, dword_69FF0
+push    ebx
+mov     ecx, [ebp+0Ch]
+push    ecx
+call    sub_3E15A
+add     esp, 8
+mov     esi, [ebp+0Ch]
+push    esi
+call    sub_3E323
+mov     eax, [ebp+0]
+mov     dword ptr [eax+20h], offset sub_466B0
+add     esp, 4
+mov     eax, [ebp+0]
+push    ebp
+mov     [eax+24h], ebp
+call    sub_54567
+add     esp, 4
+push    0
+push    ebp
+call    sub_544D5
+add     esp, 8
+push    1
+push    ebp
+call    sub_544D5
+add     esp, 8
+mov     eax, ebp
+add     esp, 44h
+pop     ebp
+pop     edi
+pop     esi
+retn

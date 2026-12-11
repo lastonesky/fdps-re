@@ -1,0 +1,37 @@
+; sub_2A210  @0x2A210-0x2A277
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+lea     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+push    dword_643BC
+call    sub_39A60
+add     esp, 0Ch
+mov     dword_643EC, eax
+cmp     dword_643EC, 0
+jz      short loc_2A24A
+mov     eax, dword_643EC
+mov     [ebp+var_4], eax
+jmp     short loc_2A26D
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, (offset aIlfileNotFound+2); "File not found: %s\n"
+push    eax
+call    printf
+add     esp, 8
+push    1; status
+call    exit
+add     esp, 4
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

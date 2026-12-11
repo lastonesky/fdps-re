@@ -1,0 +1,33 @@
+; sub_39B80  @0x39B80-0x39BD7
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, dword_60150
+jl      short loc_39BA8
+jmp     short loc_39BCB
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_39B93
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+cmp     byte ptr [eax+6], 0
+jnz     short loc_39BC9
+mov     eax, [ebp+var_4]
+mov     word ptr [eax+40h], 0
+jmp     short loc_39BA0
+call    sub_1D690
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

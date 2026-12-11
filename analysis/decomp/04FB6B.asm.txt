@@ -1,0 +1,11 @@
+; sub_4FB6B  @0x4FB6B-0x4FB73
+jmp     cs:jpt_4FB6B[ebx*4]; switch 8 cases
+and     word ptr ds:[ebp+4], 7F00h; jumptable 0004FB6B case 2
+jmp     sub_4E9AC
+mov     word ptr ds:[ebp+0], 33Fh; jumptable 0004FB6B case 3
+mov     word ptr ds:[ebp+4], 0
+mov     word ptr ds:[ebp+8], 0FFFFh
+lea     edx, sub_4E9AC
+mov     ds:[ebp+76h], edx
+sub     edi, edi
+jmp     sub_4E9AC

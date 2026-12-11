@@ -1,0 +1,19 @@
+; sub_500FA  @0x500FA-0x5012A
+push    esi
+push    ecx
+push    ebx
+mov     si, [esp+0Ch+arg_8]
+mov     ecx, [esp+0Ch+arg_4]
+mov     ebx, [esp+0Ch+arg_0]
+shl     esi, 10h
+mov     si, [eax+8]
+mov     edx, [eax+4]
+mov     eax, [eax]
+call    sub_5012A
+pop     ebx
+mov     [ebx], eax
+mov     [ebx+4], edx
+mov     [ebx+8], si
+pop     ecx
+pop     esi
+retn    0Ch

@@ -1,0 +1,198 @@
+; sub_475F4  @0x475F4-0x47861
+push    esi
+push    edi
+push    ebp
+mov     esi, [esp+0Ch+arg_0]
+xor     ebp, ebp
+test    ebp, ebp
+jnz     loc_4762B
+mov     edi, [esi+878h]
+mov     al, [edi]
+cmp     al, 9; switch 10 cases
+ja      def_4761A; jumptable 0004761A default case, cases 2,3,5
+and     eax, 0FFh
+jmp     cs:jpt_4761A[eax*4]; switch jump
+push    esi; jumptable 0004761A case 0
+call    sub_47596
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+retn
+cmp     dword ptr [esi+888h], 0; jumptable 0004761A case 1
+jz      def_4761A; jumptable 0004761A default case, cases 2,3,5
+push    edi
+call    sub_4758C
+add     esp, 4
+sub     eax, 2
+push    eax
+lea     eax, [edi+6]
+push    eax
+push    esi
+call    sub_3EDDE
+add     esp, 0Ch
+xor     eax, eax
+mov     al, [edi+4]
+mov     ebp, 100h
+sub     ebp, eax
+xor     edx, edx
+mov     eax, 0F4240h
+div     ebp
+push    eax
+push    esi
+call    sub_3F096
+add     esp, 8
+push    0
+push    0
+push    esi
+call    sub_3EE60
+add     esp, 0Ch
+cmp     [esp+0Ch+arg_4], 0
+jz      loc_47843
+push    esi
+call    sub_3EEE2
+add     esp, 4
+jmp     loc_47843
+mov     ecx, [esi+884h]; jumptable 0004761A case 4
+cmp     ecx, 0FFFFFFFFh
+jz      def_4761A; jumptable 0004761A default case, cases 2,3,5
+movsx   eax, word ptr [edi+4]
+cmp     eax, ecx
+jnz     short loc_476C1
+mov     dword ptr [esi+888h], 1
+jmp     def_4761A; jumptable 0004761A default case, cases 2,3,5
+mov     [esi+888h], ebp
+jmp     def_4761A; jumptable 0004761A default case, cases 2,3,5
+mov     [esi+87Ch], edi; jumptable 0004761A case 6
+xor     eax, eax
+mov     ax, [edi+4]
+mov     [esi+880h], eax
+jmp     def_4761A; jumptable 0004761A default case, cases 2,3,5
+mov     ebx, [esi+880h]; jumptable 0004761A case 7
+cmp     ebx, 0FFFFh
+jz      short loc_47702
+lea     edx, [ebx-1]
+mov     [esi+880h], edx
+test    ebx, ebx
+jz      def_4761A; jumptable 0004761A default case, cases 2,3,5
+mov     edi, [esi+87Ch]
+jmp     def_4761A; jumptable 0004761A default case, cases 2,3,5
+cmp     dword ptr [esi+888h], 0; jumptable 0004761A case 8
+jz      def_4761A; jumptable 0004761A default case, cases 2,3,5
+cmp     byte ptr [edi+7], 0
+jz      short loc_47742
+push    ebp
+push    2
+push    esi
+call    sub_3EE60
+add     esp, 0Ch
+xor     eax, eax
+mov     ax, [edi+4]
+mov     ebp, offset sub_10000
+sub     ebp, eax
+xor     edx, edx
+mov     eax, 7A12000h
+jmp     short loc_47761
+push    ebp
+push    ebp
+push    esi
+call    sub_3EE60
+add     esp, 0Ch
+movzx   ebp, word ptr [edi+4]
+mov     eax, offset sub_10000
+sub     eax, ebp
+mov     ebp, eax
+xor     edx, edx
+mov     eax, 0F424000h
+div     ebp
+push    eax
+push    esi
+call    sub_3F096
+add     esp, 8
+push    edi
+call    sub_4758C
+add     esp, 4
+add     edi, eax
+add     edi, 4
+push    edi
+call    sub_4758C
+add     esp, 4
+sub     eax, 2
+push    eax
+lea     eax, [edi+6]
+push    eax
+push    esi
+call    sub_3EDDE
+jmp     loc_4767F
+cmp     dword ptr [esi+888h], 0; jumptable 0004761A case 9
+jz      def_4761A; jumptable 0004761A default case, cases 2,3,5
+push    edi
+call    sub_4758C
+add     esp, 4
+sub     eax, 0Ch
+push    eax
+lea     eax, [edi+10h]
+push    eax
+push    esi
+call    sub_3EDDE
+add     esp, 0Ch
+mov     ebx, [edi+4]
+push    ebx
+push    esi
+call    sub_3F096
+add     esp, 8
+xor     eax, eax
+mov     al, [edi+9]
+cmp     eax, 1
+jnz     short loc_477E0
+cmp     word ptr [edi+0Ah], 0
+jnz     short loc_477E0
+push    ebp
+push    ebp
+jmp     short loc_4782A
+xor     eax, eax
+mov     al, [edi+9]
+cmp     eax, 2
+jnz     short loc_477F6
+cmp     word ptr [edi+0Ah], 0
+jnz     short loc_477F6
+push    0
+push    eax
+jmp     short loc_4782A
+xor     eax, eax
+mov     al, [edi+9]
+cmp     eax, 1
+jnz     short loc_47811
+xor     eax, eax
+mov     ax, [edi+0Ah]
+cmp     eax, 4
+jnz     short loc_47811
+push    1
+push    1
+jmp     short loc_4782A
+xor     eax, eax
+mov     al, [edi+9]
+cmp     eax, 2
+jnz     short loc_47833
+xor     eax, eax
+mov     ax, [edi+0Ah]
+cmp     eax, 4
+jnz     short loc_47833
+push    1
+push    3
+push    esi
+call    sub_3EE60
+add     esp, 0Ch
+cmp     [esp+0Ch+arg_4], 0
+jz      short loc_47843
+push    esi
+call    sub_3EEE2
+add     esp, 4
+mov     ebp, 1
+push    edi; jumptable 0004761A default case, cases 2,3,5
+call    sub_4758C
+add     esp, 4
+add     eax, edi
+add     eax, 4
+mov     [esi+878h], eax
+jmp     loc_475FD

@@ -1,0 +1,34 @@
+; sub_192A0  @0x192A0-0x192ED
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+cmp     [ebp+arg_C], 0
+jg      short loc_192BB
+mov     [ebp+var_4], 0
+jmp     short loc_192CE
+imul    edx, [ebp+arg_10], 7Dh ; '}'
+add     edx, [ebp+arg_C]
+dec     edx
+mov     eax, edx
+sar     edx, 1Fh
+idiv    [ebp+arg_C]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_19230
+add     esp, 10h
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

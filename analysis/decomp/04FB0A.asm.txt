@@ -1,0 +1,33 @@
+; sub_4FB0A  @0x4FB0A-0x4FB6B
+mov     eax, [edi+ebp+1Ch]
+mov     ds:[ebp+6Ch], eax
+mov     eax, [edi+ebp+20h]
+mov     ds:[ebp+70h], eax
+mov     ax, [edi+ebp+24h]
+mov     ds:[ebp+74h], ax
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+mov     bx, word ptr cs:(dword_4E5B4+4Eh)[edi]
+or      ds:[ebp+8], bx
+movzx   edi, word ptr cs:(dword_4E5A8+2)[edi]
+mov     bx, word ptr cs:(dword_4E5A8+6)[edi]
+and     word ptr ds:[ebp+4], 0C7FFh
+or      ds:[ebp+4], bx
+lea     eax, [ebp+6Ch]
+lea     edx, [edi+ebp+1Ch]
+call    sub_50296
+jmp     loc_4EB4E
+inc     eax
+mov     dx, ds:[ebp+4]
+and     dx, 0B8FFh
+or      dh, byte ptr cs:(dword_4E5B4+96h)[eax]
+mov     ds:[ebp+4], dx
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+mov     bx, word ptr cs:(dword_4E5B4+4Eh)[edi]
+or      ds:[ebp+8], bx
+movzx   edi, word ptr cs:(dword_4E5A8+2)[edi]
+mov     bx, word ptr cs:(dword_4E5A8+6)[edi]
+and     word ptr ds:[ebp+4], 0C7FFh
+or      ds:[ebp+4], bx
+jmp     sub_4E9AC

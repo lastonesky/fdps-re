@@ -1,0 +1,4 @@
+; _SetMaxPrec  @0x54DD3-0x54DDD
+mov     eax, [esp+arg_0]
+mov     dword_61524, eax
+retn

@@ -1,0 +1,44 @@
+// sub_1F7A0  @0x1F7A0-0x1F8D8
+// Hex-Rays decompilation, verbatim.
+int __cdecl sub_1F7A0(int a1)
+{
+  int result; // eax
+  unsigned __int8 *v2; // [esp+0h] [ebp-14h]
+  int v3; // [esp+4h] [ebp-10h]
+  int v4; // [esp+8h] [ebp-Ch]
+  int i; // [esp+Ch] [ebp-8h]
+  int v6; // [esp+10h] [ebp-4h]
+
+  v6 = 976828471;
+  v2 = (unsigned __int8 *)sub_2CFA0(a1);
+  v3 = *v2;
+  v4 = v2[1];
+  result = dword_69CE4 / 24 - 1;
+  if ( result < v3 )
+  {
+    result = dword_69CE4 / 24 + 13;
+    if ( result > v3 )
+    {
+      result = dword_69CE0 / 24 - 1;
+      if ( result <= v4 )
+      {
+        result = dword_69CE0 / 24 + 8;
+        if ( result >= v4 )
+        {
+          for ( i = 0; i < 4; ++i )
+          {
+            if ( i == 1 )
+              byte_64120[dword_64378 + 1] = 8;
+            else
+              byte_64120[i + dword_64378] = 6 * i + 1;
+            byte_641E8[i + dword_64378] = a1;
+            byte_642B0[i + dword_64378] = *((_BYTE *)&v6 + i);
+            result = i;
+          }
+          dword_64378 += 4;
+        }
+      }
+    }
+  }
+  return result;
+}

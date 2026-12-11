@@ -1,0 +1,12 @@
+; sub_47B7A  @0x47B7A-0x47BA0
+push    ebx
+cmp     dword_610A0, 0
+jz      short loc_47B9E
+push    offset sub_47B7A
+push    offset sub_47564
+call    sub_3C8DE
+add     esp, 8
+xor     ebx, ebx
+mov     dword_610A0, ebx
+pop     ebx
+retn

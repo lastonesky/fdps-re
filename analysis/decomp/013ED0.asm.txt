@@ -1,0 +1,93 @@
+; sub_13ED0  @0x13ED0-0x13FCA
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 20h
+mov     eax, [ebp+arg_0]
+mov     eax, [eax+14h]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+mov     [ebp+var_10], eax
+xor     eax, eax
+mov     edx, [ebp+var_10]
+mov     ax, [edx+7]
+mov     [ebp+var_20], eax
+xor     eax, eax
+mov     edx, [ebp+var_10]
+mov     ax, [edx+9]
+mov     [ebp+var_1C], eax
+mov     eax, [ebp+arg_0]
+mov     eax, [eax+0Ch]
+mov     [ebp+var_18], eax
+mov     eax, [ebp+arg_0]
+mov     eax, [eax+10h]
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_10]
+xor     edx, edx
+mov     dx, [eax+20h]
+mov     eax, [ebp+arg_0]
+cmp     edx, [eax+18h]
+jle     short loc_13F2F
+mov     eax, [ebp+arg_0]
+cmp     dword ptr [eax+18h], 0
+jge     short loc_13F34
+jmp     loc_13FC3
+cmp     [ebp+var_18], 0
+jle     short loc_13F48
+mov     eax, [ebp+arg_0]
+mov     eax, [eax+4]
+sub     eax, [ebp+var_20]
+cmp     eax, [ebp+var_18]
+jg      short loc_13F4A
+jmp     short loc_13F50
+cmp     [ebp+var_14], 0
+jg      short loc_13F52
+jmp     short loc_13F60
+mov     eax, [ebp+arg_0]
+mov     eax, [eax+8]
+sub     eax, [ebp+var_1C]
+cmp     eax, [ebp+var_14]
+jg      short loc_13F62
+jmp     short loc_13FC3
+mov     eax, [ebp+var_10]
+mov     edx, [ebp+var_8]
+add     edx, [eax+22h]
+mov     eax, [ebp+arg_0]
+mov     eax, [eax+18h]
+lea     eax, ds:0[eax*4]
+add     edx, eax
+mov     eax, [ebp+var_8]
+add     eax, [edx]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+arg_0]
+mov     edx, [ebp+var_14]
+imul    edx, [eax+4]
+mov     eax, [ebp+arg_0]
+mov     eax, [eax]
+add     eax, [ebp+var_18]
+add     eax, edx
+mov     [ebp+var_4], eax
+mov     eax, [ebp+arg_0]
+push    dword ptr [eax+20h]
+mov     eax, [ebp+arg_0]
+push    dword ptr [eax+1Ch]
+mov     eax, [ebp+arg_0]
+push    dword ptr [eax+4]
+mov     eax, [ebp+var_1C]
+push    eax
+mov     eax, [ebp+var_20]
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+mov     eax, [ebp+var_C]
+push    eax
+call    sub_5664B
+add     esp, 1Ch
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

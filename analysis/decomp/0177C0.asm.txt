@@ -1,0 +1,92 @@
+; sub_177C0  @0x177C0-0x178D1
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+cmp     dword_60120, 0
+jz      short loc_177E3
+push    dword_60120
+call    free
+add     esp, 4
+mov     dword_60120, 0
+cmp     [ebp+arg_8], 0FFFFFFFFh
+jz      loc_178CA
+mov     eax, offset unk_6157C
+push    eax
+mov     eax, offset aFaceCel; "FACE.CEL"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_8], eax
+cmp     [ebp+var_8], 0
+jnz     short loc_1782C
+mov     eax, offset aFileNotFoundFa; "File not found: 'FACE.CEL'\n"
+push    eax
+call    printf
+add     esp, 4
+push    1; status
+call    exit
+add     esp, 4
+push    0
+mov     eax, [ebp+arg_8]
+lea     eax, ds:0[eax*4]
+add     eax, 0Fh
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+call    fseek
+add     esp, 0Ch
+mov     eax, [ebp+var_8]
+push    eax
+push    8
+push    1
+lea     eax, [ebp+var_10]
+push    eax
+call    fread
+add     esp, 10h
+mov     eax, [ebp+var_C]
+sub     eax, [ebp+var_10]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+push    eax
+call    malloc
+add     esp, 4
+mov     dword_60120, eax
+push    0
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+call    fseek
+add     esp, 0Ch
+mov     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+push    1
+push    dword_60120
+call    fread
+add     esp, 10h
+mov     eax, [ebp+var_8]
+push    eax
+call    fclose
+add     esp, 4
+push    0
+push    0
+mov     eax, [ebp+arg_4]
+push    eax
+push    64h ; 'd'
+push    7Dh ; '}'
+mov     eax, [ebp+arg_0]
+push    eax
+push    dword_60120
+call    sub_5664B
+add     esp, 1Ch
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,89 @@
+; __hook387  @0x517C6-0x51897
+push    ebx
+push    esi
+push    edi
+push    es
+push    ebp
+push    edx
+mov     ebp, eax
+mov     ax, 1600h
+int     2Fh; - Multiplex - MS WINDOWS - ENHANCED WINDOWS INSTALLATION CHECK
+test    al, al
+jz      short loc_5182F
+cmp     al, 80h
+jz      short loc_5182F
+xor     al, al
+xor     edx, edx
+xor     ecx, ecx
+xor     ebx, ebx
+mov     ah, 0FAh
+int     2Fh
+cmp     ax, 666h
+jnz     short loc_5182F
+mov     al, 22h ; '"'
+xor     edx, edx
+xor     ecx, ecx
+xor     ebx, ebx
+mov     ah, 0FAh
+int     2Fh
+test    ax, ax
+jnz     short loc_5182F
+mov     dh, 1
+mov     al, 1Eh
+xor     ecx, ecx
+xor     ebx, ebx
+mov     byte_61445, dh
+xor     edx, edx
+mov     esi, offset unk_6A308
+mov     ah, 0FAh
+int     2Fh
+mov     eax, cs
+mov     ebx, esi
+mov     edx, eax
+shr     ebx, 10h
+mov     al, 20h ; ' '
+mov     ecx, ebx
+mov     ebx, esi
+mov     ah, 0FAh
+int     2Fh
+mov     al, 1
+jmp     short loc_5188E
+mov     edx, [esp+18h+var_18]
+test    ebp, ebp
+jnz     short loc_5183B
+test    dx, dx
+jz      short loc_5188C
+mov     esi, offset aRationalDos4g
+mov     eax, 0A00h
+push    es
+int     31h; DPMI Services   ax=func xxxxh
+sbb     eax, eax
+pop     es
+test    eax, eax
+jnz     short loc_5188C
+mov     eax, cs
+and     eax, 0FFFFh
+push    eax
+push    offset __int7
+push    7
+call    _dos_setvect
+add     esp, 0Ch
+mov     es, word ptr [esp+18h+var_18]
+mov     ah, es:[ebp+40h]
+mov     byte ptr es:[ebp+3Eh], 1
+or      ah, 4
+mov     es:[ebp+40h], ah
+mov     eax, cr0
+or      al, 4
+mov     cr0, eax
+mov     ah, 30h ; '0'
+int     21h; DOS - GET DOS VERSION
+mov     byte_61444, 1
+xor     al, al
+add     esp, 4
+pop     ebp
+pop     es
+pop     edi
+pop     esi
+pop     ebx
+retn

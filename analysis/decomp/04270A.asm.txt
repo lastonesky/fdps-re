@@ -1,0 +1,62 @@
+; __doclose  @0x4270A-0x427B1
+push    ebx
+push    esi
+push    ebp
+sub     esp, 10h
+mov     ebx, [esp+1Ch+arg_0]
+cmp     dword ptr [ebx+0Ch], 0
+jnz     short loc_42724
+mov     esi, 0FFFFFFFFh
+jmp     loc_427A8
+mov     ah, [ebx+0Dh]
+xor     esi, esi
+test    ah, 10h
+jz      short loc_42739
+push    ebx
+call    __flush
+add     esp, 4
+mov     esi, eax
+push    ebx
+call    ftell
+add     esp, 4
+cmp     eax, 0FFFFFFFFh
+jz      short loc_42756
+push    0
+push    eax
+mov     ecx, [ebx+10h]
+push    ecx
+call    lseek
+add     esp, 0Ch
+cmp     [esp+1Ch+arg_4], 0
+jz      short loc_4276B
+mov     ebp, [ebx+10h]
+push    ebp
+call    __close
+add     esp, 4
+or      esi, eax
+test    byte ptr [ebx+0Ch], 8
+jz      short loc_42784
+mov     eax, [ebx+8]
+push    eax
+call    free
+add     esp, 4
+mov     dword ptr [ebx+8], 0
+test    byte ptr [ebx+0Dh], 8
+jz      short loc_427A8
+xor     eax, eax
+mov     al, [ebx+19h]
+push    eax
+lea     eax, [esp+20h+var_1C]
+push    eax
+call    __MkTmpFile
+add     esp, 8
+mov     eax, esp
+push    eax
+call    remove
+add     esp, 4
+mov     eax, esi
+add     esp, 10h
+pop     ebp
+pop     esi
+pop     ebx
+retn

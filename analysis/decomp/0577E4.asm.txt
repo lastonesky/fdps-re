@@ -1,0 +1,193 @@
+; sub_577E4  @0x577E4-0x579D0
+mov     ds:dword_70030, edx
+mov     eax, [ebp+1Ch]
+mov     bx, [eax+0Ch]
+mov     ds:word_70050, bx
+mov     bx, [eax+10h]
+mov     ds:word_70052, bx
+mov     ebx, [eax+8]
+mov     [ebp+8], ebx
+mov     ebx, [eax]
+mov     ecx, [eax+4]
+mov     eax, 2400h
+mov     edx, 0
+cmp     ecx, 8
+jbe     short loc_57827
+nop
+nop
+nop
+nop
+sub     ecx, 10h
+neg     ecx
+xchg    eax, edx
+shl     ecx, 0Ah
+add     ecx, ebx
+add     eax, ecx
+mov     [ebp+0Ch], eax
+add     edx, ecx
+mov     [ebp+10h], edx
+mov     eax, 0F0F0Fh
+mov     [ebp+14h], eax
+mov     eax, 0FFFFh
+mov     [ebp+18h], eax
+xor     ecx, ecx
+mov     bx, ds:word_70024
+lodsb
+mov     cl, al
+shl     cl, 1
+jb      loc_57940
+shl     cl, 1
+jb      short loc_578CC
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+sub     bx, cx
+xor     eax, eax
+lodsb
+cmp     ax, ds:word_70050
+jl      short loc_57887
+nop
+nop
+nop
+nop
+cmp     ax, ds:word_70052
+jle     short loc_5788E
+nop
+nop
+nop
+nop
+rep stosb
+jmp     short loc_578C2
+db 3 dup(90h)
+shl     eax, 2
+add     eax, [ebp+0Ch]
+mov     edx, [eax]
+mov     [ebp+1Ch], edx
+xor     eax, eax
+mov     al, [edi]
+shl     eax, 2
+add     eax, [ebp+10h]
+mov     eax, [eax]
+add     eax, edx
+shr     eax, 4
+and     eax, [ebp+14h]
+mov     edx, eax
+and     edx, [ebp+18h]
+shr     eax, 0Ch
+or      eax, edx
+add     eax, [ebp+8]
+mov     al, [eax]
+stosb
+mov     edx, [ebp+1Ch]
+loop    loc_57899
+or      bx, bx
+jnz     short loc_5784F
+jmp     loc_579BC
+shr     cl, 2
+inc     cl
+sub     bx, cx
+sub     bx, cx
+xor     eax, eax
+lodsb
+cmp     ax, ds:word_70050
+jl      short loc_578F4
+nop
+nop
+nop
+nop
+cmp     ax, ds:word_70052
+jle     short loc_578FD
+nop
+nop
+nop
+nop
+inc     edi
+stosb
+loop    loc_578F4
+jmp     short loc_57932
+db 3 dup(90h)
+shl     eax, 2
+add     eax, [ebp+0Ch]
+mov     edx, [eax]
+mov     [ebp+1Ch], edx
+inc     edi
+xor     eax, eax
+mov     al, [edi]
+shl     eax, 2
+add     eax, [ebp+10h]
+mov     eax, [eax]
+add     eax, edx
+shr     eax, 4
+and     eax, [ebp+14h]
+mov     edx, eax
+and     edx, [ebp+18h]
+shr     eax, 0Ch
+or      eax, edx
+add     eax, [ebp+8]
+mov     al, [eax]
+stosb
+mov     edx, [ebp+1Ch]
+loop    loc_57908
+or      bx, bx
+jnz     loc_5784F
+jmp     short loc_579BC
+align 10h
+shl     cl, 1
+jb      short loc_579A9
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+sub     bx, cx
+xor     eax, eax
+lodsb
+cmp     ax, ds:word_70050
+jl      short loc_57998
+nop
+nop
+nop
+nop
+cmp     ax, ds:word_70052
+jg      short loc_57998
+nop
+nop
+nop
+nop
+shl     eax, 2
+add     eax, [ebp+0Ch]
+mov     edx, [eax]
+xor     eax, eax
+mov     al, [edi]
+shl     eax, 2
+add     eax, [ebp+10h]
+mov     eax, [eax]
+add     eax, edx
+shr     eax, 4
+and     eax, [ebp+14h]
+mov     edx, eax
+and     edx, [ebp+18h]
+shr     eax, 0Ch
+or      eax, edx
+add     eax, [ebp+8]
+mov     al, [eax]
+stosb
+loop    loc_57950
+or      bx, bx
+jnz     loc_5784F
+jmp     short loc_579BC
+db 3 dup(90h)
+shr     cl, 2
+inc     cl
+add     edi, ecx
+sub     bx, cx
+or      bx, bx
+jnz     loc_5784F
+add     edi, ds:dword_70030
+dec     ds:word_70022
+jnz     loc_57848
+retn

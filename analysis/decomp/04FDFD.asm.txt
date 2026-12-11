@@ -1,0 +1,14 @@
+; sub_4FDFD  @0x4FDFD-0x4FE48
+lea     eax, [edi+ebp+1Ch]
+lea     edx, [esi+ebp+1Ch]
+lea     ebx, [esi+ebp+1Ch]
+call    sub_500C2
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+mov     bx, word ptr cs:(dword_4E5B4+4Eh)[edi]
+or      ds:[ebp+8], bx
+movzx   edi, word ptr cs:(dword_4E5A8+2)[edi]
+mov     bx, word ptr cs:(dword_4E5A8+6)[edi]
+and     word ptr ds:[ebp+4], 0C7FFh
+or      ds:[ebp+4], bx
+jmp     dword ptr ds:[ebp+76h]

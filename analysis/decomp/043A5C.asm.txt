@@ -1,0 +1,74 @@
+; __MemAllocator  @0x43A5C-0x43AFF
+push    esi
+push    edi
+push    ecx
+push    ds
+mov     ds, edx
+or      eax, eax
+jz      short loc_43AAB
+add     eax, 7
+jb      short loc_43AAB
+and     al, 0FCh
+mov     edx, 0Ch
+sub     eax, edx
+cmc
+sbb     ecx, ecx
+and     eax, ecx
+add     eax, edx
+cmp     eax, [ebx+14h]
+ja      short loc_43AAB
+mov     esi, [ebx+0Ch]
+mov     edi, [ebx+10h]
+cmp     eax, edi
+ja      short loc_43A8F
+mov     esi, [ebx+28h]
+sub     edi, edi
+mov     edx, [esi]
+cmp     eax, edx
+jbe     short loc_43AAF
+sub     edi, edx
+cmc
+sbb     ecx, ecx
+and     edi, ecx
+add     edi, edx
+lea     edx, [ebx+20h]
+mov     esi, [esi+8]
+cmp     esi, edx
+jnz     short loc_43A8F
+mov     [ebx+14h], edi
+sub     eax, eax
+jmp     short loc_43AFA
+sub     edx, eax
+mov     [ebx+10h], edi
+inc     dword ptr [ebx+18h]
+mov     ecx, [esi+8]
+cmp     edx, 0Ch
+jb      short loc_43ADD
+mov     edi, esi
+add     edi, eax
+mov     [ebx+0Ch], edi
+mov     [edi], edx
+mov     [esi], eax
+mov     ebx, [esi+4]
+mov     [edi+4], ebx
+mov     [edi+8], ecx
+mov     [ebx+8], edi
+mov     ebx, ecx
+mov     [ebx+4], edi
+jmp     short loc_43AF2
+dec     dword ptr [ebx+1Ch]
+mov     eax, esi
+mov     edi, ecx
+mov     esi, [esi+4]
+mov     [esi+8], edi
+mov     [edi+4], esi
+mov     [ebx+0Ch], esi
+mov     esi, eax
+or      dword ptr [esi], 1
+mov     eax, esi
+add     eax, 4
+pop     ds
+pop     ecx
+pop     edi
+pop     esi
+retn

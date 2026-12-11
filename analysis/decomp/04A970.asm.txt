@@ -1,0 +1,7 @@
+; sub_4A970  @0x4A970-0x4A980
+mov     eax, [esp+arg_0]
+test    eax, eax
+jz      short locret_4A97F
+mov     edx, [esp+arg_4]
+mov     [eax+18h], edx
+retn

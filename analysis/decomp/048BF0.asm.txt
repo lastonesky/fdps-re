@@ -1,0 +1,40 @@
+; sub_48BF0  @0x48BF0-0x48C9B
+mov     ebx, [esp+arg_0]
+mov     edx, ebx
+xor     eax, eax
+lea     eax, [eax+0]
+mov     edx, edx
+mov     [edx+90h], eax
+inc     eax
+add     edx, 4
+cmp     eax, 10h
+jl      short loc_48C00
+push    440h
+push    0FFFFFFFFh
+lea     eax, [ebx+0D0h]
+push    eax
+call    memset
+add     esp, 0Ch
+mov     eax, ebx
+lea     edx, [ebx+10h]
+add     eax, 4
+mov     dword ptr [eax+7Ch], 0FFFFFFFFh
+cmp     eax, edx
+jnz     short loc_48C2A
+mov     eax, ebx
+lea     edx, [ebx+80h]
+add     eax, 4
+mov     dword ptr [eax+510h], 0FFFFFFFFh
+cmp     eax, edx
+jnz     short loc_48C40
+mov     dword ptr [ebx+510h], 0
+mov     dword ptr [ebx+2Ch], 0
+mov     dword ptr [ebx+58h], 0
+mov     dword ptr [ebx+5Ch], 0FFFFFFFFh
+mov     dword ptr [ebx+68h], 0
+mov     dword ptr [ebx+64h], 0
+mov     dword ptr [ebx+60h], 4
+mov     dword ptr [ebx+6Ch], 7A1200h
+mov     dword ptr [ebx+30h], 0
+mov     dword ptr [ebx+28h], 1
+retn

@@ -1,0 +1,99 @@
+; sub_24D40  @0x24D40-0x24E68
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 24h
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_C]
+movsx   eax, word ptr [eax+37h]
+mov     [ebp+var_20], eax
+mov     eax, [ebp+var_C]
+movsx   eax, word ptr [eax+39h]
+mov     [ebp+var_1C], eax
+mov     eax, [ebp+var_C]
+movsx   eax, word ptr [eax+3Eh]
+mov     [ebp+var_18], eax
+mov     eax, [ebp+var_C]
+cmp     byte ptr [eax+24h], 0
+jz      short loc_24D86
+add     [ebp+var_18], 0Fh
+mov     eax, [ebp+var_18]
+mov     [ebp+var_14], eax
+mov     [ebp+var_24], 0
+cmp     [ebp+var_24], 8
+jl      short loc_24DA3
+jmp     short loc_24E05
+mov     eax, [ebp+var_24]
+inc     [ebp+var_24]
+jmp     short loc_24D93
+mov     eax, [ebp+var_24]
+add     eax, eax
+add     eax, [ebp+var_C]
+add     eax, 0Ah
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+mov     al, [eax]
+and     al, 40h
+and     eax, 0FFh
+test    eax, eax
+jz      short loc_24E03
+xor     eax, eax
+mov     edx, [ebp+var_8]
+mov     al, [edx+1]
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+push    eax
+call    sub_18B30
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+movsx   eax, word ptr [eax+1]
+add     [ebp+var_20], eax
+mov     eax, [ebp+var_4]
+movsx   eax, word ptr [eax+5]
+add     [ebp+var_1C], eax
+mov     eax, [ebp+var_4]
+movsx   eax, word ptr [eax+3]
+add     [ebp+var_14], eax
+mov     eax, [ebp+var_4]
+movsx   eax, word ptr [eax+7]
+add     [ebp+var_18], eax
+jmp     short loc_24D9B
+mov     eax, [ebp+var_C]
+cmp     byte ptr [eax+22h], 0
+jz      short loc_24E1F
+fild    [ebp+var_20]
+fmul    dbl_61B1C
+call    __CHP
+fistp   [ebp+var_20]
+mov     eax, [ebp+var_C]
+cmp     byte ptr [eax+23h], 0
+jz      short loc_24E39
+fild    [ebp+var_1C]
+fmul    dbl_61B24
+call    __CHP
+fistp   [ebp+var_1C]
+mov     eax, [ebp+var_20]
+mov     edx, [ebp+var_C]
+mov     [edx+48h], ax
+mov     eax, [ebp+var_1C]
+mov     edx, [ebp+var_C]
+mov     [edx+4Ah], ax
+mov     eax, [ebp+var_14]
+mov     edx, [ebp+var_C]
+mov     [edx+4Ch], ax
+mov     eax, [ebp+var_18]
+mov     edx, [ebp+var_C]
+mov     [edx+4Eh], ax
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

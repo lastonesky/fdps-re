@@ -1,0 +1,52 @@
+; sub_41EEF  @0x41EEF-0x41F88
+push    esi
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_41F2F
+cmp     edx, 1
+jz      short loc_41F16
+cmp     dword_69E84, 0
+jz      short loc_41F2F
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_41F2F
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_41F2F
+mov     eax, 1
+jmp     short loc_41F31
+xor     eax, eax
+test    eax, eax
+jz      short loc_41F62
+mov     edi, [esp+0Ch+arg_10]
+push    edi
+mov     ebp, [esp+10h+arg_C]
+push    ebp
+mov     eax, [esp+14h+arg_8]
+push    eax
+mov     edx, [esp+18h+arg_4]
+push    edx
+mov     ebx, [esp+1Ch+arg_0]
+push    ebx
+push    offset aAilSendChannel; "AIL_send_channel_voice_message(0x%X,0x%"...
+mov     ecx, dword_69E7C
+push    ecx
+call    fprintf
+add     esp, 1Ch
+mov     esi, [esp+0Ch+arg_10]
+push    esi
+mov     edi, [esp+10h+arg_C]
+push    edi
+mov     ebp, [esp+14h+arg_8]
+push    ebp
+mov     eax, [esp+18h+arg_4]
+push    eax
+mov     edx, [esp+1Ch+arg_0]
+push    edx
+call    sub_4ACB0
+add     esp, 14h
+jmp     loc_3D9A2

@@ -1,0 +1,13 @@
+; _dosretax  @0x4BA9D-0x4BABA
+push    ebx
+cmp     [esp+4+arg_4], 0
+jz      short loc_4BAB4
+mov     ebx, [esp+4+arg_0]
+push    ebx
+call    __set_errno_dos
+add     esp, 4
+pop     ebx
+retn
+mov     eax, [esp+4+arg_0]
+pop     ebx
+retn

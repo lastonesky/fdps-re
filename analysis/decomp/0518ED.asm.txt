@@ -1,0 +1,2 @@
+; nullsub_2  @0x518ED-0x518EE
+retn

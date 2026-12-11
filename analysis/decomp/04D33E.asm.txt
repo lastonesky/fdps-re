@@ -1,0 +1,25 @@
+; scan_white  @0x4D33E-0x4D375
+push    ebx
+push    esi
+mov     ebx, [esp+8+arg_0]
+xor     esi, esi
+push    ebx
+call    dword ptr [ebx]
+mov     edx, eax
+add     esp, 4
+inc     dl
+and     edx, 0FFh
+test    _IsTable[edx], 2
+jz      short loc_4D362
+inc     esi
+jmp     short loc_4D346
+test    byte ptr [ebx+10h], 2
+jnz     short loc_4D370
+push    ebx
+push    eax
+call    dword ptr [ebx+4]
+add     esp, 8
+mov     eax, esi
+pop     esi
+pop     ebx
+retn

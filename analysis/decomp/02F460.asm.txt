@@ -1,0 +1,453 @@
+; sub_2F460  @0x2F460-0x2F907
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+jmp     short loc_2F490
+align 10h
+dd offset loc_2F4F1; jump table for switch statement
+dd offset loc_2F546
+dd offset loc_2F5F5
+dd offset loc_2F64A
+dd offset loc_2F6EB
+dd offset loc_2F73C
+dd offset loc_2F7DF
+dd offset loc_2F830
+mov     eax, [ebp+arg_10]
+imul    eax, [ebp+arg_14]
+push    eax
+call    malloc
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     eax, [ebp+arg_10]
+imul    eax, [ebp+arg_14]
+push    eax
+call    malloc
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+arg_14]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+call    sub_2F080
+add     esp, 18h
+cmp     [ebp+arg_20], 7; switch 8 cases
+ja      def_2F4EA; jumptable 0002F4EA default case
+mov     eax, [ebp+arg_20]
+lea     eax, ds:0[eax*4]
+jmp     cs:jpt_2F4EA[eax]; switch jump
+mov     eax, [ebp+arg_18]; jumptable 0002F4EA case 0
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+cmp     eax, [ebp+arg_14]
+jl      short loc_2F509
+jmp     short loc_2F541
+mov     eax, [ebp+arg_18]
+add     [ebp+var_10], eax
+jmp     short loc_2F4F7
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_14]
+sub     eax, [ebp+var_10]
+imul    eax, [ebp+arg_4]
+add     eax, [ebp+arg_0]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+arg_1C]
+push    eax
+call    j___delay
+add     esp, 4
+jmp     short loc_2F501
+jmp     def_2F4EA; jumptable 0002F4EA default case
+mov     eax, [ebp+arg_18]; jumptable 0002F4EA case 1
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+cmp     eax, [ebp+arg_14]
+jl      short loc_2F561
+jmp     loc_2F5F0
+mov     eax, [ebp+arg_18]
+add     [ebp+var_10], eax
+jmp     short loc_2F54C
+mov     eax, [ebp+arg_14]
+sub     eax, [ebp+var_10]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_C]
+imul    eax, [ebp+arg_10]
+add     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+var_C]
+imul    eax, [ebp+arg_4]
+add     eax, [ebp+arg_0]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+var_C]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_10]
+imul    eax, [ebp+arg_10]
+add     eax, [ebp+var_4]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+arg_14]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+arg_1C]
+push    eax
+call    j___delay
+add     esp, 4
+jmp     loc_2F559
+jmp     def_2F4EA; jumptable 0002F4EA default case
+mov     eax, [ebp+arg_18]; jumptable 0002F4EA case 2
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+cmp     eax, [ebp+arg_14]
+jl      short loc_2F60D
+jmp     short loc_2F645
+mov     eax, [ebp+arg_18]
+add     [ebp+var_10], eax
+jmp     short loc_2F5FB
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_14]
+sub     eax, [ebp+var_10]
+imul    eax, [ebp+arg_C]
+add     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+arg_1C]
+push    eax
+call    j___delay
+add     esp, 4
+jmp     short loc_2F605
+jmp     def_2F4EA; jumptable 0002F4EA default case
+mov     eax, [ebp+arg_18]; jumptable 0002F4EA case 3
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+cmp     eax, [ebp+arg_14]
+jl      short loc_2F665
+jmp     loc_2F6E6
+mov     eax, [ebp+arg_18]
+add     [ebp+var_10], eax
+jmp     short loc_2F650
+mov     eax, [ebp+arg_14]
+sub     eax, [ebp+var_10]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+var_C]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_10]
+imul    eax, [ebp+arg_10]
+add     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+arg_14]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+arg_1C]
+push    eax
+call    j___delay
+add     esp, 4
+jmp     loc_2F65D
+jmp     def_2F4EA; jumptable 0002F4EA default case
+mov     eax, [ebp+arg_18]; jumptable 0002F4EA case 4
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+cmp     eax, [ebp+arg_10]
+jl      short loc_2F703
+jmp     short loc_2F737
+mov     eax, [ebp+arg_18]
+add     [ebp+var_10], eax
+jmp     short loc_2F6F1
+mov     eax, [ebp+arg_14]
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+add     eax, [ebp+arg_10]
+sub     eax, [ebp+var_10]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+arg_1C]
+push    eax
+call    j___delay
+add     esp, 4
+jmp     short loc_2F6FB
+jmp     def_2F4EA; jumptable 0002F4EA default case
+mov     eax, [ebp+arg_18]; jumptable 0002F4EA case 5
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+cmp     eax, [ebp+arg_10]
+jl      short loc_2F757
+jmp     loc_2F7DA
+mov     eax, [ebp+arg_18]
+add     [ebp+var_10], eax
+jmp     short loc_2F742
+mov     eax, [ebp+arg_10]
+sub     eax, [ebp+var_10]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+arg_14]
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_8]
+add     eax, [ebp+var_C]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+add     eax, [ebp+var_C]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+arg_14]
+push    eax
+mov     eax, [ebp+var_C]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_4]
+add     eax, [ebp+var_10]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+arg_14]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+arg_1C]
+push    eax
+call    j___delay
+add     esp, 4
+jmp     loc_2F74F
+jmp     def_2F4EA; jumptable 0002F4EA default case
+mov     eax, [ebp+arg_18]; jumptable 0002F4EA case 6
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+cmp     eax, [ebp+arg_10]
+jl      short loc_2F7F7
+jmp     short loc_2F82B
+mov     eax, [ebp+arg_18]
+add     [ebp+var_10], eax
+jmp     short loc_2F7E5
+mov     eax, [ebp+arg_14]
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_8]
+add     eax, [ebp+arg_14]
+sub     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+arg_1C]
+push    eax
+call    j___delay
+add     esp, 4
+jmp     short loc_2F7EF
+jmp     def_2F4EA; jumptable 0002F4EA default case
+mov     eax, [ebp+arg_18]; jumptable 0002F4EA case 7
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+cmp     eax, [ebp+arg_10]
+jl      short loc_2F84B
+jmp     def_2F4EA; jumptable 0002F4EA default case
+mov     eax, [ebp+arg_18]
+add     [ebp+var_10], eax
+jmp     short loc_2F836
+mov     eax, [ebp+arg_10]
+sub     eax, [ebp+var_10]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+arg_14]
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+arg_14]
+push    eax
+mov     eax, [ebp+var_C]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_8]
+add     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+arg_14]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+arg_1C]
+push    eax
+call    j___delay
+add     esp, 4
+jmp     loc_2F843
+mov     eax, [ebp+arg_14]; jumptable 0002F4EA default case
+push    eax
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+var_8]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_4]
+push    eax
+call    free
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

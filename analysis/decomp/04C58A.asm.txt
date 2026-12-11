@@ -1,0 +1,40 @@
+; evalflags  @0x4C58A-0x4C5ED
+push    ebx
+mov     edx, [esp+4+arg_0]
+mov     eax, [esp+4+arg_4]
+mov     byte ptr [eax+14h], 0
+mov     bl, [edx]
+cmp     bl, 2Dh ; '-'
+jnz     short loc_4C5A4
+or      byte ptr [eax+14h], 8
+jmp     short loc_4C5E6
+cmp     bl, 23h ; '#'
+jnz     short loc_4C5AF
+or      byte ptr [eax+14h], 1
+jmp     short loc_4C5E6
+cmp     bl, 2Bh ; '+'
+jnz     short loc_4C5C7
+mov     ch, [eax+14h]
+or      ch, 4
+mov     bl, ch
+mov     [eax+14h], ch
+and     bl, 0FDh
+mov     [eax+14h], bl
+jmp     short loc_4C5E6
+cmp     bl, 20h ; ' '
+jnz     short loc_4C5DE
+mov     bh, [eax+14h]
+test    bh, 4
+jnz     short loc_4C5E6
+mov     cl, bh
+or      cl, 2
+mov     [eax+14h], cl
+jmp     short loc_4C5E6
+cmp     bl, 30h ; '0'
+jnz     short loc_4C5E9
+mov     [eax+16h], bl
+inc     edx
+jmp     short loc_4C597
+mov     eax, edx
+pop     ebx
+retn

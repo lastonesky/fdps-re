@@ -1,0 +1,7 @@
+; sub_49D30  @0x49D30-0x49D40
+mov     eax, [esp+arg_0]
+mov     edx, [eax]
+push    edx
+call    sub_3E768
+add     esp, 4
+retn

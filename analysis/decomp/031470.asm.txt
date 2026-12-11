@@ -1,0 +1,42 @@
+; sub_31470  @0x31470-0x314E5
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+mov     [ebp+var_C], 0
+mov     [ebp+var_10], 0
+cmp     [ebp+var_10], 0Ch
+jl      short loc_3149A
+jmp     short loc_314D5
+mov     eax, [ebp+var_10]
+inc     [ebp+var_10]
+jmp     short loc_3148A
+imul    eax, [ebp+arg_0], 0Ch
+add     eax, [ebp+var_10]
+mov     edx, dword_69D80
+add     edx, eax
+xor     eax, eax
+mov     al, [edx]
+mov     [ebp+var_8], eax
+cmp     [ebp+var_8], 0FFh
+jz      short loc_314D3
+mov     eax, [ebp+var_C]
+lea     eax, ds:0[eax*4]
+mov     edx, [ebp+arg_4]
+add     edx, eax
+mov     eax, [ebp+var_8]
+mov     [edx], eax
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_31492
+mov     eax, [ebp+var_C]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

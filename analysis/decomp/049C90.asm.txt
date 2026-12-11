@@ -1,0 +1,27 @@
+; sub_49C90  @0x49C90-0x49CCC
+push    esi
+push    edi
+mov     edx, [esp+8+arg_4]
+push    edx
+mov     ebx, [esp+0Ch+arg_0]
+push    ebx
+call    sub_3E675
+mov     esi, eax
+add     esp, 8
+test    eax, eax
+jz      short loc_49CC9
+mov     ecx, [esp+8+arg_8]
+push    ecx
+push    eax
+call    sub_49560
+add     esp, 8
+mov     edi, eax
+test    eax, eax
+jnz     short loc_49CC7
+push    esi
+call    sub_3E768
+add     esp, 4
+mov     eax, edi
+pop     edi
+pop     esi
+retn

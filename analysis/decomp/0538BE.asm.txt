@@ -1,0 +1,14 @@
+; sub_538BE  @0x538BE-0x538E5
+cmp     esi, dword_61500
+jnb     short locret_538E4
+mov     bh, [esi]
+mov     ah, [esi+1]
+add     esi, 2
+movsx   ebp, ax
+add     [edi], ebp
+movsx   ebp, bx
+add     [edi+4], ebp
+add     edi, 8
+cmp     edi, dword_61508
+jb      short sub_538BE
+retn

@@ -1,0 +1,36 @@
+; sub_3B420  @0x3B420-0x3B481
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+push    0Ch
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jz      short loc_3B448
+push    0Dh
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jnz     short loc_3B44A
+jmp     short loc_3B458
+push    0Eh
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jnz     short loc_3B45A
+jmp     short loc_3B464
+mov     dword_69DA0, 2
+push    0
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jz      short loc_3B47C
+mov     dword_69DA0, 1
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

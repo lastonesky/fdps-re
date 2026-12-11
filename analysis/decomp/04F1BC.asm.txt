@@ -1,0 +1,12 @@
+; sub_4F1BC  @0x4F1BC-0x4F1FA
+movzx   edi, word ptr cs:(dword_4E5A8+4)[edi]
+mov     bx, word ptr cs:(dword_4E5A8+6)[edi]
+and     word ptr ds:[ebp+4], 0C7FFh
+or      ds:[ebp+4], bx
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+mov     eax, es:[esi]
+mov     edx, es:[esi+4]
+lea     ebx, [edi+ebp+1Ch]
+call    sub_50734
+jmp     sub_4E9AC

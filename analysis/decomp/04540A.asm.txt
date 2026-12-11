@@ -1,0 +1,202 @@
+; sub_4540A  @0x4540A-0x4564A
+push    esi
+push    edi
+push    ebp
+push    28h ; '('
+call    sub_3C76B
+add     esp, 4
+mov     ebp, eax
+test    eax, eax
+jnz     short loc_45435
+mov     ecx, 0Ah
+mov     edi, offset byte_69EF0
+mov     esi, offset aInsufficientMe; "Insufficient memory for driver descript"...
+rep movsd; "Insufficient memory for driver descript"...
+movsw
+movsb
+pop     ebp
+pop     edi
+pop     esi
+retn
+add     eax, 4
+push    eax
+mov     ebx, ebp
+push    ebx
+lea     eax, [ebp+8]
+push    eax
+mov     eax, [esp+18h+arg_4]
+add     eax, 0Fh
+shr     eax, 4
+push    eax
+call    sub_3C7B9
+add     esp, 10h
+test    eax, eax
+jnz     short loc_45473
+mov     ecx, 6
+mov     edi, offset byte_69EF0
+mov     esi, offset aInsufficientLo; "Insufficient low memory\n"
+rep movsd; "Insufficient low memory\n"
+movsb
+push    28h ; '('
+mov     eax, ebp
+push    eax
+jmp     loc_454F7
+mov     ecx, [esp+0Ch+arg_4]
+push    ecx
+mov     esi, [esp+10h+arg_0]
+push    esi
+mov     eax, ebp
+mov     edi, [eax+8]
+push    edi
+call    memmove
+add     esp, 0Ch
+mov     eax, ebp
+mov     eax, [eax+8]
+mov     ecx, ebp
+mov     [ecx+0Ch], eax
+push    7
+push    offset aAil3dig; "AIL3DIG"
+push    eax
+call    strnicmp
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_454B4
+mov     eax, ebp
+mov     dword ptr [eax+10h], 0
+jmp     short loc_4550E
+push    7
+push    offset aAil3mdi; "AIL3MDI"
+mov     eax, ebp
+mov     ebx, [eax+0Ch]
+push    ebx
+call    strnicmp
+add     esp, 0Ch
+test    eax, eax
+jz      short loc_45505
+mov     ecx, 5
+mov     edi, offset byte_69EF0
+mov     esi, offset aInvalidDriverT; "Invalid driver type\n"
+rep movsd; "Invalid driver type\n"
+movsb
+mov     eax, ebp
+mov     ecx, [eax+4]
+push    ecx
+mov     esi, [eax]
+push    esi
+mov     edi, [eax+8]
+push    edi
+call    sub_3C842
+add     esp, 0Ch
+push    28h ; '('
+push    ebp
+call    sub_3C792
+add     esp, 8
+xor     eax, eax
+pop     ebp
+pop     edi
+pop     esi
+retn
+mov     eax, ebp
+mov     dword ptr [eax+10h], 1
+xor     ecx, ecx
+jmp     short loc_45530
+mov     eax, ecx
+shl     eax, 2
+cmp     dword_69EB0[eax], 0
+jnz     short loc_4552F
+mov     dword_69EB0[eax], ebp
+mov     eax, [ebp+0Ch]
+mov     [eax+32h], cx
+jmp     short loc_45535
+inc     ecx
+cmp     ecx, 10h
+jb      short loc_45512
+cmp     ecx, 10h
+jnz     short loc_4555C
+mov     ecx, 5
+mov     edi, offset byte_69EF0
+mov     esi, offset aOutOfDriverHan; "Out of driver handles\n"
+rep movsd; "Out of driver handles\n"
+movsw
+movsb
+mov     edi, [ebp+4]
+push    edi
+mov     eax, [ebp+0]
+push    eax
+mov     edx, [ebp+8]
+push    edx
+jmp     short loc_454EC
+mov     eax, [ebp+0Ch]
+mov     word ptr [eax+30h], 0
+mov     dword ptr [ebp+14h], 0
+mov     dword ptr [ebp+18h], 0FFFFFFFFh
+push    66h ; 'f'
+call    sub_3D7BE
+add     esp, 4
+mov     ecx, [ebp+0Ch]
+mov     [ecx+36h], eax
+mov     eax, [ebp+0Ch]
+mov     ax, [eax+34h]
+and     eax, 0FFFFh
+add     eax, [ebp+0]
+push    eax
+push    66h ; 'f'
+call    sub_3D8A9
+add     esp, 8
+mov     dword ptr [ebp+20h], 0
+mov     dword ptr [ebp+24h], 0
+push    0
+push    0
+push    300h
+push    ebp
+call    sub_3DA33
+add     esp, 10h
+mov     eax, [ebp+0Ch]
+cmp     word ptr [eax+2Eh], 0
+jg      short loc_455D0
+mov     dword ptr [ebp+1Ch], 0FFFFFFFFh
+jmp     short loc_45644
+push    offset sub_44FF8
+call    sub_3DF06
+add     esp, 4
+mov     [ebp+1Ch], eax
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_4561A
+mov     ecx, 5
+mov     edi, offset byte_69EF0
+mov     esi, offset aOutOfTimerHand; "Out of timer handles\n"
+rep movsd; "Out of timer handles\n"
+movsw
+mov     eax, [ebp+0Ch]
+mov     edx, [eax+36h]
+push    edx
+push    66h ; 'f'
+call    sub_3D8A9
+add     esp, 8
+mov     ebx, [ebp+4]
+push    ebx
+mov     ecx, [ebp+0]
+push    ecx
+mov     esi, [ebp+8]
+push    esi
+jmp     loc_454EC
+push    ebp
+push    eax
+call    sub_3DFF1
+add     esp, 8
+mov     eax, [ebp+0Ch]
+movsx   eax, word ptr [eax+2Eh]
+push    eax
+mov     edi, [ebp+1Ch]
+push    edi
+call    sub_3E15A
+add     esp, 8
+mov     eax, [ebp+1Ch]
+push    eax
+call    sub_3E323
+add     esp, 4
+mov     eax, ebp
+pop     ebp
+pop     edi
+pop     esi
+retn

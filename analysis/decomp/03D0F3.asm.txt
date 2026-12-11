@@ -1,0 +1,85 @@
+; _nmalloc  @0x3D0F3-0x3D1E8
+push    ebx
+push    esi
+push    edi
+push    es
+push    fs
+push    gs
+push    ebp
+sub     esp, 8
+mov     edi, [esp+24h+arg_0]
+test    edi, edi
+jz      short loc_3D10C
+cmp     edi, 0FFFFFFD4h
+jbe     short loc_3D113
+xor     eax, eax
+jmp     loc_3D1DB
+xor     ah, ah
+mov     [esp+24h+var_20], ah
+lea     eax, [edi+3]
+and     al, 0FCh
+xor     ebp, ebp
+mov     [esp+24h+var_24], eax
+mov     eax, [esp+24h+var_24]
+cmp     eax, 0Ch
+jnb     short loc_3D130
+mov     eax, 0Ch
+cmp     eax, dword_60390
+jbe     short loc_3D150
+mov     esi, dword_6038C
+test    esi, esi
+jnz     short loc_3D197
+mov     dword_60390, esi
+mov     esi, dword_60388
+jmp     short loc_3D197
+xor     ecx, ecx
+mov     esi, dword_60388
+mov     dword_60390, ecx
+jmp     short loc_3D197
+mov     eax, offset dword_60388
+mov     edx, ds
+mov     dword_6038C, esi
+and     edx, 0FFFFh
+mov     eax, edi
+mov     ebx, esi
+call    __MemAllocator
+mov     ebp, eax
+test    eax, eax
+jnz     short loc_3D1D1
+mov     eax, dword_60390
+mov     edx, [esi+14h]
+cmp     edx, eax
+jbe     short loc_3D194
+mov     dword_60390, edx
+mov     esi, [esi+8]
+test    esi, esi
+jnz     short loc_3D160
+cmp     [esp+24h+var_20], 0
+jnz     short loc_3D1AF
+push    edi
+call    __ExpandDGROUP
+add     esp, 4
+test    eax, eax
+jnz     short loc_3D1C7
+push    edi
+call    sub_44211
+add     esp, 4
+test    eax, eax
+jz      short loc_3D1D1
+xor     bl, bl
+mov     [esp+24h+var_20], bl
+jmp     loc_3D123
+mov     [esp+24h+var_20], 1
+jmp     loc_3D123
+xor     bh, bh
+mov     eax, ebp
+mov     byte_69EAD, bh
+add     esp, 8
+pop     ebp
+pop     gs
+pop     fs
+pop     es
+pop     edi
+pop     esi
+pop     ebx
+retn

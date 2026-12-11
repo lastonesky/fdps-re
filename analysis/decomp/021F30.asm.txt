@@ -1,0 +1,130 @@
+; sub_21F30  @0x21F30-0x220C9
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 28h
+mov     dword_69CD0, 0
+mov     byte_60159, 0
+mov     edx, [ebp+arg_0]
+add     edx, [ebp+arg_4]
+xor     eax, eax
+mov     al, [edx+1]
+mov     [ebp+var_28], eax
+mov     edx, [ebp+arg_0]
+add     edx, [ebp+arg_4]
+xor     eax, eax
+mov     al, [edx+2]
+mov     [ebp+var_24], eax
+mov     edx, [ebp+arg_0]
+add     edx, [ebp+arg_4]
+xor     eax, eax
+mov     al, [edx+3]
+mov     [ebp+var_20], eax
+add     [ebp+arg_4], 4
+mov     [ebp+var_1C], 0
+mov     eax, [ebp+var_1C]
+cmp     eax, [ebp+var_24]
+jl      short loc_21F97
+jmp     loc_220A1
+mov     eax, [ebp+var_1C]
+inc     [ebp+var_1C]
+jmp     short loc_21F82
+mov     [ebp+var_18], 1
+cmp     [ebp+var_18], 6
+jle     short loc_21FB1
+jmp     loc_2209C
+mov     eax, [ebp+var_18]
+inc     [ebp+var_18]
+jmp     short loc_21F9E
+mov     [ebp+var_C], 0
+mov     eax, [ebp+var_C]
+cmp     eax, [ebp+var_28]
+jl      short loc_21FCD
+jmp     loc_22097
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_21FB8
+mov     [ebp+var_10], 0
+mov     eax, [ebp+var_10]
+cmp     eax, [ebp+var_20]
+jl      short loc_21FE9
+jmp     loc_22088
+mov     eax, [ebp+var_10]
+inc     [ebp+var_10]
+jmp     short loc_21FD4
+mov     eax, [ebp+var_10]
+add     eax, eax
+add     eax, [ebp+arg_4]
+mov     edx, [ebp+arg_0]
+add     edx, eax
+xor     eax, eax
+mov     al, [edx]
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_14]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_10]
+add     eax, eax
+add     eax, [ebp+arg_4]
+add     eax, [ebp+arg_0]
+mov     dl, [eax+1]
+mov     eax, [ebp+var_8]
+mov     [eax+3], dl
+cmp     [ebp+var_18], 6
+jz      short loc_22031
+mov     al, byte ptr [ebp+var_18]
+mov     edx, [ebp+var_8]
+mov     [edx+4], al
+jmp     short loc_22083
+cmp     [ebp+var_C], 0
+jnz     short loc_22083
+mov     eax, [ebp+var_8]
+mov     byte ptr [eax+4], 0
+mov     eax, [ebp+var_8]
+cmp     byte ptr [eax+3], 0
+jnz     short loc_2204F
+mov     eax, [ebp+var_8]
+inc     byte ptr [eax+1]
+jmp     short loc_22083
+mov     eax, [ebp+var_8]
+mov     al, [eax+3]
+and     eax, 0FFh
+cmp     eax, 1
+jnz     short loc_22066
+mov     eax, [ebp+var_8]
+dec     byte ptr [eax]
+jmp     short loc_22083
+mov     eax, [ebp+var_8]
+mov     al, [eax+3]
+and     eax, 0FFh
+cmp     eax, 2
+jnz     short loc_2207E
+mov     eax, [ebp+var_8]
+dec     byte ptr [eax+1]
+jmp     short loc_22083
+mov     eax, [ebp+var_8]
+inc     byte ptr [eax]
+jmp     loc_21FE1
+call    sub_2BC40
+call    sub_2E840
+jmp     loc_21FC5
+jmp     loc_21FA9
+jmp     loc_21F8F
+mov     dword_69CD0, 1
+mov     byte_60159, 1
+mov     eax, [ebp+var_20]
+add     eax, eax
+mov     edx, [ebp+arg_4]
+add     edx, eax
+mov     [ebp+var_4], edx
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

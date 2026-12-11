@@ -1,0 +1,65 @@
+; scan_char  @0x4D375-0x4D402
+push    ebx
+push    esi
+push    edi
+push    es
+push    ebp
+mov     ebx, [esp+14h+arg_0]
+mov     eax, [esp+14h+arg_4]
+mov     dl, [ebx+10h]
+test    dl, 1
+jz      short loc_4D3BE
+test    dl, 4
+jz      short loc_4D39B
+mov     esi, [eax]
+add     esi, 8
+mov     [eax], esi
+les     esi, [esi-8]
+jmp     short loc_4D3BE
+test    dl, 8
+jz      short loc_4D3B0
+mov     ecx, [eax]
+add     ecx, 4
+mov     [eax], ecx
+mov     eax, ds
+mov     es, eax
+mov     esi, [ecx-4]
+jmp     short loc_4D3BE
+mov     edx, [eax]
+add     edx, 4
+mov     [eax], edx
+mov     eax, ds
+mov     es, eax
+mov     esi, [edx-4]
+mov     edi, [ebx+0Ch]
+xor     ebp, ebp
+cmp     edi, 0FFFFFFFFh
+jnz     short loc_4D3CD
+mov     edi, 1
+test    edi, edi
+jle     short loc_4D3FA
+push    ebx
+call    dword ptr [ebx]
+mov     ch, [ebx+10h]
+add     esp, 4
+test    ch, 2
+jnz     short loc_4D3FA
+inc     ebp
+dec     edi
+test    ch, 1
+jz      short loc_4D3CD
+test    ch, 20h
+jz      short loc_4D3F4
+mov     es:[esi], ax
+add     esi, 2
+jmp     short loc_4D3CD
+mov     es:[esi], al
+inc     esi
+jmp     short loc_4D3CD
+mov     eax, ebp
+pop     ebp
+pop     es
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,52 @@
+; sub_39340  @0x39340-0x393D2
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 24h
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     al, [eax+6]
+and     eax, 0FFh
+cmp     eax, 2
+jnz     short loc_393CB
+mov     [ebp+var_24], 24h ; '$'
+mov     [ebp+var_20], 59h ; 'Y'
+mov     [ebp+var_1C], 0
+mov     eax, [ebp+var_24]
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_20]
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_1C]
+mov     [ebp+var_18], eax
+mov     eax, [ebp+var_10]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_C]
+cmp     eax, [ebp+var_14]
+jle     short loc_393A7
+jmp     short loc_393CB
+inc     [ebp+var_C]
+jmp     short loc_39398
+push    [ebp+var_C]
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+mov     dl, [eax+34h]
+and     dl, 0F0h
+mov     eax, [ebp+var_8]
+mov     dh, byte ptr [ebp+var_18]
+or      dh, dl
+mov     [eax+34h], dh
+jmp     short loc_393A2
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

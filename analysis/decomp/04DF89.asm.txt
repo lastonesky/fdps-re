@@ -1,0 +1,19 @@
+; __fatal_runtime_error  @0x4DF89-0x4DFB7
+push    ebx
+mov     eax, ds
+and     eax, 0FFFFh
+push    eax
+mov     edx, [esp+8+arg_0]
+push    edx
+call    __EnterWVIDEO
+add     esp, 8
+test    eax, eax
+jnz     short loc_4DFB5
+mov     ebx, [esp+4+arg_4]
+push    ebx
+mov     ecx, [esp+8+arg_0]
+push    ecx
+call    __exit_with_msg
+add     esp, 8
+pop     ebx
+retn

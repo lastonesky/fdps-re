@@ -1,0 +1,8 @@
+; sub_471E0  @0x471E0-0x471F6
+mov     eax, [esp+arg_0]
+test    eax, eax
+jz      short locret_471F5
+cmp     dword ptr [eax+4], 4
+jnz     short locret_471F5
+mov     dword ptr [eax+4], 8
+retn

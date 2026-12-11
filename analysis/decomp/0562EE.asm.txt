@@ -1,0 +1,49 @@
+; __Rnd2Int  @0x562EE-0x56359
+push    ebx
+push    ecx
+push    edx
+push    ebp
+push    esi
+push    edx
+mov     ebp, eax
+mov     ecx, [ebp+0]
+mov     ebx, [ebp+4]
+mov     ebp, ebx
+and     ebp, 0FFF00000h
+xor     ebx, ebp
+xor     ebx, 100000h
+shr     ebp, 14h
+sub     ebp, 433h
+jz      short loc_5634C
+jbe     short loc_56322
+shl     ecx, 1
+rcl     ebx, 1
+dec     ebp
+jnz     short loc_56319
+jmp     short loc_5634C
+sub     eax, eax
+sub     esi, esi
+shr     ebx, 1
+rcr     ecx, 1
+rcr     eax, 1
+adc     esi, esi
+inc     ebp
+jnz     short loc_56326
+cmp     eax, 80000000h
+jb      short loc_5634C
+jnz     short loc_56346
+or      esi, esi
+jnz     short loc_56346
+test    ecx, 1
+jz      short loc_5634C
+add     ecx, 1
+adc     ebx, 0
+pop     ebp
+mov     [ebp+0], ecx
+mov     [ebp+4], ebx
+pop     esi
+pop     ebp
+pop     edx
+pop     ecx
+pop     ebx
+retn

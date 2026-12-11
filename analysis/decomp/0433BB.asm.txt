@@ -1,0 +1,4 @@
+; __STKOVERFLOW  @0x433BB-0x433C7
+push    offset aStackOverflow
+push    1
+call    __fatal_runtime_error

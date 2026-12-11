@@ -1,0 +1,36 @@
+; sub_3C871  @0x3C871-0x3C8DE
+sub     esp, 38h
+mov     edx, [esp+38h+arg_0]
+mov     ebx, [esp+38h+arg_4]
+cmp     edx, ebx
+jnb     short loc_3C884
+mov     eax, edx
+jmp     short loc_3C886
+mov     eax, ebx
+jnb     short loc_3C88A
+mov     edx, ebx
+sub     edx, eax
+inc     edx
+mov     [esp+38h+var_38], 600h
+mov     ebx, eax
+shr     ebx, 10h
+mov     [esp+38h+var_34], ebx
+and     eax, 0FFFFh
+mov     [esp+38h+var_30], eax
+mov     eax, edx
+shr     eax, 10h
+mov     [esp+38h+var_28], eax
+and     edx, 0FFFFh
+mov     [esp+38h+var_24], edx
+lea     eax, [esp+38h+var_1C]
+push    eax
+lea     eax, [esp+3Ch+var_38]
+push    eax
+push    31h ; '1'
+call    int386
+add     esp, 0Ch
+cmp     [esp+38h+var_4], 0
+setz    al
+and     eax, 0FFh
+add     esp, 38h
+retn

@@ -1,0 +1,80 @@
+; _nrealloc  @0x42E11-0x42ED0
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 4
+mov     ebx, [esp+14h+arg_0]
+mov     esi, [esp+14h+arg_4]
+test    ebx, ebx
+jnz     short loc_42E32
+push    esi
+call    _nmalloc
+add     esp, 4
+jmp     loc_42EC8
+test    esi, esi
+jnz     short loc_42E46
+push    ebx
+call    _nfree
+add     esp, 4
+xor     eax, eax
+jmp     loc_42EC8
+push    ebx
+call    _nmsize
+add     esp, 4
+push    esi
+push    ebx
+mov     ebp, eax
+call    _nexpand
+add     esp, 8
+mov     [esp+14h+var_14], eax
+test    eax, eax
+jnz     short loc_42EC5
+cmp     byte_6044E, 1
+jnz     short loc_42E84
+lea     eax, [esi+4]
+push    eax
+lea     edx, [ebx-4]
+push    edx
+call    __ReAllocDPMIBlock
+add     esp, 8
+test    eax, eax
+jz      short loc_42E84
+add     eax, 4
+jmp     short loc_42EC8
+push    esi
+call    _nmalloc
+add     esp, 4
+mov     [esp+14h+var_14], eax
+test    eax, eax
+jz      short loc_42EBB
+mov     edi, eax
+mov     esi, ebx
+mov     ecx, ebp
+push    es
+mov     eax, ds
+mov     es, eax
+push    edi
+mov     eax, ecx
+shr     ecx, 2
+repne movsd
+mov     cl, al
+and     cl, 3
+repne movsb
+pop     edi
+pop     es
+push    ebx
+call    _nfree
+add     esp, 4
+jmp     short loc_42EC5
+push    ebp
+push    ebx
+call    _nexpand
+add     esp, 8
+mov     eax, [esp+14h+var_14]
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

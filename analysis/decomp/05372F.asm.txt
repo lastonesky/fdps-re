@@ -1,0 +1,13 @@
+; sub_5372F  @0x5372F-0x53756
+cmp     esi, dword_61500
+jnb     short locret_53755
+mov     ax, [esi]
+xor     eax, 8000h
+add     esi, 2
+movsx   ebp, ax
+add     [edi], ebp
+add     [edi+4], ebp
+add     edi, 8
+cmp     edi, dword_61508
+jb      short sub_5372F
+retn

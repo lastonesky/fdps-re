@@ -1,0 +1,11 @@
+; sub_52A9B  @0x52A9B-0x52AAD
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+mov     [edi], dh
+mov     [ebx], ah
+inc     edi
+inc     ebx
+dec     ecx
+jnz     short sub_52A9B
+retn

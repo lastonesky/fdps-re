@@ -1,0 +1,43 @@
+; sub_3D2D6  @0x3D2D6-0x3D37A
+push    ebx
+cmp     dword_60398, 0
+jnz     loc_3D378
+push    offset sub_4216D
+push    offset sub_3D2D6
+call    sub_3C871
+add     esp, 8
+push    4
+push    offset dword_69E80
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_69E84
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_69E7C
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_69E64
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_69E74
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_69E70
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_69E78
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_69E68
+call    sub_3C903
+add     esp, 8
+mov     dword_60398, 1
+pop     ebx
+retn

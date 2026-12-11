@@ -1,0 +1,24 @@
+; ftell  @0x4BF9C-0x4BFD0
+push    ebx
+mov     ebx, [esp+4+arg_0]
+mov     edx, [ebx+10h]
+push    edx
+call    tell
+add     esp, 4
+mov     edx, eax
+cmp     eax, 0FFFFFFFFh
+jz      short loc_4BFCE
+mov     ecx, [ebx+4]
+test    ecx, ecx
+jz      short loc_4BFCC
+test    byte ptr [ebx+0Dh], 10h
+jz      short loc_4BFC8
+lea     edx, [ecx+eax]
+mov     eax, edx
+pop     ebx
+retn
+mov     edx, eax
+sub     edx, ecx
+mov     eax, edx
+pop     ebx
+retn

@@ -1,0 +1,32 @@
+; _localtime  @0x45999-0x459EF
+push    ebx
+push    esi
+mov     ebx, [esp+8+arg_4]
+call    tzset
+push    ebx
+mov     edx, dword_614A4
+mov     esi, [esp+0Ch+timer]
+push    edx
+mov     esi, [esi]
+push    esi
+push    63DFh
+call    __brktime
+add     esp, 10h
+push    ebx
+call    __isindst
+add     esp, 4
+test    eax, eax
+jz      short loc_459EA
+mov     eax, dword_614A4
+mov     ecx, dword_614A8
+push    ebx
+sub     eax, ecx
+push    eax
+push    esi
+push    63DFh
+call    __brktime
+add     esp, 10h
+mov     eax, ebx
+pop     esi
+pop     ebx
+retn

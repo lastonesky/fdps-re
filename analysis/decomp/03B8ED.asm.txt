@@ -1,0 +1,39 @@
+; sub_3B8ED  @0x3B8ED-0x3B9AF
+push    14h
+call    __CHK
+push    0Ch
+push    0
+push    offset word_69DF0
+call    memset
+add     esp, 0Ch
+push    32h ; '2'
+push    0
+push    offset unk_69E22
+call    memset
+add     esp, 0Ch
+mov     dword_69E3E, 1510h
+movzx   eax, byte_69DFE
+mov     dword_69E3A, eax
+mov     dword_69E32, 0
+mov     dx, word_69E54
+mov     word_69E44, dx
+mov     word_69DC8, 300h
+mov     byte ptr word_69DCC, 2Fh ; '/'
+mov     byte ptr word_69DCC+1, 0
+mov     word_69DD0, 0
+mov     edx, ds
+mov     eax, offset unk_69E22
+mov     word_69DF0, dx
+mov     dword_69DDC, offset unk_69E22
+push    offset word_69DF0
+push    offset dword_69DAC
+push    offset word_69DC8
+push    31h ; '1'
+call    int386x
+add     esp, 10h
+cmp     dword_69DC4, 0
+jz      short locret_3B9AE
+push    offset aDeviceRequestF; "DEVICE REQUEST FAILED!!!\n"
+call    printf
+add     esp, 4
+retn

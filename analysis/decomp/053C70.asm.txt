@@ -1,0 +1,12 @@
+; sub_53C70  @0x53C70-0x53C97
+cmp     esi, dword_61500
+jnb     short locret_53C96
+mov     ah, [esi]
+add     ecx, dword ptr qword_6150C
+adc     esi, dword ptr qword_6150C+4
+movsx   ebp, ax
+add     [edi], ebp
+add     edi, 4
+cmp     edi, dword_61508
+jb      short sub_53C70
+retn

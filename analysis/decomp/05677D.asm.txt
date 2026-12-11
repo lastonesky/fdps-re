@@ -1,0 +1,61 @@
+; sub_5677D  @0x5677D-0x567FD
+mov     bx, ds:word_70024
+lodsb
+mov     cl, al
+shl     cl, 1
+jb      short loc_567C6
+nop
+nop
+nop
+nop
+shl     cl, 1
+jb      short loc_567AC
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+sub     bx, cx
+lodsb
+rep stosb
+or      bx, bx
+jnz     short loc_56784
+jmp     short loc_567F1
+align 4
+shr     cl, 2
+inc     cl
+sub     bx, cx
+sub     bx, cx
+lodsb
+inc     edi
+stosb
+loop    loc_567B8
+or      bx, bx
+jnz     short loc_56784
+jmp     short loc_567F1
+db 3 dup(90h)
+shl     cl, 1
+jb      short loc_567E2
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+sub     bx, cx
+rep movsb
+or      bx, bx
+jnz     short loc_56784
+jmp     short loc_567F1
+db 3 dup(90h)
+shr     cl, 2
+inc     cl
+add     edi, ecx
+sub     bx, cx
+or      bx, bx
+jnz     short loc_56784
+add     edi, edx
+dec     ds:word_70022
+jnz     short sub_5677D
+retn

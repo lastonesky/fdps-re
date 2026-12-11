@@ -1,0 +1,12 @@
+; __CHP  @0x3D25C-0x3D279
+push    eax
+fstcw   word ptr [esp+4+var_4]
+wait
+push    [esp+4+var_4]
+mov     [esp+8+var_7], 1Fh
+fldcw   word ptr [esp]
+frndint
+fldcw   word ptr [esp+8+var_4]
+wait
+lea     esp, [esp+8]
+retn

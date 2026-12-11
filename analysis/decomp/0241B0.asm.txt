@@ -1,0 +1,206 @@
+; sub_241B0  @0x241B0-0x24459
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 24h
+mov     [ebp+var_14], 0
+mov     [ebp+var_10], 1
+mov     dword_64104, 0
+mov     eax, (offset aSsaveCel+3); "Save.cel"
+push    eax
+call    sub_24800
+add     esp, 4
+mov     [ebp+var_1C], eax
+push    1
+push    3
+push    4
+push    10h
+push    10h
+push    0C8h
+push    140h
+push    140h
+push    0A0000h
+push    140h
+mov     eax, [ebp+var_1C]
+push    eax
+call    sub_2F910
+add     esp, 2Ch
+cmp     [ebp+var_10], 1
+jnz     loc_24417
+lea     eax, [ebp+var_14]
+push    eax
+mov     eax, [ebp+var_1C]
+push    eax
+call    sub_24620
+add     esp, 8
+mov     [ebp+var_10], eax
+cmp     [ebp+var_10], 1
+jnz     loc_24412
+push    59CBh
+call    malloc
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     eax, (offset aRb_2+1); "rb"
+push    eax
+mov     eax, offset aFdeSav; "FDE.SAV"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_C], eax
+cmp     [ebp+var_C], 0
+jz      short loc_2429E
+mov     eax, [ebp+var_C]
+push    eax
+push    59CBh
+push    1
+mov     eax, [ebp+var_8]
+push    eax
+call    fread
+add     esp, 10h
+push    59CBh
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_56627
+add     esp, 8
+mov     eax, [ebp+var_C]
+push    eax
+call    fclose
+add     esp, 4
+jmp     short loc_242B4
+push    59CBh
+push    0FFh
+mov     eax, [ebp+var_8]
+push    eax
+call    memset
+add     esp, 0Ch
+imul    eax, [ebp+var_14], 0A28h
+mov     edx, [ebp+var_8]
+add     edx, 312Bh
+add     edx, eax
+mov     [ebp+var_18], edx
+lea     eax, [ebp+var_24]
+push    eax
+call    _dos_getdate
+add     esp, 4
+lea     eax, [ebp+var_4]
+push    eax
+call    _dos_gettime
+add     esp, 4
+push    0A00h
+push    dword_64108
+mov     eax, [ebp+var_18]
+push    eax
+call    memmove
+add     esp, 0Ch
+add     [ebp+var_18], 0A00h
+xor     eax, eax
+mov     al, [ebp+var_23]
+mov     edx, [ebp+var_18]
+mov     [edx-4], eax
+xor     eax, eax
+mov     al, [ebp+var_24]
+mov     edx, [ebp+var_18]
+mov     [edx-8], eax
+xor     eax, eax
+mov     al, [ebp+var_4]
+mov     edx, [ebp+var_18]
+mov     [edx-0Ch], eax
+xor     eax, eax
+mov     al, [ebp+var_3]
+mov     edx, [ebp+var_18]
+mov     [edx-10h], eax
+mov     edx, dword_64110
+mov     eax, [ebp+var_18]
+mov     [eax-14h], edx
+mov     dl, byte ptr dword_69CF4
+mov     eax, [ebp+var_18]
+mov     [eax], dl
+mov     al, byte ptr dword_64114
+mov     edx, [ebp+var_18]
+mov     [edx+1], al
+mov     eax, dword_643B8
+mov     edx, [ebp+var_18]
+mov     [edx+2], eax
+mov     al, byte_60158
+mov     edx, [ebp+var_18]
+mov     [edx+6], al
+mov     al, byte_60010
+mov     edx, [ebp+var_18]
+mov     [edx+7], al
+mov     al, byte_60008
+mov     edx, [ebp+var_18]
+mov     [edx+8], al
+mov     al, byte_69D70
+mov     edx, [ebp+var_18]
+mov     [edx+9], al
+mov     eax, (offset aIlewb+3); "wb"
+push    eax
+mov     eax, offset aFdeSav; "FDE.SAV"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_C], eax
+push    59CBh
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_56608
+add     esp, 8
+mov     edx, [ebp+var_8]
+mov     [edx+59C7h], eax
+push    59CBh
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_56627
+add     esp, 8
+mov     eax, [ebp+var_C]
+push    eax
+push    59CBh
+push    1
+mov     eax, [ebp+var_8]
+push    eax
+call    fwrite
+add     esp, 10h
+mov     eax, [ebp+var_C]
+push    eax
+call    fclose
+add     esp, 4
+mov     eax, [ebp+var_8]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_1C]
+push    eax
+call    free
+add     esp, 4
+mov     eax, (offset aSsaveCel+3); "Save.cel"
+push    eax
+call    sub_24800
+add     esp, 4
+mov     [ebp+var_1C], eax
+jmp     loc_24214
+mov     eax, [ebp+var_1C]
+push    eax
+call    free
+add     esp, 4
+push    1
+push    3
+push    4
+push    10h
+push    10h
+push    0C8h
+push    140h
+push    140h
+push    0A0000h
+push    140h
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2F910
+add     esp, 2Ch
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

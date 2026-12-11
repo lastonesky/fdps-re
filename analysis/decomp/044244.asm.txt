@@ -1,0 +1,54 @@
+; sub_44244  @0x44244-0x4430F
+mov     byte_60394, 3
+mov     byte_60418, 1
+smsw    word_60416
+and     word_60416, 6
+sub     esp, 8
+sidt    fword ptr [esp+8+var_8]
+mov     ebx, dword ptr [esp+8+var_6]
+add     ebx, 38h ; '8'
+add     esp, 8
+cmp     byte_60450, 0
+jz      short loc_44296
+call    sub_4430F
+mov     es, word_603B2
+mov     es:[ebx], edx
+mov     es:[ebx+4], ecx
+call    sub_44379
+jmp     short locret_4430E
+cmp     byte_6044E, 0
+jnz     short loc_442BA
+mov     ax, 2507h
+push    ds
+mov     cx, cs
+mov     ds, ecx
+lea     edx, __int7
+int     21h; DOS - SET INTERRUPT VECTOR
+pop     ds
+mov     al, 4
+mov     ah, 0F3h
+int     21h; DOS - Novell Advanced NetWare 2.0+ - FILE SERVER FILE COPY
+jmp     short locret_4430E
+cmp     byte_6044E, 9
+jnz     short loc_442E2
+call    sub_4430F
+mov     [ebx], edx
+mov     [ebx+4], ecx
+mov     eax, 0E02h
+mov     ebx, 4
+mov     ecx, dword_603AC
+call    dword ptr [ecx+30h]
+jmp     short locret_4430E
+cmp     byte_6044E, 1
+jnz     short loc_442FB
+mov     dx, word_603B0
+sub     eax, eax
+call    __hook387
+jmp     short locret_4430E
+sub     dx, dx
+sub     eax, eax
+call    __hook387
+cmp     al, 1
+jz      short locret_4430E
+call    sub_4432C
+retn

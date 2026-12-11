@@ -1,0 +1,24 @@
+; itoa  @0x5485C-0x54891
+push    ebx
+push    esi
+mov     edx, [esp+8+arg_0]
+mov     ebx, [esp+8+arg_4]
+mov     ecx, [esp+8+arg_8]
+mov     eax, ebx
+cmp     ecx, 0Ah
+jnz     short loc_5487D
+test    edx, edx
+jge     short loc_5487D
+neg     edx
+lea     eax, [ebx+1]
+mov     byte ptr [ebx], 2Dh ; '-'
+mov     esi, [esp+8+arg_8]
+push    esi
+push    eax
+push    edx
+call    utoa
+add     esp, 0Ch
+mov     eax, ebx
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,39 @@
+; __InitRtns  @0x4DD16-0x4DD61
+push    esi
+push    edi
+push    ebx
+push    edx
+push    es
+mov     edx, eax
+mov     esi, offset unk_638F0
+mov     edi, offset byte_63920
+mov     ebx, edi
+mov     al, dl
+cmp     esi, edi
+jnb     short loc_4DD45
+cmp     byte ptr [esi], 2
+jz      short loc_4DD40
+cmp     [esi+1], al
+ja      short loc_4DD40
+mov     ebx, esi
+mov     al, [esi+1]
+add     esi, 6
+jmp     short loc_4DD2D
+cmp     ebx, edi
+jz      short loc_4DD5B
+mov     eax, [ebx+2]
+or      eax, eax
+jz      short loc_4DD56
+push    ds
+pop     es
+push    edx
+call    eax
+pop     edx
+mov     byte ptr [ebx], 2
+jmp     short loc_4DD1D
+pop     es
+pop     edx
+pop     ebx
+pop     edi
+pop     esi
+retn

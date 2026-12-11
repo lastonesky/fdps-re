@@ -1,0 +1,45 @@
+; sub_18340  @0x18340-0x183B8
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+mov     [ebp+var_C], 0
+mov     [ebp+var_10], 0
+mov     eax, [ebp+var_10]
+cmp     eax, dword_60150
+jl      short loc_1836F
+jmp     short loc_183A8
+mov     eax, [ebp+var_10]
+inc     [ebp+var_10]
+jmp     short loc_1835A
+mov     eax, [ebp+var_10]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+mov     al, [eax+6]
+and     eax, 0FFh
+cmp     eax, [ebp+arg_0]
+jnz     short loc_1839E
+mov     eax, [ebp+var_10]
+push    eax
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jz      short loc_183A0
+jmp     short loc_183A6
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_18367
+mov     eax, [ebp+var_C]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,10 @@
+; sub_52B18  @0x52B18-0x52B2E
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+mov     [edi], ax
+mov     [edi+2], dx
+add     edi, 4
+dec     ecx
+jnz     short sub_52B18
+retn

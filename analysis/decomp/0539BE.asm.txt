@@ -1,0 +1,13 @@
+; sub_539BE  @0x539BE-0x539EA
+cmp     esi, dword_61500
+jnb     short locret_539E9
+mov     ah, [esi]
+xor     eax, 8000h
+add     ecx, dword ptr qword_6150C
+adc     esi, dword ptr qword_6150C+4
+movsx   ebp, ax
+add     [edi], ebp
+add     edi, 4
+cmp     edi, dword_61508
+jb      short sub_539BE
+retn

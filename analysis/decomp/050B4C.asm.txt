@@ -1,0 +1,54 @@
+; sub_50B4C  @0x50B4C-0x50C02
+push    edi
+push    esi
+push    ecx
+mov     edi, eax
+mov     cx, [edi+8]
+shl     cx, 1
+jnz     short loc_50B8A
+test    byte ptr [edx+9], 80h
+jz      short loc_50B75
+mov     word ptr [ebx+8], 4000h
+mov     dword ptr [ebx+4], 0C90FDAA2h
+mov     dword ptr [ebx], 2168C235h
+jmp     short loc_50B88
+mov     word ptr [ebx+8], 0
+mov     dword ptr [ebx+4], 0
+mov     dword ptr [ebx], 0
+jmp     short loc_50BFE
+mov     cx, [edx+8]
+shl     cx, 1
+jnz     short loc_50BB2
+mov     ax, [edi+8]
+and     ax, 8000h
+or      ax, 3FFFh
+mov     [ebx+8], ax
+mov     dword ptr [ebx+4], 0C90FDAA2h
+mov     dword ptr [ebx], 2168C235h
+jmp     short loc_50BFE
+mov     ch, [edi+9]
+call    sub_5032F
+mov     eax, ebx
+call    sub_50C02
+mov     dl, [ebx+9]
+or      ch, ch
+js      short loc_50BE4
+or      dl, dl
+jns     short loc_50BE2
+mov     eax, ebx
+push    4000h
+push    0C90FDAA2h
+push    2168C235h
+call    sub_500FA
+jmp     short loc_50BFE
+or      dl, dl
+jle     short loc_50BFE
+mov     eax, ebx
+push    0C000h
+push    0C90FDAA2h
+push    2168C235h
+call    sub_500FA
+pop     ecx
+pop     esi
+pop     edi
+retn

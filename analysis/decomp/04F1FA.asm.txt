@@ -1,0 +1,6 @@
+; sub_4F1FA  @0x4F1FA-0x4F20F
+lea     eax, [edi+ebp+1Ch]
+call    sub_50833
+mov     es:[esi], eax
+mov     es:[esi+4], edx
+jmp     sub_4E9AC

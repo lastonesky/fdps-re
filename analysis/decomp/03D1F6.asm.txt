@@ -1,0 +1,34 @@
+; _nfree  @0x3D1F6-0x3D254
+push    ebx
+push    esi
+push    ebp
+mov     ebx, [esp+0Ch+arg_0]
+mov     esi, dword_60388
+jmp     short loc_3D210
+cmp     esi, ebx
+ja      short loc_3D20D
+cmp     ebx, edx
+jb      short loc_3D217
+mov     esi, [esi+8]
+mov     edx, [esi+8]
+test    edx, edx
+jnz     short loc_3D205
+mov     eax, offset dword_60388
+mov     edx, ds
+and     edx, 0FFFFh
+mov     eax, ebx
+mov     ebx, esi
+call    __MemFree
+cmp     esi, dword_6038C
+jz      short loc_3D248
+mov     ebp, dword_60390
+mov     edx, [esi+14h]
+cmp     edx, ebp
+jbe     short loc_3D248
+mov     dword_60390, edx
+xor     ah, ah
+mov     byte_69EAD, ah
+pop     ebp
+pop     esi
+pop     ebx
+retn

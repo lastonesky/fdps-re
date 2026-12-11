@@ -1,0 +1,58 @@
+; sub_3A050  @0x3A050-0x3A111
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+cmp     dword_69DA0, 0
+jnz     loc_3A10A
+mov     dword_69DA0, 2
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, dword_60150
+jl      short loc_3A08F
+jmp     short loc_3A0C6
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_3A07A
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+cmp     byte ptr [eax+6], 0
+jnz     short loc_3A0B8
+mov     eax, [ebp+var_4]
+mov     al, [eax+5]
+and     al, 1
+and     eax, 0FFh
+test    eax, eax
+jz      short loc_3A0BA
+jmp     short loc_3A0C4
+mov     dword_69DA0, 0
+jmp     short loc_3A087
+cmp     dword_69CF4, 10h
+jz      short loc_3A0D8
+cmp     dword_69CF4, 15h
+jnz     short loc_3A0F2
+push    3
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jz      short loc_3A0F0
+mov     dword_69DA0, 1
+jmp     short loc_3A10A
+push    0
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jz      short loc_3A10A
+mov     dword_69DA0, 1
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

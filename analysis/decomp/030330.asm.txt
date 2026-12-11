@@ -1,0 +1,13 @@
+; sub_30330  @0x30330-0x30346
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+call    sub_3D622
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

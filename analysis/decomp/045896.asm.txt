@@ -1,0 +1,36 @@
+; sub_45896  @0x45896-0x45919
+push    ebx
+cmp     dword_61014, 0
+jz      short loc_45917
+push    offset sub_45896
+push    offset sub_44F73
+call    sub_3C8DE
+add     esp, 8
+push    40h ; '@'
+push    offset dword_69EB0
+call    sub_3C91A
+add     esp, 8
+push    48h ; 'H'
+push    offset dword_69FF0
+call    sub_3C91A
+add     esp, 8
+push    100h
+push    offset byte_69EF0
+call    sub_3C91A
+add     esp, 8
+push    18h
+push    offset unk_6A038
+call    sub_3C91A
+add     esp, 8
+push    4
+push    offset dword_61010
+call    sub_3C91A
+add     esp, 8
+push    4
+push    offset dword_6A050
+call    sub_3C91A
+add     esp, 8
+xor     ebx, ebx
+mov     dword_61014, ebx
+pop     ebx
+retn

@@ -1,0 +1,12 @@
+; sub_529E9  @0x529E9-0x52A08
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+xor     eax, 8000h
+xor     edx, 8000h
+mov     dl, ah
+mov     [edi], dx
+add     edi, 2
+dec     ecx
+jnz     short sub_529E9
+retn

@@ -1,0 +1,75 @@
+; sub_3BD15  @0x3BD15-0x3BE38
+push    38h
+call    __CHK
+sub     esp, 24h
+mov     [esp+24h+var_24], 1Ah
+mov     [esp+24h+var_23], 0
+mov     [esp+24h+var_22], 3
+mov     [esp+24h+var_17], 0
+mov     [esp+24h+var_10], 0
+mov     [esp+24h+var_E], 0
+mov     eax, dword_69DA8
+mov     [esp+24h+var_16], eax
+mov     [esp+24h+var_12], 7
+push    7
+push    0
+lea     eax, [esp+2Ch+var_8]
+push    eax
+call    memset
+add     esp, 0Ch
+mov     [esp+24h+var_8], 0Ah
+push    1Ah
+lea     eax, [esp+28h+var_24]
+push    eax
+push    dword_69DE8
+call    memcpy
+add     esp, 0Ch
+push    7
+lea     eax, [esp+28h+var_8]
+push    eax
+push    dword_69DA4
+call    memcpy
+add     esp, 0Ch
+push    7
+push    dword_69DA4
+lea     eax, [esp+2Ch+var_8]
+push    eax
+call    memcpy
+add     esp, 0Ch
+call    sub_3B8ED
+push    7
+push    dword_69DA4
+lea     eax, [esp+2Ch+var_8]
+push    eax
+call    memcpy
+add     esp, 0Ch
+push    1Ah
+push    dword_69DE8
+lea     eax, [esp+2Ch+var_24]
+push    eax
+call    memcpy
+add     esp, 0Ch
+push    6
+lea     eax, [esp+28h+var_7]
+push    eax
+push    offset unk_69E16
+call    memcpy
+add     esp, 0Ch
+mov     al, [esp+24h+var_7]
+mov     byte_69E06, al
+mov     al, [esp+24h+var_6]
+mov     byte_69E07, al
+push    offset unk_69E0A
+push    offset unk_69E09
+push    offset unk_69E08
+push    [esp+30h+var_5]
+call    sub_3B9AF
+add     esp, 10h
+push    [esp+24h+var_5]
+call    sub_3B9E8
+add     esp, 4
+mov     dword_69E0B, eax
+mov     eax, [esp+24h+var_21]
+mov     word_69E20, ax
+add     esp, 24h
+retn

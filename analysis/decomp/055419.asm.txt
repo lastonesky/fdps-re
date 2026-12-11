@@ -1,0 +1,272 @@
+; spawnve  @0x55419-0x55772
+push    0DCh
+call    __CHK
+push    ebx
+push    esi
+push    edi
+push    es
+enter   0A8h, 0
+sub     ebp, 72h
+mov     [ebp+72h+var_4], 0
+cmp     [ebp+72h+arg_0], 2
+jb      short loc_5544C
+push    9
+call    __set_errno
+mov     eax, 0FFFFFFFFh
+jmp     loc_55766
+push    0
+lea     eax, [ebp+72h+var_28]
+push    eax
+lea     eax, [ebp+72h+var_24]
+push    eax
+lea     eax, [ebp+72h+var_20]
+push    eax
+lea     eax, [ebp+72h+var_1C]
+push    eax
+push    [ebp+72h+arg_C]
+push    [ebp+72h+arg_8]
+call    __cenvarg
+add     esp, 1Ch
+mov     [ebp+72h+var_8], eax
+cmp     eax, 0FFFFFFFFh
+jz      loc_55769
+push    [ebp+72h+arg_4]
+call    strlen
+add     esp, 4
+lea     esi, [eax+9Ah]
+push    esi
+call    _nmalloc
+add     esp, 4
+mov     [ebp+72h+var_18], eax
+test    eax, eax
+jnz     short loc_554CE
+lea     ebx, [esi+3]
+and     bl, 0FCh
+call    sub_4E402
+cmp     ebx, eax
+jnb     short loc_554B9
+mov     eax, ebx
+sub     esp, eax
+mov     eax, esp
+jmp     short loc_554BB
+xor     eax, eax
+mov     ebx, eax
+test    eax, eax
+jnz     short loc_554D0
+push    [ebp+72h+var_1C]
+call    free
+jmp     loc_55442
+mov     ebx, eax
+lea     eax, [ebp+72h+var_3C]
+push    eax
+lea     eax, [ebp+72h+var_38]
+push    eax
+lea     eax, [ebp+72h+var_34]
+push    eax
+lea     eax, [ebp+72h+var_30]
+sub     esi, 93h
+push    eax
+add     esi, ebx
+push    esi
+push    [ebp+72h+arg_4]
+call    _splitpath2
+add     esp, 18h
+lea     eax, [ebp+72h+var_A8]
+push    eax
+call    off_6144C
+add     esp, 4
+push    [ebp+72h+var_28]
+call    _nmalloc
+add     esp, 4
+mov     [ebp+72h+var_14], eax
+test    eax, eax
+jnz     short loc_55560
+mov     esi, [ebp+72h+var_28]
+add     esi, 3
+and     si, 0FFFCh
+call    sub_4E402
+cmp     esi, eax
+jnb     short loc_55537
+mov     eax, [ebp+72h+var_28]
+add     eax, 3
+and     al, 0FCh
+sub     esp, eax
+mov     eax, esp
+jmp     short loc_55539
+xor     eax, eax
+mov     [ebp+72h+var_C], eax
+test    eax, eax
+jnz     short loc_55563
+push    2
+call    __set_errno
+add     esp, 4
+push    0Ah
+mov     [ebp+72h+var_8], 0FFFFFFFFh
+call    __set_doserrno
+add     esp, 4
+jmp     loc_55738
+mov     [ebp+72h+var_C], eax
+cmp     byte ptr word_60457, 3
+jb      short loc_55583
+mov     eax, [ebp+72h+var_30]
+cmp     byte ptr [eax], 0
+jnz     short loc_55583
+mov     eax, [ebp+72h+var_34]
+cmp     byte ptr [eax], 0
+jnz     short loc_55583
+mov     [ebp+72h+var_34], offset asc_636C4
+push    [ebp+72h+var_3C]
+push    [ebp+72h+var_38]
+push    [ebp+72h+var_34]
+push    [ebp+72h+var_30]
+push    ebx
+call    _makepath
+add     esp, 14h
+push    1
+call    __set_errno
+mov     eax, [ebp+72h+var_3C]
+add     esp, 4
+cmp     byte ptr [eax], 0
+jz      short loc_55603
+push    offset aBat
+push    eax
+call    stricmp
+add     esp, 8
+test    eax, eax
+jnz     short loc_555D9
+push    ebx
+mov     [ebp+72h+var_8], 0FFFFFFFFh
+call    file_exists
+add     esp, 4
+test    eax, eax
+jnz     loc_556C8
+jmp     loc_55738
+push    0
+call    __set_errno
+add     esp, 4
+push    [ebp+72h+arg_8]
+push    [ebp+72h+var_1C]
+push    [ebp+72h+var_C]
+push    ebx
+push    [ebp+72h+arg_0]
+call    x_dospawn
+add     esp, 14h
+jmp     loc_55735
+push    ebx
+call    strlen
+lea     esi, [ebx+eax]
+add     esp, 4
+mov     [ebp+72h+var_10], esi
+cmp     [ebp+72h+var_4], 0
+jz      short loc_55624
+push    1
+call    __set_errno
+add     esp, 4
+jmp     short loc_55657
+push    ds
+pop     es
+mov     edi, esi
+mov     esi, offset aCom
+push    0
+movsd; ".com"
+movsb
+call    __set_errno
+add     esp, 4
+push    [ebp+72h+arg_8]
+push    [ebp+72h+var_1C]
+push    [ebp+72h+var_C]
+push    ebx
+push    [ebp+72h+arg_0]
+call    x_dospawn
+add     esp, 14h
+mov     [ebp+72h+var_8], eax
+call    sub_545F7
+cmp     dword ptr [eax], 1
+jnz     loc_55738
+push    0
+mov     edi, [ebp+72h+var_10]
+call    __set_errno
+add     esp, 4
+push    ds
+pop     es
+mov     esi, offset aExe
+push    [ebp+72h+arg_8]
+movsd; ".exe"
+movsb
+push    [ebp+72h+var_1C]
+push    [ebp+72h+var_C]
+push    ebx
+push    [ebp+72h+arg_0]
+call    x_dospawn
+add     esp, 14h
+mov     [ebp+72h+var_8], eax
+call    sub_545F7
+cmp     dword ptr [eax], 1
+jnz     loc_55738
+push    0
+call    __set_errno
+add     esp, 4
+mov     edi, [ebp+72h+var_10]
+mov     esi, offset aBat
+push    ebx
+movsd
+movsb
+call    file_exists
+add     esp, 4
+test    eax, eax
+jz      short loc_55738
+push    [ebp+72h+var_1C]
+call    free
+add     esp, 4
+push    1
+push    [ebp+72h+var_C]
+push    [ebp+72h+arg_8]
+push    ebx
+mov     [ebp+72h+var_1C], 0
+call    __ccmdline
+add     esp, 10h
+push    0
+push    [ebp+72h+var_C]
+push    ebx
+movzx   eax, [ebp+72h+var_4]
+push    eax
+lea     eax, [ebp+72h+var_2C]
+push    eax
+call    __Slash_C
+add     esp, 8
+push    eax
+cmp     [ebp+72h+var_4], 0
+jz      short loc_55713
+mov     eax, offset aCmd
+jmp     short loc_55718
+mov     eax, offset aCommand
+push    eax
+push    offset aComspec
+call    getenv
+add     esp, 4
+push    eax
+push    [ebp+72h+arg_0]
+call    spawnl
+add     esp, 1Ch
+mov     [ebp+72h+var_8], eax
+push    [ebp+72h+var_14]
+call    _nfree
+add     esp, 4
+push    [ebp+72h+var_18]
+call    _nfree
+add     esp, 4
+push    [ebp+72h+var_1C]
+call    free
+add     esp, 4
+lea     eax, [ebp+72h+var_A8]
+push    eax
+call    off_61450
+mov     eax, [ebp+72h+var_8]
+add     esp, 4
+lea     esp, [ebp+72h]
+pop     ebp
+pop     es
+pop     edi
+pop     esi
+pop     ebx
+retn

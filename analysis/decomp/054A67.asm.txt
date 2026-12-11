@@ -1,0 +1,37 @@
+; forcedecpt  @0x54A67-0x54AB3
+push    ebx
+mov     eax, [esp+4+arg_0]
+mov     ebx, [esp+4+arg_4]
+test    byte ptr [ebx+14h], 1
+jnz     short loc_54AB1
+mov     dh, [eax]
+test    dh, dh
+jz      short loc_54A89
+cmp     dh, 65h ; 'e'
+jz      short loc_54A89
+cmp     dh, 45h ; 'E'
+jz      short loc_54A89
+inc     eax
+jmp     short loc_54A76
+mov     edx, eax
+mov     cl, [ebx+15h]
+dec     eax
+cmp     cl, 47h ; 'G'
+jz      short loc_54A99
+cmp     cl, 67h ; 'g'
+jnz     short loc_54AA1
+cmp     byte ptr [eax], 30h ; '0'
+jnz     short loc_54AA1
+dec     eax
+jmp     short loc_54A99
+cmp     byte ptr [eax], 2Eh ; '.'
+jz      short loc_54AA7
+inc     eax
+mov     bl, [edx]
+inc     edx
+mov     [eax], bl
+inc     eax
+test    bl, bl
+jnz     short loc_54AA7
+pop     ebx
+retn

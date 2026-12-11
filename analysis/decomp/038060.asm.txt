@@ -1,0 +1,50 @@
+; sub_38060  @0x38060-0x380EE
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+push    0A0h
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_34290
+add     esp, 8
+mov     [ebp+var_4], eax
+cmp     [ebp+arg_0], 0
+jnz     short loc_3808F
+cmp     dword_69CE8, 14h
+jle     short loc_38091
+jmp     short loc_38097
+cmp     [ebp+var_4], 0FFFFFFFFh
+jnz     short loc_38099
+jmp     short loc_380E7
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0A0000h
+push    13h
+push    dword_60124
+call    sub_1FF30
+add     esp, 1Ch
+mov     eax, [ebp+var_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_25C90
+add     esp, 8
+push    0A1h
+push    0
+call    sub_25CF0
+add     esp, 8
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_24D40
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

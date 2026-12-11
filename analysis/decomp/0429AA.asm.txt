@@ -1,0 +1,5 @@
+; IF@COS  @0x429AA-0x429B4
+fcos
+call    sub_429BE
+jnb     short IF@COS
+retn

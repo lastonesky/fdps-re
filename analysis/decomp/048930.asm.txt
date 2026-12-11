@@ -1,0 +1,51 @@
+; sub_48930  @0x48930-0x489E0
+push    esi
+push    edi
+push    ebp
+sub     esp, 0Ch
+mov     edi, [esp+18h+arg_0]
+mov     esi, edi
+lea     ebp, [edi+80h]
+lea     eax, [eax+0]
+lea     edx, [edx+0]
+mov     eax, eax
+mov     ecx, [esp+18h+arg_4]
+cmp     ecx, [esi+514h]
+jnz     short loc_48990
+push    0
+push    0
+mov     eax, [esi+594h]
+push    eax
+mov     eax, [esi+514h]
+or      al, 80h
+push    eax
+push    edi
+call    sub_48410
+add     esp, 14h
+mov     dword ptr [esi+514h], 0FFFFFFFFh
+lea     eax, [eax+0]
+lea     edx, [edx+0]
+nop
+add     esi, 4
+cmp     esi, ebp
+jnz     short loc_48950
+mov     esi, [edi]
+cmp     dword ptr [esi+1A8h], 0
+jle     short loc_489D9
+mov     ax, [esi+1A8h]
+push    0
+mov     [esp+1Ch+var_14], ax
+lea     eax, [esp+1Ch+var_18]
+push    eax
+push    502h
+mov     ebx, [esi]
+push    ebx
+call    sub_3DA33
+mov     dword ptr [esi+1A8h], 0
+add     esp, 10h
+mov     dword ptr [esi+1ACh], 0
+add     esp, 0Ch
+pop     ebp
+pop     edi
+pop     esi
+retn

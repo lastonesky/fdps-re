@@ -1,0 +1,66 @@
+; sub_3EA1A  @0x3EA1A-0x3EAFF
+push    esi
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3EA5A
+cmp     edx, 1
+jz      short loc_3EA41
+cmp     dword_69E84, 0
+jz      short loc_3EA5A
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3EA5A
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3EA5A
+mov     eax, 1
+jmp     short loc_3EA5C
+xor     eax, eax
+test    eax, eax
+jz      short loc_3EA79
+mov     edi, [esp+0Ch+arg_0]
+push    edi
+push    offset aAilAllocateSam; "AIL_allocate_sample_handle(0x%X)\n"
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 0Ch
+mov     eax, [esp+0Ch+arg_0]
+push    eax
+call    sub_46ED0
+add     esp, 4
+mov     esi, eax
+cmp     dword_69E80, 0
+jz      loc_3E8B4
+cmp     dword_69E6C, 1
+jz      short loc_3EAAB
+cmp     dword_69E84, 0
+jz      loc_3E8B4
+call    sub_44CB2
+test    eax, eax
+jnz     loc_3E8B4
+xor     ebx, ebx
+jmp     short loc_3EAD1
+push    offset asc_62277; " "
+mov     edi, dword_69E7C
+push    edi
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_3EABC
+mov     ebx, 1
+jmp     short loc_3EAF2
+push    offset unk_62279
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_3EADD
+jmp     loc_3D89E

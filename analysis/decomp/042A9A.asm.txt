@@ -1,0 +1,11 @@
+; mem_putc  @0x42A9A-0x42AB1
+push    ebx
+mov     eax, [esp+4+arg_0]
+mov     edx, [eax]
+lea     ebx, [edx+1]
+mov     [eax], ebx
+mov     bl, [esp+4+arg_4]
+mov     [edx], bl
+inc     dword ptr [eax+10h]
+pop     ebx
+retn

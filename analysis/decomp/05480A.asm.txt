@@ -1,0 +1,35 @@
+; utoa  @0x5480A-0x5485C
+push    ebx
+push    esi
+push    edi
+sub     esp, 28h
+mov     edx, [esp+34h+arg_0]
+mov     edi, [esp+34h+arg_8]
+mov     esi, [esp+34h+arg_4]
+xor     ah, ah
+lea     ecx, [esp+34h+var_33]
+mov     [esp+34h+var_34], ah
+lea     ebx, [esp+34h+var_10]
+mov     eax, edx
+mov     [esp+34h+var_10], edi
+xor     edx, edx
+div     dword ptr [ebx]
+mov     [ebx], eax
+mov     dl, cs:Alphabet[edx]
+mov     [ecx], dl
+mov     edx, [esp+34h+var_10]
+inc     ecx
+test    edx, edx
+jnz     short loc_54825
+dec     ecx
+mov     dl, [ecx]
+mov     [esi], dl
+inc     esi
+test    dl, dl
+jnz     short loc_54847
+mov     eax, [esp+34h+arg_4]
+add     esp, 28h
+pop     edi
+pop     esi
+pop     ebx
+retn

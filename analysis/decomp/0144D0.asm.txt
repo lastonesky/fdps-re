@@ -1,0 +1,39 @@
+; sub_144D0  @0x144D0-0x14534
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+mov     eax, [ebp+arg_0]
+mov     al, [eax]
+and     eax, 0FFh
+cmp     eax, 53h ; 'S'
+jz      short loc_144FB
+mov     eax, [ebp+arg_0]
+mov     al, [eax+1]
+and     eax, 0FFh
+cmp     eax, 41h ; 'A'
+jnz     short loc_144FD
+jmp     short loc_1450D
+mov     eax, [ebp+arg_0]
+mov     al, [eax+2]
+and     eax, 0FFh
+cmp     eax, 46h ; 'F'
+jnz     short loc_1450F
+jmp     short loc_14518
+mov     [ebp+var_4], 0
+jmp     short loc_1452A
+mov     eax, [ebp+arg_0]
+mov     [ebp+var_8], eax
+xor     eax, eax
+mov     edx, [ebp+var_8]
+mov     ax, [edx+0Ch]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

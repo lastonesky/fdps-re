@@ -1,0 +1,100 @@
+; _SplitParms  @0x4DE74-0x4DF59
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 4
+mov     eax, [esp+14h+arg_0]
+mov     esi, [esp+14h+arg_4]
+xor     ecx, ecx
+mov     dl, [eax]
+cmp     dl, 20h ; ' '
+jz      short loc_4DE91
+cmp     dl, 9
+jnz     short loc_4DE94
+inc     eax
+jmp     short loc_4DE85
+test    dl, dl
+jz      loc_4DF49
+cmp     dl, 22h ; '"'
+jnz     short loc_4DEDF
+inc     eax
+mov     edi, eax
+mov     edx, eax
+mov     bh, [eax]
+cmp     bh, 22h ; '"'
+jz      loc_4DF13
+test    bh, bh
+jz      loc_4DF13
+cmp     bh, 5Ch ; '\'
+jnz     short loc_4DECB
+mov     bl, [eax+1]
+cmp     bl, 22h ; '"'
+jz      short loc_4DECA
+cmp     bl, bh
+jnz     short loc_4DECB
+inc     eax
+lea     ebx, [eax+1]
+test    esi, esi
+jz      short loc_4DEDB
+mov     al, [eax]
+mov     [edx], al
+mov     eax, ebx
+inc     edx
+jmp     short loc_4DEA6
+mov     eax, ebx
+jmp     short loc_4DEA6
+mov     edi, eax
+mov     edx, eax
+mov     bl, [eax]
+test    bl, bl
+jz      short loc_4DF13
+cmp     bl, 20h ; ' '
+jz      short loc_4DF13
+cmp     bl, 9
+jz      short loc_4DF13
+cmp     bl, 5Ch ; '\'
+jnz     short loc_4DEFF
+cmp     byte ptr [eax+1], 22h ; '"'
+jnz     short loc_4DEFF
+inc     eax
+lea     ebx, [eax+1]
+test    esi, esi
+jz      short loc_4DF0F
+mov     al, [eax]
+mov     [edx], al
+mov     eax, ebx
+inc     edx
+jmp     short loc_4DEE3
+mov     eax, ebx
+jmp     short loc_4DEE3
+lea     ebx, [eax+1]
+lea     ebp, [ecx+1]
+mov     [esp+14h+var_14], ebx
+test    esi, esi
+jz      short loc_4DF3A
+mov     [esi+ecx*4], edi
+mov     bl, [eax]
+mov     ecx, ebp
+test    bl, bl
+jnz     short loc_4DF2F
+mov     [edx], bl
+jmp     short loc_4DF49
+mov     eax, [esp+14h+var_14]
+mov     byte ptr [edx], 0
+jmp     loc_4DE85
+mov     dl, [eax]
+mov     ecx, ebp
+test    dl, dl
+jz      short loc_4DF49
+mov     eax, ebx
+jmp     loc_4DE85
+mov     edx, [esp+14h+arg_8]
+mov     [edx], eax
+mov     eax, ecx
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

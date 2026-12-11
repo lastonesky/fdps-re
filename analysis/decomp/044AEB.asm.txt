@@ -1,0 +1,27 @@
+; sub_44AEB  @0x44AEB-0x44B30
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+push    es
+mov     ebx, [ebp+arg_0]
+cmp     ebx, 0FFFFFFFFh
+jz      short loc_44B2A
+cmp     ebx, dword_605FC
+jnz     short loc_44B2A
+cmp     ebx, 8
+jb      short loc_44B0A
+add     ebx, 60h ; '`'
+add     ebx, 8
+mov     eax, 205h
+mov     ecx, dword_60600
+mov     edx, dword_60604
+int     31h; DPMI Services   ax=func xxxxh
+mov     dword_605FC, 0FFFFFFFFh
+pop     es
+pop     edi
+pop     esi
+pop     ebx
+leave
+retn

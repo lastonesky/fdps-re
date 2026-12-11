@@ -1,0 +1,13 @@
+; pickup  @0x56111-0x5612F
+mov     dl, [esp+arg_0]
+mov     eax, [esp+arg_4]
+cmp     dl, 5Ch ; '\'
+jz      short loc_56123
+cmp     dl, 2Fh ; '/'
+jnz     short loc_5612C
+cmp     byte ptr [eax], 0
+jnz     short loc_5612A
+mov     [eax], dl
+mov     dl, [eax]
+mov     al, dl
+retn

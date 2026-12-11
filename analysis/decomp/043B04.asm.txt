@@ -1,0 +1,121 @@
+; __MemFree  @0x43B04-0x43C0F
+push    esi
+push    edi
+push    ecx
+push    ds
+mov     ds, edx
+or      eax, eax
+jz      short loc_43AFF
+mov     esi, eax
+sub     esi, 4
+mov     eax, [esi]
+test    al, 1
+jz      short loc_43AFF
+and     al, 0FEh
+mov     edi, esi
+add     edi, eax
+test    dword ptr [edi], 1
+jnz     short loc_43B46
+cmp     edi, [ebx+0Ch]
+jnz     short loc_43B2F
+mov     [ebx+0Ch], esi
+add     eax, [edi]
+mov     [esi], eax
+push    ebx
+mov     ebx, [edi+4]
+mov     edi, [edi+8]
+mov     [ebx+8], edi
+mov     [edi+4], ebx
+pop     ebx
+dec     dword ptr [ebx+1Ch]
+jmp     short loc_43BC2
+mov     [esi], eax
+mov     edi, [ebx+0Ch]
+cmp     esi, edi
+jnb     short loc_43B5D
+cmp     esi, [edi+4]
+ja      short loc_43BC2
+mov     edi, [ebx+28h]
+cmp     esi, edi
+jb      short loc_43BC2
+jmp     short loc_43B6C
+mov     edi, [edi+8]
+cmp     esi, edi
+jb      short loc_43BC2
+lea     edi, [ebx+20h]
+cmp     esi, [ebx+24h]
+ja      short loc_43BC2
+sub     edx, edx
+mov     eax, [ebx+18h]
+mov     ecx, [ebx+1Ch]
+inc     ecx
+div     ecx
+dec     ecx
+cmp     eax, ecx
+jnb     short loc_43BA1
+mov     edx, [ebx+18h]
+sub     edx, ecx
+add     eax, eax
+cmp     edx, ecx
+ja      short loc_43B89
+sub     eax, eax
+mov     edi, esi
+add     edi, [esi]
+mov     edx, [edi]
+test    dl, 1
+jz      short loc_43BC2
+cmp     edx, 0FFFFFFFFh
+jz      short loc_43BA1
+and     dl, 0FEh
+add     edi, edx
+dec     eax
+jnz     short loc_43B8D
+mov     edi, [ebx+0Ch]
+cmp     esi, edi
+jnb     short loc_43BAB
+mov     edi, [ebx+28h]
+cmp     esi, edi
+jb      short loc_43BC2
+mov     edi, [edi+8]
+cmp     esi, edi
+jb      short loc_43BC2
+mov     edi, [edi+8]
+cmp     esi, edi
+jb      short loc_43BC2
+mov     edi, [edi+8]
+jmp     short loc_43BAB
+mov     edx, [edi+4]
+mov     ecx, [esi]
+xchg    edi, edx
+mov     eax, edi
+add     eax, [edi]
+cmp     eax, esi
+jnz     short loc_43BE1
+add     ecx, [edi]
+mov     [edi], ecx
+cmp     esi, [ebx+0Ch]
+jnz     short loc_43BDD
+mov     [ebx+0Ch], edi
+mov     esi, edi
+jmp     short loc_43BF2
+inc     dword ptr [ebx+1Ch]
+mov     [esi+8], edx
+mov     [esi+4], edi
+mov     [edi+8], esi
+mov     edi, edx
+mov     [edi+4], esi
+dec     dword ptr [ebx+18h]
+cmp     esi, [ebx+0Ch]
+jnb     short loc_43C02
+cmp     ecx, [ebx+10h]
+jbe     short loc_43C02
+mov     [ebx+10h], ecx
+cmp     ecx, [ebx+14h]
+jbe     short loc_43C0A
+mov     [ebx+14h], ecx
+pop     ds
+pop     ecx
+pop     edi
+pop     esi
+retn
+jmp     loc_43C0A

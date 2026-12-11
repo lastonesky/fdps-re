@@ -1,0 +1,195 @@
+; sub_25D70  @0x25D70-0x25FAE
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 38h
+mov     [ebp+var_14], 0
+call    sub_16830
+mov     [ebp+var_10], eax
+push    0FA00h
+call    malloc
+add     esp, 4
+mov     [ebp+var_8], eax
+push    0FA00h
+push    0A0000h
+mov     eax, [ebp+var_8]
+push    eax
+call    memmove
+add     esp, 0Ch
+push    57E3h
+call    malloc
+add     esp, 4
+mov     [ebp+var_C], eax
+push    2981h
+call    malloc
+add     esp, 4
+mov     [ebp+var_4], eax
+push    95h
+push    97h
+push    97h
+mov     eax, [ebp+var_C]
+push    eax
+push    140h
+mov     eax, [ebp+var_10]
+add     eax, 3B58h
+push    eax
+call    sub_2F080
+add     esp, 18h
+push    55h ; 'U'
+push    7Dh ; '}'
+push    7Dh ; '}'
+mov     eax, [ebp+var_4]
+push    eax
+push    140h
+mov     eax, [ebp+var_10]
+add     eax, 8AD3h
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_162F0
+add     esp, 8
+push    140h
+mov     eax, [ebp+var_10]
+add     eax, 3B58h
+push    eax
+push    0
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_24E70
+add     esp, 10h
+mov     eax, offset aOpwin1Wav_0; "OpWin1.wav"
+push    eax
+call    sub_2A1C0
+add     esp, 4
+mov     [ebp+var_18], 0
+cmp     [ebp+var_18], 9
+jl      short loc_25E6B
+jmp     short loc_25E81
+mov     eax, [ebp+var_18]
+inc     [ebp+var_18]
+jmp     short loc_25E5B
+mov     eax, [ebp+var_18]
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_16E70
+add     esp, 0Ch
+jmp     short loc_25E63
+lea     eax, [ebp+var_14]
+push    eax
+mov     eax, [ebp+var_C]
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+push    0
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_25AF0
+add     esp, 14h
+mov     [ebp+var_20], eax
+mov     eax, [ebp+arg_0]
+mov     [ebp+var_38], eax
+mov     eax, [ebp+var_14]
+mov     [ebp+var_34], eax
+mov     eax, [ebp+var_38]
+mov     [ebp+var_2C], eax
+mov     eax, [ebp+var_34]
+mov     [ebp+var_30], eax
+push    [ebp+var_2C]
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_28], eax
+mov     eax, [ebp+var_30]
+add     eax, eax
+mov     edx, [ebp+var_28]
+add     edx, eax
+xor     eax, eax
+mov     al, [edx+0Bh]
+mov     [ebp+var_24], eax
+mov     eax, [ebp+var_24]
+mov     [ebp+var_1C], eax
+cmp     [ebp+var_20], 0FFFFFFFFh
+jz      short loc_25EF2
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_25210
+add     esp, 4
+test    eax, eax
+jnz     short loc_25EF4
+jmp     short loc_25F67
+mov     eax, [ebp+var_1C]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_25FB0
+add     esp, 8
+test    eax, eax
+jz      short loc_25F62
+mov     eax, offset aEquipWav; "Equip.wav"
+push    eax
+call    sub_2A1C0
+add     esp, 4
+mov     eax, [ebp+var_14]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_26040
+add     esp, 8
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_24D40
+add     esp, 4
+push    55h ; 'U'
+push    7Dh ; '}'
+push    140h
+mov     eax, [ebp+var_10]
+add     eax, 8AD3h
+push    eax
+push    7Dh ; '}'
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_162F0
+add     esp, 8
+jmp     loc_25E81
+mov     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+call    sub_168D0
+add     esp, 8
+mov     eax, [ebp+var_10]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_C]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_4]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_8]
+push    eax
+call    free
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

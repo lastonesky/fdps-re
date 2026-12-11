@@ -1,0 +1,53 @@
+; setvbuf  @0x51A3F-0x51AC1
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebx, [esp+10h+arg_0]
+mov     edi, [esp+10h+arg_4]
+mov     esi, [esp+10h+arg_8]
+mov     ebp, [esp+10h+arg_C]
+cmp     ebp, 7FFFFFFFh
+jbe     short loc_51A65
+mov     eax, 0FFFFFFFFh
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn
+cmp     esi, 200h
+jb      short loc_51A77
+jbe     short loc_51A7F
+cmp     esi, 400h
+jmp     short loc_51A7D
+cmp     esi, 100h
+jnz     short loc_51A5B
+test    edi, edi
+jz      short loc_51A87
+test    ebp, ebp
+jz      short loc_51A5B
+push    ebx
+call    __chktty
+add     esp, 4
+test    ebp, ebp
+jz      short loc_51A97
+mov     [ebx+14h], ebp
+mov     ah, [ebx+0Dh]
+mov     [ebx+8], edi
+and     ah, 0F8h
+mov     [ebx+0Dh], ah
+mov     edx, [ebx+0Ch]
+mov     [ebx], edi
+or      edx, esi
+mov     [ebx+0Ch], edx
+test    edi, edi
+jnz     short loc_51ABA
+push    ebx
+call    __ioalloc
+add     esp, 4
+xor     eax, eax
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,9 @@
+; sub_444FC  @0x444FC-0x44509
+push    ebx
+push    esi
+push    edi
+inc     dword_605F6
+pop     edi
+pop     esi
+pop     ebx
+retn

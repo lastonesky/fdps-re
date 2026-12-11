@@ -1,0 +1,8 @@
+; sub_4A4F0  @0x4A4F0-0x4A502
+mov     eax, [esp+arg_0]
+test    eax, eax
+jnz     short loc_4A4FE
+mov     eax, 0FFFFFFFFh; W?seekoff$:streambuf$n(lii)l
+retn
+mov     eax, [eax+28h]
+retn

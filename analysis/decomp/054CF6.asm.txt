@@ -1,0 +1,86 @@
+; __setenvp  @0x54CF6-0x54DD3
+push    ebx
+push    esi
+push    edi
+push    es
+push    fs
+push    ebp
+cmp     dword_61454, 0
+jnz     loc_54DCB
+mov     fs, word_60455
+xor     esi, esi
+xor     dl, dl
+mov     eax, fs
+mov     ebp, dword_60451
+mov     es, eax
+mov     eax, ebp
+cmp     dl, es:[eax]
+jz      short loc_54D38
+mov     cl, es:[eax]
+lea     ebx, [eax+1]
+cmp     dl, cl
+jz      short loc_54D33
+mov     eax, ebx
+jmp     short loc_54D25
+inc     esi
+mov     eax, ebx
+jmp     short loc_54D20
+sub     eax, ebp
+jnz     short loc_54D41
+mov     eax, 1
+push    eax
+call    _nmalloc
+mov     edi, eax
+add     esp, 4
+mov     ebx, eax
+test    eax, eax
+jz      loc_54DCB
+mov     eax, esi
+shl     eax, 2
+add     eax, 4
+add     esi, eax
+push    esi
+call    _nmalloc
+add     esp, 4
+test    eax, eax
+jz      short loc_54DC2
+mov     dword_61454, eax
+xor     esi, esi
+mov     eax, fs
+xor     ecx, ecx
+mov     es, eax
+mov     eax, ebp
+cmp     byte ptr es:[eax], 0
+jz      short loc_54D9C
+mov     edx, dword_61454
+mov     [ecx+edx], ebx
+mov     dl, es:[eax]
+inc     eax
+mov     [ebx], dl
+inc     ebx
+test    dl, dl
+jnz     short loc_54D8B
+add     ecx, 4
+inc     esi
+jmp     short loc_54D7C
+mov     edx, dword_61454
+push    esi
+mov     dword ptr [ecx+edx], 0
+add     ecx, 4
+push    0
+add     edx, ecx
+push    edx
+mov     dword_61458, edx
+call    memset
+add     esp, 0Ch
+jmp     short loc_54DCB
+push    edi
+call    _nfree
+add     esp, 4
+pop     ebp
+pop     fs
+pop     es
+pop     edi
+pop     esi
+pop     ebx
+retn

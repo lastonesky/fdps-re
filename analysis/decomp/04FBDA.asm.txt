@@ -1,0 +1,6 @@
+; sub_4FBDA  @0x4FBDA-0x4FBEF
+lea     eax, [esi+ebp+1Ch]
+lea     edx, [edi+ebp+1Ch]
+lea     ebx, [esi+ebp+1Ch]
+call    sub_50504
+jmp     dword ptr ds:[ebp+76h]

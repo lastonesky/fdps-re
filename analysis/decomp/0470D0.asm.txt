@@ -1,0 +1,12 @@
+; sub_470D0  @0x470D0-0x470EE
+mov     eax, [esp+arg_0]
+mov     edx, [esp+arg_4]
+test    eax, eax
+jz      short locret_470ED
+cmp     edx, [eax+44h]
+jz      short locret_470ED
+push    eax
+mov     [eax+44h], edx
+call    sub_45CC0
+add     esp, 4
+retn

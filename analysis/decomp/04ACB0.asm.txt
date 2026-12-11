@@ -1,0 +1,60 @@
+; sub_4ACB0  @0x4ACB0-0x4AD5B
+push    esi
+push    edi
+push    ebp
+sub     esp, 0Ch
+mov     esi, [esp+18h+arg_0]
+mov     eax, [esp+18h+arg_4]
+mov     ebp, [esp+18h+arg_C]
+mov     edi, [esp+18h+arg_10]
+inc     dword ptr [esi+14h]
+test    eax, eax
+jnz     short loc_4ACFF
+cmp     dword ptr [esi+1A0h], 0
+jz      short loc_4ACED
+push    edi
+push    ebp
+mov     eax, [esp+20h+arg_8]
+push    eax
+push    0
+push    esi
+call    dword ptr [esi+1A0h]
+add     esp, 14h
+test    eax, eax
+jnz     short loc_4AD11
+push    edi
+push    ebp
+mov     edx, [esp+20h+arg_8]
+push    edx
+push    esi
+call    sub_47D50
+add     esp, 10h
+jmp     short loc_4AD11
+push    0
+push    edi
+push    ebp
+mov     ebx, [esp+24h+arg_8]
+push    ebx
+push    eax
+call    sub_48410
+add     esp, 14h
+cmp     dword ptr [esi+1A8h], 0
+jle     short loc_4AD51
+mov     ax, [esi+1A8h]
+push    0
+mov     [esp+1Ch+var_14], ax
+lea     eax, [esp+1Ch+var_18]
+push    eax
+push    502h
+mov     ecx, [esi]
+push    ecx
+call    sub_3DA33
+mov     dword ptr [esi+1A8h], 0
+add     esp, 10h
+mov     dword ptr [esi+1ACh], 0
+dec     dword ptr [esi+14h]
+add     esp, 0Ch
+pop     ebp
+pop     edi
+pop     esi
+retn

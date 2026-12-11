@@ -1,0 +1,96 @@
+; sub_47959  @0x47959-0x47A86
+push    esi
+push    edi
+push    ebp
+call    sub_47564
+push    8
+push    offset aCreative; "Creative"
+mov     edx, [esp+14h+arg_4]
+push    edx
+call    strnicmp
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_4797D
+xor     ebp, ebp
+jmp     short loc_479B6
+push    4
+push    offset aWave; "WAVE"
+mov     eax, [esp+14h+arg_4]
+add     eax, 8
+push    eax
+call    strnicmp
+add     esp, 0Ch
+test    eax, eax
+jz      short loc_479B1
+mov     ecx, 9
+mov     edi, offset byte_69EF0
+mov     esi, offset aUnrecognizedDi; "Unrecognized digital audio file type\n"
+rep movsd; "Unrecognized digital audio file type\n"
+movsw
+xor     eax, eax
+pop     ebp
+pop     edi
+pop     esi
+retn
+mov     ebp, 1
+mov     ebx, [esp+0Ch+arg_0]
+push    ebx
+call    sub_3EA1A
+mov     esi, eax
+add     esp, 4
+mov     edi, eax
+test    eax, eax
+jz      loc_47A82
+push    eax
+call    sub_3EC6B
+add     esp, 4
+mov     dword ptr [esi+874h], 0
+test    ebp, ebp
+jbe     short loc_479ED
+cmp     ebp, 1
+jz      short loc_47A3C
+jmp     short loc_47A5E
+xor     eax, eax
+mov     ebp, [esp+0Ch+arg_4]
+mov     ax, [ebp+14h]
+add     ebp, eax
+mov     [esi+878h], ebp
+mov     eax, [esp+0Ch+arg_8]
+mov     [esi+884h], eax
+cmp     eax, 0FFFFFFFFh
+setz    al
+and     eax, 0FFh
+mov     [esi+888h], eax
+mov     dword ptr [esi+88Ch], 1
+push    offset sub_47861
+push    esi
+call    sub_3FD8E
+add     esp, 8
+push    0
+push    esi
+call    sub_475F4
+jmp     short loc_47A5B
+mov     [esi+88Ch], ebp
+push    offset sub_47596
+push    esi
+call    sub_3FD8E
+add     esp, 8
+push    esi
+mov     ecx, [esp+10h+arg_4]
+push    ecx
+call    sub_47871
+add     esp, 8
+cmp     dword ptr [edi+88Ch], 0FFFFFFFFh
+jnz     short loc_47A80
+mov     ecx, 7
+mov     edi, offset byte_69EF0
+mov     esi, offset aInvalidOrMissi; "Invalid or missing data block\n"
+rep movsd; "Invalid or missing data block\n"
+movsw
+movsb
+jmp     loc_479AB
+mov     eax, edi
+pop     ebp
+pop     edi
+pop     esi
+retn

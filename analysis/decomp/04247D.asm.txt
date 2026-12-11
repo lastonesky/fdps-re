@@ -1,0 +1,161 @@
+; fread  @0x4247D-0x4262E
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 4
+mov     esi, [esp+14h+arg_8]
+mov     ebx, [esp+14h+arg_C]
+test    byte ptr [ebx+0Ch], 1
+jnz     short loc_424AC
+push    4
+call    __set_errno
+mov     dh, [ebx+0Ch]
+add     esp, 4
+or      dh, 20h
+xor     eax, eax
+mov     [ebx+0Ch], dh
+jmp     loc_42626
+imul    esi, [esp+14h+arg_4]
+test    esi, esi
+jnz     short loc_424BC
+mov     eax, esi
+jmp     loc_42626
+cmp     dword ptr [ebx+8], 0
+jnz     short loc_424CB
+push    ebx
+call    __ioalloc
+add     esp, 4
+xor     edi, edi
+mov     dl, [ebx+0Ch]
+mov     [esp+14h+var_14], edi
+test    dl, 40h
+jz      loc_425AC
+mov     ebp, esi
+mov     ecx, [ebx+4]
+test    ecx, ecx
+jz      short loc_42529
+mov     edx, ecx
+cmp     ecx, ebp
+jbe     short loc_424ED
+mov     edx, ebp
+mov     edi, [esp+14h+arg_0]
+mov     ecx, edx
+mov     esi, [ebx]
+push    es
+mov     eax, ds
+mov     es, eax
+push    edi
+mov     eax, ecx
+shr     ecx, 2
+repne movsd
+mov     cl, al
+and     cl, 3
+repne movsb
+pop     edi
+pop     es
+sub     ebp, edx
+mov     ecx, [esp+14h+var_14]
+mov     esi, [ebx]
+add     edi, edx
+mov     eax, [ebx+4]
+mov     [esp+14h+arg_0], edi
+add     esi, edx
+sub     eax, edx
+add     ecx, edx
+mov     [ebx], esi
+mov     [esp+14h+var_14], ecx
+mov     [ebx+4], eax
+test    ebp, ebp
+jz      loc_4261B
+cmp     ebp, [ebx+14h]
+jnb     short loc_4253C
+test    byte ptr [ebx+0Dh], 4
+jz      short loc_42596
+mov     dl, [ebx+0Dh]
+mov     eax, ebp
+test    dl, 4
+jnz     short loc_42553
+cmp     ebp, 200h
+jbe     short loc_42553
+and     ah, 0FEh
+xor     al, al
+push    eax
+mov     edi, [esp+18h+arg_0]
+push    edi
+mov     eax, [ebx+10h]
+push    eax
+call    __qread
+add     esp, 0Ch
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_42573
+or      byte ptr [ebx+0Ch], 20h
+jmp     loc_4261B
+test    eax, eax
+jnz     short loc_42580
+or      byte ptr [ebx+0Ch], 10h
+jmp     loc_4261B
+mov     ecx, [esp+14h+var_14]
+lea     edx, [edi+eax]
+sub     ebp, eax
+add     ecx, eax
+mov     [esp+14h+arg_0], edx
+mov     [esp+14h+var_14], ecx
+jmp     loc_424DE
+push    ebx
+call    __fill_buffer
+add     esp, 4
+test    eax, eax
+jz      loc_4261B
+jmp     loc_424DE
+mov     ebp, [esp+14h+arg_0]
+add     esi, ebp
+cmp     dword ptr [ebx+4], 0
+jnz     short loc_425C5
+push    ebx
+call    __fill_buffer
+add     esp, 4
+test    eax, eax
+jz      short loc_4261B
+mov     ecx, [ebx+4]
+mov     eax, [ebx]
+dec     ecx
+lea     edx, [eax+1]
+mov     [ebx+4], ecx
+mov     [ebx], edx
+mov     al, [eax]
+and     eax, 0FFh
+cmp     eax, 0Dh
+jnz     short loc_42603
+cmp     dword ptr [ebx+4], 0
+jnz     short loc_425F2
+push    ebx
+call    __fill_buffer
+add     esp, 4
+test    eax, eax
+jz      short loc_4261B
+dec     dword ptr [ebx+4]
+mov     eax, [ebx]
+lea     edx, [eax+1]
+mov     [ebx], edx
+mov     al, [eax]
+and     eax, 0FFh
+cmp     eax, 1Ah
+jz      loc_42577
+mov     edx, [esp+14h+var_14]
+mov     [ebp+0], al
+inc     edx
+inc     ebp
+mov     [esp+14h+var_14], edx
+cmp     ebp, esi
+jnz     short loc_425B2
+mov     eax, [esp+14h+var_14]
+mov     esi, [esp+14h+arg_4]
+xor     edx, edx
+div     esi
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

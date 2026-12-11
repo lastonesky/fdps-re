@@ -1,0 +1,20 @@
+; sub_46EA0  @0x46EA0-0x46ECC
+push    esi
+mov     ecx, [esp+4+arg_0]
+mov     edx, [ecx+60h]
+xor     ebx, ebx
+xor     eax, eax
+test    edx, edx
+jle     short loc_46EC8
+mov     edx, [ecx+5Ch]
+cmp     dword ptr [edx+4], 4
+jnz     short loc_46EBA
+inc     ebx
+inc     eax
+mov     esi, [ecx+60h]
+add     edx, 894h
+cmp     eax, esi
+jl      short loc_46EB3
+mov     eax, ebx
+pop     esi
+retn

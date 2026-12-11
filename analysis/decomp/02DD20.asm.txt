@@ -1,0 +1,56 @@
+; sub_2DD20  @0x2DD20-0x2DDBD
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+call    rand
+mov     edx, eax
+mov     ebx, 400h
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+inc     edx
+push    edx
+call    malloc
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     eax, dword_60150
+inc     eax
+imul    eax, 50h ; 'P'
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+push    eax
+call    malloc
+add     esp, 4
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_4]
+push    eax
+push    dword_69CD8
+mov     eax, [ebp+var_C]
+push    eax
+call    memmove
+add     esp, 0Ch
+mov     eax, [ebp+var_4]
+sub     eax, 50h ; 'P'
+push    eax
+push    0
+push    dword_69CD8
+call    memset
+add     esp, 0Ch
+push    dword_69CD8
+call    free
+add     esp, 4
+mov     eax, [ebp+var_8]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_C]
+mov     dword_69CD8, eax
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

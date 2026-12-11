@@ -1,0 +1,61 @@
+; sub_3CF42  @0x3CF42-0x3CFEF
+push    esi
+push    edi
+xor     edx, edx
+mov     dword_6037C, edx
+mov     ebx, [esp+8+arg_0]
+push    ebx
+call    sub_3CEED
+add     esp, 4
+mov     edi, eax
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_3CF6F
+mov     dword_6037C, 3
+xor     eax, eax
+pop     edi
+pop     esi
+retn
+mov     ecx, [esp+8+arg_4]
+test    ecx, ecx
+jnz     short loc_3CF85
+push    eax
+call    off_60380
+add     esp, 4
+mov     ebx, eax
+jmp     short loc_3CF87
+mov     ebx, ecx
+test    ebx, ebx
+jnz     short loc_3CF97
+mov     dword_6037C, 2
+jmp     short loc_3CF6A
+push    200h
+mov     esi, [esp+0Ch+arg_0]
+push    esi
+call    open
+mov     esi, eax
+add     esp, 8
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_3CFBC
+push    ebx
+call    off_60384
+add     esp, 4
+jmp     short loc_3CF60
+push    edi
+push    ebx
+push    eax
+call    read
+add     esp, 0Ch
+cmp     eax, edi
+jz      short loc_3CFE1
+push    ebx
+call    off_60384
+add     esp, 4
+mov     dword_6037C, 5
+jmp     short loc_3CF6A
+push    esi
+call    close
+add     esp, 4
+mov     eax, ebx
+pop     edi
+pop     esi
+retn

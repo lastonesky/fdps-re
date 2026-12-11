@@ -1,0 +1,68 @@
+; sub_386C0  @0x386C0-0x38793
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+push    20h ; ' '
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+mov     byte ptr [eax+5], 0
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0A0000h
+push    1Ah
+push    dword_60124
+call    sub_1FF30
+add     esp, 1Ch
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_8], eax
+push    0BAh
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_34290
+add     esp, 8
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_8]
+mov     al, [eax+8]
+and     eax, 0FFh
+cmp     eax, 1
+jnz     short loc_3873C
+cmp     [ebp+var_4], 0FFFFFFFFh
+jnz     short loc_3873E
+jmp     short loc_38782
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0A0000h
+push    1Bh
+push    dword_60124
+call    sub_1FF30
+add     esp, 1Ch
+mov     eax, [ebp+var_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_25C90
+add     esp, 8
+push    0DCh
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_25CF0
+add     esp, 8
+mov     dword_69DA0, 2
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

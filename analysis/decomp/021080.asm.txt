@@ -1,0 +1,27 @@
+; sub_21080  @0x21080-0x210C7
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+push    8
+call    sub_23B90
+add     esp, 4
+push    9
+call    sub_23B90
+add     esp, 4
+call    sub_22720
+mov     eax, offset aIcon08Dat; "Icon08.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+call    sub_20C30
+push    0
+call    sub_2D7E0
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

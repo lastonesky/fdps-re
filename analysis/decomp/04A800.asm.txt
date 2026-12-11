@@ -1,0 +1,52 @@
+; sub_4A800  @0x4A800-0x4A889
+push    esi
+push    edi
+push    ebp
+mov     edi, [esp+0Ch+arg_0]
+mov     esi, [esp+0Ch+arg_4]
+test    edi, edi
+jz      loc_4A885
+mov     edx, [edi+0Ch]
+test    edx, edx
+jz      loc_4A885
+mov     eax, edx
+lea     ebp, [edx+0Ah]
+movsx   ecx, word ptr [edx+8]
+xor     eax, edx
+test    ecx, ecx
+jle     short loc_4A840
+mov     edx, ebp
+xor     ebx, ebx
+mov     bx, [edx]
+cmp     ebx, esi
+jz      short loc_4A840
+inc     eax
+add     edx, 6
+cmp     eax, ecx
+jl      short loc_4A82F
+cmp     eax, ecx
+jz      short loc_4A885
+mov     edx, eax
+lea     eax, ds:0[eax*4]
+sub     eax, edx
+add     eax, eax
+add     ebp, eax
+mov     eax, [edi+10h]
+mov     edx, [ebp+2]
+add     eax, 8
+mov     dword ptr [edi+2Ch], 0
+add     eax, edx
+mov     ebx, dword_6A028
+mov     [edi+14h], eax
+test    ebx, ebx
+jnz     short loc_4A885
+mov     eax, edi
+lea     edx, [edi+10h]
+add     eax, 4
+mov     dword ptr [eax+7Ch], 0FFFFFFFFh
+cmp     eax, edx
+jnz     short loc_4A877
+pop     ebp
+pop     edi
+pop     esi
+retn

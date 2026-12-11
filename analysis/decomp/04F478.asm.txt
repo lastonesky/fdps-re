@@ -1,0 +1,2 @@
+; sub_4F478  @0x4F478-0x4F47D
+jmp     sub_4E9AC

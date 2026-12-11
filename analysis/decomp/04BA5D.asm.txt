@@ -1,0 +1,12 @@
+; sub_4BA5D  @0x4BA5D-0x4BA83
+push    ebx
+cmp     dword_61138, 0
+jz      short loc_4BA81
+push    offset sub_4BA5D
+push    offset sub_4B0E0
+call    sub_3C8DE
+add     esp, 8
+xor     ebx, ebx
+mov     dword_61138, ebx
+pop     ebx
+retn

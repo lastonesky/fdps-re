@@ -1,0 +1,81 @@
+; sub_161F0  @0x161F0-0x162ED
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+mov     [ebp+var_8], 0
+cmp     [ebp+var_8], 0
+jnz     loc_162DD
+call    sub_5652E
+and     eax, 0FFh
+mov     [ebp+var_C], eax
+cmp     [ebp+var_C], 1
+jz      short loc_16226
+cmp     [ebp+var_C], 53h ; 'S'
+jnz     short loc_16232
+mov     [ebp+var_8], 0FFFFFFFFh
+jmp     loc_162B7
+cmp     [ebp+var_C], 39h ; '9'
+jz      short loc_1623E
+cmp     [ebp+var_C], 1Ch
+jnz     short loc_1624A
+mov     [ebp+var_8], 1
+jmp     loc_162B7
+cmp     [ebp+var_C], 48h ; 'H'
+jnz     short loc_16258
+mov     eax, [ebp+arg_4]
+cmp     dword ptr [eax], 0
+jz      short loc_1625A
+jmp     short loc_16265
+mov     eax, [ebp+arg_8]
+mov     dword ptr [eax], 0
+jmp     short loc_162B7
+cmp     [ebp+var_C], 50h ; 'P'
+jnz     short loc_16274
+mov     eax, [ebp+arg_4]
+cmp     dword ptr [eax+0Ch], 0
+jz      short loc_16276
+jmp     short loc_16281
+mov     eax, [ebp+arg_8]
+mov     dword ptr [eax], 3
+jmp     short loc_162B7
+cmp     [ebp+var_C], 4Bh ; 'K'
+jnz     short loc_16290
+mov     eax, [ebp+arg_4]
+cmp     dword ptr [eax+4], 0
+jz      short loc_16292
+jmp     short loc_1629D
+mov     eax, [ebp+arg_8]
+mov     dword ptr [eax], 1
+jmp     short loc_162B7
+cmp     [ebp+var_C], 4Dh ; 'M'
+jnz     short loc_162AC
+mov     eax, [ebp+arg_4]
+cmp     dword ptr [eax+8], 0
+jz      short loc_162AE
+jmp     short loc_162B7
+mov     eax, [ebp+arg_8]
+mov     dword ptr [eax], 2
+call    sub_2E840
+call    sub_15BD0
+mov     eax, [ebp+arg_8]
+push    dword ptr [eax]
+push    18h
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_15850
+add     esp, 10h
+jmp     loc_16203
+mov     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

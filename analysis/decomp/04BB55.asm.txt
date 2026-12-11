@@ -1,0 +1,6 @@
+; __set_ERANGE  @0x4BB55-0x4BB59
+push    0Eh
+jmp     short loc_4BB4C
+call    __set_errno
+add     esp, 4
+retn

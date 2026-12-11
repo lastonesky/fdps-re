@@ -1,0 +1,40 @@
+; docloseall  @0x54692-0x546ED
+push    ebx
+push    esi
+push    edi
+mov     edx, [esp+0Ch+arg_0]
+mov     eax, edx
+shl     eax, 2
+sub     eax, edx
+shl     eax, 2
+add     eax, edx
+mov     edi, offset unk_61150
+add     eax, eax
+xor     ebx, ebx
+add     edi, eax
+mov     eax, dword_6A300
+jmp     short loc_546E3
+mov     esi, [eax]
+mov     eax, [eax+4]
+mov     cl, [eax+0Dh]
+mov     edx, 1
+test    cl, 40h
+jnz     short loc_546D6
+cmp     eax, edi
+jb      short loc_546E1
+cmp     eax, offset unk_611D2
+jnb     short loc_546D6
+xor     edx, edx
+push    edx
+push    eax
+inc     ebx
+call    __shutdown_stream
+add     esp, 8
+mov     eax, esi
+test    eax, eax
+jnz     short loc_546B7
+mov     eax, ebx
+pop     edi
+pop     esi
+pop     ebx
+retn

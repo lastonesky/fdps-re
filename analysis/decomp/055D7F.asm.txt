@@ -1,0 +1,132 @@
+; __cenvarg  @0x55D7F-0x55EDE
+push    ebx
+push    esi
+push    edi
+enter   4, 0
+mov     ebx, [ebp+arg_0]
+cmp     [ebp+arg_4], 0
+jnz     short loc_55D97
+mov     eax, dword_61454
+mov     [ebp+arg_4], eax
+xor     esi, esi
+cmp     [ebp+arg_4], 0
+jz      short loc_55DB9
+mov     edi, [ebp+arg_4]
+jmp     short loc_55DB4
+push    dword ptr [edi]
+call    strlen
+add     esp, 4
+inc     eax
+add     edi, 4
+add     esi, eax
+cmp     dword ptr [edi], 0
+jnz     short loc_55DA4
+inc     esi
+cmp     [ebp+arg_18], 0
+jz      short loc_55DCF
+push    dword ptr [ebx]
+call    strlen
+add     eax, 3
+add     esp, 4
+add     esi, eax
+add     esi, 0Fh
+mov     eax, dword_613C4
+push    esi
+mov     dword_613C4, 10h
+mov     [ebp+var_4], eax
+call    _nmalloc
+add     esp, 4
+test    eax, eax
+jnz     short loc_55E24
+push    esi
+call    malloc
+add     esp, 4
+test    eax, eax
+jnz     short loc_55E24
+push    5
+call    __set_errno
+add     esp, 4
+push    8
+call    __set_doserrno
+mov     eax, [ebp+var_4]
+add     esp, 4
+mov     dword_613C4, eax
+mov     eax, 0FFFFFFFFh
+leave
+pop     edi
+pop     esi
+pop     ebx
+retn
+mov     edi, [ebp+var_4]
+mov     dword_613C4, edi
+mov     edi, [ebp+arg_8]
+mov     [edi], eax
+mov     edi, [ebp+arg_10]
+mov     dword ptr [edi], 0
+mov     edi, [ebp+arg_C]
+mov     [edi], eax
+cmp     [ebp+arg_4], 0
+jz      short loc_55E5F
+mov     edi, [ebp+arg_4]
+jmp     short loc_55E5A
+push    dword ptr [edi]
+push    eax
+call    stpcpy
+add     edi, 4
+add     esp, 8
+inc     eax
+cmp     dword ptr [edi], 0
+jnz     short loc_55E4B
+mov     byte ptr [eax], 0
+inc     eax
+cmp     [ebp+arg_18], 0
+jz      short loc_55E76
+push    dword ptr [ebx]
+inc     eax
+inc     eax
+push    eax
+call    strcpy
+add     esp, 8
+xor     edi, edi
+cmp     dword ptr [ebx], 0
+jz      short loc_55E9B
+add     ebx, 4
+jmp     short loc_55E95
+test    edi, edi
+jz      short loc_55E87
+inc     edi
+push    eax
+call    strlen
+add     ebx, 4
+add     esp, 4
+add     edi, eax
+mov     eax, [ebx]
+test    eax, eax
+jnz     short loc_55E82
+cmp     edi, 7Eh ; '~'
+jbe     short loc_55ECB
+push    2
+call    __set_errno
+add     esp, 4
+push    0Ah
+call    __set_doserrno
+mov     eax, [ebp+arg_8]
+add     esp, 4
+push    dword ptr [eax]
+call    free
+mov     eax, 0FFFFFFFFh
+add     esp, 4
+leave
+pop     edi
+pop     esi
+pop     ebx
+retn
+mov     eax, [ebp+arg_14]
+mov     dword ptr [eax], 90h
+mov     eax, esi
+shr     eax, 4
+leave
+pop     edi
+pop     esi
+pop     ebx
+retn

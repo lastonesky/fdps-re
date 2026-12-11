@@ -1,0 +1,30 @@
+; strcat  @0x42B09-0x42B42
+push    esi
+push    edi
+mov     edi, [esp+8+arg_0]
+mov     esi, [esp+8+arg_4]
+push    es
+push    ds
+pop     es
+push    edi
+sub     ecx, ecx
+dec     ecx
+mov     al, 0
+repne scasb
+dec     edi
+mov     al, [esi]
+mov     [edi], al
+cmp     al, 0
+jz      loc_42B3B
+mov     al, [esi+1]
+add     esi, 2
+mov     [edi+1], al
+add     edi, 2
+cmp     al, 0
+jnz     short loc_42B1F
+pop     edi
+pop     es
+mov     eax, edi
+pop     edi
+pop     esi
+retn

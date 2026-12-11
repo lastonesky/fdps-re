@@ -1,0 +1,49 @@
+; sub_507B4  @0x507B4-0x50833
+push    edx
+push    ecx
+push    ebx
+mov     ebx, eax
+mov     edx, 0FFFFFF00h
+mov     eax, [ebx+4]
+mov     ecx, eax
+shl     ecx, 19h
+mov     cx, [ebx+8]
+jnb     short loc_507E3
+jnz     short loc_507D5
+cmp     dword ptr [ebx], 0
+jnz     short loc_507D5
+add     edx, edx
+add     eax, 100h
+jnb     short loc_507E3
+mov     eax, 80000000h
+inc     cx
+and     eax, edx
+mov     ebx, ecx
+and     cx, 7FFFh
+jz      short loc_5082F
+cmp     cx, 7FFFh
+jnz     short loc_50806
+add     eax, eax
+shr     eax, 8
+or      eax, 0FF000000h
+add     bx, bx
+rcr     eax, 1
+jmp     short loc_5082F
+add     cx, 0C080h
+jns     short loc_50811
+sub     eax, eax
+jmp     short loc_5082F
+cmp     cx, 0FFh
+jl      short loc_50824
+mov     eax, 0FF000000h
+add     bx, bx
+rcr     eax, 1
+jmp     short loc_5082F
+add     eax, eax
+shrd    eax, ecx, 8
+add     bx, bx
+rcr     eax, 1
+pop     ebx
+pop     ecx
+pop     edx
+retn

@@ -1,0 +1,108 @@
+; sub_4E9AC  @0x4E9AC-0x4EAE0
+mov     ebp, esp
+mov     esi, [ebp+arg_34]
+mov     ds, [ebp+arg_38]
+mov     cx, [ebp+arg_0]
+mov     dx, [ebp+arg_2]
+mov     al, [esi]
+cmp     al, 9Bh
+jbe     loc_4EA38
+mov     bl, al
+and     bl, 0F8h
+cmp     bl, 0D8h
+jnz     locret_4EADF
+mov     ah, [esi+1]
+add     esi, 2
+and     al, 7
+cmp     ah, 0C0h
+jnb     loc_4EA95
+mov     bl, ah
+mov     bh, ah
+shr     bh, 3
+and     ebx, 1807h
+or      bl, bh
+mov     bh, 0
+call    cs:funcs_4E9F6[ebx*4]
+mov     es, cx
+mov     [ebp+arg_34], esi
+mov     esi, ebx
+mov     bl, ah
+and     ebx, 38h
+or      bl, al
+call    __GETDS
+lea     ebp, unk_613C8
+mov     edi, ds:[ebp+4]
+and     edi, 3800h
+shr     edi, 0Bh
+lea     edi, [edi+edi*4]
+add     edi, edi
+jmp     cs:funcs_4EA2A[ebx*4]
+mov     al, [esi]
+cmp     al, 9Bh
+ja      short loc_4E9C6
+jz      short loc_4EA5E
+cmp     al, 26h ; '&'
+jz      short loc_4EA7C
+cmp     al, 2Eh ; '.'
+jz      short loc_4EA61
+cmp     al, 36h ; '6'
+jz      short loc_4EA73
+cmp     al, 3Eh ; '>'
+jz      short loc_4EA6A
+cmp     al, 64h ; 'd'
+jz      short loc_4EA85
+cmp     al, 65h ; 'e'
+jz      short loc_4EA8D
+cmp     al, 66h ; 'f'
+jz      short loc_4EA5E
+cmp     al, 67h ; 'g'
+jnz     loc_4E9C6
+inc     esi
+jmp     short loc_4EA32
+mov     cx, [ebp+arg_38]
+mov     edx, ecx
+inc     esi
+jmp     short loc_4EA32
+mov     cx, [ebp+arg_0]
+mov     edx, ecx
+inc     esi
+jmp     short loc_4EA32
+mov     cx, [ebp+arg_2]
+mov     edx, ecx
+inc     esi
+jmp     short loc_4EA32
+mov     cx, [ebp+arg_4]
+mov     edx, ecx
+inc     esi
+jmp     short loc_4EA32
+mov     cx, fs
+mov     edx, ecx
+inc     esi
+jmp     short loc_4EA32
+mov     cx, gs
+mov     edx, ecx
+inc     esi
+jmp     short loc_4EA32
+mov     [ebp+arg_34], esi
+call    __GETDS
+lea     ebp, unk_613C8
+mov     dl, ah
+and     edx, 38h
+or      dl, al
+mov     edi, ds:[ebp+4]
+and     edi, 3800h
+shr     edi, 0Bh
+mov     bl, ah
+and     ebx, 7
+mov     esi, ebx
+cmp     ax, 0F801h
+jnz     short loc_4EAC8
+mov     si, 1
+add     esi, edi
+and     esi, 7
+lea     edi, [edi+edi*4]
+add     edi, edi
+lea     esi, [esi+esi*4]
+add     esi, esi
+jmp     cs:funcs_4EAD7[edx*4]
+retn

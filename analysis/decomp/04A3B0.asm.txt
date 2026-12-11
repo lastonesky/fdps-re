@@ -1,0 +1,13 @@
+; sub_4A3B0  @0x4A3B0-0x4A3D1
+push    esi
+mov     esi, [esp+4+arg_0]
+test    esi, esi
+jz      short loc_4A3CF
+cmp     dword ptr [esi+4], 1
+jz      short loc_4A3CF
+push    esi
+call    sub_406A5
+add     esp, 4
+mov     dword ptr [esi+4], 2
+pop     esi
+retn

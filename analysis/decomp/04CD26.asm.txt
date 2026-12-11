@@ -1,0 +1,8 @@
+; tell  @0x4CD26-0x4CD38
+push    1
+push    0
+mov     edx, [esp+8+arg_0]
+push    edx
+call    lseek
+add     esp, 0Ch
+retn

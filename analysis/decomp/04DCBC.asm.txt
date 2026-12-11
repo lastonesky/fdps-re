@@ -1,0 +1,27 @@
+; __CMain  @0x4DCBC-0x4DD0D
+push    ebx
+push    ebp; envp
+mov     ebp, esp
+mov     ebx, dword_60438
+add     ebx, 3
+and     bl, 0FCh
+call    sub_4E402
+cmp     ebx, eax
+jnb     short loc_4DCDD
+mov     eax, ebx
+sub     esp, eax
+mov     eax, esp
+jmp     short loc_4DCDF
+xor     eax, eax
+mov     ebx, dword_60438
+add     eax, ebx
+mov     dword_6043C, eax
+call    sub_54B2C
+mov     edx, argv
+push    edx; argv
+mov     ebx, argc
+push    ebx; argc
+call    main
+add     esp, 8
+push    eax; status
+call    exit

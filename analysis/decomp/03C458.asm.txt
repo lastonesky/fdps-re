@@ -1,0 +1,13 @@
+; sub_3C458  @0x3C458-0x3C469
+push    4
+call    __CHK
+call    sub_3C0BF
+jmp     short loc_3C440
+mov     ax, word_69E20
+xor     al, al
+and     ah, 2
+movzx   eax, ax
+test    eax, eax
+setz    al
+movzx   ax, al
+retn

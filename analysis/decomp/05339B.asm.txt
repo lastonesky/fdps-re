@@ -1,0 +1,27 @@
+; sub_5339B  @0x5339B-0x533ED
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+cmp     eax, 7FFFh
+jg      short loc_533D1
+cmp     eax, 0FFFF8000h
+jl      short loc_533D8
+cmp     edx, 7FFFh
+jg      short loc_533DF
+cmp     edx, 0FFFF8000h
+jl      short loc_533E6
+mov     [edi], ax
+mov     [ebx], dx
+add     edi, 2
+add     ebx, 2
+dec     ecx
+jnz     short sub_5339B
+retn
+mov     eax, 7FFFh
+jmp     short loc_533B1
+mov     eax, 0FFFF8000h
+jmp     short loc_533B1
+mov     edx, 7FFFh
+jmp     short loc_533C1
+mov     edx, 0FFFF8000h
+jmp     short loc_533C1

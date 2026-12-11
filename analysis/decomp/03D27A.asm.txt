@@ -1,0 +1,2 @@
+; j___sys_init_387_emulator  @0x3D27A-0x3D27F
+jmp     __sys_init_387_emulator

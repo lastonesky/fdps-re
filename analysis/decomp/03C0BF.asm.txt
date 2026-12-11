@@ -1,0 +1,42 @@
+; sub_3C0BF  @0x3C0BF-0x3C16A
+push    34h
+call    __CHK
+sub     esp, 24h
+mov     [esp+24h+var_24], 1Ah
+mov     [esp+24h+var_23], 0
+mov     [esp+24h+var_22], 3
+mov     [esp+24h+var_E], 0
+mov     [esp+24h+var_10], 0
+mov     [esp+24h+var_17], 0
+mov     eax, dword_69DA8
+mov     [esp+24h+var_16], eax
+mov     [esp+24h+var_12], 5
+mov     [esp+24h+var_8], 6
+push    1Ah
+lea     eax, [esp+28h+var_24]
+push    eax
+push    dword_69DE8
+call    memcpy
+add     esp, 0Ch
+push    5
+lea     eax, [esp+28h+var_8]
+push    eax
+push    dword_69DA4
+call    memcpy
+add     esp, 0Ch
+call    sub_3B8ED
+push    1Ah
+push    dword_69DE8
+lea     eax, [esp+2Ch+var_24]
+push    eax
+call    memcpy
+add     esp, 0Ch
+push    5
+push    dword_69DA4
+lea     eax, [esp+2Ch+var_8]
+push    eax
+call    memcpy
+add     esp, 0Ch
+mov     eax, [esp+24h+var_7]
+mov     dword_69E1C, eax
+jmp     loc_3BE2A

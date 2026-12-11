@@ -1,0 +1,34 @@
+; __IOMode  @0x4E396-0x4E3EC
+push    ebx
+push    esi
+mov     esi, [esp+8+arg_0]
+cmp     esi, dword_61364
+jb      short loc_4E3A9
+xor     eax, eax
+pop     esi
+pop     ebx
+retn
+cmp     esi, 5
+jg      short loc_4E3E1
+mov     ebx, esi
+mov     eax, off_613B8
+shl     ebx, 2
+add     eax, ebx
+mov     dl, [eax+1]
+test    dl, 40h
+jnz     short loc_4E3E1
+mov     dh, dl
+or      dh, 40h
+push    esi
+mov     [eax+1], dh
+call    isatty
+add     esp, 4
+test    eax, eax
+jz      short loc_4E3E1
+mov     eax, off_613B8
+or      byte ptr [ebx+eax+1], 20h
+mov     eax, off_613B8
+mov     eax, [eax+esi*4]
+pop     esi
+pop     ebx
+retn

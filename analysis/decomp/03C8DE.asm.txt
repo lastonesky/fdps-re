@@ -1,0 +1,15 @@
+; sub_3C8DE  @0x3C8DE-0x3C903
+sub     esp, 38h
+mov     edx, [esp+38h+arg_0]
+mov     ebx, [esp+38h+arg_4]
+cmp     edx, ebx
+jnb     short loc_3C8F1
+mov     eax, edx
+jmp     short loc_3C8F3
+mov     eax, ebx
+jnb     short loc_3C8F7
+mov     edx, ebx
+sub     edx, eax
+inc     edx
+mov     [esp+38h+var_38], 601h
+jmp     short loc_3C894

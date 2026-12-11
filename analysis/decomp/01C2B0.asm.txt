@@ -1,0 +1,69 @@
+; sub_1C2B0  @0x1C2B0-0x1C369
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_10], eax
+mov     eax, [ebp+arg_4]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_C], eax
+mov     edx, [ebp+var_10]
+mov     dl, [edx]
+and     edx, 0FFh
+mov     eax, [ebp+var_C]
+mov     al, [eax]
+and     eax, 0FFh
+sub     edx, eax
+push    edx
+call    abs
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_10]
+xor     edx, edx
+mov     dl, [eax+1]
+mov     eax, [ebp+var_C]
+mov     al, [eax+1]
+and     eax, 0FFh
+sub     edx, eax
+push    edx
+call    abs
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_8]
+cmp     eax, [ebp+var_4]
+jle     short loc_1C344
+mov     eax, [ebp+var_10]
+mov     dl, [eax]
+mov     eax, [ebp+var_C]
+cmp     dl, [eax]
+jbe     short loc_1C33B
+mov     eax, [ebp+var_10]
+mov     byte ptr [eax+3], 1
+jmp     short loc_1C342
+mov     eax, [ebp+var_10]
+mov     byte ptr [eax+3], 3
+jmp     short loc_1C362
+mov     eax, [ebp+var_10]
+mov     dl, [eax+1]
+mov     eax, [ebp+var_C]
+cmp     dl, [eax+1]
+jbe     short loc_1C35B
+mov     eax, [ebp+var_10]
+mov     byte ptr [eax+3], 2
+jmp     short loc_1C362
+mov     eax, [ebp+var_10]
+mov     byte ptr [eax+3], 0
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,8 @@
+; toupper  @0x51987-0x51999
+mov     eax, [esp+arg_0]
+cmp     eax, 61h ; 'a'
+jl      short locret_51998
+cmp     eax, 7Ah ; 'z'
+jg      short locret_51998
+sub     eax, 20h ; ' '
+retn

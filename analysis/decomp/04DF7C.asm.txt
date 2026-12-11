@@ -1,0 +1,4 @@
+; __exit_with_msg  @0x4DF7C-0x4DF89
+mov     eax, [esp+arg_0]
+mov     edx, [esp+arg_4]
+jmp     __do_exit_with_msg__

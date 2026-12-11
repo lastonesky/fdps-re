@@ -1,0 +1,23 @@
+; sub_4F322  @0x4F322-0x4F340
+mov     ax, es:[esi]
+cwde
+lea     edx, [ebp+6Ch]
+call    sub_506EE
+lea     eax, [edi+ebp+1Ch]
+lea     edx, [ebp+6Ch]
+call    sub_50296
+jmp     loc_4EB4E
+inc     eax
+mov     dx, ds:[ebp+4]
+and     dx, 0B8FFh
+or      dh, byte ptr cs:(dword_4E5B4+96h)[eax]
+mov     ds:[ebp+4], dx
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+mov     bx, word ptr cs:(dword_4E5B4+4Eh)[edi]
+or      ds:[ebp+8], bx
+movzx   edi, word ptr cs:(dword_4E5A8+2)[edi]
+mov     bx, word ptr cs:(dword_4E5A8+6)[edi]
+and     word ptr ds:[ebp+4], 0C7FFh
+or      ds:[ebp+4], bx
+jmp     sub_4E9AC

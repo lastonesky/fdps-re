@@ -1,0 +1,23 @@
+; sub_47F40  @0x47F40-0x47F6D
+push    esi
+push    edi
+mov     edi, [esp+8+arg_0]
+mov     eax, 4
+xor     ecx, ecx
+mov     edx, [edi]
+xor     ebx, ebx
+mov     bl, [edx]
+shl     ecx, 7
+mov     esi, ebx
+inc     edx
+and     esi, 7Fh
+mov     [edi], edx
+or      ecx, esi
+test    bl, 80h
+jz      short loc_47F68
+dec     eax
+jnz     short loc_47F4D
+mov     eax, ecx
+pop     edi
+pop     esi
+retn

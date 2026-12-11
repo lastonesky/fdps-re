@@ -1,0 +1,34 @@
+; ultoa  @0x548E0-0x54930
+push    ebx
+push    esi
+push    ebp
+sub     esp, 28h
+mov     eax, [esp+34h+arg_0]
+mov     ebp, [esp+34h+arg_8]
+mov     esi, [esp+34h+arg_4]
+xor     dl, dl
+lea     ecx, [esp+34h+var_33]
+mov     [esp+34h+var_34], dl
+lea     ebx, [esp+34h+var_10]
+mov     [esp+34h+var_10], ebp
+xor     edx, edx
+div     dword ptr [ebx]
+mov     [ebx], edx
+mov     edx, [esp+34h+var_10]
+mov     dl, cs:Alphabet_0[edx]
+mov     [ecx], dl
+inc     ecx
+test    eax, eax
+jnz     short loc_548FB
+dec     ecx
+mov     al, [ecx]
+mov     [esi], al
+inc     esi
+test    al, al
+jnz     short loc_5491B
+mov     eax, [esp+34h+arg_4]
+add     esp, 28h
+pop     ebp
+pop     esi
+pop     ebx
+retn

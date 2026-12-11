@@ -1,0 +1,46 @@
+; memmove  @0x3D284-0x3D2D6
+push    esi
+push    edi
+mov     eax, [esp+8+arg_0]
+mov     esi, [esp+8+arg_4]
+mov     ecx, [esp+8+arg_8]
+cmp     esi, eax
+jz      short loc_3D2D3
+jnb     short loc_3D2BF
+lea     edx, [esi+ecx]
+cmp     edx, eax
+jbe     short loc_3D2BF
+lea     edi, [eax+ecx]
+lea     esi, [edx-1]
+dec     edi
+mov     edx, ds
+push    es
+mov     es, edx
+std
+dec     esi
+dec     edi
+shr     ecx, 1
+rep movsw
+adc     ecx, ecx
+inc     esi
+inc     edi
+rep movsb
+pop     es
+cld
+pop     edi
+pop     esi
+retn
+mov     edx, ds
+mov     edi, eax
+push    es
+mov     es, edx
+push    ecx
+shr     ecx, 2
+rep movsd
+pop     ecx
+and     ecx, 3
+rep movsb
+pop     es
+pop     edi
+pop     esi
+retn

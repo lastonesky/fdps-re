@@ -1,0 +1,17 @@
+; _ctime  @0x45B3F-0x45B68
+push    ebx
+sub     esp, 24h
+mov     edx, [esp+28h+arg_4]
+push    edx
+lea     eax, [esp+2Ch+var_28]
+push    eax
+mov     ebx, [esp+30h+timer]
+push    ebx; timer
+call    _localtime
+add     esp, 8
+push    eax; timeptr
+call    _asctime
+add     esp, 8
+add     esp, 24h
+pop     ebx
+retn

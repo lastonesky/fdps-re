@@ -1,0 +1,68 @@
+; sub_47A86  @0x47A86-0x47B5E
+push    esi
+push    edi
+mov     esi, [esp+8+arg_0]
+mov     edi, [esp+8+arg_4]
+push    8
+push    offset aCreative; "Creative"
+push    edi
+call    strnicmp
+add     esp, 0Ch
+test    eax, eax
+jz      short loc_47AD8
+push    4
+push    offset aWave; "WAVE"
+lea     eax, [edi+8]
+push    eax
+call    strnicmp
+add     esp, 0Ch
+test    eax, eax
+jz      short loc_47AD3
+mov     ecx, 9
+mov     edi, offset byte_69EF0
+mov     esi, offset aUnrecognizedDi_0; "Unrecognized digital audio file type\n"
+rep movsd; "Unrecognized digital audio file type\n"
+movsw
+xor     eax, eax
+pop     edi
+pop     esi
+retn
+mov     eax, 1
+test    eax, eax
+jbe     short loc_47AE3
+cmp     eax, 1
+jz      short loc_47B20
+jmp     short loc_47B34
+xor     eax, eax
+mov     ax, [edi+14h]
+add     edi, eax
+mov     [esi+878h], edi
+mov     eax, [esp+8+arg_8]
+mov     [esi+884h], eax
+cmp     eax, 0FFFFFFFFh
+setz    al
+and     eax, 0FFh
+mov     [esi+888h], eax
+mov     dword ptr [esi+88Ch], 0
+push    0
+push    esi
+call    sub_475F4
+jmp     short loc_47B31
+mov     dword ptr [esi+88Ch], 0
+push    esi
+push    edi
+call    sub_47871
+add     esp, 8
+cmp     dword ptr [esi+88Ch], 0FFFFFFFFh
+jnz     short loc_47B56
+mov     ecx, 7
+mov     edi, offset byte_69EF0
+mov     esi, offset aInvalidOrMissi_0; "Invalid or missing data block\n"
+rep movsd; "Invalid or missing data block\n"
+movsw
+movsb
+jmp     loc_47ACE
+mov     eax, 1
+pop     edi
+pop     esi
+retn

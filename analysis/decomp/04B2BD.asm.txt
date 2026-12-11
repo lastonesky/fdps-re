@@ -1,0 +1,23 @@
+; sub_4B2BD  @0x4B2BD-0x4B2F0
+push    ebx
+push    esi
+mov     ebx, [esp+8+arg_4]
+mov     ecx, [esp+8+arg_8]
+mov     eax, [esp+8+arg_0]
+xor     edx, edx
+jmp     short loc_4B2E3
+mov     esi, [eax]
+cmp     esi, 0FFFFFFFFh
+jz      short loc_4B2EB
+cmp     ebx, esi
+jnz     short loc_4B2DF
+cmp     ecx, [eax+4]
+jz      short loc_4B2ED
+inc     edx
+add     eax, 20h ; ' '
+cmp     edx, 200h
+jl      short loc_4B2CF
+xor     eax, eax
+pop     esi
+pop     ebx
+retn

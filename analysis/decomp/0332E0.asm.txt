@@ -1,0 +1,120 @@
+; sub_332E0  @0x332E0-0x33439
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 28h
+mov     eax, [ebp+arg_4]
+push    eax
+call    sub_18B30
+add     esp, 4
+mov     [ebp+var_20], eax
+xor     eax, eax
+mov     edx, [ebp+var_20]
+mov     al, [edx]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_23920
+add     esp, 4
+mov     [ebp+var_28], eax
+mov     eax, [ebp+var_28]
+movsx   edx, word ptr [eax+37h]
+mov     eax, [ebp+var_20]
+movsx   eax, word ptr [eax+1]
+add     edx, eax
+mov     [ebp+var_18], edx
+mov     eax, [ebp+var_28]
+movsx   edx, word ptr [eax+39h]
+mov     eax, [ebp+var_20]
+movsx   eax, word ptr [eax+5]
+add     edx, eax
+mov     [ebp+var_14], edx
+mov     eax, [ebp+var_28]
+movsx   edx, word ptr [eax+3Eh]
+mov     eax, [ebp+var_20]
+movsx   eax, word ptr [eax+3]
+add     edx, eax
+mov     [ebp+var_C], edx
+mov     eax, [ebp+var_28]
+movsx   edx, word ptr [eax+3Eh]
+mov     eax, [ebp+var_20]
+movsx   eax, word ptr [eax+7]
+add     edx, eax
+mov     [ebp+var_10], edx
+mov     [ebp+var_1C], 0
+cmp     [ebp+var_1C], 8
+jl      short loc_3337A
+jmp     loc_3340F
+mov     eax, [ebp+var_1C]
+inc     [ebp+var_1C]
+jmp     short loc_33367
+mov     eax, [ebp+var_1C]
+add     eax, eax
+add     eax, [ebp+var_28]
+add     eax, 0Ah
+mov     [ebp+var_24], eax
+xor     eax, eax
+mov     edx, [ebp+var_24]
+mov     al, [edx+1]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_18B30
+add     esp, 4
+mov     [ebp+var_20], eax
+mov     eax, [ebp+var_24]
+mov     al, [eax]
+and     al, 40h
+and     eax, 0FFh
+test    eax, eax
+jz      short loc_333E0
+cmp     [ebp+var_4], 15h
+jg      short loc_333C7
+mov     eax, [ebp+var_20]
+mov     al, [eax]
+and     eax, 0FFh
+cmp     eax, 15h
+jg      short loc_333DE
+cmp     [ebp+var_4], 15h
+jle     short loc_333DC
+mov     eax, [ebp+var_20]
+mov     al, [eax]
+and     eax, 0FFh
+cmp     eax, 15h
+jle     short loc_333DE
+jmp     short loc_333E0
+jmp     short loc_333E2
+jmp     short loc_3340A
+mov     eax, [ebp+var_20]
+movsx   eax, word ptr [eax+1]
+add     [ebp+var_18], eax
+mov     eax, [ebp+var_20]
+movsx   eax, word ptr [eax+5]
+add     [ebp+var_14], eax
+mov     eax, [ebp+var_20]
+movsx   eax, word ptr [eax+3]
+add     [ebp+var_C], eax
+mov     eax, [ebp+var_20]
+movsx   eax, word ptr [eax+7]
+add     [ebp+var_10], eax
+jmp     loc_33372
+mov     eax, [ebp+var_18]
+mov     edx, [ebp+arg_8]
+mov     [edx], eax
+mov     eax, [ebp+var_14]
+mov     edx, [ebp+arg_8]
+mov     [edx+4], eax
+mov     eax, [ebp+var_C]
+mov     edx, [ebp+arg_8]
+mov     [edx+8], eax
+mov     eax, [ebp+var_10]
+mov     edx, [ebp+arg_8]
+mov     [edx+0Ch], eax
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

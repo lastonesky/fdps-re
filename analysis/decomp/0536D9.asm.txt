@@ -1,0 +1,16 @@
+; sub_536D9  @0x536D9-0x5370B
+cmp     esi, dword_61500
+jnb     short locret_5370A
+mov     bh, [esi]
+mov     ah, [esi+1]
+xor     eax, 8000h
+xor     ebx, 8000h
+add     esi, 2
+movsx   ebp, ax
+add     [edi], ebp
+movsx   ebp, bx
+add     [edi+4], ebp
+add     edi, 8
+cmp     edi, dword_61508
+jb      short sub_536D9
+retn

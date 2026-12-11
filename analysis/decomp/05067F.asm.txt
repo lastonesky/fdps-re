@@ -1,0 +1,53 @@
+; sub_5067F  @0x5067F-0x506EE
+push    ebx
+mov     bl, 1Fh
+jmp     short loc_50687
+push    ebx
+mov     bl, 20h ; ' '
+mov     bh, [eax+9]
+shr     bh, 1
+or      bh, bl
+push    ecx
+mov     cx, [eax+8]
+and     cx, 7FFFh
+sub     cx, 3FFEh
+jl      short loc_506E9
+cmp     cx, 20h ; ' '
+jg      short loc_506E1
+and     bl, 3Fh
+cmp     cl, bl
+jg      short loc_506E1
+mov     ch, bh
+mov     ebx, [eax]
+mov     eax, [eax+4]
+add     ebx, ebx
+rcr     ch, 1
+cmp     cl, 20h ; ' '
+jnz     short loc_506C0
+add     ch, ch
+jmp     short loc_506CD
+sub     ebx, ebx
+shld    ebx, eax, cl
+shl     eax, cl
+add     ch, ch
+add     eax, eax
+mov     eax, ebx
+mov     cl, 0FFh
+rcr     cl, 1
+and     ch, cl
+add     ch, ch
+adc     eax, 0
+add     ch, ch
+jnb     short loc_506DE
+neg     eax
+pop     ecx
+pop     ebx
+retn
+mov     eax, 80000000h
+pop     ecx
+pop     ebx
+retn
+sub     eax, eax
+pop     ecx
+pop     ebx
+retn

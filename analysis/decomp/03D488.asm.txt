@@ -1,0 +1,114 @@
+; sub_3D488  @0x3D488-0x3D622
+push    esi
+push    edi
+push    ebp
+sub     esp, 4
+call    sub_3D2D6
+xor     edx, edx
+mov     dword_69E80, edx
+mov     dword_69E84, edx
+push    offset aAilDebug; "AIL_DEBUG"
+call    getenv
+add     esp, 4
+mov     ebx, eax
+test    eax, eax
+jnz     short loc_3D4BE
+call    sub_45763
+jmp     loc_3D61B
+push    offset aAilSysDebug; "AIL_SYS_DEBUG"
+call    getenv
+add     esp, 4
+test    eax, eax
+jz      short loc_3D4D9
+mov     dword_69E84, 1
+push    offset aWT; "w+t"
+push    ebx
+call    fopen
+add     esp, 8
+mov     dword_69E7C, eax
+test    eax, eax
+jz      short loc_3D4B4
+mov     esi, [eax+10h]
+push    esi
+call    isatty
+add     esp, 4
+test    eax, eax
+jz      short loc_3D511
+push    0
+mov     edi, dword_69E7C
+push    edi
+call    setbuf
+add     esp, 8
+mov     eax, esp
+push    eax
+call    time
+add     esp, 4
+mov     eax, esp
+push    eax; timer
+call    localtime
+add     esp, 4
+push    eax; timeptr
+call    asctime
+add     esp, 4
+push    eax
+push    offset byte_69E88
+call    strcpy
+add     esp, 8
+xor     ah, ah
+mov     byte_69EA0, ah
+push    offset asc_62297; "---------------------------------------"...
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 8
+push    offset a302; "3.02"
+push    offset aAudioInterface; "Audio Interface Library application usa"...
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 0Ch
+push    offset byte_69E88
+push    offset aStartTimeS; "Start time: %s\n"
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 0Ch
+push    offset asc_62344; "---------------------------------------"...
+mov     ebx, dword_69E7C
+push    ebx
+call    fprintf
+add     esp, 8
+call    sub_45763
+xor     ecx, ecx
+mov     dword_69E64, ecx
+xor     esi, esi
+mov     dword_69E74, ecx
+mov     dword_69E70, ecx
+mov     dword_69E78, ecx
+push    offset sub_3D37A
+call    sub_44CBE
+add     esp, 4
+mov     dword_69E68, eax
+push    64h ; 'd'
+push    eax
+call    sub_44E50
+add     esp, 8
+mov     eax, dword_69E68
+push    eax
+call    sub_44D78
+add     esp, 4
+mov     edx, 1
+mov     dword_69E80, edx
+mov     dword_69E6C, edx
+call    sub_3D3E6
+mov     dword_69E6C, esi
+push    offset aAilStartup; "AIL_startup()\n"
+mov     esi, dword_69E7C
+push    esi
+call    fprintf
+add     esp, 8
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+retn

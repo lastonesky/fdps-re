@@ -1,0 +1,98 @@
+; sub_4B891  @0x4B891-0x4BA09
+push    esi
+push    edi
+push    ebp
+mov     edi, [esp+0Ch+arg_C]
+call    sub_4B0E0
+push    65Ch
+call    sub_3C76B
+mov     ebp, eax
+add     esp, 4
+mov     esi, eax
+test    eax, eax
+jnz     short loc_4B8C9
+mov     ecx, 0Ah
+mov     edi, offset byte_69EF0
+mov     esi, offset aInsufficientMe_0; "Insufficient memory for HWAVE descripto"...
+rep movsd; "Insufficient memory for HWAVE descripto"...
+movsw
+pop     ebp
+pop     edi
+pop     esi
+retn
+mov     eax, [esp+0Ch+arg_0]
+mov     [ebp+4], eax
+mov     eax, [esp+0Ch+arg_4]
+mov     [ebp+0], eax
+mov     eax, [esp+0Ch+arg_8]
+mov     [ebp+8], eax
+push    offset sub_4B490
+mov     edx, [esp+10h+arg_4]
+push    edx
+call    sub_41866
+add     esp, 8
+mov     [ebp+0Ch], eax
+push    offset sub_4B465
+mov     ebx, [esp+10h+arg_4]
+push    ebx
+call    sub_41953
+add     esp, 8
+mov     [ebp+10h], eax
+mov     eax, [esp+0Ch+arg_4]
+mov     [eax+1B0h], ebp
+xor     ecx, ecx
+jmp     short loc_4B96D
+mov     eax, ecx
+mov     dword ptr [esi+eax*4+14h], 0
+mov     dword ptr [esi+eax*4+54h], 0
+mov     dword ptr [esi+eax*4+94h], 40h ; '@'
+mov     dword ptr [esi+eax*4+194h], 0
+mov     dword ptr [esi+eax*4+294h], 7Fh
+mov     dword ptr [esi+eax*4+2D4h], 40h ; '@'
+mov     dword ptr [esi+eax*4+314h], 7Fh
+mov     edx, dword_6A02C
+mov     [esi+eax*4+414h], edx
+inc     ecx
+cmp     ecx, 10h
+jl      short loc_4B916
+mov     dword ptr [esi+4D4h], 0
+jmp     short loc_4B9B2
+mov     ebp, [esi+4]
+push    ebp
+call    sub_3EA1A
+mov     ecx, eax
+add     esp, 4
+mov     eax, [esi+4D4h]
+mov     [esi+eax*4+494h], ecx
+mov     eax, [esi+4D4h]
+cmp     dword ptr [esi+eax*4+494h], 0
+jz      short loc_4B9C8
+lea     ebx, [eax+1]
+mov     [esi+4D4h], ebx
+cmp     edi, 10h
+jle     short loc_4B9BE
+mov     eax, 10h
+jmp     short loc_4B9C0
+mov     eax, edi
+cmp     eax, [esi+4D4h]
+jg      short loc_4B97E
+xor     ecx, ecx
+jmp     short loc_4B9DA
+mov     eax, ecx
+mov     dword ptr [esi+eax*4+454h], 0
+inc     ecx
+cmp     ecx, 10h
+jl      short loc_4B9CC
+xor     ecx, ecx
+jmp     short loc_4B9F1
+mov     eax, ecx
+mov     dword ptr [esi+eax*4+4D8h], 0FFFFFFFFh
+inc     ecx
+cmp     ecx, [esi+4D4h]
+jl      short loc_4B9E3
+mov     dword ptr [esi+658h], 0
+mov     eax, esi
+pop     ebp
+pop     edi
+pop     esi
+retn

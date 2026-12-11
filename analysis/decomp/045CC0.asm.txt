@@ -1,0 +1,190 @@
+; sub_45CC0  @0x45CC0-0x45F32
+push    esi
+push    edi
+push    ebp
+sub     esp, 1Ch
+mov     ebx, [esp+28h+arg_0]
+mov     edx, [ebx+40h]
+cmp     edx, 7Fh
+jle     short loc_45CDB
+mov     dword ptr [ebx+40h], 7Fh
+jmp     short loc_45CE6
+test    edx, edx
+jge     short loc_45CE6
+mov     dword ptr [ebx+40h], 0
+mov     esi, [ebx+44h]
+cmp     esi, 7Fh
+jle     short loc_45CF7
+mov     dword ptr [ebx+44h], 7Fh
+jmp     short loc_45D02
+test    esi, esi
+jge     short loc_45D02
+mov     dword ptr [ebx+44h], 0
+mov     eax, [ebx+40h]
+mov     ecx, [ebx+44h]
+mov     [esp+28h+var_1C], eax
+test    eax, eax
+jz      short loc_45D15
+inc     eax
+mov     [esp+28h+var_1C], eax
+mov     eax, [ebx]
+mov     edx, [eax+18h]
+cmp     edx, 2
+jz      short loc_45D28
+cmp     edx, 3
+jnz     loc_45E7C
+mov     esi, 7Fh
+lea     eax, [ebx+48h]
+sub     esi, ecx
+lea     edx, [ebx+448h]
+movzx   esi, byte_61018[esi]
+mov     cl, byte_61018[ecx]
+mov     edi, [esp+28h+var_1C]
+shl     edi, 8
+and     ecx, 0FFh
+mov     [esp+28h+var_20], edi
+test    byte ptr [ebx+38h], 1
+jz      loc_45E18
+mov     ebx, [esp+28h+var_20]
+mov     ebp, [esp+28h+var_1C]
+xor     edi, edi
+mov     [esp+28h+var_10], ebx
+imul    ebx, ebp, 0
+lea     eax, [eax+0]
+lea     edx, [edx+0]
+lea     eax, [eax+0]
+mov     ebp, ebx
+sar     ebp, 7
+mov     [esp+28h+var_28], ebp
+imul    ebp, esi
+sar     ebp, 7
+mov     [eax], ebp
+mov     ebp, [esp+28h+var_28]
+imul    ebp, ecx
+add     edx, 4
+sar     ebp, 7
+add     eax, 4
+mov     [edx-4], ebp
+mov     ebp, [esp+28h+var_10]
+add     edi, 100h
+add     ebx, ebp
+cmp     edi, 8000h
+jl      short loc_45D80
+mov     ebx, [esp+28h+var_1C]
+shl     ebx, 8
+mov     [esp+28h+var_14], ebx
+mov     ebx, [esp+28h+var_1C]
+mov     [esp+28h+var_24], ebx
+mov     ebp, [esp+28h+var_24]
+shl     ebx, 11h
+sub     ebx, ebp
+mov     edi, 0FFFF8000h
+shl     ebx, 0Fh
+lea     eax, [eax+0]
+mov     ebp, ebx
+sar     ebp, 7
+mov     [esp+28h+var_28], ebp
+imul    ebp, esi
+sar     ebp, 7
+mov     [eax], ebp
+mov     ebp, [esp+28h+var_28]
+imul    ebp, ecx
+add     edx, 4
+sar     ebp, 7
+add     eax, 4
+mov     [edx-4], ebp
+mov     ebp, [esp+28h+var_14]
+add     edi, 100h
+add     ebx, ebp
+test    edi, edi
+jge     loc_45F2B
+jmp     short loc_45DE0
+mov     ebx, [esp+28h+var_20]
+mov     [esp+28h+var_18], ebx
+mov     ebx, [esp+28h+var_1C]
+mov     [esp+28h+var_24], ebx
+mov     ebp, [esp+28h+var_24]
+shl     ebx, 11h
+sub     ebx, ebp
+mov     edi, 0FFFF8000h
+shl     ebx, 0Fh
+lea     eax, [eax+0]
+nop
+mov     ebp, ebx
+sar     ebp, 7
+mov     [esp+28h+var_28], ebp
+imul    ebp, esi
+sar     ebp, 7
+mov     [eax], ebp
+mov     ebp, [esp+28h+var_28]
+imul    ebp, ecx
+add     edx, 4
+sar     ebp, 7
+add     eax, 4
+mov     [edx-4], ebp
+mov     ebp, [esp+28h+var_18]
+add     edi, 100h
+add     ebx, ebp
+cmp     edi, 8000h
+jge     loc_45F2B
+jmp     short loc_45E40
+mov     edx, [esp+28h+var_1C]
+lea     eax, [ebx+48h]
+mov     cl, [ebx+38h]
+shl     edx, 8
+test    cl, 1
+jz      loc_45EF9
+mov     ebp, [esp+28h+var_1C]
+mov     ecx, edx
+xor     edi, edi
+imul    ebx, ebp, 0
+lea     eax, [eax+0]
+mov     edx, ebx
+add     eax, 4
+add     edi, 100h
+sar     edx, 7
+add     ebx, ecx
+mov     [eax-4], edx
+cmp     edi, 8000h
+jl      short loc_45EA0
+mov     ecx, [esp+28h+var_1C]
+mov     edx, ecx
+mov     ebx, 0FFFF8000h
+shl     edx, 11h
+mov     esi, [esp+28h+var_1C]
+sub     edx, ecx
+shl     esi, 8
+shl     edx, 0Fh
+lea     eax, [eax+0]
+lea     edx, [edx+0]
+mov     ebx, ebx
+mov     ecx, edx
+add     eax, 4
+add     ebx, 100h
+sar     ecx, 7
+add     edx, esi
+mov     [eax-4], ecx
+test    ebx, ebx
+jge     short loc_45F2B
+jmp     short loc_45EE0
+mov     ebx, [esp+28h+var_1C]
+mov     ecx, edx
+mov     edx, ebx
+shl     edx, 11h
+sub     edx, ebx
+mov     ebx, edx
+mov     edi, 0FFFF8000h
+shl     ebx, 0Fh
+mov     edx, ebx
+add     eax, 4
+add     edi, 100h
+sar     edx, 7
+add     ebx, ecx
+mov     [eax-4], edx
+cmp     edi, 8000h
+jl      short loc_45F10
+add     esp, 1Ch
+pop     ebp
+pop     edi
+pop     esi
+retn

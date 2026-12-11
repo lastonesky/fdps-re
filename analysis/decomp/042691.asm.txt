@@ -1,0 +1,46 @@
+; __MkTmpFile  @0x42691-0x4270A
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     edi, [esp+10h+arg_0]
+call    sub_4BED2
+mov     ebx, 4
+mov     esi, eax
+mov     ebp, edi
+mov     byte ptr [edi], 74h ; 't'
+add     ebx, edi
+mov     eax, esi
+and     eax, 0Fh
+push    eax
+shr     esi, 4
+call    __hex
+mov     [ebx], al
+dec     ebx
+add     esp, 4
+cmp     ebx, ebp
+jnz     short loc_426AC
+mov     eax, [esp+10h+arg_4]
+sar     eax, 4
+and     eax, 0Fh
+push    eax
+mov     byte ptr [edi+5], 5Fh ; '_'
+call    __hex
+add     esp, 4
+mov     [edi+6], al
+mov     eax, [esp+10h+arg_4]
+and     eax, 0Fh
+push    eax
+call    __hex
+mov     byte ptr [edi+8], 2Eh ; '.'
+mov     byte ptr [edi+9], 74h ; 't'
+mov     byte ptr [edi+0Ah], 6Dh ; 'm'
+mov     byte ptr [edi+0Bh], 70h ; 'p'
+mov     byte ptr [edi+0Ch], 0
+add     esp, 4
+mov     [edi+7], al
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,12 @@
+; sub_4216D  @0x4216D-0x42193
+push    ebx
+cmp     dword_60398, 0
+jz      short loc_42191
+push    offset sub_4216D
+push    offset sub_3D2D6
+call    sub_3C8DE
+add     esp, 8
+xor     ebx, ebx
+mov     dword_60398, ebx
+pop     ebx
+retn

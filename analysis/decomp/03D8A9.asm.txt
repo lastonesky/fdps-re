@@ -1,0 +1,39 @@
+; sub_3D8A9  @0x3D8A9-0x3D922
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3D8E8
+cmp     edx, 1
+jz      short loc_3D8CF
+cmp     dword_69E84, 0
+jz      short loc_3D8E8
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3D8E8
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3D8E8
+mov     eax, 1
+jmp     short loc_3D8EA
+xor     eax, eax
+test    eax, eax
+jz      short loc_3D90B
+mov     edi, [esp+8+arg_4]
+push    edi
+mov     ebp, [esp+0Ch+arg_0]
+push    ebp
+push    offset aAilSetRealVect; "AIL_set_real_vect(0x%X,0x%X)\n"
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 10h
+mov     edx, [esp+8+arg_4]
+push    edx
+mov     ebx, [esp+0Ch+arg_0]
+push    ebx
+call    sub_44859
+add     esp, 8
+jmp     loc_3DA17

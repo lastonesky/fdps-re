@@ -1,0 +1,13 @@
+; sub_52BE3  @0x52BE3-0x52C06
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+xor     eax, 8000h
+xor     edx, 8000h
+mov     [edi], ax
+mov     [ebx], dx
+add     edi, 2
+add     ebx, 2
+dec     ecx
+jnz     short sub_52BE3
+retn

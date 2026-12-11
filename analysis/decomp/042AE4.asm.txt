@@ -1,0 +1,16 @@
+; strcpy  @0x42AE4-0x42B09
+mov     eax, [esp+arg_0]
+mov     edx, [esp+arg_4]
+push    eax
+mov     cl, [edx]
+mov     [eax], cl
+cmp     cl, 0
+jz      short loc_42B07
+mov     cl, [edx+1]
+add     edx, 2
+mov     [eax+1], cl
+add     eax, 2
+cmp     cl, 0
+jnz     short loc_42AED
+pop     eax
+retn

@@ -1,0 +1,110 @@
+; sub_5052E  @0x5052E-0x5062A
+or      eax, eax
+jnz     short loc_5053F
+or      edx, edx
+jnz     short loc_5053F
+add     si, si
+jnz     short loc_5053C
+retn
+rcr     si, 1
+or      ecx, ecx
+jnz     short loc_50556
+or      ebx, ebx
+jnz     short loc_50556
+test    esi, 7FFF0000h
+jnz     short loc_50556
+sub     eax, eax
+sub     edx, edx
+sub     esi, esi
+retn
+push    ebp
+push    edi
+xchg    ecx, esi
+mov     edi, ecx
+rol     edi, 10h
+sar     edi, 10h
+sar     ecx, 10h
+and     edi, 80007FFFh
+and     ecx, 80007FFFh
+add     ecx, edi
+sub     cx, 3FFEh
+jb      short loc_50586
+cmp     cx, 7FFFh
+jb      short loc_50586
+jmp     loc_5061D
+cmp     cx, 0FFC0h
+jge     short loc_50597
+sub     eax, eax
+sub     edx, edx
+sub     ecx, ecx
+jmp     short loc_50613
+db 3 dup(90h)
+push    ecx
+sub     ebp, ebp
+push    esi
+push    edx
+push    eax
+mul     ebx
+xchg    eax, esi
+mov     ecx, edx
+pop     edx
+mul     edx
+mov     edi, edx
+add     ecx, eax
+adc     edi, ebp
+adc     ebp, ebp
+pop     eax
+xchg    eax, ebx
+mul     ebx
+add     ecx, eax
+adc     edi, edx
+adc     ebp, 0
+mov     eax, ebx
+pop     edx
+mul     edx
+add     eax, edi
+adc     edx, ebp
+mov     ebx, ecx
+pop     ecx
+js      short loc_505CE
+add     ebx, ebx
+adc     eax, eax
+adc     edx, edx
+dec     cx
+add     ebx, ebx
+jnb     short loc_505FA
+jnz     short loc_505E1
+or      esi, esi
+setnz   bl
+shr     ebx, 1
+jb      short loc_505E1
+mov     esi, eax
+shr     esi, 1
+adc     eax, 0
+adc     edx, 0
+jnb     short loc_505FA
+rcr     edx, 1
+rcr     eax, 1
+inc     cx
+cmp     cx, 7FFFh
+jz      loc_5061D
+or      cx, cx
+jg      short loc_50613
+jnz     short loc_50605
+mov     cl, 1
+jmp     short loc_50608
+neg     cx
+sub     ebx, ebx
+shrd    eax, edx, cl
+shrd    edx, ebx, cl
+sub     cx, cx
+add     ecx, ecx
+rcr     cx, 1
+mov     esi, ecx
+pop     edi
+pop     ebp
+retn
+mov     cx, 7FFFh
+mov     edx, 80000000h
+sub     eax, eax
+jmp     short loc_50613

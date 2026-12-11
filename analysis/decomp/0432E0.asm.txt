@@ -1,0 +1,10 @@
+; sub_432E0  @0x432E0-0x432F7
+cmp     dword_60440, 0
+jz      short loc_432EF
+mov     eax, 1
+retn
+mov     ah, 0Bh
+int     21h; DOS - CHECK STANDARD INPUT STATUS
+cbw
+cwde
+retn

@@ -1,0 +1,39 @@
+; __InitFiles  @0x54603-0x54678
+push    ebx
+push    esi
+mov     ah, byte_61191
+and     ah, 0F8h
+mov     dl, ah
+mov     byte_61191, ah
+or      dl, 4
+mov     esi, offset unk_61150
+mov     byte_61191, dl
+jmp     short loc_54668
+push    8
+call    _nmalloc
+mov     ebx, eax
+add     esp, 4
+test    eax, eax
+jnz     short loc_54655
+push    8
+call    malloc
+add     esp, 4
+mov     ebx, eax
+test    eax, eax
+jnz     short loc_54655
+push    1
+push    offset aNotEnoughMemor
+call    __fatal_runtime_error
+add     esp, 8
+mov     eax, dword_6A300
+mov     [ebx+4], esi
+mov     dword_6A300, ebx
+add     esi, 1Ah
+mov     [ebx], eax
+mov     edx, [esi+0Ch]
+test    edx, edx
+jnz     short loc_54626
+mov     dword_6A2FC, edx
+pop     esi
+pop     ebx
+retn

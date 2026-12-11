@@ -1,0 +1,95 @@
+; __doopen  @0x4229C-0x4239F
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 4
+mov     ebx, [esp+14h+arg_C]
+mov     ah, [ebx+0Ch]
+mov     edx, [esp+14h+arg_4]
+and     ah, 0FCh
+push    edx
+mov     [ebx+0Ch], ah
+call    __open_flags
+add     esp, 4
+mov     ecx, [ebx+0Ch]
+mov     edx, [esp+14h+arg_4]
+or      ecx, eax
+xor     eax, eax
+mov     [ebx+0Ch], ecx
+mov     al, [edx]
+push    eax
+call    tolower
+add     esp, 4
+mov     [esp+14h+var_14], al
+cmp     al, 72h ; 'r'
+jnz     short loc_42309
+mov     ch, [ebx+0Ch]
+xor     eax, eax
+test    ch, 2
+jz      short loc_422EC
+mov     eax, 2
+test    byte ptr [ebx+0Ch], 40h
+jz      short loc_422F7
+or      ah, 2
+jmp     short loc_422FA
+or      ah, 1
+push    0
+mov     ebp, [esp+18h+arg_8]
+push    ebp
+push    eax
+mov     eax, [esp+20h+arg_0]
+push    eax
+jmp     short loc_42344
+test    byte ptr [ebx+0Ch], 1
+setnz   al
+and     eax, 0FFh
+mov     dh, [esp+14h+var_14]
+add     eax, 21h ; '!'
+cmp     dh, 61h ; 'a'
+jnz     short loc_42324
+or      al, 10h
+jmp     short loc_42326
+or      al, 40h
+test    byte ptr [ebx+0Ch], 40h
+jz      short loc_42331
+or      ah, 2
+jmp     short loc_42334
+or      ah, 1
+push    180h
+mov     esi, [esp+18h+arg_8]
+push    esi
+push    eax
+mov     edi, [esp+20h+arg_0]
+push    edi
+call    sopen
+add     esp, 10h
+mov     [ebx+10h], eax
+cmp     dword ptr [ebx+10h], 0FFFFFFFFh
+jnz     short loc_42362
+push    ebx
+call    __freefp
+add     esp, 4
+xor     eax, eax
+jmp     short loc_42397
+mov     dword ptr [ebx+4], 0
+mov     dword ptr [ebx+8], 0
+mov     dh, [esp+14h+var_14]
+mov     dword ptr [ebx+14h], 0
+cmp     dh, 61h ; 'a'
+jnz     short loc_4238C
+push    2
+push    0
+push    ebx
+call    fseek
+add     esp, 0Ch
+push    ebx
+call    __chktty
+add     esp, 4
+mov     eax, ebx
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

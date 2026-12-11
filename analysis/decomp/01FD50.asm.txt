@@ -1,0 +1,123 @@
+; sub_1FD50  @0x1FD50-0x1FE91
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+mov     eax, [ebp+arg_C]
+imul    eax, dword_64046
+add     [ebp+arg_8], eax
+cmp     [ebp+arg_14], 0
+jz      short loc_1FDC4
+mov     eax, [ebp+arg_0]
+mov     [ebp+var_4], eax
+mov     [ebp+var_8], 0
+xor     eax, eax
+mov     al, byte_6403D
+cmp     eax, [ebp+var_8]
+jg      short loc_1FD92
+jmp     short loc_1FDC4
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_1FD7C
+mov     [ebp+var_C], 0
+xor     eax, eax
+mov     al, byte_6403C
+cmp     eax, [ebp+var_C]
+jg      short loc_1FDAF
+jmp     short loc_1FDBC
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_1FD99
+mov     edx, [ebp+var_4]
+add     edx, [ebp+var_C]
+mov     al, byte ptr [ebp+arg_14]
+mov     [edx], al
+jmp     short loc_1FDA7
+mov     eax, [ebp+arg_4]
+add     [ebp+var_4], eax
+jmp     short loc_1FD8A
+cmp     byte_6404A, 0
+jz      short loc_1FE37
+mov     eax, [ebp+arg_18]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+add     eax, [ebp+arg_4]
+push    eax
+call    sub_1FEA0
+add     esp, 10h
+mov     eax, [ebp+arg_18]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+dec     eax
+push    eax
+call    sub_1FEA0
+add     esp, 10h
+mov     eax, [ebp+arg_18]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+sub     eax, [ebp+arg_4]
+push    eax
+call    sub_1FEA0
+add     esp, 10h
+mov     eax, [ebp+arg_18]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+inc     eax
+push    eax
+call    sub_1FEA0
+add     esp, 10h
+jmp     short loc_1FE6C
+cmp     [ebp+arg_18], 0
+jz      short loc_1FE6C
+mov     eax, dword_64042
+imul    eax, [ebp+arg_4]
+add     eax, [ebp+arg_0]
+mov     edx, dword_6403E
+add     edx, eax
+mov     [ebp+var_4], edx
+mov     eax, [ebp+arg_18]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_1FEA0
+add     esp, 10h
+cmp     [ebp+arg_10], 0
+jz      short loc_1FE8A
+mov     eax, [ebp+arg_10]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_1FEA0
+add     esp, 10h
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

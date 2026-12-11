@@ -1,0 +1,6 @@
+; _exit  @0x42B99-0x42BAF
+call    off_603A4
+call    off_603A8
+mov     edx, [esp+status]
+push    edx
+jmp     __exit

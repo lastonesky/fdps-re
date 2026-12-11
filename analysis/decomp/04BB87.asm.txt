@@ -1,0 +1,60 @@
+; __allocfp  @0x4BB87-0x4BC2A
+push    ebx
+push    esi
+push    edi
+mov     esi, dword_6A2FC
+test    esi, esi
+jz      short loc_4BBAD
+mov     ebx, [esi+4]
+mov     edi, [ebx+0Ch]
+mov     eax, [esi]
+and     edi, 4003h
+mov     dword_6A2FC, eax
+or      di, 3
+jmp     short loc_4BBF4
+mov     ebx, offset unk_61150
+jmp     short loc_4BBD4
+test    byte ptr [ebx+0Ch], 3
+jnz     short loc_4BBD1
+push    8
+call    malloc
+add     esp, 4
+mov     esi, eax
+test    eax, eax
+jz      short loc_4BC1A
+mov     edi, 3
+jmp     short loc_4BBF4
+add     ebx, 1Ah
+cmp     ebx, offset unk_61358
+jb      short loc_4BBB4
+push    22h ; '"'
+mov     edi, 4003h
+call    malloc
+add     esp, 4
+mov     esi, eax
+test    eax, eax
+jz      short loc_4BC1A
+lea     ebx, [eax+8]
+push    1Ah
+push    0
+push    ebx
+call    memset
+mov     eax, dword_6A300
+mov     [ebx+0Ch], edi
+add     esp, 0Ch
+mov     [esi+4], ebx
+mov     dword_6A300, esi
+mov     [esi], eax
+mov     eax, ebx
+pop     edi
+pop     esi
+pop     ebx
+retn
+push    5
+call    __set_errno
+add     esp, 4
+xor     eax, eax
+pop     edi
+pop     esi
+pop     ebx
+retn

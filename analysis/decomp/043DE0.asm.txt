@@ -1,0 +1,38 @@
+; __LinkUpNewMHeap  @0x43DE0-0x43E54
+push    ebx
+mov     edx, [esp+4+arg_0]
+mov     eax, dword_60388
+xor     ebx, ebx
+jmp     short loc_43DF7
+cmp     edx, eax
+jb      short loc_43DFB
+mov     ebx, eax
+mov     eax, [eax+8]
+test    eax, eax
+jnz     short loc_43DEE
+mov     [edx+4], ebx
+mov     [edx+8], eax
+test    ebx, ebx
+jz      short loc_43E0A
+mov     [ebx+8], edx
+jmp     short loc_43E10
+mov     dword_60388, edx
+test    eax, eax
+jz      short loc_43E17
+mov     [eax+4], edx
+lea     ebx, [edx+20h]
+mov     eax, [edx]
+add     edx, 2Ch ; ','
+mov     dword ptr [edx-0Ch], 0
+mov     dword ptr [edx-1Ch], 0
+mov     dword ptr [edx-14h], 0
+mov     dword ptr [edx-10h], 0
+mov     [edx-8], ebx
+mov     [edx-4], ebx
+sub     eax, 2Ch ; ','
+mov     [edx-20h], ebx
+mov     [edx], eax
+mov     dword ptr [edx+eax], 0FFFFFFFFh
+mov     eax, edx
+pop     ebx
+retn

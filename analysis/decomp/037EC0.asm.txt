@@ -1,0 +1,19 @@
+; sub_37EC0  @0x37EC0-0x37EEF
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+mov     [ebp+arg_0], 0
+xor     eax, eax
+push    eax
+push    dword_69CE8
+push    dword_69CF4
+call    sub_23800
+add     esp, 0Ch
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

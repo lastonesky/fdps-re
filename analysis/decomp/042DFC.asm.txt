@@ -1,0 +1,10 @@
+; realloc  @0x42DFC-0x42E11
+push    ebx
+mov     edx, [esp+4+arg_4]
+push    edx
+mov     ebx, [esp+8+arg_0]
+push    ebx
+call    _nrealloc
+add     esp, 8
+pop     ebx
+retn

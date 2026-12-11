@@ -1,0 +1,41 @@
+; __set_errno_dos  @0x4BABA-0x4BB2A
+push    ebx
+mov     bl, byte ptr [esp+4+arg_0]
+xor     eax, eax
+mov     al, bl
+push    eax
+call    __set_doserrno
+add     esp, 4
+mov     edx, [esp+4+arg_0]
+cmp     edx, 100h
+jnb     short loc_4BB10
+cmp     byte ptr word_60457, 3
+jb      short loc_4BAFA
+cmp     bl, 50h ; 'P'
+jnz     short loc_4BAEA
+mov     bl, 0Eh
+jmp     short loc_4BAFA
+cmp     bl, 22h ; '"'
+jb      short loc_4BAF3
+mov     bl, 13h
+jmp     short loc_4BAFA
+cmp     bl, 20h ; ' '
+jb      short loc_4BAFA
+mov     bl, 5
+cmp     bl, 13h
+jbe     short loc_4BB01
+mov     bl, 13h
+xor     eax, eax
+mov     al, bl
+mov     eax, (dword_61138+1)[eax]
+sar     eax, 18h
+jmp     short loc_4BB1A
+mov     eax, edx
+shr     eax, 8
+and     eax, 0FFh
+push    eax
+call    __set_errno
+add     esp, 4
+mov     eax, 0FFFFFFFFh
+pop     ebx
+retn

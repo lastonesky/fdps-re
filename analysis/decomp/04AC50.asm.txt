@@ -1,0 +1,17 @@
+; sub_4AC50  @0x4AC50-0x4AC84
+mov     eax, [esp+arg_0]
+mov     ebx, [esp+arg_8]
+test    eax, eax
+jz      short locret_4AC83
+mov     edx, [esp+arg_4]
+lea     ecx, [ebx-1]
+mov     [eax+edx*4+8Ch], ecx
+lea     edx, ds:0[ebx*4]
+mov     ebx, [eax]
+add     edx, ebx
+cmp     dword ptr [edx+1Ch], 1
+jnz     short locret_4AC83
+cmp     eax, [edx+5Ch]
+jz      short locret_4AC83
+mov     [edx+5Ch], eax
+retn

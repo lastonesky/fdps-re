@@ -1,0 +1,50 @@
+; sub_2F120  @0x2F120-0x2F19F
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 14h
+mov     eax, [ebp+arg_0]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+arg_8]
+mov     [ebp+var_4], eax
+mov     [ebp+var_14], 0
+mov     eax, [ebp+var_14]
+cmp     eax, [ebp+arg_14]
+jl      short loc_2F151
+jmp     short loc_2F198
+mov     eax, [ebp+var_14]
+inc     [ebp+var_14]
+jmp     short loc_2F13F
+mov     [ebp+var_C], 0
+mov     eax, [ebp+var_C]
+cmp     eax, [ebp+arg_10]
+jl      short loc_2F16A
+jmp     short loc_2F18A
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_2F158
+mov     edx, [ebp+var_8]
+add     edx, [ebp+var_C]
+xor     eax, eax
+mov     al, [edx]
+mov     [ebp+var_10], eax
+cmp     [ebp+var_10], 0
+jz      short loc_2F188
+mov     edx, [ebp+var_4]
+add     edx, [ebp+var_C]
+mov     al, byte ptr [ebp+var_10]
+mov     [edx], al
+jmp     short loc_2F162
+mov     eax, [ebp+arg_4]
+add     [ebp+var_8], eax
+mov     eax, [ebp+arg_C]
+add     [ebp+var_4], eax
+jmp     short loc_2F149
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

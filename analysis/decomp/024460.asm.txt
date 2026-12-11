@@ -1,0 +1,132 @@
+; sub_24460  @0x24460-0x2461D
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 1Ch
+mov     [ebp+var_C], 0
+mov     dword_64104, 1
+mov     eax, (offset aTloadCel+1); "Load.cel"
+push    eax
+call    sub_24800
+add     esp, 4
+mov     [ebp+var_1C], eax
+push    1
+push    3
+push    4
+push    10h
+push    10h
+push    0C8h
+push    140h
+push    140h
+push    0A0000h
+push    140h
+mov     eax, [ebp+var_1C]
+push    eax
+call    sub_2F910
+add     esp, 2Ch
+lea     eax, [ebp+var_C]
+push    eax
+mov     eax, [ebp+var_1C]
+push    eax
+call    sub_24620
+add     esp, 8
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_1C]
+push    eax
+call    free
+add     esp, 4
+cmp     [ebp+var_8], 1
+jnz     loc_245DE
+push    59CBh
+call    malloc
+add     esp, 4
+mov     [ebp+var_18], eax
+mov     eax, (offset aRb_2+1); "rb"
+push    eax
+mov     eax, offset aFdeSav; "FDE.SAV"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+push    eax
+push    59CBh
+push    1
+mov     eax, [ebp+var_18]
+push    eax
+call    fread
+add     esp, 10h
+push    59CBh
+mov     eax, [ebp+var_18]
+push    eax
+call    sub_56627
+add     esp, 8
+mov     eax, [ebp+var_10]
+push    eax
+call    fclose
+add     esp, 4
+imul    eax, [ebp+var_C], 0A28h
+mov     edx, [ebp+var_18]
+add     edx, 312Bh
+add     edx, eax
+mov     [ebp+var_14], edx
+push    0A00h
+mov     eax, [ebp+var_14]
+push    eax
+push    dword_64108
+call    memmove
+add     esp, 0Ch
+add     [ebp+var_14], 0A00h
+mov     eax, [ebp+var_14]
+mov     al, [eax]
+and     eax, 0FFh
+mov     dword_69CF4, eax
+mov     eax, [ebp+var_14]
+mov     al, [eax+1]
+and     eax, 0FFh
+mov     dword_64114, eax
+mov     eax, [ebp+var_14]
+mov     eax, [eax+2]
+mov     dword_643B8, eax
+mov     eax, [ebp+var_14]
+mov     al, [eax+6]
+mov     byte_60158, al
+mov     eax, [ebp+var_14]
+mov     al, [eax+7]
+mov     byte_60010, al
+mov     eax, [ebp+var_14]
+mov     al, [eax+8]
+mov     byte_60008, al
+mov     eax, [ebp+var_14]
+mov     al, [eax+9]
+mov     byte_69D70, al
+cmp     byte_60070, 0
+jnz     short loc_245DE
+mov     eax, [ebp+var_14]
+mov     eax, [eax-14h]
+mov     dword_64110, eax
+push    1
+push    3
+push    4
+push    10h
+push    10h
+push    0C8h
+push    140h
+push    140h
+push    0A0000h
+push    140h
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2F910
+add     esp, 2Ch
+mov     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

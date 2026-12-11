@@ -1,0 +1,263 @@
+; sub_23DF0  @0x23DF0-0x241AF
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+push    59CBh
+call    malloc
+add     esp, 4
+mov     [ebp+var_8], eax
+cmp     [ebp+var_8], 0
+jnz     short loc_23E2A
+mov     eax, offset aOutOfMemoryOnG; "Out of Memory on get save buffer!!!\n"
+push    eax
+call    printf
+add     esp, 4
+push    1; status
+call    exit
+add     esp, 4
+mov     eax, (offset aRb_2+1); "rb"
+push    eax
+mov     eax, offset aFdeSav; "FDE.SAV"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+push    eax
+push    59CBh
+push    1
+mov     eax, [ebp+var_8]
+push    eax
+call    fread
+add     esp, 10h
+mov     eax, [ebp+var_4]
+push    eax
+call    fclose
+add     esp, 4
+push    59CBh
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_56627
+add     esp, 8
+mov     eax, [ebp+var_8]
+add     eax, 30C3h
+mov     [ebp+var_C], eax
+push    59CBh
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_56608
+add     esp, 8
+mov     edx, [ebp+var_8]
+cmp     eax, [edx+59C7h]
+jz      short loc_23ED1
+push    0
+call    sub_20580
+add     esp, 4
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0AA44Ah
+push    208h
+push    dword_643D0
+call    sub_1FF30
+add     esp, 1Ch
+call    sub_207F0
+push    0A00h
+mov     eax, [ebp+var_8]
+add     eax, 8A3h
+push    eax
+push    dword_64108
+call    memmove
+add     esp, 0Ch
+cmp     dword_643CC, 0
+jz      short loc_23F04
+push    dword_643CC
+call    free
+add     esp, 4
+mov     eax, offset aFdePal; "Fde.pal"
+push    eax
+mov     eax, offset aMiscVfs; "MISC.VFS"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     dword_643CC, eax
+mov     eax, [ebp+var_C]
+mov     al, [eax+2]
+and     eax, 0FFh
+mov     dword_69CF4, eax
+call    sub_227B0
+push    dword_6013C
+call    free
+add     esp, 4
+push    8A3h
+call    malloc
+add     esp, 4
+mov     dword_6013C, eax
+cmp     dword_6013C, 0
+jnz     short loc_23F73
+mov     eax, offset aOutOfMemoryAtG; " Out of Memory at get fieldadr!!!\n"
+push    eax
+call    printf
+add     esp, 4
+push    1; status
+call    exit
+add     esp, 4
+push    8A3h
+mov     eax, [ebp+var_8]
+push    eax
+push    dword_6013C
+call    memmove
+add     esp, 0Ch
+mov     eax, dword_6013C
+mov     al, [eax+1]
+and     eax, 0FFh
+mov     dword_64118, eax
+mov     eax, dword_6013C
+mov     al, [eax+2]
+and     eax, 0FFh
+mov     dword_6410C, eax
+cmp     dword_60150, 0
+jz      short loc_23FC5
+push    dword_69CD8
+call    free
+add     esp, 4
+mov     eax, [ebp+var_C]
+mov     al, [eax+1]
+and     eax, 0FFh
+mov     dword_60150, eax
+push    1E00h
+call    malloc
+add     esp, 4
+mov     dword_69CD8, eax
+cmp     dword_69CD8, 0
+jnz     short loc_24008
+mov     eax, (offset aDOutOfMemoryAt+1); " Out of Memory at get ManDataSeg!!!\n"
+push    eax
+call    printf
+add     esp, 4
+push    1; status
+call    exit
+add     esp, 4
+imul    eax, dword_60150, 50h ; 'P'
+push    eax
+mov     eax, [ebp+var_8]
+add     eax, 12A3h
+push    eax
+push    dword_69CD8
+call    memmove
+add     esp, 0Ch
+push    20h ; ' '
+mov     eax, [ebp+var_8]
+add     eax, 30A3h
+push    eax
+mov     eax, offset byte_640D8
+push    eax
+call    memmove
+add     esp, 0Ch
+cmp     dword_69CF0, 0
+jz      short loc_24057
+push    dword_60138
+call    free
+add     esp, 4
+mov     eax, (offset aRb_2+1); "rb"
+push    eax
+mov     eax, (offset aIconCel+1); "ICON.CEL"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_4], eax
+mov     dword_69CF0, 0
+mov     [ebp+var_10], 0
+mov     eax, [ebp+var_10]
+cmp     eax, dword_60150
+jl      short loc_24094
+jmp     short loc_240C6
+mov     eax, [ebp+var_10]
+inc     [ebp+var_10]
+jmp     short loc_2407F
+mov     eax, [ebp+var_4]
+push    eax
+imul    eax, [ebp+var_10], 50h ; 'P'
+mov     edx, dword_69CD8
+add     eax, edx
+mov     al, [eax+7]
+and     eax, 0FFh
+push    eax
+call    sub_23020
+add     esp, 8
+imul    edx, [ebp+var_10], 50h ; 'P'
+mov     ebx, dword_69CD8
+add     edx, ebx
+mov     [edx+2], al
+jmp     short loc_2408C
+mov     eax, [ebp+var_4]
+push    eax
+call    fclose
+add     esp, 4
+mov     eax, [ebp+var_C]
+mov     al, [eax]
+and     eax, 0FFh
+mov     dword_69CE8, eax
+mov     eax, [ebp+var_C]
+mov     al, [eax+3]
+and     eax, 0FFh
+imul    eax, 18h
+mov     dword_69CE4, eax
+mov     eax, [ebp+var_C]
+mov     al, [eax+4]
+and     eax, 0FFh
+imul    eax, 18h
+mov     dword_69CE0, eax
+mov     eax, [ebp+var_C]
+mov     al, [eax+5]
+and     eax, 0FFh
+imul    eax, 18h
+mov     dword_69CD4, eax
+mov     eax, [ebp+var_C]
+mov     al, [eax+6]
+and     eax, 0FFh
+imul    eax, 18h
+mov     dword_69CCC, eax
+mov     eax, [ebp+var_C]
+mov     al, [eax+9]
+and     eax, 0FFh
+mov     dword_64114, eax
+mov     eax, [ebp+var_C]
+mov     eax, [eax+0Ah]
+mov     dword_643B8, eax
+mov     eax, [ebp+var_C]
+mov     al, [eax+0Eh]
+mov     byte_60010, al
+mov     eax, [ebp+var_C]
+mov     al, [eax+0Fh]
+mov     byte_60158, al
+mov     eax, [ebp+var_C]
+mov     al, [eax+10h]
+mov     byte_60008, al
+mov     eax, [ebp+var_C]
+mov     al, [eax+11h]
+mov     byte_69D70, al
+mov     eax, [ebp+var_8]
+push    eax
+call    free
+add     esp, 4
+call    sub_2E6A0
+call    sub_2BC40
+mov     eax, (offset aFplyphaseSaf+3); "PlyPhase.saf"
+push    eax
+call    sub_1EAD0
+add     esp, 4
+push    0
+push    dword_69CF4
+call    sub_30A30
+add     esp, 8
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

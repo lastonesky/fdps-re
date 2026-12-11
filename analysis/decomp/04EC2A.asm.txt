@@ -1,0 +1,4 @@
+; sub_4EC2A  @0x4EC2A-0x4EC30
+mov     ebx, [esi]
+add     esi, 4
+retn

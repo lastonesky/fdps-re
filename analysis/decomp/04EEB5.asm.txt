@@ -1,0 +1,8 @@
+; sub_4EEB5  @0x4EEB5-0x4EEC9
+mov     ecx, 7
+mov     ebx, edi
+mov     edi, esi
+mov     esi, ebp
+rep movsd
+mov     edi, ebx
+jmp     sub_4E9AC

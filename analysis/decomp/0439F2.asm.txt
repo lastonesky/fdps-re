@@ -1,0 +1,25 @@
+; __delay_init  @0x439F2-0x43A20
+push    ebx
+push    esi
+mov     ah, 2Ch ; ','
+int     21h; DOS - GET CURRENT TIME
+xor     eax, eax
+mov     al, dh
+mov     ebx, eax
+mov     ah, 2Ch ; ','
+int     21h; DOS - GET CURRENT TIME
+xor     eax, eax
+mov     al, dh
+cmp     ebx, eax
+jz      short loc_439FE
+xor     esi, esi
+mov     bl, al
+mov     ah, 2Ch ; ','
+int     21h; DOS - GET CURRENT TIME
+inc     esi
+cmp     bl, dh
+jz      short loc_43A0E
+mov     dword_69EA8, esi
+pop     esi
+pop     ebx
+retn

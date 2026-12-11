@@ -1,0 +1,43 @@
+; sub_26200  @0x26200-0x2626C
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, [ebp+arg_0]
+jl      short loc_26225
+jmp     short loc_26260
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_26213
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+add     eax, [ebp+var_8]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+call    sub_28430
+add     esp, 8
+mov     [ebp+var_4], eax
+mov     eax, [ebp+arg_4]
+add     eax, [ebp+var_8]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+push    0
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_1F4E0
+add     esp, 0Ch
+jmp     short loc_2621D
+call    sub_1F310
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,14 @@
+; strupr  @0x43363-0x43382
+mov     eax, [esp+arg_0]
+mov     dl, [eax]
+test    dl, dl
+jz      short loc_4337D
+sub     dl, 61h ; 'a'
+cmp     dl, 19h
+ja      short loc_4337A
+add     dl, 41h ; 'A'
+mov     [eax], dl
+inc     eax
+jmp     short loc_43367
+mov     eax, [esp+arg_0]
+retn

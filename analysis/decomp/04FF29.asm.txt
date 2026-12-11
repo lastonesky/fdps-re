@@ -1,0 +1,99 @@
+; sub_4FF29  @0x4FF29-0x500C2
+jmp     cs:funcs_4FF29[ebx*4]
+dd offset loc_500B2
+dd offset sub_4F4E0
+dd offset sub_4F4E0
+dd offset sub_4F4E0
+dd offset sub_4F4E0
+dd offset sub_4F4E0
+dd offset sub_4F4E0
+dd offset sub_4F4E0
+lea     edx, [edi+ebp+1Ch]; jumptable 0004F8C0 case 3
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+mov     bx, word ptr cs:(dword_4E5B4+4Eh)[edi]
+or      ds:[ebp+8], bx
+movzx   edi, word ptr cs:(dword_4E5A8+2)[edi]
+mov     bx, word ptr cs:(dword_4E5A8+6)[edi]
+and     word ptr ds:[ebp+4], 0C7FFh
+or      ds:[ebp+4], bx
+lea     eax, [edi+ebp+1Ch]
+mov     ebx, eax
+call    sub_50B4C
+jmp     dword ptr ds:[ebp+76h]
+lea     esi, [edi+ebp+1Ch]; jumptable 0004F8C0 case 4
+movzx   edi, word ptr cs:(dword_4E5A8+4)[edi]
+mov     bx, word ptr cs:(dword_4E5A8+6)[edi]
+and     word ptr ds:[ebp+4], 0C7FFh
+or      ds:[ebp+4], bx
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+lea     ebx, [edi+ebp+1Ch]
+mov     eax, [esi]
+mov     [ebx], eax
+mov     eax, [esi+4]
+mov     [ebx+4], eax
+mov     ax, [esi+8]
+mov     dx, ax
+and     dx, 8000h
+or      dx, 3FFFh
+mov     [ebx+8], dx
+and     ax, 7FFFh
+sub     ax, 3FFFh
+cwde
+mov     edx, esi
+call    sub_5067F
+jmp     sub_4E9AC
+lea     eax, [edi+ebp+1Ch]; jumptable 0004F8C0 case 5
+lea     edx, [esi+ebp+1Ch]
+call    sub_50D65
+and     eax, 7
+mov     dx, ds:[ebp+4]
+and     dx, 0B8FFh
+or      dh, byte ptr cs:(dword_4E5B4+9Ah)[eax]
+mov     ds:[ebp+4], dx
+jmp     dword ptr ds:[ebp+76h]
+lea     eax, [edi+ebp+1Ch]; jumptable 0004F9CA case 4
+mov     dx, ds:[ebp+0]
+and     dx, 0C00h
+call    sub_509BF
+jmp     sub_4E9AC
+mov     esi, edi; jumptable 0004F9CA case 5
+movzx   edi, word ptr cs:(dword_4E5A8+2)[edi]
+lea     eax, [edi+ebp+1Ch]
+mov     cx, [eax+8]
+call    sub_5067F
+mov     edi, esi
+lea     ebx, [edi+ebp+1Ch]
+mov     edx, eax
+cwde
+cmp     eax, edx
+jz      short loc_50080
+or      ch, ch
+jns     short loc_50071
+sub     dx, dx
+sub     cx, cx
+jmp     short loc_5007E
+mov     dx, 7FFFh
+mov     cx, [ebx+8]
+and     cx, 8000h
+jmp     short loc_500A6
+mov     dx, [ebx+8]
+mov     cx, dx
+and     cx, 8000h
+and     dx, 7FFFh
+add     dx, ax
+jns     short loc_500A6
+or      ah, ah
+jns     short loc_500A2
+sub     dx, dx
+sub     cx, cx
+jmp     short loc_500A6
+mov     dx, 7FFFh
+or      dx, cx
+mov     [ebx+8], dx
+jmp     sub_4E9AC
+mov     ax, ds:[ebp+4]
+mov     ebp, esp
+mov     [ebp+28h], ax
+jmp     sub_4E9AC

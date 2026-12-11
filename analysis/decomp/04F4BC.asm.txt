@@ -1,0 +1,9 @@
+; sub_4F4BC  @0x4F4BC-0x4F4E0
+lea     eax, [edi+ebp+1Ch]
+mov     dx, ds:[ebp+0]
+and     dx, 0C00h
+call    sub_509BF
+lea     eax, [edi+ebp+1Ch]
+call    loc_50684
+mov     es:[esi], eax
+jmp     loc_4EB65

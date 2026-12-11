@@ -1,0 +1,36 @@
+; sub_4469F  @0x4469F-0x44704
+push    ebx
+push    esi
+push    edi
+push    es
+call    sub_3D7B4
+push    ds
+pop     es
+cld
+mov     ecx, 0FFFFFFFFh
+mov     edi, 0
+cmp     dword_604A0[edi], 0
+jz      short loc_446CA
+mov     eax, dword_60520[edi]
+cmp     eax, ecx
+jnb     short loc_446CA
+mov     ecx, eax
+add     edi, 4
+cmp     edi, 40h ; '@'
+jb      short loc_446B5
+cmp     ecx, dword_605EE
+jz      short loc_446FA
+mov     dword_605EE, ecx
+push    ecx
+call    sub_4466C
+add     esp, 4
+mov     eax, 0
+mov     edi, offset dword_604E0
+mov     ecx, 10h
+rep stosd
+call    sub_3D7B9
+pop     es
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,29 @@
+; sub_44C75  @0x44C75-0x44CB2
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    esi
+mov     bx, 63h ; 'c'
+push    ds
+and     ebx, 0FFFFh
+mov     eax, 40h ; '@'
+mov     ds, ax
+mov     eax, [ebx]
+pop     ds
+mov     edx, eax
+add     edx, 6
+mov     ecx, [ebp+arg_0]
+jecxz   short loc_44CAD
+in      al, dx
+test    eax, 8
+jz      short loc_44C9B
+in      al, dx
+test    eax, 8
+jnz     short loc_44CA3
+loop    loc_44C9B
+pop     esi
+pop     esi
+pop     ebx
+leave
+retn

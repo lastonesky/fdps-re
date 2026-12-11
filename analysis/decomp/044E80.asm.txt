@@ -1,0 +1,26 @@
+; sub_44E80  @0x44E80-0x44EC2
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+call    sub_3D7B4
+cmp     [ebp+arg_4], 0
+jnz     short loc_44E98
+mov     eax, 0D68Dh
+jmp     short loc_44EAC
+mov     eax, 2710h
+mov     edx, 0
+mov     ebx, 2E9Ch
+mul     [ebp+arg_4]
+div     ebx
+push    eax
+push    [ebp+arg_0]
+call    sub_3E0E4
+add     esp, 8
+call    sub_3D7B9
+pop     edi
+pop     esi
+pop     ebx
+leave
+retn

@@ -1,0 +1,5 @@
+; sub_4EC92  @0x4EC92-0x4EC9B
+mov     ebx, [esi]
+add     esi, 4
+add     ebx, [ebp+20h]
+retn

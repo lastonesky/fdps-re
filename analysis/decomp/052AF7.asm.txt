@@ -1,0 +1,12 @@
+; sub_52AF7  @0x52AF7-0x52B18
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+xor     eax, 8000h
+xor     edx, 8000h
+mov     [edi], ax
+mov     [edi+2], dx
+add     edi, 4
+dec     ecx
+jnz     short sub_52AF7
+retn

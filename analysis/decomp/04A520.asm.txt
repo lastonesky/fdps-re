@@ -1,0 +1,7 @@
+; sub_4A520  @0x4A520-0x4A52D
+mov     eax, [esp+arg_0]
+test    eax, eax
+jnz     short loc_4A529
+retn
+mov     eax, [eax+34h]
+retn

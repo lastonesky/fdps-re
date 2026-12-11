@@ -1,0 +1,86 @@
+; sub_30CB0  @0x30CB0-0x30DA7
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 3Ch
+call    sub_3D622
+call    sub_56588
+call    sub_432E0
+test    eax, eax
+jz      short loc_30CD6
+call    getch
+jmp     short loc_30CC6
+call    sub_3C217
+push    0FFFFFFC0h
+push    0FFFFFFC0h
+push    0FFFFFFC0h
+push    0FFh
+push    0
+push    dword_643CC
+call    sub_22F10
+add     esp, 18h
+mov     eax, offset byte_643E8
+push    eax
+mov     eax, offset aSFdExe; "%s\\fd.exe"
+push    eax
+lea     eax, [ebp+var_3C]
+push    eax
+call    sprintf
+add     esp, 0Ch
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, offset byte_643E8
+push    eax
+mov     eax, offset aSSVid; "%s\\%s.Vid"
+push    eax
+lea     eax, [ebp+var_28]
+push    eax
+call    sprintf
+add     esp, 10h
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, offset byte_643E8
+push    eax
+mov     eax, offset aSSAud; "%s\\%s.Aud"
+push    eax
+lea     eax, [ebp+var_14]
+push    eax
+call    sprintf
+add     esp, 10h
+push    0
+lea     eax, [ebp+var_14]
+push    eax
+lea     eax, [ebp+var_28]
+push    eax
+lea     eax, [ebp+var_3C]
+push    eax
+lea     eax, [ebp+var_3C]
+push    eax
+push    0
+call    spawnlp
+add     esp, 18h
+push    0FA00h
+push    0
+push    0A0000h
+call    memset
+add     esp, 0Ch
+push    0
+push    0
+push    0
+push    0FFh
+push    0
+push    dword_643CC
+call    sub_22F10
+add     esp, 18h
+call    sub_56560
+push    19h
+call    sub_30270
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

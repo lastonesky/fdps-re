@@ -1,0 +1,84 @@
+; calc_yday  @0x5218E-0x5227F
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 24h
+mov     ebx, [esp+34h+arg_0]
+mov     edx, [ebx+20h]
+test    edx, edx
+jnz     loc_52268
+mov     eax, [esp+34h+arg_4]
+add     eax, 76Ch
+push    eax
+call    __leapyear
+add     esp, 4
+test    eax, eax
+jz      short loc_521CD
+mov     eax, [ebx+10h]
+mov     esi, (dword_6385C+2)[eax*2]
+mov     eax, dword_6385C[eax*2]
+jmp     short loc_521DE
+mov     eax, [ebx+10h]
+mov     esi, (dword_63842+2)[eax*2]
+mov     eax, dword_63842[eax*2]
+sar     esi, 10h
+sar     eax, 10h
+sub     esi, eax
+xor     edi, edi
+mov     edx, 1
+mov     [esp+34h+var_34], edi
+mov     [esp+34h+var_30], edi
+mov     [esp+34h+var_2C], edi
+mov     [esp+34h+var_28], edx
+mov     eax, [ebx+10h]
+mov     [esp+34h+var_24], eax
+mov     eax, [esp+34h+arg_4]
+mov     [esp+34h+var_20], eax
+mov     eax, esp
+push    eax
+mov     [esp+38h+var_14], edi
+call    mktime
+add     esp, 4
+mov     edx, [ebx+18h]
+sub     edx, [esp+34h+var_1C]
+add     edx, 7
+mov     ecx, 7
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ecx
+mov     ebp, [ebx+0Ch]
+cmp     ebp, 5
+jnz     short loc_52254
+lea     ecx, [ebp-1]
+mov     edi, ecx
+shl     edi, 3
+lea     eax, [edx+1]
+sub     edi, ecx
+add     eax, edi
+cmp     eax, esi
+jle     short loc_52250
+lea     eax, [ebp-2]
+jmp     short loc_52257
+mov     eax, ecx
+jmp     short loc_52257
+lea     eax, [ebp-1]
+mov     ebx, [esp+34h+var_18]
+add     ebx, edx
+mov     edx, eax
+shl     eax, 3
+sub     eax, edx
+add     eax, ebx
+jmp     short loc_52277
+cmp     edx, 1
+jnz     short loc_52274
+mov     eax, [ebx+1Ch]
+sub     eax, edx
+jmp     short loc_52277
+mov     eax, [ebx+1Ch]
+add     esp, 24h
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

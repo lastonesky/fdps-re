@@ -1,0 +1,9 @@
+; sub_4EED7  @0x4EED7-0x4EEF6
+mov     eax, es:[esi]
+lea     edx, [ebp+6Ch]
+call    sub_506EE
+lea     eax, [edi+ebp+1Ch]
+lea     edx, [ebp+6Ch]
+lea     ebx, [edi+ebp+1Ch]
+call    sub_500D0
+jmp     dword ptr ds:[ebp+76h]

@@ -1,0 +1,19 @@
+; __cnvs2d  @0x54AB3-0x54ADF
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+push    0
+mov     edx, [ebp+arg_0]
+push    edx
+call    strtod
+mov     [ebp+var_8], eax
+mov     [ebp+var_4], edx
+add     esp, 8
+mov     eax, [ebp+arg_4]
+mov     edx, [ebp+var_8]
+mov     [eax], edx
+mov     edx, [ebp+var_4]
+mov     [eax+4], edx
+mov     esp, ebp
+pop     ebp
+retn

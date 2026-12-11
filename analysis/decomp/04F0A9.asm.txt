@@ -1,0 +1,15 @@
+; sub_4F0A9  @0x4F0A9-0x4F0C9
+mov     eax, es:[esi]
+mov     edx, es:[esi+4]
+lea     ebx, [ebp+6Ch]
+call    sub_50734
+lea     eax, [edi+ebp+1Ch]
+lea     edx, [ebp+6Ch]
+call    sub_50296
+jmp     loc_4EBA0
+inc     eax
+mov     dx, ds:[ebp+4]
+and     dx, 0B8FFh
+or      dh, byte ptr cs:(dword_4E5B4+96h)[eax]
+mov     ds:[ebp+4], dx
+jmp     sub_4E9AC

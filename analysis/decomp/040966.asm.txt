@@ -1,0 +1,66 @@
+; sub_40966  @0x40966-0x40A4B
+push    esi
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_409A6
+cmp     edx, 1
+jz      short loc_4098D
+cmp     dword_69E84, 0
+jz      short loc_409A6
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_409A6
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_409A6
+mov     eax, 1
+jmp     short loc_409A8
+xor     eax, eax
+test    eax, eax
+jz      short loc_409C5
+mov     edi, [esp+0Ch+arg_0]
+push    edi
+push    offset aAilSequenceSta; "AIL_sequence_status(0x%X)\n"
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 0Ch
+mov     eax, [esp+0Ch+arg_0]
+push    eax
+call    sub_4A4E0
+add     esp, 4
+mov     esi, eax
+cmp     dword_69E80, 0
+jz      loc_3E8B4
+cmp     dword_69E6C, 1
+jz      short loc_409F7
+cmp     dword_69E84, 0
+jz      loc_3E8B4
+call    sub_44CB2
+test    eax, eax
+jnz     loc_3E8B4
+xor     ebx, ebx
+jmp     short loc_40A1D
+push    offset asc_62277; " "
+mov     edi, dword_69E7C
+push    edi
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_40A08
+mov     ebx, 1
+jmp     short loc_40A3E
+push    offset unk_62279
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_40A29
+jmp     loc_3DFE6

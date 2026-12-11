@@ -1,0 +1,70 @@
+; sub_567FD  @0x567FD-0x56895
+mov     ebp, [ebp+1Ch]
+mov     bx, ds:word_70024
+lodsb
+mov     cl, al
+shl     cl, 1
+jb      short loc_5684F
+nop
+nop
+nop
+nop
+shl     cl, 1
+jb      short loc_56832
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+sub     bx, cx
+lodsb
+mov     al, [eax+ebp]
+rep stosb
+or      bx, bx
+jnz     short loc_56807
+jmp     short loc_56885
+db 3 dup(90h)
+shr     cl, 2
+inc     cl
+sub     bx, cx
+sub     bx, cx
+lodsb
+mov     al, [eax+ebp]
+inc     edi
+stosb
+loop    loc_56841
+or      bx, bx
+jnz     short loc_56807
+jmp     short loc_56885
+db 3 dup(90h)
+shl     cl, 1
+jb      short loc_56870
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+sub     bx, cx
+lodsb
+mov     al, [eax+ebp]
+stosb
+loop    loc_5685F
+or      bx, bx
+jnz     short loc_56807
+jmp     short loc_56885
+align 10h
+shr     cl, 2
+inc     cl
+sub     bx, cx
+mov     al, [edi]
+mov     al, [eax+ebp]
+stosb
+loop    loc_56878
+or      bx, bx
+jnz     short loc_56807
+add     edi, edx
+dec     ds:word_70022
+jnz     loc_56800
+retn

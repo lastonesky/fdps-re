@@ -1,0 +1,57 @@
+; sub_2EFD0  @0x2EFD0-0x2F074
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_2EFDC
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+cmp     eax, [ebp+arg_10]
+jl      short loc_2F006
+jmp     short loc_2F06D
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_2EFF4
+mov     eax, [ebp+var_4]
+add     eax, [ebp+arg_0]
+push    eax
+push    3C8h
+call    outp
+add     esp, 8
+mov     eax, [ebp+arg_4]
+add     eax, [ebp+var_4]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+push    3C9h
+call    outp
+add     esp, 8
+mov     eax, [ebp+arg_8]
+add     eax, [ebp+var_4]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+push    3C9h
+call    outp
+add     esp, 8
+mov     eax, [ebp+arg_C]
+add     eax, [ebp+var_4]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+push    3C9h
+call    outp
+add     esp, 8
+jmp     short loc_2EFFE
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

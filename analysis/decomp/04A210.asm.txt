@@ -1,0 +1,19 @@
+; sub_4A210  @0x4A210-0x4A243
+push    esi
+mov     esi, [esp+4+arg_0]
+test    esi, esi
+jz      short loc_4A241
+cmp     dword ptr [esi+4], 1
+jz      short loc_4A241
+push    esi
+call    sub_406A5
+add     esp, 4
+push    esi
+call    sub_48BF0
+mov     eax, [esi+10h]
+mov     dword ptr [esi+4], 4
+add     eax, 8
+add     esp, 4
+mov     [esi+14h], eax
+pop     esi
+retn

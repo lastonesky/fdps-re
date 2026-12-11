@@ -1,0 +1,5 @@
+; sub_4EC22  @0x4EC22-0x4EC2A
+xor     ebx, ebx
+add     ebx, [ebp+18h]
+mov     ecx, edx
+retn

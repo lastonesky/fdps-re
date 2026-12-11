@@ -1,0 +1,302 @@
+; sub_56E84  @0x56E84-0x572C1
+mov     ebp, [ebp+1Ch]
+mov     ax, [ebp+0]
+mov     ds:word_70028, ax
+mov     ax, [ebp+4]
+mov     ds:word_7002A, ax
+mov     dx, [ebp+8]
+mov     ax, [ebp+0Ch]
+mov     ds:word_70048, 0
+mov     ds:word_7004A, 0
+xor     ebp, ebp
+mov     bp, ds:word_7002E
+cmp     dx, 0
+jg      short loc_56F29
+nop
+nop
+nop
+nop
+cmp     ax, 0
+jg      short loc_56EFF
+nop
+nop
+nop
+nop
+neg     dx
+neg     ax
+mov     ds:dword_70034, 0FFFFFFFFh
+mov     ds:dword_70038, ebp
+mov     ds:dword_7003C, 0FFFFFFFFh
+neg     ebp
+mov     ds:dword_70040, ebp
+jmp     loc_56F7D
+neg     dx
+neg     ebp
+mov     ds:dword_70034, 0FFFFFFFFh
+mov     ds:dword_70038, ebp
+mov     ds:dword_70040, ebp
+mov     ds:dword_7003C, 1
+jmp     short loc_56F7D
+db 3 dup(90h)
+cmp     ax, 0
+jg      short loc_56F5B
+nop
+nop
+nop
+nop
+neg     ax
+mov     ds:dword_70034, 1
+mov     ds:dword_70038, ebp
+mov     ds:dword_7003C, 0FFFFFFFFh
+mov     ds:dword_70040, ebp
+jmp     short loc_56F7D
+db 3 dup(90h)
+mov     ds:dword_70034, 1
+mov     ds:dword_70040, ebp
+neg     ebp
+mov     ds:dword_70038, ebp
+mov     ds:dword_7003C, 1
+mov     ds:word_7004C, dx
+mov     ds:word_7004E, ax
+mov     bp, ds:word_7002A
+mov     ds:word_7002C, bp
+mov     ds:word_70026, bp
+mov     bx, ds:word_70028
+mov     bp, bx
+mov     ds:word_70044, 0
+mov     ds:word_70046, 0
+push    esi
+push    edi
+lodsb
+mov     cl, al
+shl     cl, 1
+jnb     short loc_56FCD
+nop
+nop
+nop
+nop
+jmp     loc_5710D
+shl     cl, 1
+jnb     short loc_56FDA
+nop
+nop
+nop
+nop
+jmp     loc_57064
+shr     cl, 2
+inc     cl
+lodsb
+cmp     bp, ds:word_70024
+jnb     short loc_56FFA
+nop
+nop
+nop
+nop
+add     bp, ds:word_70028
+dec     cl
+jnz     short loc_56FE0
+jmp     short loc_56FBD
+sub     bp, ds:word_70024
+mov     [edi], al
+mov     dx, ds:word_70044
+add     dx, ds:word_7004C
+cmp     dx, 1000h
+jb      short loc_57027
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+add     edi, ds:dword_70034
+mov     ds:word_70044, dx
+mov     dx, ds:word_70046
+add     dx, ds:word_7004E
+cmp     dx, 1000h
+jb      short loc_57054
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+mov     [edi], al
+add     edi, ds:dword_70038
+mov     ds:word_70046, dx
+dec     bx
+jnz     short loc_56FE0
+jmp     loc_5722B
+shr     cl, 2
+inc     cl
+shl     cx, 1
+lodsb
+xor     ah, ah
+cmp     bp, ds:word_70024
+jnb     short loc_5708F
+nop
+nop
+nop
+nop
+add     bp, ds:word_70028
+xor     ah, 1
+dec     cl
+jnz     short loc_5706F
+jmp     loc_56FBD
+sub     bp, ds:word_70024
+or      ah, ah
+jz      short loc_570A0
+nop
+nop
+nop
+nop
+mov     [edi], al
+mov     dx, ds:word_70044
+add     dx, ds:word_7004C
+cmp     dx, 1000h
+jb      short loc_570C4
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+add     edi, ds:dword_70034
+mov     ds:word_70044, dx
+mov     dx, ds:word_70046
+add     dx, ds:word_7004E
+cmp     dx, 1000h
+jb      short loc_570F9
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+or      ah, ah
+jz      short loc_570F3
+nop
+nop
+nop
+nop
+mov     [edi], al
+add     edi, ds:dword_70038
+mov     ds:word_70046, dx
+dec     bx
+jnz     loc_5706F
+jmp     loc_5722B
+shl     cl, 1
+jb      loc_571A8
+shr     cl, 2
+inc     cl
+cmp     bp, ds:word_70024
+jnb     short loc_57138
+nop
+nop
+nop
+nop
+add     bp, ds:word_70028
+inc     esi
+dec     cl
+jnz     short loc_5711A
+jmp     loc_56FBD
+sub     bp, ds:word_70024
+mov     al, [esi]
+mov     [edi], al
+mov     dx, ds:word_70044
+add     dx, ds:word_7004C
+cmp     dx, 1000h
+jb      short loc_57167
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+add     edi, ds:dword_70034
+mov     ds:word_70044, dx
+mov     dx, ds:word_70046
+add     dx, ds:word_7004E
+cmp     dx, 1000h
+jb      short loc_57194
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+mov     [edi], al
+add     edi, ds:dword_70038
+mov     ds:word_70046, dx
+dec     bx
+jnz     loc_5711A
+jmp     loc_5722B
+shr     cl, 2
+inc     cl
+cmp     bp, ds:word_70024
+jnb     short loc_571CA
+nop
+nop
+nop
+nop
+add     bp, ds:word_70028
+dec     cl
+jnz     short loc_571AD
+jmp     loc_56FBD
+sub     bp, ds:word_70024
+mov     dx, ds:word_70044
+add     dx, ds:word_7004C
+cmp     dx, 1000h
+jb      short loc_571F5
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+add     edi, ds:dword_70034
+mov     ds:word_70044, dx
+mov     dx, ds:word_70046
+add     dx, ds:word_7004E
+cmp     dx, 1000h
+jb      short loc_57220
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+add     edi, ds:dword_70038
+mov     ds:word_70046, dx
+dec     bx
+jnz     short loc_571AD
+pop     edi
+pop     esi
+mov     dx, ds:word_70026
+cmp     dx, ds:word_70022
+ja      short loc_5724F
+nop
+nop
+nop
+nop
+call    sub_56B39
+add     dx, ds:word_7002A
+jmp     short loc_57234
+sub     dx, ds:word_70022
+mov     ds:word_70026, dx
+mov     dx, ds:word_70048
+add     dx, ds:word_7004E
+cmp     dx, 1000h
+jb      short loc_57281
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+add     edi, ds:dword_7003C
+mov     ds:word_70048, dx
+mov     dx, ds:word_7004A
+add     dx, ds:word_7004C
+cmp     dx, 1000h
+jb      short loc_572AC
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+add     edi, ds:dword_70040
+mov     ds:word_7004A, dx
+dec     ds:word_7002C
+jnz     loc_56F9F
+retn

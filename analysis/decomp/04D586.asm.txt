@@ -1,0 +1,31 @@
+; makelist  @0x4D586-0x4D5CA
+push    ebx
+push    esi
+mov     ebx, [esp+8+arg_0]
+mov     esi, [esp+8+arg_4]
+push    20h ; ' '
+push    0
+push    esi
+call    memset
+xor     eax, eax
+add     esp, 0Ch
+mov     al, [ebx]
+inc     ebx
+test    eax, eax
+jz      short loc_4D5C5
+mov     edx, eax
+and     eax, 7
+sar     edx, 3
+mov     al, byte_63738[eax]
+or      [edx+esi], al
+xor     eax, eax
+mov     al, [ebx]
+test    eax, eax
+jz      short loc_4D5C5
+inc     ebx
+cmp     eax, 5Dh ; ']'
+jnz     short loc_4D5A6
+mov     eax, ebx
+pop     esi
+pop     ebx
+retn

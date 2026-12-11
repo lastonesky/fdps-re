@@ -1,0 +1,15 @@
+; sub_52C59  @0x52C59-0x52C80
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+xor     eax, 8000h
+xor     edx, 8000h
+xchg    al, ah
+xchg    dl, dh
+mov     [edi], ax
+mov     [ebx], dx
+add     edi, 2
+add     ebx, 2
+dec     ecx
+jnz     short sub_52C59
+retn

@@ -1,0 +1,55 @@
+; __qwrite  @0x5474A-0x547C3
+push    ebx
+push    esi
+push    edi
+mov     edi, [esp+0Ch+arg_0]
+push    edi
+call    __IOMode
+add     esp, 4
+test    al, 80h
+jz      short loc_54791
+mov     al, 2
+mov     ebx, edi
+xor     edx, edx
+mov     ah, 42h ; 'B'
+mov     ecx, edx
+shr     ecx, 10h
+int     21h; DOS - 2+ - MOVE FILE READ/WRITE POINTER (LSEEK)
+rcl     dx, 1
+ror     dx, 1
+shl     edx, 10h
+mov     dx, ax
+mov     esi, edx
+test    edx, edx
+jge     short loc_54791
+xor     eax, eax
+mov     ax, dx
+push    eax
+call    __set_errno_dos
+add     esp, 4
+pop     edi
+pop     esi
+pop     ebx
+retn
+mov     edx, [esp+0Ch+arg_4]
+mov     ecx, [esp+0Ch+arg_8]
+mov     ebx, edi
+mov     ah, 40h ; '@'
+int     21h; DOS - 2+ - WRITE TO FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+mov     edx, eax
+mov     esi, eax
+mov     edi, eax
+test    eax, eax
+jl      short loc_5477F
+cmp     eax, [esp+0Ch+arg_8]
+jz      short loc_547BD
+push    0Ch
+call    __set_errno
+add     esp, 4
+mov     eax, edi
+pop     edi
+pop     esi
+pop     ebx
+retn

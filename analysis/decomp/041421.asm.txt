@@ -1,0 +1,81 @@
+; sub_41421  @0x41421-0x41529
+push    esi
+push    edi
+push    ebp
+mov     edi, [esp+0Ch+arg_4]
+mov     esi, [esp+0Ch+arg_8]
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_41469
+cmp     edx, 1
+jz      short loc_41450
+cmp     dword_69E84, 0
+jz      short loc_41469
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_41469
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_41469
+mov     eax, 1
+jmp     short loc_4146B
+xor     eax, eax
+test    eax, eax
+jz      short loc_4148A
+push    esi
+push    edi
+mov     eax, [esp+14h+arg_0]
+push    eax
+push    offset aAilSequencePos; "AIL_sequence_position(0x%X,0x%X,0x%X)\n"
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 14h
+push    esi
+push    edi
+mov     ebx, [esp+14h+arg_0]
+push    ebx
+call    sub_4A790
+add     esp, 0Ch
+cmp     dword_69E80, 0
+jz      loc_3D9A2
+cmp     dword_69E6C, 1
+jz      short loc_414BC
+cmp     dword_69E84, 0
+jz      loc_3D9A2
+call    sub_44CB2
+test    eax, eax
+jnz     loc_3D9A2
+xor     ebx, ebx
+jmp     short loc_414E2
+push    offset asc_62277; " "
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_414CD
+mov     ebx, 1
+jmp     short loc_41503
+push    offset unk_62279
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_414EE
+mov     eax, [edi]
+inc     eax
+push    eax
+mov     eax, [esi]
+inc     eax
+push    eax
+push    offset aResultDD; "Result = %d:%d\n"
+mov     esi, dword_69E7C
+push    esi
+call    fprintf
+jmp     loc_3FA51

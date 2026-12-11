@@ -1,0 +1,31 @@
+; sub_4BA09  @0x4BA09-0x4BA5D
+push    esi
+push    edi
+push    ebp
+mov     edi, [esp+0Ch+arg_0]
+xor     esi, esi
+jmp     short loc_4BA27
+mov     eax, esi
+mov     ebx, [edi+eax*4+494h]
+push    ebx
+call    sub_3EBFE
+add     esp, 4
+inc     esi
+cmp     esi, [edi+4D4h]
+jl      short loc_4BA14
+mov     ecx, [edi+0Ch]
+push    ecx
+mov     esi, [edi]
+push    esi
+call    sub_41866
+add     esp, 8
+mov     ebp, [edi+10h]
+push    ebp
+mov     eax, [edi]
+push    eax
+call    sub_41953
+add     esp, 8
+push    65Ch
+push    edi
+call    sub_3C792
+jmp     loc_4B88A

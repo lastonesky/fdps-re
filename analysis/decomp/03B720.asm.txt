@@ -1,0 +1,20 @@
+; sub_3B720  @0x3B720-0x3B758
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+call    sub_39B80
+call    sub_23950
+mov     eax, (offset aCwin27Dat+2); "Win27.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+call    sub_39BE0
+mov     dword_69CF4, 1Ch
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

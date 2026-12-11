@@ -1,0 +1,31 @@
+; sub_47450  @0x47450-0x474A4
+mov     eax, [esp+arg_0]
+test    eax, eax
+jnz     short loc_4745E
+mov     eax, 0FFFFFFFFh; W?seekoff$:streambuf$n(lii)l
+retn
+mov     edx, [eax+2Ch]
+cmp     edx, 0FFFFFFFEh
+jb      short loc_4748C
+jbe     short loc_4746F
+cmp     edx, 0FFFFFFFFh
+jz      short loc_47480
+jmp     short loc_4748C
+mov     dword ptr [eax+24h], 0
+mov     dword ptr [eax+2Ch], 0FFFFFFFFh
+xor     eax, eax
+retn
+mov     edx, [eax+28h]
+mov     [eax+2Ch], edx
+mov     eax, 1
+retn
+mov     edx, [eax+2Ch]
+mov     ebx, [eax+28h]
+cmp     edx, ebx
+jnz     short loc_4749C
+mov     eax, 0FFFFFFFFh; W?seekoff$:streambuf$n(lii)l
+retn
+mov     [eax+2Ch], ebx
+mov     eax, ebx
+xor     al, 1
+retn

@@ -1,0 +1,558 @@
+; sub_2E840  @0x2E840-0x2EFC2
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 298h
+lea     edi, [ebp+var_C]
+mov     esi, offset dword_2B030
+movsd
+movsd
+movsb
+lea     edi, [ebp+var_24]
+mov     esi, offset byte_2B039
+movsd
+movsd
+movsb
+lea     edi, [ebp+var_18]
+mov     esi, offset word_2B042
+movsd
+movsd
+movsb
+mov     ecx, 7
+lea     edi, [ebp+var_214]
+mov     esi, offset byte_2B04B
+rep movsd
+movsb
+mov     ecx, 7
+lea     edi, [ebp+var_274]
+mov     esi, offset dword_2B068
+rep movsd
+movsb
+mov     ecx, 7
+lea     edi, [ebp+var_1F4]
+mov     esi, offset byte_2B085
+rep movsd
+movsb
+lea     edi, [ebp+var_7C]
+mov     esi, offset word_2B0A2
+movsd
+movsd
+movsd
+movsd
+movsb
+lea     edi, [ebp+var_90]
+mov     esi, offset byte_2B0B3
+movsd
+movsd
+movsd
+movsd
+movsb
+lea     edi, [ebp+var_68]
+mov     esi, offset dword_2B0C4
+movsd
+movsd
+movsd
+movsd
+movsb
+mov     ecx, 7
+lea     edi, [ebp+var_1D4]
+mov     esi, offset byte_2B0D5
+rep movsd
+movsb
+mov     ecx, 7
+lea     edi, [ebp+var_294]
+mov     esi, offset word_2B0F2
+rep movsd
+movsw
+mov     ecx, 7
+lea     edi, [ebp+var_194]
+mov     esi, offset dword_2B110
+rep movsd
+movsb
+lea     edi, [ebp+var_44]
+mov     esi, offset byte_2B12D
+movsd
+movsd
+movsd
+movsb
+lea     edi, [ebp+var_34]
+mov     esi, offset word_2B13A
+movsd
+movsd
+movsd
+movsb
+lea     edi, [ebp+var_54]
+mov     esi, offset byte_2B147
+movsd
+movsd
+movsd
+movsb
+mov     ecx, 7
+lea     edi, [ebp+var_254]
+mov     esi, offset dword_2B154
+rep movsd
+movsb
+mov     ecx, 7
+lea     edi, [ebp+var_1B4]
+mov     esi, offset byte_2B171
+rep movsd
+movsb
+mov     ecx, 7
+lea     edi, [ebp+var_134]
+mov     esi, offset word_2B18E
+rep movsd
+movsb
+mov     ecx, 5
+lea     edi, [ebp+var_E4]
+mov     esi, offset byte_2B1AB
+rep movsd
+movsb
+mov     ecx, 5
+lea     edi, [ebp+var_FC]
+mov     esi, offset dword_2B1C0
+rep movsd
+movsb
+mov     ecx, 5
+lea     edi, [ebp+var_114]
+mov     esi, offset byte_2B1D5
+rep movsd
+movsb
+lea     edi, [ebp+var_CC]
+mov     esi, offset word_2B1EA
+movsd
+movsd
+movsd
+movsd
+movsw
+movsb
+lea     edi, [ebp+var_B8]
+mov     esi, offset byte_2B1FD
+movsd
+movsd
+movsd
+movsd
+movsw
+movsb
+lea     edi, [ebp+var_A4]
+mov     esi, offset dword_2B210
+movsd
+movsd
+movsd
+movsd
+movsw
+movsb
+mov     ecx, 7
+lea     edi, [ebp+var_154]
+mov     esi, offset byte_2B223
+rep movsd
+movsb
+mov     ecx, 7
+lea     edi, [ebp+var_174]
+mov     esi, offset dword_2B240
+rep movsd
+movsb
+mov     ecx, 7
+lea     edi, [ebp+var_234]
+mov     esi, offset byte_2B25D
+rep movsd
+movsb
+call    sub_309C0
+mov     eax, dword_69D20
+cmp     eax, dword_69D64
+jz      loc_2EFBB
+mov     eax, dword_69CF4
+mov     [ebp+var_298], eax
+cmp     [ebp+var_298], 15h
+jb      short loc_2EAA4
+cmp     [ebp+var_298], 15h
+jbe     loc_2ED0D
+cmp     [ebp+var_298], 1Ah
+jb      short loc_2EA80
+cmp     [ebp+var_298], 1Ah
+jbe     loc_2EAF4
+cmp     [ebp+var_298], 1Ch
+jbe     loc_2EEA2
+cmp     [ebp+var_298], 1Dh
+jz      loc_2EF2C
+jmp     loc_2EFB1
+jmp     loc_2EFB1
+cmp     [ebp+var_298], 16h
+jbe     loc_2ED8E
+cmp     [ebp+var_298], 17h
+jz      loc_2EE18
+jmp     loc_2EFB1
+jmp     loc_2EFB1
+cmp     [ebp+var_298], 2
+jb      short loc_2EAE7
+cmp     [ebp+var_298], 2
+jbe     loc_2EB75
+cmp     [ebp+var_298], 8
+jb      short loc_2EAE2
+cmp     [ebp+var_298], 8
+jbe     loc_2EBFF
+cmp     [ebp+var_298], 14h
+jz      loc_2EC83
+jmp     loc_2EFB1
+jmp     loc_2EFB1
+cmp     [ebp+var_298], 0
+jnz     loc_2EFB1
+mov     edx, dword_69D24
+inc     edx
+mov     ebx, 14h
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+mov     dword_69D24, edx
+push    5
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_18]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_24]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_C]
+add     eax, edx
+push    eax
+push    0F0h
+call    sub_2EFD0
+add     esp, 14h
+jmp     loc_2EFB1
+mov     edx, dword_69D24
+inc     edx
+mov     ebx, 3Ch ; '<'
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+mov     dword_69D24, edx
+push    0Fh
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_1F4]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_274]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_214]
+add     eax, edx
+push    eax
+push    0F0h
+call    sub_2EFD0
+add     esp, 14h
+jmp     loc_2EFB1
+mov     edx, dword_69D24
+inc     edx
+mov     ebx, 24h ; '$'
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+mov     dword_69D24, edx
+push    9
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_68]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_90]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_7C]
+add     eax, edx
+push    eax
+push    0F6h
+call    sub_2EFD0
+add     esp, 14h
+jmp     loc_2EFB1
+mov     edx, dword_69D24
+inc     edx
+mov     ebx, 3Ch ; '<'
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+mov     dword_69D24, edx
+push    0Fh
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_194]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_294]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_1D4]
+add     eax, edx
+push    eax
+push    0F0h
+call    sub_2EFD0
+add     esp, 14h
+jmp     loc_2EFB1
+mov     edx, dword_69D24
+inc     edx
+mov     ebx, 1Ch
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+mov     dword_69D24, edx
+push    7
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_54]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_34]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_44]
+add     eax, edx
+push    eax
+push    0F8h
+call    sub_2EFD0
+add     esp, 14h
+jmp     loc_2EFB1
+mov     edx, dword_69D24
+inc     edx
+mov     ebx, 3Ch ; '<'
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+mov     dword_69D24, edx
+push    0Fh
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_134]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_1B4]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_254]
+add     eax, edx
+push    eax
+push    0F0h
+call    sub_2EFD0
+add     esp, 14h
+jmp     loc_2EFB1
+mov     edx, dword_69D24
+inc     edx
+mov     ebx, 2Ch ; ','
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+mov     dword_69D24, edx
+push    0Bh
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_114]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_FC]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_E4]
+add     eax, edx
+push    eax
+push    0F0h
+call    sub_2EFD0
+add     esp, 14h
+jmp     loc_2EFB1
+mov     edx, dword_69D24
+inc     edx
+mov     ebx, 28h ; '('
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+mov     dword_69D24, edx
+push    0Ah
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_A4]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_B8]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_CC]
+add     eax, edx
+push    eax
+push    0F5h
+call    sub_2EFD0
+add     esp, 14h
+jmp     loc_2EFB1
+mov     edx, dword_69D24
+inc     edx
+mov     ebx, 3Ch ; '<'
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+mov     dword_69D24, edx
+push    0Fh
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_234]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_174]
+add     eax, edx
+push    eax
+mov     eax, dword_69D24
+mov     edx, dword_69D24
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+lea     edx, [ebp+var_154]
+add     eax, edx
+push    eax
+push    0F0h
+call    sub_2EFD0
+add     esp, 14h
+mov     eax, dword_69D64
+mov     dword_69D20, eax
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

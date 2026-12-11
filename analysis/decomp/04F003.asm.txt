@@ -1,0 +1,17 @@
+; sub_4F003  @0x4F003-0x4F03F
+lea     ebx, [edi+ebp+1Ch]
+push    dword ptr [ebx]
+push    dword ptr [ebx+4]
+push    dword ptr [ebx+6]
+lea     eax, [edi+ebp+1Ch]
+mov     dx, ds:[ebp+0]
+and     dx, 0C00h
+call    sub_509BF
+lea     eax, [edi+ebp+1Ch]
+call    sub_5067F
+mov     es:[esi], eax
+lea     ebx, [edi+ebp+1Ch]
+pop     dword ptr [ebx+6]
+pop     dword ptr [ebx+4]
+pop     dword ptr [ebx]
+jmp     sub_4E9AC

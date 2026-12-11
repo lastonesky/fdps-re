@@ -1,0 +1,57 @@
+; sub_49D40  @0x49D40-0x49DB8
+push    esi
+push    edi
+mov     esi, [esp+8+arg_0]
+mov     edi, offset aSample; "SAMPLE"
+push    edi
+mov     al, [esi]
+mov     [edi], al
+cmp     al, 0
+jz      short loc_49D64
+mov     al, [esi+1]
+add     esi, 2
+mov     [edi+1], al
+add     edi, 2
+cmp     al, 0
+jnz     short loc_49D4C
+pop     edi
+sub     ecx, ecx
+dec     ecx
+xor     eax, eax
+repne scasb
+not     ecx
+dec     ecx
+lea     edx, [ecx-1]
+test    edx, edx
+jz      short loc_49DB5
+xor     eax, eax
+mov     al, byte ptr aSample[edx]; "SAMPLE"
+cmp     eax, 5Ch ; '\'
+jnz     short loc_49DA2
+mov     edi, offset aSample; "SAMPLE"
+sub     ecx, ecx
+dec     ecx
+xor     eax, eax
+repne scasb
+not     ecx
+dec     ecx
+dec     ecx
+cmp     edx, ecx
+jnz     short loc_49DB5
+xor     bl, bl
+mov     byte ptr aSample[ecx], bl; "SAMPLE"
+pop     edi
+pop     esi
+retn
+cmp     eax, 2Eh ; '.'
+jnz     short loc_49DB2
+xor     ah, ah
+mov     byte ptr aSample[edx], ah; "SAMPLE"
+pop     edi
+pop     esi
+retn
+dec     edx
+jnz     short loc_49D76
+pop     edi
+pop     esi
+retn

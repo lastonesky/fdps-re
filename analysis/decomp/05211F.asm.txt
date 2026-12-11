@@ -1,0 +1,12 @@
+; _gmtime  @0x5211F-0x52142
+mov     eax, [esp+arg_4]
+push    eax
+mov     dword ptr [eax+20h], 0
+mov     eax, [esp+4+timer]
+push    0
+mov     edx, [eax]
+push    edx
+push    63DFh
+call    __brktime
+add     esp, 10h
+retn

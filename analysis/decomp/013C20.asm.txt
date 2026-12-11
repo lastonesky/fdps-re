@@ -1,0 +1,40 @@
+; sub_13C20  @0x13C20-0x13C88
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+mov     [ebp+var_C], 0
+mov     [ebp+var_10], 0
+mov     eax, [ebp+var_10]
+cmp     eax, [ebp+arg_0]
+jl      short loc_13C4C
+jmp     short loc_13C78
+mov     eax, [ebp+var_10]
+inc     [ebp+var_10]
+jmp     short loc_13C3A
+mov     eax, [ebp+arg_4]
+add     eax, [ebp+var_10]
+mov     al, [eax]
+and     eax, 0FFh
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+add     eax, [ebp+arg_8]
+cmp     byte ptr [eax], 0
+jnz     short loc_13C76
+mov     eax, [ebp+arg_C]
+add     [ebp+var_C], eax
+jmp     short loc_13C44
+mov     eax, [ebp+var_C]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

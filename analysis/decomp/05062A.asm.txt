@@ -1,0 +1,4 @@
+; sub_5062A  @0x5062A-0x5062F
+push    ebx
+mov     bl, 0A0h
+jmp     short loc_50687

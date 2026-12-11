@@ -1,0 +1,23 @@
+; __close  @0x4BFD0-0x4C005
+push    ebx
+mov     ebx, [esp+4+arg_0]
+mov     ah, 3Eh ; '>'
+int     21h; DOS - 2+ - CLOSE A FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+test    eax, eax
+jl      short loc_4BFF4
+push    0
+mov     edx, [esp+8+arg_0]
+push    edx
+call    __SetIOMode
+add     esp, 8
+xor     eax, eax
+pop     ebx
+retn
+push    4
+call    __set_errno
+mov     eax, 0FFFFFFFFh
+add     esp, 4
+pop     ebx
+retn

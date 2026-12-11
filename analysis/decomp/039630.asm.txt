@@ -1,0 +1,19 @@
+; sub_39630  @0x39630-0x3965E
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+mov     [ebp+arg_0], 0
+mov     eax, 1
+push    eax
+push    3
+push    dword_69CF4
+call    sub_23800
+add     esp, 0Ch
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

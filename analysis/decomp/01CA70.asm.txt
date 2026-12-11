@@ -1,0 +1,38 @@
+; sub_1CA70  @0x1CA70-0x1CAC5
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+cmp     [ebp+arg_C], 0
+jg      short loc_1CA8B
+mov     [ebp+var_4], 0
+jmp     short loc_1CA9E
+imul    edx, [ebp+arg_10], 29h ; ')'
+add     edx, [ebp+arg_C]
+dec     edx
+mov     eax, edx
+sar     edx, 1Fh
+idiv    [ebp+arg_C]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+arg_18]
+push    eax
+mov     eax, [ebp+arg_14]
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_1CAD0
+add     esp, 18h
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

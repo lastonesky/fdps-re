@@ -1,0 +1,34 @@
+; sub_3E3F2  @0x3E3F2-0x3E45F
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3E431
+cmp     edx, 1
+jz      short loc_3E418
+cmp     dword_69E84, 0
+jz      short loc_3E431
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3E431
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3E431
+mov     eax, 1
+jmp     short loc_3E433
+xor     eax, eax
+test    eax, eax
+jz      short loc_3E450
+mov     edi, [esp+8+arg_0]
+push    edi
+push    offset aAilStopTimerU; "AIL_stop_timer(%u)\n"
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 0Ch
+mov     eax, [esp+8+arg_0]
+push    eax
+call    sub_44DCC
+jmp     loc_3DA14

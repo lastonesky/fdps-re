@@ -1,0 +1,41 @@
+; pcopy  @0x5601E-0x56073
+push    ebx
+push    esi
+push    edi
+mov     eax, [esp+0Ch+arg_0]
+mov     ebx, [esp+0Ch+arg_4]
+test    eax, eax
+jnz     short loc_56033
+mov     eax, ebx
+pop     edi
+pop     esi
+pop     ebx
+retn
+mov     edx, [esp+0Ch+arg_C]
+sub     edx, [esp+0Ch+arg_8]
+mov     [eax], ebx
+cmp     edx, 93h
+jb      short loc_5604A
+mov     edx, 92h
+mov     esi, [esp+0Ch+arg_8]
+mov     edi, ebx
+mov     ecx, edx
+push    es
+mov     eax, ds
+mov     es, eax
+push    edi
+mov     eax, ecx
+shr     ecx, 2
+repne movsd
+mov     cl, al
+and     cl, 3
+repne movsb
+pop     edi
+pop     es
+lea     eax, [ebx+edx]
+mov     byte ptr [eax], 0
+inc     eax
+pop     edi
+pop     esi
+pop     ebx
+retn

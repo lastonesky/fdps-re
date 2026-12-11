@@ -1,0 +1,6 @@
+; _tolower  @0x4BB2A-0x4BB38
+mov     edx, [esp+arg_0]
+push    edx
+call    tolower
+add     esp, 4
+retn

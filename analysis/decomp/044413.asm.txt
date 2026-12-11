@@ -1,0 +1,18 @@
+; sub_44413  @0x44413-0x4444E
+mov     cl, 7
+mov     ax, 2504h
+mov     edx, dword_60410
+push    ds
+mov     ds, word_60414
+int     21h; DOS - SET INTERRUPT VECTOR
+pop     ds
+cmp     byte_6044E, 3
+jl      short loc_4443A
+call    sub_4444E
+jmp     short locret_4444D
+mov     ecx, cr0
+and     ecx, 0FFFFFFF9h
+mov     dx, word_60416
+or      cx, dx
+mov     cr0, ecx
+retn

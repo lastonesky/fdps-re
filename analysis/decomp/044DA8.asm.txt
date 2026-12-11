@@ -1,0 +1,16 @@
+; sub_44DA8  @0x44DA8-0x44DCC
+push    ebx
+push    esi
+push    edi
+call    sub_3D7B4
+mov     esi, 38h ; '8'
+push    esi
+call    sub_3E323
+add     esp, 4
+sub     esi, 4
+jge     short loc_44DB5
+call    sub_3D7B9
+pop     edi
+pop     esi
+pop     ebx
+retn

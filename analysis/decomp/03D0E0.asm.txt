@@ -1,0 +1,2 @@
+; j___delay  @0x3D0E0-0x3D0E5
+jmp     __delay

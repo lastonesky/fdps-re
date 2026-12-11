@@ -1,0 +1,10 @@
+; tzset  @0x51CDB-0x51CF6
+push    offset aTz
+call    getenv
+add     esp, 4
+test    eax, eax
+jz      short locret_51CF5
+push    eax
+call    __parse_tz
+add     esp, 4
+retn

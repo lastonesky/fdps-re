@@ -1,0 +1,13 @@
+; sub_52CC3  @0x52CC3-0x52CDF
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+xchg    al, ah
+xchg    dl, dh
+mov     [edi], dx
+mov     [ebx], ax
+add     edi, 2
+add     ebx, 2
+dec     ecx
+jnz     short sub_52CC3
+retn

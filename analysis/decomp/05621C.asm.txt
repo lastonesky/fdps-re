@@ -1,0 +1,10 @@
+; _stricmp  @0x5621C-0x56231
+push    ebx
+mov     edx, [esp+4+s2]
+push    edx
+mov     ebx, [esp+8+s1]
+push    ebx
+call    stricmp
+add     esp, 8
+pop     ebx
+retn

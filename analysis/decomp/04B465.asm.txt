@@ -1,0 +1,15 @@
+; sub_4B465  @0x4B465-0x4B490
+mov     eax, [esp+arg_0]
+mov     eax, [eax+1B0h]
+mov     edx, [esp+arg_8]
+push    edx
+mov     ebx, [esp+4+arg_4]
+push    ebx
+mov     ecx, [eax+8]
+push    ecx
+call    sub_4B2BD
+add     esp, 0Ch
+test    eax, eax
+setnz   al
+and     eax, 0FFh
+retn

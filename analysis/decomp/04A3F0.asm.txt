@@ -1,0 +1,40 @@
+; sub_4A3F0  @0x4A3F0-0x4A459
+push    esi
+mov     ebx, [esp+4+arg_0]
+mov     ecx, [esp+4+arg_8]
+test    ebx, ebx
+jz      short loc_4A457
+mov     eax, [ebx]
+inc     dword ptr [eax+14h]
+mov     eax, [esp+4+arg_4]
+mov     [ebx+48h], eax
+mov     eax, [ebx+44h]
+mov     esi, [ebx+48h]
+cmp     eax, esi
+jz      short loc_4A452
+test    ecx, ecx
+jnz     short loc_4A41C
+mov     [ebx+44h], esi
+jmp     short loc_4A452
+mov     eax, ecx
+shl     eax, 5
+sub     eax, ecx
+lea     eax, ds:0[eax*4]
+add     ecx, eax
+mov     eax, [ebx+44h]
+sub     eax, esi
+lea     ecx, ds:0[ecx*8]
+cdq
+xor     eax, edx
+sub     eax, edx
+mov     esi, eax
+mov     edx, ecx
+mov     eax, ecx
+sar     edx, 1Fh
+idiv    esi
+mov     dword ptr [ebx+4Ch], 0
+mov     [ebx+50h], eax
+mov     eax, [ebx]
+dec     dword ptr [eax+14h]
+pop     esi
+retn

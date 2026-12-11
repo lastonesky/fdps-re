@@ -1,0 +1,166 @@
+; sub_20C30  @0x20C30-0x20E5D
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 30h
+mov     eax, offset aChapterSaf; "Chapter.saf"
+push    eax
+mov     eax, offset aMiscVfs; "MISC.VFS"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     [ebp+var_C], eax
+mov     eax, offset aChapterPal; "Chapter.pal"
+push    eax
+mov     eax, offset aMiscVfs; "MISC.VFS"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     [ebp+var_4], eax
+push    0FA00h
+push    0
+push    0A0000h
+call    memset
+add     esp, 0Ch
+push    offset loc_16480
+call    malloc
+add     esp, 4
+mov     [ebp+var_30], eax
+mov     [ebp+var_2C], 170h
+mov     [ebp+var_28], 0F8h
+mov     [ebp+var_14], 0
+mov     [ebp+var_10], 0
+mov     [ebp+var_24], 18h
+mov     [ebp+var_20], 18h
+mov     eax, dword_69CF4
+mov     [ebp+var_18], eax
+mov     eax, [ebp+var_C]
+mov     [ebp+var_1C], eax
+push    0FFFFFFC0h
+push    0FFFFFFC0h
+push    0FFFFFFC0h
+push    0FFh
+push    0
+push    dword_643CC
+call    sub_22F10
+add     esp, 18h
+xor     eax, eax
+push    eax
+lea     eax, [ebp+var_30]
+push    eax
+call    sub_14140
+add     esp, 8
+push    0C8h
+push    140h
+push    140h
+push    0A0000h
+push    170h
+mov     eax, [ebp+var_30]
+add     eax, 2298h
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     [ebp+var_8], 10h
+cmp     [ebp+var_8], 0
+jge     short loc_20D31
+jmp     short loc_20D88
+mov     eax, [ebp+var_8]
+dec     [ebp+var_8]
+jmp     short loc_20D21
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_20D31
+mov     eax, [ebp+var_8]
+neg     eax
+lea     eax, ds:0[eax*4]
+push    eax
+mov     eax, [ebp+var_8]
+neg     eax
+lea     eax, ds:0[eax*4]
+push    eax
+mov     eax, [ebp+var_8]
+neg     eax
+lea     eax, ds:0[eax*4]
+push    eax
+push    0FFh
+push    0
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_22F10
+add     esp, 18h
+push    50h ; 'P'
+call    j___delay
+add     esp, 4
+jmp     short loc_20D29
+push    3E8h
+call    j___delay
+add     esp, 4
+mov     [ebp+var_8], 1
+cmp     [ebp+var_8], 10h
+jle     short loc_20DAC
+jmp     short loc_20E03
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_20D9C
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_20DAC
+mov     eax, [ebp+var_8]
+neg     eax
+lea     eax, ds:0[eax*4]
+push    eax
+mov     eax, [ebp+var_8]
+neg     eax
+lea     eax, ds:0[eax*4]
+push    eax
+mov     eax, [ebp+var_8]
+neg     eax
+lea     eax, ds:0[eax*4]
+push    eax
+push    0FFh
+push    0
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_22F10
+add     esp, 18h
+push    50h ; 'P'
+call    j___delay
+add     esp, 4
+jmp     short loc_20DA4
+push    0FA00h
+push    0
+push    0A0000h
+call    memset
+add     esp, 0Ch
+push    0
+push    0
+push    0
+push    0FFh
+push    0
+push    dword_643CC
+call    sub_22F10
+add     esp, 18h
+mov     eax, [ebp+var_C]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_4]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_30]
+push    eax
+call    free
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

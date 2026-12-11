@@ -1,0 +1,16 @@
+; sub_5367B  @0x5367B-0x536AD
+cmp     esi, dword_61500
+jnb     short locret_536AC
+mov     ah, [esi]
+mov     bh, [esi+1]
+xor     eax, 8000h
+xor     ebx, 8000h
+add     esi, 2
+movsx   ebp, ax
+add     [edi], ebp
+movsx   ebp, bx
+add     [edi+4], ebp
+add     edi, 8
+cmp     edi, dword_61508
+jb      short sub_5367B
+retn

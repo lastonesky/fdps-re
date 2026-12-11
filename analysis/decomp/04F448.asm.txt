@@ -1,0 +1,14 @@
+; sub_4F448  @0x4F448-0x4F478
+lea     eax, [edi+ebp+1Ch]
+mov     dx, ds:[ebp+0]
+and     dx, 0C00h
+call    sub_509BF
+lea     eax, [edi+ebp+1Ch]
+call    sub_5067F
+mov     edx, eax
+cwde
+cmp     eax, edx
+jz      short loc_4F46F
+mov     ax, 8000h
+mov     es:[esi], ax
+jmp     loc_4EB65

@@ -1,0 +1,18 @@
+; sub_44E20  @0x44E20-0x44E50
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+call    sub_3D7B4
+mov     ebx, [ebp+arg_0]
+mov     eax, [ebp+arg_4]
+mov     dword_60520[ebx], eax
+mov     dword_604E0[ebx], 0
+call    sub_4469F
+call    sub_3D7B9
+pop     edi
+pop     esi
+pop     ebx
+leave
+retn

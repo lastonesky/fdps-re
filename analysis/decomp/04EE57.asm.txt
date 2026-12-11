@@ -1,0 +1,13 @@
+; sub_4EE57  @0x4EE57-0x4EE75
+mov     ecx, 7
+push    ds
+push    es
+mov     ax, es
+mov     dx, ds
+mov     es, dx
+mov     ds, ax
+mov     edi, ebp
+rep movsd
+pop     es
+pop     ds
+jmp     sub_4E9AC

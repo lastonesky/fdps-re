@@ -1,0 +1,11 @@
+; sub_5381A  @0x5381A-0x53836
+cmp     esi, dword_61500
+jnb     short locret_53835
+mov     ah, [esi]
+inc     esi
+movsx   ebp, ax
+add     [edi], ebp
+add     edi, 4
+cmp     edi, dword_61508
+jb      short sub_5381A
+retn

@@ -1,0 +1,10 @@
+; sub_4AC90  @0x4AC90-0x4ACA8
+mov     edx, [esp+arg_0]
+test    edx, edx
+jnz     short loc_4AC9B
+xor     eax, eax
+retn
+mov     eax, [esp+arg_4]
+mov     eax, [edx+eax*4+8Ch]
+inc     eax
+retn

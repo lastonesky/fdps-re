@@ -1,0 +1,31 @@
+; sub_160D0  @0x160D0-0x16120
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+mov     [ebp+var_8], 0
+cmp     [ebp+var_8], 4
+jl      short loc_160F3
+jmp     short loc_1610F
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_160E3
+mov     eax, [ebp+var_8]
+lea     eax, ds:0[eax*4]
+add     eax, [ebp+arg_0]
+cmp     dword ptr [eax], 0
+jnz     short loc_1610D
+mov     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+jmp     short loc_16116
+jmp     short loc_160EB
+mov     [ebp+var_4], 0FFFFFFFFh
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

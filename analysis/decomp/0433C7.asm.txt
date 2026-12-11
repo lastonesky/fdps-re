@@ -1,0 +1,17 @@
+; int386x  @0x433C7-0x433EA
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, [esp+10h+arg_8]
+mov     esi, [esp+10h+arg_0]
+mov     edi, [esp+10h+arg_4]
+mov     ebx, [esp+10h+arg_C]
+mov     edx, ebp
+call    __int386x_
+mov     eax, [ebp+0]
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

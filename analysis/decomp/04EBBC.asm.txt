@@ -1,0 +1,35 @@
+; sub_4EBBC  @0x4EBBC-0x4EC0A
+or      ds:[ebp+4], al
+test    ds:[ebp+0], al
+jnz     short locret_4EC09
+push    esi
+push    edi
+push    ecx
+push    es
+push    ds
+sub     esp, 6Ch
+mov     cx, ss
+mov     es, cx
+mov     esi, ebp
+mov     edi, esp
+mov     ecx, 1Bh
+cld
+rep movsd
+movzx   eax, ah
+call    off_60459
+mov     cx, ds
+mov     es, cx
+mov     cx, ss
+mov     ds, cx
+mov     edi, ebp
+mov     esi, esp
+mov     ecx, 1Bh
+cld
+rep movsd
+add     esp, 6Ch
+pop     ds
+pop     es
+pop     ecx
+pop     edi
+pop     esi
+retn

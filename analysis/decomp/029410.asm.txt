@@ -1,0 +1,128 @@
+; sub_29410  @0x29410-0x29630
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+push    dword_64108
+call    free
+add     esp, 4
+push    dword_643BC
+call    free
+add     esp, 4
+push    dword_643AC
+call    free
+add     esp, 4
+push    dword_643CC
+call    free
+add     esp, 4
+push    dword_643E4
+call    free
+add     esp, 4
+push    dword_643C8
+call    free
+add     esp, 4
+push    dword_643E0
+call    free
+add     esp, 4
+push    dword_643C4
+call    free
+add     esp, 4
+push    dword_643D8
+call    free
+add     esp, 4
+push    dword_643DC
+call    free
+add     esp, 4
+push    dword_643B0
+call    free
+add     esp, 4
+push    dword_643D4
+call    free
+add     esp, 4
+push    dword_643D0
+call    free
+add     esp, 4
+push    dword_643A4
+call    free
+add     esp, 4
+push    dword_643B4
+call    free
+add     esp, 4
+push    dword_643A8
+call    free
+add     esp, 4
+push    dword_643A0
+call    free
+add     esp, 4
+push    dword_643C0
+call    free
+add     esp, 4
+cmp     dword_60124, 0
+jz      short loc_2952F
+push    dword_60124
+call    free
+add     esp, 4
+cmp     dword_60120, 0
+jz      short loc_29546
+push    dword_60120
+call    free
+add     esp, 4
+cmp     dword_60144, 0
+jz      short loc_2955D
+push    dword_60144
+call    free
+add     esp, 4
+cmp     dword_60138, 0
+jz      short loc_29574
+push    dword_60138
+call    free
+add     esp, 4
+cmp     dword_6013C, 0
+jz      short loc_2958B
+push    dword_6013C
+call    free
+add     esp, 4
+cmp     dword_60148, 0
+jz      short loc_295A2
+push    dword_60148
+call    free
+add     esp, 4
+cmp     dword_69CD8, 0
+jz      short loc_295B9
+push    dword_69CD8
+call    free
+add     esp, 4
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+cmp     eax, dword_69CDC
+jl      short loc_295D5
+jmp     short loc_2961F
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_295C0
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+push    dword_69CB0[eax]
+call    free
+add     esp, 4
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+push    dword_69C20[eax]
+call    free
+add     esp, 4
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+push    dword_69C98[eax]
+call    free
+add     esp, 4
+jmp     short loc_295CD
+call    sub_18A10
+call    sub_56588
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

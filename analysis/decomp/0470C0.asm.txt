@@ -1,0 +1,7 @@
+; sub_470C0  @0x470C0-0x470CD
+mov     eax, [esp+arg_0]
+test    eax, eax
+jnz     short loc_470C9
+retn
+mov     eax, [eax+44h]
+retn

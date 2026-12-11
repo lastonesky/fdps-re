@@ -1,0 +1,52 @@
+; sub_39700  @0x39700-0x39783
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 20h
+mov     [ebp+var_C], 0FFFFFFFFh
+xor     eax, eax
+mov     edx, [ebp+arg_4]
+mov     al, [edx]
+mov     [ebp+var_10], eax
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, [ebp+var_10]
+jl      short loc_39733
+jmp     short loc_39773
+inc     [ebp+var_8]
+jmp     short loc_39724
+push    0Dh
+imul    eax, [ebp+var_8], 1Ah
+add     eax, [ebp+arg_4]
+add     eax, 11h
+push    eax
+lea     eax, [ebp+var_20]
+push    eax
+call    memcpy
+add     esp, 0Ch
+mov     eax, [ebp+arg_0]
+push    eax
+call    strupr
+add     esp, 4
+push    eax
+lea     eax, [ebp+var_20]
+push    eax
+call    strcmp
+add     esp, 8
+test    eax, eax
+jnz     short loc_39771
+mov     eax, [ebp+var_8]
+mov     [ebp+var_C], eax
+jmp     short loc_39773
+jmp     short loc_3972E
+mov     eax, [ebp+var_C]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

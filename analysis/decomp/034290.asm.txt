@@ -1,0 +1,44 @@
+; sub_34290  @0x34290-0x34303
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_25210
+add     esp, 4
+mov     [ebp+var_C], eax
+cmp     [ebp+var_C], 0
+jnz     short loc_342BA
+mov     [ebp+var_4], 0FFFFFFFFh
+jmp     short loc_342F9
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, [ebp+var_C]
+jl      short loc_342D3
+jmp     short loc_342F2
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_342C1
+mov     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_251D0
+add     esp, 8
+cmp     eax, [ebp+arg_4]
+jnz     short loc_342F0
+mov     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+jmp     short loc_342F9
+jmp     short loc_342CB
+mov     [ebp+var_4], 0FFFFFFFFh
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

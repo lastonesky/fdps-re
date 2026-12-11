@@ -1,0 +1,74 @@
+; __dospawn  @0x55F4B-0x5601E
+push    ebp
+mov     ebp, esp
+push    esi
+push    edi
+push    edx
+push    ecx
+push    ebx
+push    es
+push    ds
+mov     ax, ss
+mov     ds, eax
+mov     eax, [ebp+arg_C]
+mov     dword_61528, eax
+mov     word_6152C, ds
+sub     eax, eax
+mov     dword_61534, eax
+mov     dword_6153A, eax
+mov     word_61538, ax
+mov     word_6153E, ax
+mov     dword_61540, eax
+mov     dword_61544, eax
+mov     eax, [ebp+arg_8]
+mov     dword_6152E, eax
+mov     word_61532, ds
+push    ds
+pop     es
+push    ebp
+push    es
+push    ds
+mov     word_6154C, ss
+mov     dword_61548, esp
+mov     word_6154E, ds
+mov     ebx, offset dword_61528
+cmp     [ebp+arg_0], 1
+jnz     short loc_55FC5
+mov     al, 4
+xor     ecx, ecx
+jmp     short loc_55FC7
+xor     al, al
+clc
+push    eax
+mov     ah, 0Bh
+int     21h; DOS - CHECK STANDARD INPUT STATUS
+pop     eax
+mov     dword_60448, 1
+mov     edx, [ebp+arg_4]
+mov     ah, 4Bh ; 'K'
+int     21h; DOS - 2+ - LOAD OR EXECUTE (EXEC)
+mov     ss, word_6154C
+mov     esp, dword_61548
+mov     ds, word_6154E
+pop     ds
+mov     dword_60448, 0
+pop     es
+pop     ebp
+jb      short loc_56006
+mov     ah, 4Dh ; 'M'
+int     21h; DOS - 2+ - GET EXIT CODE OF SUBPROGRAM (WAIT)
+sbb     edx, edx
+movzx   eax, ax
+push    edx
+push    eax
+call    _dosretax
+add     esp, 8
+pop     ds
+pop     es
+pop     ebx
+pop     ecx
+pop     edx
+pop     edi
+pop     esi
+pop     ebp
+retn

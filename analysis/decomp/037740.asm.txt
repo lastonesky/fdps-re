@@ -1,0 +1,43 @@
+; sub_37740  @0x37740-0x377BA
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 20h
+mov     [ebp+arg_0], 0
+mov     [ebp+var_20], 9
+mov     [ebp+var_1C], 2Ch ; ','
+mov     [ebp+var_18], 0
+mov     eax, [ebp+var_20]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_1C]
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_18]
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_C]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+cmp     eax, [ebp+var_10]
+jle     short loc_3778F
+jmp     short loc_377B3
+inc     [ebp+var_8]
+jmp     short loc_37780
+push    [ebp+var_8]
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     dl, [eax+34h]
+and     dl, 0F0h
+mov     eax, [ebp+var_4]
+mov     dh, byte ptr [ebp+var_14]
+or      dh, dl
+mov     [eax+34h], dh
+jmp     short loc_3778A
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

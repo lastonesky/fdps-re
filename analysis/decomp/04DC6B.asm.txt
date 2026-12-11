@@ -1,0 +1,17 @@
+; cgetw  @0x4DC6B-0x4DC92
+push    ebx
+mov     ebx, [esp+4+arg_0]
+mov     eax, [ebx+0Ch]
+lea     edx, [eax-1]
+mov     [ebx+0Ch], edx
+test    eax, eax
+jz      short loc_4DC8B
+push    ebx
+call    dword ptr [ebx]
+mov     dl, [ebx+10h]
+add     esp, 4
+test    dl, 2
+jz      short loc_4DC90
+mov     eax, 0FFFFFFFFh
+pop     ebx
+retn

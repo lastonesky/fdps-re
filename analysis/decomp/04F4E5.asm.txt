@@ -1,0 +1,11 @@
+; sub_4F4E5  @0x4F4E5-0x4F512
+jmp     cs:funcs_4F4E5[ebx*4]
+dd offset loc_4F50D
+dd offset sub_4F4E0
+dd offset sub_4F4E0
+dd offset sub_4F4E0
+dd offset sub_4F4E0
+dd offset sub_4F4E0
+dd offset sub_4F4E0
+dd offset sub_4F4E0
+jmp     sub_4E9AC

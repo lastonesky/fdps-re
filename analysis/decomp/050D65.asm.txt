@@ -1,0 +1,47 @@
+; sub_50D65  @0x50D65-0x50DCB
+cmp     word ptr [eax+8], 0
+jnz     short loc_50D7A
+cmp     dword ptr [eax+4], 0
+jnz     short loc_50D7A
+cmp     dword ptr [eax], 0
+jnz     short loc_50D7A
+sub     eax, eax
+retn
+cmp     word ptr [edx+8], 0
+jnz     short loc_50D9A
+cmp     dword ptr [edx+4], 0
+jnz     short loc_50D9A
+cmp     dword ptr [edx], 0
+jnz     short loc_50D9A
+sub     edx, edx
+mov     [eax], edx
+mov     [eax+4], edx
+mov     [eax+8], dx
+sub     eax, eax
+retn
+push    ebp
+push    esi
+push    edi
+push    edx
+push    ecx
+push    ebx
+push    eax
+mov     si, [eax+8]
+mov     di, [edx+8]
+mov     ecx, [edx+4]
+mov     ebx, [edx]
+mov     edx, [eax+4]
+mov     eax, [eax]
+call    sub_50DCB
+pop     ecx
+mov     [ecx], eax
+mov     [ecx+4], edx
+mov     [ecx+8], si
+mov     eax, edi
+pop     ebx
+pop     ecx
+pop     edx
+pop     edi
+pop     esi
+pop     ebp
+retn

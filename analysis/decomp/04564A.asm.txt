@@ -1,0 +1,64 @@
+; sub_4564A  @0x4564A-0x456ED
+push    esi
+push    edi
+push    ebp
+mov     esi, [esp+0Ch+arg_0]
+cmp     dword ptr [esi+20h], 0
+jz      short loc_45661
+mov     ebx, [esi+24h]
+push    ebx
+call    dword ptr [esi+20h]
+add     esp, 4
+mov     ecx, [esi+1Ch]
+cmp     ecx, 0FFFFFFFFh
+jz      short loc_45672
+push    ecx
+call    sub_3E4C1
+add     esp, 4
+cmp     dword ptr [esi+14h], 0
+jz      short loc_4569B
+mov     eax, [esi+18h]
+cmp     eax, 0FFFFFFFFh
+jz      short loc_45689
+push    eax
+call    sub_3D9AC
+add     esp, 4
+push    0
+push    0
+push    306h
+push    esi
+call    sub_3DA33
+add     esp, 10h
+mov     eax, [esi+0Ch]
+mov     ebx, [eax+36h]
+push    ebx
+push    66h ; 'f'
+call    sub_3D8A9
+add     esp, 8
+mov     ecx, [esi+4]
+push    ecx
+mov     edi, [esi]
+push    edi
+mov     ebp, [esi+8]
+push    ebp
+call    sub_3C842
+add     esp, 0Ch
+push    28h ; '('
+push    esi
+call    sub_3C792
+add     esp, 8
+xor     edx, edx
+jmp     short loc_456E4
+mov     eax, edx
+shl     eax, 2
+cmp     esi, dword_69EB0[eax]
+jnz     short loc_456E3
+xor     ecx, ecx
+mov     dword_69EB0[eax], ecx
+inc     edx
+cmp     edx, 10h
+jl      short loc_456CE
+pop     ebp
+pop     edi
+pop     esi
+retn

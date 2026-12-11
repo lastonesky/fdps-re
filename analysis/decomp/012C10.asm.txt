@@ -1,0 +1,177 @@
+; sub_12C10  @0x12C10-0x12E41
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 1Ch
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_12230
+add     esp, 8
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_13420
+add     esp, 8
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_13040
+add     esp, 8
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_10], eax
+push    dword_63F74
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_10]
+mov     al, [eax+34h]
+and     al, 40h
+and     eax, 0FFh
+mov     [ebp+var_1C], eax
+mov     eax, [ebp+var_10]
+movsx   edx, word ptr [eax+48h]
+mov     eax, [ebp+var_C]
+movsx   eax, word ptr [eax+4Ah]
+sub     edx, eax
+mov     [ebp+var_18], edx
+cmp     dword_63F78, 6
+jge     short loc_12CA1
+cmp     dword_63F88, 6
+jl      short loc_12CA3
+jmp     short loc_12CAC
+cmp     dword_63F8C, 6
+jl      short loc_12CAE
+jmp     short loc_12CBA
+mov     [ebp+var_4], 0
+jmp     loc_12E37
+mov     eax, dword_63F78
+cmp     eax, dword_63F88
+jle     short loc_12CD4
+mov     eax, dword_63F78
+cmp     eax, dword_63F8C
+jg      short loc_12CD6
+jmp     short loc_12CEB
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_12E50
+add     esp, 8
+jmp     loc_12E26
+mov     eax, dword_63F78
+cmp     eax, dword_63F88
+jnz     short loc_12D05
+mov     eax, dword_63F88
+cmp     eax, dword_63F8C
+jg      short loc_12D0A
+jmp     loc_12D86
+push    dword_63F90
+call    sub_18BC0
+add     esp, 4
+mov     [ebp+var_8], eax
+cmp     dword_63F90, 12h
+jge     short loc_12D59
+mov     eax, [ebp+var_8]
+movsx   eax, word ptr [eax]
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_18]
+cmp     eax, [ebp+var_14]
+jle     short loc_12D47
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_12E50
+add     esp, 8
+jmp     short loc_12D57
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_13C90
+add     esp, 8
+jmp     short loc_12D81
+cmp     [ebp+var_1C], 0
+jnz     short loc_12D71
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_13C90
+add     esp, 8
+jmp     short loc_12D81
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_12E50
+add     esp, 8
+jmp     loc_12E26
+mov     eax, dword_63F78
+cmp     eax, dword_63F8C
+jnz     short loc_12DA0
+mov     eax, dword_63F8C
+cmp     eax, dword_63F88
+jg      short loc_12DA2
+jmp     short loc_12DCC
+cmp     [ebp+var_1C], 0
+jnz     short loc_12DBA
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_27150
+add     esp, 8
+jmp     short loc_12DCA
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_12E50
+add     esp, 8
+jmp     short loc_12E26
+mov     eax, dword_63F88
+cmp     eax, dword_63F78
+jle     short loc_12DE6
+mov     eax, dword_63F88
+cmp     eax, dword_63F8C
+jge     short loc_12DE8
+jmp     short loc_12DFA
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_13C90
+add     esp, 8
+jmp     short loc_12E26
+mov     eax, dword_63F8C
+cmp     eax, dword_63F78
+jle     short loc_12E14
+mov     eax, dword_63F8C
+cmp     eax, dword_63F88
+jg      short loc_12E16
+jmp     short loc_12E26
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_27150
+add     esp, 8
+mov     dword_69CD0, 0
+mov     [ebp+var_4], 1
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

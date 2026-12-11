@@ -1,0 +1,11 @@
+; sub_49E40  @0x49E40-0x49E5B
+push    esi
+mov     esi, [esp+4+arg_0]
+test    esi, esi
+jz      short loc_49E59
+push    esi
+call    sub_406A5
+add     esp, 4
+mov     dword ptr [esi+4], 1
+pop     esi
+retn

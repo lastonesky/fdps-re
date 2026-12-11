@@ -1,0 +1,4 @@
+; sub_4EC1C  @0x4EC1C-0x4EC22
+xor     ebx, ebx
+add     ebx, [ebp+1Ch]
+retn

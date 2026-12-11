@@ -1,0 +1,157 @@
+; sub_24800  @0x24800-0x24A0E
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 1Ch
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, offset aMiscVfs; "MISC.VFS"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     [ebp+var_1C], eax
+push    0FA00h
+call    malloc
+add     esp, 4
+mov     [ebp+var_18], eax
+push    0
+push    0
+push    0
+push    0
+push    140h
+mov     eax, [ebp+var_18]
+push    eax
+push    0
+mov     eax, [ebp+var_1C]
+push    eax
+call    sub_2D930
+add     esp, 20h
+mov     eax, [ebp+var_1C]
+push    eax
+call    free
+add     esp, 4
+push    59CBh
+call    malloc
+add     esp, 4
+mov     [ebp+var_14], eax
+mov     eax, (offset aRb_2+1); "rb"
+push    eax
+mov     eax, offset aFdeSav; "FDE.SAV"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_C], eax
+cmp     [ebp+var_C], 0
+jz      short loc_248BF
+mov     eax, [ebp+var_C]
+push    eax
+push    59CBh
+push    1
+mov     eax, [ebp+var_14]
+push    eax
+call    fread
+add     esp, 10h
+push    59CBh
+mov     eax, [ebp+var_14]
+push    eax
+call    sub_56627
+add     esp, 8
+mov     eax, [ebp+var_C]
+push    eax
+call    fclose
+add     esp, 4
+jmp     short loc_248D5
+push    59CBh
+push    0FFh
+mov     eax, [ebp+var_14]
+push    eax
+call    memset
+add     esp, 0Ch
+mov     [ebp+var_8], 0
+cmp     [ebp+var_8], 3
+jl      short loc_248EF
+jmp     loc_2496F
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_248DC
+imul    eax, [ebp+var_8], 0A28h
+mov     edx, [ebp+var_14]
+add     edx, 312Bh
+add     edx, eax
+mov     [ebp+var_10], edx
+mov     eax, [ebp+var_10]
+mov     al, [eax+0A00h]
+and     eax, 0FFh
+cmp     eax, 0FFh
+jnz     short loc_2492F
+mov     eax, [ebp+var_8]
+lea     eax, ds:0[eax*4]
+mov     dword_640F8[eax], 0
+jmp     short loc_24943
+mov     eax, [ebp+var_8]
+lea     eax, ds:0[eax*4]
+mov     dword_640F8[eax], 1
+mov     eax, [ebp+var_10]
+push    eax
+push    140h
+imul    eax, [ebp+var_8], 34h ; '4'
+add     eax, 1Ah
+imul    eax, 140h
+mov     edx, [ebp+var_18]
+add     edx, 0Dh
+add     eax, edx
+push    eax
+call    sub_24A10
+add     esp, 0Ch
+jmp     loc_248E7
+mov     eax, [ebp+var_14]
+push    eax
+call    free
+add     esp, 4
+cmp     dword_69CF0, 0
+jz      short loc_24992
+push    dword_60138
+call    free
+add     esp, 4
+mov     dword_69CF0, 0
+mov     eax, (offset aRb_2+1); "rb"
+push    eax
+mov     eax, (offset aIconCel+1); "ICON.CEL"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_C], eax
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, dword_64114
+jl      short loc_249CF
+jmp     short loc_249F2
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_249BA
+mov     eax, [ebp+var_C]
+push    eax
+imul    eax, [ebp+var_8], 50h ; 'P'
+mov     edx, dword_64108
+add     eax, edx
+mov     al, [eax+7]
+and     eax, 0FFh
+push    eax
+call    sub_23020
+add     esp, 8
+jmp     short loc_249C7
+mov     eax, [ebp+var_C]
+push    eax
+call    fclose
+add     esp, 4
+mov     eax, [ebp+var_18]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

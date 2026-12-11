@@ -1,0 +1,30 @@
+; floor  @0x55813-0x55858
+push    ebp
+mov     ebp, esp
+push    ebx
+sub     esp, 10h
+lea     eax, [ebp+var_14]
+push    eax; int
+mov     edx, dword ptr [ebp+arg_0+4]
+push    edx
+mov     ebx, dword ptr [ebp+arg_0]
+push    ebx; double
+call    modf
+mov     dword ptr [ebp+var_C], eax
+mov     dword ptr [ebp+var_C+4], edx
+add     esp, 0Ch
+fld     [ebp+var_C]
+fldz
+fcompp
+fnstsw  ax
+sahf
+jbe     short loc_5584C
+fld     qword ptr [ebp+var_14]
+fadd    dbl_636F4
+fstp    qword ptr [ebp+var_14]
+mov     eax, [ebp+var_14]
+mov     edx, [ebp+var_14+4]
+lea     esp, [ebp-4]
+pop     ebx
+pop     ebp
+retn

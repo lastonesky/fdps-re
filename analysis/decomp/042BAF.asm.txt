@@ -1,0 +1,32 @@
+; __update_buffer  @0x42BAF-0x42BF6
+push    ebx
+push    esi
+push    edi
+mov     ebx, [esp+0Ch+arg_0]
+mov     eax, [esp+0Ch+arg_4]
+and     byte ptr [eax+0Ch], 0EFh
+cmp     ebx, [eax+4]
+jg      short loc_42BE1
+mov     edx, [eax+8]
+mov     ecx, [eax]
+sub     edx, ecx
+cmp     ebx, edx
+jl      short loc_42BE1
+mov     edi, [eax+4]
+lea     esi, [ecx+ebx]
+sub     edi, ebx
+mov     [eax], esi
+mov     [eax+4], edi
+xor     eax, eax
+pop     edi
+pop     esi
+pop     ebx
+retn
+mov     edx, [eax+8]
+mov     dword ptr [eax+4], 0
+mov     [eax], edx
+mov     eax, 1
+pop     edi
+pop     esi
+pop     ebx
+retn

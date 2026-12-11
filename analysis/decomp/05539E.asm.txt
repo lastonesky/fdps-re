@@ -1,0 +1,23 @@
+; __Slash_C  @0x5539E-0x553CB
+push    ebx
+push    ebp
+mov     ebp, esp
+mov     ebx, [ebp+arg_0]
+cmp     [ebp+arg_4], 0
+jz      short loc_553B0
+mov     byte ptr [ebx], 2Fh ; '/'
+jmp     short loc_553BE
+push    edx
+mov     ah, 37h ; '7'
+mov     al, 0
+int     21h; DOS - 2+ internal - GET SWITCHAR/AVAILDEV
+mov     al, dl
+mov     ah, 0
+pop     edx
+mov     [ebx], al
+mov     byte ptr [ebx+1], 63h ; 'c'
+mov     eax, ebx
+mov     byte ptr [ebx+2], 0
+pop     ebp
+pop     ebx
+retn

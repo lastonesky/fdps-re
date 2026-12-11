@@ -1,0 +1,83 @@
+; get_opt  @0x4D261-0x4D33E
+push    ebx
+push    esi
+sub     esp, 4
+mov     eax, [esp+0Ch+arg_0]
+mov     ebx, [esp+0Ch+arg_4]
+mov     dl, [ebx+10h]
+or      dl, 1
+mov     dword ptr [ebx+0Ch], 0FFFFFFFFh
+mov     dh, dl
+mov     [ebx+10h], dl
+and     dh, 3
+mov     [ebx+10h], dh
+cmp     byte ptr [eax], 2Ah ; '*'
+jnz     short loc_4D295
+mov     ch, [ebx+10h]
+and     ch, 0FEh
+inc     eax
+mov     [ebx+10h], ch
+xor     edx, edx
+mov     dl, [eax]
+mov     [esp+0Ch+var_C], edx
+mov     dl, byte ptr [esp+0Ch+var_C]
+inc     dl
+and     edx, 0FFh
+test    _IsTable[edx], 20h
+jz      short loc_4D2D8
+xor     edx, edx
+imul    edx, 0Ah
+mov     esi, [esp+0Ch+var_C]
+sub     esi, 30h ; '0'
+inc     eax
+add     edx, esi
+movzx   esi, byte ptr [eax]
+mov     [esp+0Ch+var_C], esi
+mov     cl, byte ptr [esp+0Ch+var_C]
+inc     cl
+movzx   esi, cl
+test    _IsTable[esi], 20h
+jnz     short loc_4D2B2
+mov     [ebx+0Ch], edx
+mov     cl, [eax]
+lea     edx, [eax+1]
+cmp     cl, 4Eh ; 'N'
+jnz     short loc_4D2E8
+or      byte ptr [ebx+10h], 8
+jmp     short loc_4D2F1
+cmp     cl, 46h ; 'F'
+jnz     short loc_4D2F3
+or      byte ptr [ebx+10h], 4
+mov     eax, edx
+mov     cl, [eax]
+lea     edx, [eax+1]
+cmp     cl, 68h ; 'h'
+jb      short loc_4D30D
+jbe     short loc_4D314
+cmp     cl, 6Ch ; 'l'
+jb      short loc_4D338
+jbe     short loc_4D321
+cmp     cl, 77h ; 'w'
+jz      short loc_4D321
+jmp     short loc_4D338
+cmp     cl, 4Ch ; 'L'
+jz      short loc_4D32D
+jmp     short loc_4D338
+mov     cl, [ebx+10h]
+or      cl, 10h
+mov     eax, edx
+mov     [ebx+10h], cl
+jmp     short loc_4D338
+mov     dl, [ebx+10h]
+or      dl, 20h
+inc     eax
+mov     [ebx+10h], dl
+jmp     short loc_4D338
+mov     ch, [ebx+10h]
+or      ch, 40h
+mov     eax, edx
+mov     [ebx+10h], ch
+add     esp, 4
+pop     esi
+pop     ebx
+retn

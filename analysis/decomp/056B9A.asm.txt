@@ -1,0 +1,226 @@
+; sub_56B9A  @0x56B9A-0x56E84
+mov     ds:word_70048, 0
+mov     ds:word_7004A, 0
+mov     dx, [ebp+1Ch]
+mov     ax, [ebp+1Eh]
+xor     ebp, ebp
+mov     bp, ds:word_7002E
+cmp     dx, 0
+jg      short loc_56C28
+nop
+nop
+nop
+nop
+cmp     ax, 0
+jg      short loc_56BFE
+nop
+nop
+nop
+nop
+neg     dx
+neg     ax
+mov     ds:dword_70034, 0FFFFFFFFh
+mov     ds:dword_70038, ebp
+mov     ds:dword_7003C, 0FFFFFFFFh
+neg     ebp
+mov     ds:dword_70040, ebp
+jmp     loc_56C7C
+neg     dx
+neg     ebp
+mov     ds:dword_70034, 0FFFFFFFFh
+mov     ds:dword_70038, ebp
+mov     ds:dword_70040, ebp
+mov     ds:dword_7003C, 1
+jmp     short loc_56C7C
+align 4
+cmp     ax, 0
+jg      short loc_56C5A
+nop
+nop
+nop
+nop
+neg     ax
+mov     ds:dword_70034, 1
+mov     ds:dword_70038, ebp
+mov     ds:dword_7003C, 0FFFFFFFFh
+mov     ds:dword_70040, ebp
+jmp     short loc_56C7C
+db 3 dup(90h)
+mov     ds:dword_70034, 1
+mov     ds:dword_70040, ebp
+neg     ebp
+mov     ds:dword_70038, ebp
+mov     ds:dword_7003C, 1
+mov     ds:word_7004C, dx
+mov     ds:word_7004E, ax
+mov     bx, ds:word_70024
+xor     dx, dx
+xor     bp, bp
+push    edi
+lodsb
+mov     cl, al
+shl     cl, 1
+jb      loc_56D6C
+shl     cl, 1
+jb      short loc_56CFD
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+sub     bx, cx
+lodsb
+mov     [edi], al
+add     dx, ds:word_7004C
+cmp     dx, 1000h
+jb      short loc_56CD2
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+add     edi, ds:dword_70034
+add     bp, ds:word_7004E
+cmp     bp, 1000h
+jb      short loc_56CF1
+nop
+nop
+nop
+nop
+sub     bp, 1000h
+mov     [edi], al
+add     edi, ds:dword_70038
+loop    loc_56CB3
+or      bx, bx
+jnz     short loc_56C97
+jmp     loc_56E18
+shr     cl, 2
+inc     cl
+shl     cx, 1
+sub     bx, cx
+lodsb
+xor     ah, ah
+or      ah, ah
+jz      short loc_56D15
+nop
+nop
+nop
+nop
+mov     [edi], al
+add     dx, ds:word_7004C
+cmp     dx, 1000h
+jb      short loc_56D32
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+add     edi, ds:dword_70034
+add     bp, ds:word_7004E
+cmp     bp, 1000h
+jb      short loc_56D59
+nop
+nop
+nop
+nop
+sub     bp, 1000h
+or      ah, ah
+jz      short loc_56D53
+nop
+nop
+nop
+nop
+mov     [edi], al
+add     edi, ds:dword_70038
+xor     ah, 1
+loop    loc_56D0B
+or      bx, bx
+jnz     loc_56C97
+jmp     loc_56E18
+shl     cl, 1
+jb      short loc_56DCB
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+sub     bx, cx
+lodsb
+mov     [edi], al
+add     dx, ds:word_7004C
+cmp     dx, 1000h
+jb      short loc_56D9C
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+add     edi, ds:dword_70034
+add     bp, ds:word_7004E
+cmp     bp, 1000h
+jb      short loc_56DBB
+nop
+nop
+nop
+nop
+sub     bp, 1000h
+mov     [edi], al
+add     edi, ds:dword_70038
+loop    loc_56D7C
+or      bx, bx
+jnz     loc_56C97
+jmp     short loc_56E18
+db 3 dup(90h)
+shr     cl, 2
+inc     cl
+sub     bx, cx
+add     dx, ds:word_7004C
+cmp     dx, 1000h
+jb      short loc_56DF0
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+add     edi, ds:dword_70034
+add     bp, ds:word_7004E
+cmp     bp, 1000h
+jb      short loc_56E0D
+nop
+nop
+nop
+nop
+sub     bp, 1000h
+add     edi, ds:dword_70038
+loop    loc_56DD3
+or      bx, bx
+jnz     loc_56C97
+pop     edi
+mov     dx, ds:word_70026
+mov     dx, ds:word_70048
+add     dx, ds:word_7004E
+cmp     dx, 1000h
+jb      short loc_56E44
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+add     edi, ds:dword_7003C
+mov     ds:word_70048, dx
+mov     dx, ds:word_7004A
+add     dx, ds:word_7004C
+cmp     dx, 1000h
+jb      short loc_56E6F
+nop
+nop
+nop
+nop
+sub     dx, 1000h
+add     edi, ds:dword_70040
+mov     ds:word_7004A, dx
+dec     ds:word_70022
+jnz     loc_56C89
+retn

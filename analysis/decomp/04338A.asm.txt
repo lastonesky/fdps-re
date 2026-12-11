@@ -1,0 +1,5 @@
+; __CHK  @0x4338A-0x4339A
+xchg    eax, [esp+arg_0]
+call    __STK
+mov     eax, [esp+arg_0]
+retn    4

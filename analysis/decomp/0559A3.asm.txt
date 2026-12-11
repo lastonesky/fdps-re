@@ -1,0 +1,198 @@
+; __cvt  @0x559A3-0x55BA3
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+sub     esp, 30h
+mov     ebx, [ebp+arg_8]
+mov     esi, [ebp+arg_C]
+mov     edx, [ebp+arg_18]
+push    edx
+mov     ecx, dword ptr [ebp+arg_0+4]
+mov     eax, [ebp+arg_10]
+push    ecx
+mov     edi, dword ptr [ebp+arg_0]
+mov     dword ptr [eax], 0
+push    edi
+mov     dword ptr [esi], 0
+call    __Nan_Inf
+add     esp, 0Ch
+test    eax, eax
+jz      short loc_559E1
+mov     edi, [ebp+arg_18]
+jmp     loc_55B99
+mov     eax, dword ptr [ebp+arg_0+4]
+xor     edx, edx
+xor     ecx, ecx
+xor     edi, edi
+mov     word ptr [ebp+var_18], dx
+mov     word ptr [ebp+var_18+2], cx
+mov     word ptr [ebp+var_14], di
+mov     word ptr [ebp+var_14+2], dx
+mov     edx, dword ptr [ebp+arg_0]
+test    eax, 7FFFFFFFh
+jnz     short loc_55A0C
+test    edx, edx
+jz      loc_55B54
+fldz
+fcomp   [ebp+arg_0]
+fnstsw  ax
+sahf
+jbe     short loc_55A23
+mov     eax, [ebp+arg_10]
+mov     dword ptr [eax], 0FFFFFFFFh
+xor     byte ptr [ebp+arg_0+7], 80h
+push    esi
+mov     ecx, dword ptr [ebp+arg_0+4]
+push    ecx
+mov     edi, dword ptr [ebp+arg_0]
+push    edi
+call    frexp
+mov     edi, [esi]
+add     esp, 0Ch
+test    edi, edi
+jge     short loc_55A3C
+neg     edi
+mov     eax, edi
+shl     edi, 2
+sub     edi, eax
+lea     edx, [edi+5]
+mov     edi, 0Ah
+mov     eax, edx
+sar     edx, 1Fh
+idiv    edi
+mov     edi, eax
+cmp     dword ptr [esi], 0
+jge     short loc_55A5B
+neg     edi
+mov     edx, [ebp+arg_14]
+mov     [esi], edi
+cmp     edx, 46h ; 'F'
+jnz     short loc_55A67
+add     ebx, edi
+test    ebx, ebx
+jl      loc_55B1B
+cmp     ebx, 10h
+jle     short loc_55A79
+mov     ebx, 10h
+lea     eax, [ebp+var_20]
+push    eax; int
+mov     ecx, dword ptr [ebp+arg_0+4]
+push    ecx
+mov     eax, dword ptr [ebp+arg_0]
+xor     dl, dl
+push    eax; double
+mov     [ebp+var_10], dl
+call    modf
+mov     dword ptr [ebp+var_28], eax
+mov     dword ptr [ebp+var_28+4], edx
+add     esp, 0Ch
+fld     [ebp+var_28]
+fldz
+fcompp
+fnstsw  ax
+sahf
+jnz     short loc_55AAF
+cmp     ebx, edi
+jle     short loc_55AAF
+mov     dh, 1
+mov     ebx, edi
+mov     [ebp+var_10], dh
+lea     eax, [ebp+var_18]
+push    eax; int
+push    ebx; int
+mov     edx, dword ptr [ebp+arg_0+4]
+push    edx
+mov     ecx, dword ptr [ebp+arg_0]
+push    ecx; double
+mov     eax, [esi]
+push    eax; int
+call    _Scale
+add     esp, 14h
+mov     edx, eax
+test    eax, eax
+jz      short loc_55B1B
+mov     ecx, [esi]
+add     ecx, eax
+mov     eax, [ebp+arg_14]
+mov     [esi], ecx
+cmp     eax, 46h ; 'F'
+jz      short loc_55AE1
+cmp     [ebp+var_10], 0
+jz      short loc_55AE3
+add     ebx, edx
+cmp     ebx, 1
+jge     short loc_55AEF
+mov     ebx, 1
+jmp     short loc_55AF9
+cmp     ebx, 10h
+jle     short loc_55AF9
+mov     ebx, 10h
+lea     eax, [ebp+var_18]
+push    eax; int
+push    ebx; int
+mov     edx, dword ptr [ebp+arg_0+4]
+push    edx
+mov     ecx, dword ptr [ebp+arg_0]
+push    ecx; double
+mov     eax, [esi]
+push    eax; int
+call    _Scale
+add     esp, 14h
+test    eax, eax
+jle     short loc_55B1B
+mov     edx, [esi]
+inc     edx
+inc     ebx
+mov     [esi], edx
+mov     eax, [ebp+var_18]
+mov     edx, [ebp-1Ah]
+sar     eax, 10h
+sar     edx, 10h
+or      edx, eax
+mov     eax, [ebp+var_18+2]
+sar     eax, 10h
+or      edx, eax
+mov     eax, [ebp+var_14]
+sar     eax, 10h
+or      eax, edx
+jnz     short loc_55B54
+mov     eax, [ebp+arg_10]
+mov     dword ptr [eax], 0
+mov     ecx, [ebp+arg_14]
+mov     dword ptr [esi], 0
+cmp     ecx, 46h ; 'F'
+jnz     short loc_55B54
+sub     ebx, edi
+cmp     ebx, 1
+jge     short loc_55B60
+mov     ebx, 1
+jmp     short loc_55B6A
+cmp     ebx, 11h
+jle     short loc_55B6A
+mov     ebx, 11h
+lea     eax, [ebp+var_18]
+lea     edx, [ebp+var_3C]
+mov     edi, [ebp+arg_18]
+lea     esi, [ebp+var_3C]
+call    __Bin2String; Watcom v9-*1.5  32bit DOS runtime
+push    edi
+mov     al, [esi]
+mov     [edi], al
+cmp     al, 0
+jz      loc_55B98
+mov     al, [esi+1]
+add     esi, 2
+mov     [edi+1], al
+add     edi, 2
+cmp     al, 0
+jnz     short loc_55B7C
+pop     edi
+mov     eax, edi
+lea     esp, [ebp-0Ch]
+pop     edi
+pop     esi
+pop     ebx
+pop     ebp
+retn

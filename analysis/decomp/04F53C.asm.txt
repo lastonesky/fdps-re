@@ -1,0 +1,11 @@
+; sub_4F53C  @0x4F53C-0x4F54E
+lea     eax, [edi+ebp+1Ch]
+lea     edx, [esi+ebp+1Ch]
+call    sub_50296
+jmp     loc_4EBA0
+inc     eax
+mov     dx, ds:[ebp+4]
+and     dx, 0B8FFh
+or      dh, byte ptr cs:(dword_4E5B4+96h)[eax]
+mov     ds:[ebp+4], dx
+jmp     sub_4E9AC

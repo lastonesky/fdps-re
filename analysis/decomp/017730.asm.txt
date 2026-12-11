@@ -1,0 +1,51 @@
+; sub_17730  @0x17730-0x177B3
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+imul    eax, [ebp+arg_8], 3A8h
+mov     edx, dword_643B0
+add     edx, eax
+mov     [ebp+var_4], edx
+cmp     [ebp+arg_C], 0
+jle     short loc_17770
+push    8
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+push    75h ; 'u'
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_2F120
+add     esp, 18h
+cmp     [ebp+arg_C], 0
+jge     short loc_1777D
+mov     [ebp+arg_C], 0
+cmp     [ebp+arg_C], 75h ; 'u'
+jge     short loc_177AC
+push    8
+mov     eax, 75h ; 'u'
+sub     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+add     eax, [ebp+arg_C]
+push    eax
+push    75h ; 'u'
+mov     eax, dword_643B0
+add     eax, [ebp+arg_C]
+push    eax
+call    sub_2F120
+add     esp, 18h
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

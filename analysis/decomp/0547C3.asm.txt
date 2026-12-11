@@ -1,0 +1,15 @@
+; unlink  @0x547C3-0x547E5
+mov     edx, [esp+arg_0]
+mov     ah, 41h ; 'A'
+int     21h; DOS - 2+ - DELETE A FILE (UNLINK)
+rcl     eax, 1
+ror     eax, 1
+test    eax, eax
+jge     short loc_547E2
+and     eax, 0FFFFh
+push    eax
+call    __set_errno_dos
+add     esp, 4
+retn
+xor     eax, eax
+retn

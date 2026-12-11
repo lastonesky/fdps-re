@@ -1,0 +1,26 @@
+; __sys_init_387_emulator  @0x44214-0x44244
+push    es
+push    ecx
+push    ebx
+push    edx
+fninit
+push    eax
+fnstcw  [esp+14h+var_14]
+pop     eax
+cmp     ah, 3
+jz      short loc_44225
+inc     ebp
+or      ebp, ebp
+jz      short loc_4422E
+call    sub_44244
+finit
+fldcw   word_61448
+fldz
+fldz
+fldz
+fldz
+pop     edx
+pop     ebx
+pop     ecx
+pop     es
+retn

@@ -1,0 +1,11 @@
+; uncget_file  @0x42F5F-0x42F77
+push    ebx
+mov     eax, [esp+4+arg_4]
+mov     edx, [eax+8]
+push    edx
+mov     ebx, [esp+8+arg_0]
+push    ebx
+call    ungetc
+add     esp, 8
+pop     ebx
+retn

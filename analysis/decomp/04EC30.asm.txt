@@ -1,0 +1,4 @@
+; sub_4EC30  @0x4EC30-0x4EC36
+xor     ebx, ebx
+add     ebx, [ebp+10h]
+retn

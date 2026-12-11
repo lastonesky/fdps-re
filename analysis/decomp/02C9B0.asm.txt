@@ -1,0 +1,59 @@
+; sub_2C9B0  @0x2C9B0-0x2CA60
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+mov     eax, [ebp+arg_0]
+cmp     eax, dword_69CE4
+jl      short loc_2C9D6
+mov     eax, dword_69CE4
+add     eax, 138h
+cmp     eax, [ebp+arg_0]
+jg      short loc_2C9D8
+jmp     short loc_2C9E3
+mov     eax, [ebp+arg_4]
+cmp     eax, dword_69CE0
+jge     short loc_2C9E5
+jmp     short loc_2C9F4
+mov     eax, dword_69CE0
+add     eax, 0C0h
+cmp     eax, [ebp+arg_4]
+jg      short loc_2C9F6
+jmp     short loc_2CA59
+mov     eax, [ebp+arg_4]
+sub     eax, dword_69CE0
+add     eax, 18h
+imul    eax, 168h
+add     eax, [ebp+arg_0]
+sub     eax, dword_69CE4
+add     eax, 18h
+mov     edx, [ebp+arg_C]
+add     edx, eax
+mov     [ebp+var_4], edx
+mov     edx, dword_643C8
+mov     eax, [ebp+arg_8]
+lea     eax, ds:0[eax*4]
+add     eax, edx
+mov     edx, dword_643C8
+mov     eax, [eax+0Fh]
+add     eax, edx
+mov     [ebp+var_8], eax
+push    0
+push    0
+push    168h
+push    18h
+push    18h
+mov     eax, [ebp+var_4]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_5664B
+add     esp, 1Ch
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

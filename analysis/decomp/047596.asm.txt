@@ -1,0 +1,16 @@
+; sub_47596  @0x47596-0x475CC
+push    esi
+mov     esi, [esp+4+arg_0]
+cmp     dword ptr [esi+874h], 0
+jz      short loc_475AE
+push    esi
+call    dword ptr [esi+874h]
+add     esp, 4
+cmp     dword ptr [esi+88Ch], 0
+jle     short loc_475C0
+push    esi
+call    sub_3EBFE
+add     esp, 4
+mov     dword ptr [esi+88Ch], 0FFFFFFFFh
+pop     esi
+retn

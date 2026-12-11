@@ -1,0 +1,96 @@
+; sub_1EDE0  @0x1EDE0-0x1EF0B
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 20h
+mov     eax, [ebp+arg_4]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+mov     al, [eax]
+and     eax, 0FFh
+imul    eax, 18h
+sub     eax, dword_69CE4
+add     eax, 18h
+mov     [ebp+var_20], eax
+mov     eax, [ebp+var_8]
+mov     al, [eax+1]
+and     eax, 0FFh
+imul    eax, 18h
+sub     eax, dword_69CE0
+add     eax, 12h
+mov     [ebp+var_1C], eax
+xor     eax, eax
+mov     edx, [ebp+var_8]
+mov     al, [edx+2]
+mov     [ebp+var_18], eax
+xor     eax, eax
+mov     edx, [ebp+var_8]
+mov     al, [edx+3]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_8]
+mov     al, [eax+4]
+and     eax, 0FFh
+lea     eax, ds:0[eax*4]
+mov     [ebp+var_10], eax
+cmp     [ebp+var_1C], 0
+jle     short loc_1EE68
+cmp     [ebp+var_1C], 0D8h
+jl      short loc_1EE6A
+jmp     short loc_1EE70
+cmp     [ebp+var_20], 0
+jg      short loc_1EE72
+jmp     short loc_1EE7B
+cmp     [ebp+var_20], 150h
+jl      short loc_1EE80
+jmp     loc_1EF04
+mov     eax, dword_69CC8
+mov     edx, dword_69CC8
+sar     edx, 1Fh
+shl     edx, 2
+sbb     eax, edx
+sar     eax, 2
+mov     [ebp+var_14], eax
+cmp     [ebp+var_14], 3
+jnz     short loc_1EEA6
+mov     [ebp+var_14], 1
+imul    edx, [ebp+var_18], 0Ch
+mov     eax, [ebp+var_C]
+lea     eax, [eax+eax*2]
+add     eax, edx
+mov     edx, [ebp+var_14]
+add     edx, eax
+mov     [ebp+var_18], edx
+mov     eax, [ebp+var_18]
+lea     eax, ds:0[eax*4]
+mov     edx, dword_60138
+add     eax, edx
+mov     edx, dword_60138
+mov     eax, [eax]
+add     eax, edx
+mov     [ebp+var_4], eax
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+push    168h
+push    18h
+push    18h
+imul    eax, [ebp+var_1C], 168h
+add     eax, [ebp+arg_0]
+add     eax, [ebp+var_20]
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_5664B
+add     esp, 1Ch
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

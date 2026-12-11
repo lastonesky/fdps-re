@@ -1,0 +1,19 @@
+; sub_3A340  @0x3A340-0x3A36E
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+call    sub_3A050
+push    3
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jz      short loc_3A369
+mov     dword_69DA0, 1
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

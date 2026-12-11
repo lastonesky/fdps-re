@@ -1,0 +1,20 @@
+; sub_44859  @0x44859-0x44880
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+mov     eax, [ebp+arg_0]
+mov     ebx, [ebp+arg_4]
+mov     ecx, ebx
+shr     ecx, 10h
+mov     edx, ebx
+and     edx, 0FFFFh
+mov     ebx, eax
+mov     eax, 201h
+int     31h; DPMI Services   ax=func xxxxh
+pop     edi
+pop     esi
+pop     ebx
+leave
+retn

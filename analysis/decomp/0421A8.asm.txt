@@ -1,0 +1,27 @@
+; access  @0x421A8-0x421E6
+push    ebx
+mov     edx, [esp+4+arg_0]
+mov     ebx, [esp+4+arg_4]
+xor     eax, eax
+mov     ah, 43h ; 'C'
+int     21h; DOS - 2+ - GET FILE ATTRIBUTES
+jb      short loc_421C8
+test    bl, 2
+jz      short loc_421C8
+test    cl, 1
+jz      short loc_421C8
+mov     al, 0
+mov     ah, 6
+stc
+sbb     ecx, ecx
+mov     cx, ax
+mov     eax, ecx
+mov     edx, eax
+shr     eax, 10h
+push    eax
+and     edx, 0FFFFh
+push    edx
+call    _dosret0
+add     esp, 8
+pop     ebx
+retn

@@ -1,0 +1,79 @@
+; sub_32150  @0x32150-0x32239
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+mov     [ebp+var_8], 0
+cmp     [ebp+var_8], 0
+jnz     loc_32229
+call    sub_309C0
+call    sub_178E0
+mov     [ebp+var_C], eax
+cmp     [ebp+var_C], 1
+jz      short loc_32186
+cmp     [ebp+var_C], 53h ; 'S'
+jnz     short loc_3219B
+mov     eax, [ebp+arg_8]
+mov     dword ptr [eax], 0FFFFFFFFh
+mov     [ebp+var_8], 1
+jmp     loc_3220F
+cmp     [ebp+var_C], 39h ; '9'
+jz      short loc_321A7
+cmp     [ebp+var_C], 1Ch
+jnz     short loc_321B0
+mov     [ebp+var_8], 1
+jmp     short loc_3220F
+cmp     [ebp+var_C], 48h ; 'H'
+jz      short loc_321BC
+cmp     [ebp+var_C], 4Dh ; 'M'
+jnz     short loc_321DF
+mov     edx, [ebp+arg_8]
+mov     edx, [edx]
+inc     edx
+mov     eax, edx
+sar     edx, 1Fh
+idiv    [ebp+arg_4]
+mov     eax, [ebp+arg_8]
+mov     [eax], edx
+mov     eax, (offset a1beepWav+1); "Beep.wav"
+push    eax
+call    sub_2A1C0
+add     esp, 4
+jmp     short loc_3220F
+cmp     [ebp+var_C], 4Bh ; 'K'
+jz      short loc_321EB
+cmp     [ebp+var_C], 50h ; 'P'
+jnz     short loc_3220F
+mov     eax, [ebp+arg_8]
+mov     edx, [eax]
+add     edx, [ebp+arg_4]
+dec     edx
+mov     eax, edx
+sar     edx, 1Fh
+idiv    [ebp+arg_4]
+mov     eax, [ebp+arg_8]
+mov     [eax], edx
+mov     eax, (offset a1beepWav+1); "Beep.wav"
+push    eax
+call    sub_2A1C0
+add     esp, 4
+mov     eax, [ebp+arg_8]
+push    dword ptr [eax]
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_32240
+add     esp, 0Ch
+jmp     loc_32163
+mov     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,29 @@
+; sub_535B4  @0x535B4-0x5360A
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+cmp     eax, 7FFFh
+jg      short loc_535EE
+cmp     eax, 0FFFF8000h
+jl      short loc_535F5
+cmp     edx, 7FFFh
+jg      short loc_535FC
+cmp     edx, 0FFFF8000h
+jl      short loc_53603
+xchg    al, ah
+xchg    dl, dh
+mov     [edi], dx
+mov     [ebx], ax
+add     edi, 2
+add     ebx, 2
+dec     ecx
+jnz     short sub_535B4
+retn
+mov     eax, 7FFFh
+jmp     short loc_535CA
+mov     eax, 0FFFF8000h
+jmp     short loc_535CA
+mov     edx, 7FFFh
+jmp     short loc_535DA
+mov     edx, 0FFFF8000h
+jmp     short loc_535DA

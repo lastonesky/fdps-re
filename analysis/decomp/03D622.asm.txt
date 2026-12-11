@@ -1,0 +1,44 @@
+; sub_3D622  @0x3D622-0x3D6BA
+push    edi
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3D660
+cmp     edx, 1
+jz      short loc_3D647
+cmp     dword_69E84, 0
+jz      short loc_3D660
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3D660
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3D660
+mov     eax, 1
+jmp     short loc_3D662
+xor     eax, eax
+test    eax, eax
+jz      short loc_3D67A
+push    offset aAilShutdown; "AIL_shutdown()\n"
+mov     edi, dword_69E7C
+push    edi
+call    fprintf
+add     esp, 8
+call    sub_45869
+cmp     dword_69E80, 0
+jz      short loc_3D6B2
+cmp     dword_69E6C, 1
+jz      short loc_3D69A
+cmp     dword_69E84, 0
+jz      short loc_3D6B2
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3D6B2
+mov     ebx, dword_69E7C
+push    ebx
+call    fclose
+add     esp, 4
+dec     dword_69E6C
+pop     edi
+retn

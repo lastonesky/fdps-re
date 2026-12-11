@@ -1,0 +1,60 @@
+; sub_2D830  @0x2D830-0x2D8DF
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 14h
+mov     eax, dword_69CD8
+mov     [ebp+var_14], eax
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, dword_60150
+jl      short loc_2D863
+jmp     loc_2D8CE
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_2D84B
+xor     eax, eax
+mov     ebx, [ebp+var_14]
+mov     al, [ebx]
+mov     [ebp+var_10], eax
+xor     eax, eax
+mov     ebx, [ebp+var_14]
+mov     al, [ebx+1]
+mov     [ebp+var_C], eax
+mov     ebx, 18h
+mov     eax, dword_69CD4
+mov     edx, dword_69CD4
+sar     edx, 1Fh
+idiv    ebx
+cmp     eax, [ebp+var_10]
+jnz     short loc_2D8AC
+mov     ebx, 18h
+mov     eax, dword_69CCC
+mov     edx, dword_69CCC
+sar     edx, 1Fh
+idiv    ebx
+cmp     eax, [ebp+var_C]
+jz      short loc_2D8AE
+jmp     short loc_2D8BE
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jz      short loc_2D8C0
+jmp     short loc_2D8C8
+mov     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+jmp     short loc_2D8D5
+add     [ebp+var_14], 50h ; 'P'
+jmp     short loc_2D85B
+mov     [ebp+var_4], 0FFFFFFFFh
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

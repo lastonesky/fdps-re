@@ -1,5 +1,8 @@
 # 炎龙骑士团外传（FDPS）引擎架构与逆向进度
 
+> 本文档只是导航索引。逻辑证据以 `analysis/decomp/<EA>.c`（原版全量反编译）
+> 为准；已还原代码在 `reconstruct/`。规则见 `docs/METHODOLOGY.md`。
+
 ## 1. 可执行文件与内存布局
 
 - 主程序：`<GAME_DIR>/FDPS.EXE`（`<GAME_DIR>` 为游戏安装目录），DOS/4GW LE 可执行文件。

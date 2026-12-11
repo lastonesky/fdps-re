@@ -1,0 +1,9 @@
+; __SetIOMode  @0x4E3EC-0x4E402
+push    ebx
+mov     edx, [esp+4+arg_4]
+mov     ebx, [esp+4+arg_0]
+mov     eax, off_613B8
+or      dh, 40h
+mov     [eax+ebx*4], edx
+pop     ebx
+retn

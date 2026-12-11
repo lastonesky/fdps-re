@@ -1,0 +1,62 @@
+; sub_50296  @0x50296-0x5032F
+push    edi
+push    esi
+mov     si, [eax+8]
+or      si, 8000h
+inc     si
+jnz     short loc_502AE
+mov     esi, [eax+4]
+add     esi, esi
+or      esi, [eax]
+jnz     short loc_50301
+mov     si, [edx+8]
+or      si, 8000h
+inc     si
+jnz     short loc_502C4
+mov     esi, [edx+4]
+add     esi, esi
+or      esi, [edx]
+jnz     short loc_50301
+mov     esi, [eax+6]
+mov     edi, [edx+6]
+xor     edi, esi
+mov     edi, 0
+js      short loc_50309
+mov     si, [eax+8]
+cmp     si, [edx+8]
+jnz     short loc_502E9
+mov     edi, [eax+4]
+cmp     edi, [edx+4]
+jnz     short loc_502E9
+mov     edi, [eax]
+cmp     edi, [edx]
+mov     edi, 0
+jz      short loc_502FC
+rcr     eax, 1
+xor     esi, eax
+add     esi, esi
+sbb     edi, 0
+add     edi, edi
+inc     edi
+mov     eax, edi
+pop     esi
+pop     edi
+retn
+mov     eax, 2
+pop     esi
+pop     edi
+retn
+or      edi, [eax]
+or      edi, [edx]
+or      edi, [eax+4]
+or      edi, [edx+4]
+mov     ax, [eax+8]
+shl     eax, 10h
+mov     ax, [edx+8]
+and     eax, 7FFF7FFFh
+or      eax, edi
+mov     edi, 0
+jnz     short loc_502F4
+pop     esi
+pop     edi
+retn

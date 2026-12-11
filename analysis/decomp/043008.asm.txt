@@ -1,0 +1,208 @@
+; start  @0x43008-0x432DD
+jmp     short loc_43080
+dw 4157h
+dd 4D4F4354h, 432F4320h, 32332B2Bh, 6E755220h, 6D69542Dh
+dd 79732065h, 6D657473h, 6328202Eh, 6F432029h, 69727970h
+dd 20746867h, 57207962h, 4F435441h, 6E49204Dh, 6E726574h
+dd 6F697461h, 206C616Eh, 70726F43h, 3931202Eh, 312D3838h
+dd 2E343939h, 6C6C4120h, 67697220h, 20737468h, 65736572h
+dd 64657672h, 408D2Eh
+dd offset ___begtext
+dd 6E6F63h
+sti
+and     esp, 0FFFFFFFCh
+mov     ebx, esp
+mov     dword_60434, ebx
+mov     dword_60420, ebx
+mov     ax, 24h ; '$'
+mov     word ptr dword_6042C, ax
+mov     ebx, 50484152h
+sub     eax, eax
+mov     ah, 30h ; '0'
+int     21h; DOS - GET DOS VERSION
+mov     byte ptr word_60457, al
+mov     byte ptr word_60457+1, ah
+mov     ecx, eax
+sub     esi, esi
+mov     edi, 81h
+shr     eax, 10h
+cmp     ax, 4458h
+jnz     short loc_43102
+sub     bl, 30h ; '0'
+mov     al, bl
+mov     ah, 0
+push    eax
+mov     es, word ptr dword_6042C
+mov     ebx, large es:5Ch
+add     ebx, 0FFFh
+and     ebx, 0FFFFF000h
+mov     dword_60420, ebx
+shr     ebx, 0Ch
+mov     ax, ds
+mov     es, eax
+mov     ah, 4Ah ; 'J'
+int     21h; DOS - 2+ - ADJUST MEMORY BLOCK SIZE (SETBLOCK)
+pop     eax
+mov     bx, ds
+mov     cx, 2Ch ; ','
+jmp     short loc_4313A
+cmp     ax, 4243h
+jnz     short loc_4313C
+mov     dword_603AC, edx
+mov     esi, edx
+mov     edx, [esi+1Ch]
+mov     ebx, esp
+sub     ebx, edx
+mov     ah, 4Ah ; 'J'
+int     21h; DOS - 2+ - ADJUST MEMORY BLOCK SIZE (SETBLOCK)
+mov     bx, ds
+mov     word ptr dword_6042C, ds
+mov     eax, [esi+10h]
+add     edi, eax
+sub     esi, esi
+mov     si, [eax+2Ch]
+shl     esi, 4
+mov     cx, ds
+mov     al, 9
+mov     ah, 0
+jmp     short loc_43195
+mov     dx, 78h ; 'x'
+mov     ax, 0FF00h
+int     21h; DOS - DOS v??? - OEM FUNCTION
+cmp     al, 0
+jz      short loc_4317E
+mov     ax, gs
+cmp     ax, 0
+jz      short loc_43159
+mov     word_603B0, ax
+mov     ax, 6
+mov     bx, ds
+int     31h; DPMI Services   ax=func xxxxh
+mov     al, 1
+mov     ah, 0
+or      dx, cx
+jz      short loc_4316D
+mov     ah, 1
+mov     word ptr dword_6042C, es
+mov     cx, large es:2Ch
+jmp     short loc_43195
+mov     dx, ds
+mov     cx, 24h ; '$'
+mov     ds, ecx
+mov     cx, 2Ch ; ','
+mov     ds, edx
+mov     bx, 17h
+mov     al, 0
+mov     ah, 0
+mov     byte_6044E, al
+mov     byte_6044F, ah
+mov     es, ebx
+mov     es:word_432DD, ds
+mov     dword_60451, esi
+mov     word_60455, cx
+push    esi
+mov     es, word ptr dword_6042C
+mov     edx, offset unk_6A3BC
+add     edx, 0Fh
+and     dl, 0F0h
+sub     ecx, ecx
+mov     cl, es:[edi-1]
+cld
+mov     al, 20h ; ' '
+repe scasb
+lea     esi, [edi-1]
+mov     edi, edx
+mov     bx, es
+mov     dx, ds
+mov     ds, ebx
+mov     es, edx
+jz      short loc_431EA
+inc     ecx
+rep movsb
+sub     al, al
+stosb
+stosb
+pop     esi
+dec     edi
+push    edi
+push    edx
+mov     ds, es:word_60455
+sub     ebp, ebp
+mov     eax, [esi]
+or      eax, 20202020h
+cmp     eax, 37386F6Eh
+jnz     short loc_43211
+cmp     byte ptr [esi+4], 3Dh ; '='
+jnz     short loc_43211
+inc     ebp
+cmp     byte ptr [esi], 0
+lodsb
+jnz     short loc_43211
+cmp     byte ptr [esi], 0
+jnz     short loc_431FC
+lodsb
+inc     esi
+inc     esi
+cmp     byte ptr [esi], 0
+movsb
+jnz     short loc_4321F
+pop     ds
+pop     esi
+mov     ebx, esp
+mov     word_6044C, bp
+mov     dword_60430, edi
+mov     dword_6041C, ebx
+mov     ecx, offset unk_6A3BC
+mov     edi, offset byte_63930
+sub     ecx, edi
+cmp     byte_6044E, 1
+jnz     short loc_43260
+cmp     ecx, 1000h
+jbe     short loc_43260
+mov     ecx, 1000h
+mov     dl, cl
+shr     ecx, 2
+sub     eax, eax
+rep stosd
+mov     cl, dl
+and     cl, 3
+rep stosb
+mov     eax, offset unk_6A3BC
+add     eax, 0Fh
+and     al, 0F0h
+mov     dword_60424, eax
+mov     dword_60428, esi
+mov     eax, 0FFh
+call    __InitRtns
+sub     ebp, ebp
+call    __CMain
+pop     eax
+jmp     short loc_432BD
+push    edx
+push    eax
+mov     edx, offset dword_4307C
+mov     ax, 3D01h
+int     21h; DOS - 2+ - OPEN DISK FILE WITH HANDLE
+mov     bx, ax
+pop     edx
+mov     esi, edx
+cld
+lodsb
+cmp     al, 0
+jnz     short loc_432AE
+mov     ecx, esi
+sub     ecx, edx
+dec     ecx
+mov     ah, 40h ; '@'
+int     21h; DOS - 2+ - WRITE TO FILE WITH HANDLE
+pop     eax
+push    eax
+mov     eax, 0
+mov     edx, 0FFh
+call    __FiniRtns
+pop     eax
+mov     ah, 4Ch ; 'L'
+int     21h; DOS - 2+ - QUIT WITH EXIT CODE (EXIT)
+mov     eax, eax
+mov     ds, cs:word_432DD
+retn

@@ -1,0 +1,7 @@
+; localtime  @0x459EF-0x45A02
+push    offset unk_6A06C
+mov     edx, [esp+4+timer]
+push    edx; timer
+call    _localtime
+add     esp, 8
+retn

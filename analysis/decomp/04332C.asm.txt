@@ -1,0 +1,22 @@
+; memcpy  @0x4332C-0x43355
+push    esi
+push    edi
+mov     edi, [esp+8+arg_0]
+mov     esi, [esp+8+arg_4]
+mov     ecx, [esp+8+arg_8]
+push    es
+mov     eax, ds
+mov     es, eax
+push    edi
+mov     eax, ecx
+shr     ecx, 2
+repne movsd
+mov     cl, al
+and     cl, 3
+repne movsb
+pop     edi
+pop     es
+mov     eax, edi
+pop     edi
+pop     esi
+retn

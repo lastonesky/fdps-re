@@ -1,0 +1,29 @@
+; sub_447F2  @0x447F2-0x4482D
+push    ebx
+push    esi
+push    edi
+pushf
+cli
+push    0
+call    sub_4463C
+add     esp, 4
+mov     eax, 8
+mov     edx, dword_605E0
+movzx   ebx, word_605E4
+mov     ah, 25h ; '%'
+push    ds
+mov     ds, bx
+int     21h; DOS - SET INTERRUPT VECTOR
+pop     ds
+push    ebp
+mov     ebp, esp
+test    byte ptr [ebp+5], 2
+cli
+jz      short loc_44827
+sti
+pop     ebp
+popf
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,51 @@
+; sub_2CFD0  @0x2CFD0-0x2D059
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+mov     byte_6014C, 1
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+cmp     eax, dword_60150
+jl      short loc_2CFFF
+jmp     short loc_2D017
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_2CFEA
+xor     eax, eax
+mov     al, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_2CB30
+add     esp, 0Ch
+jmp     short loc_2CFF7
+mov     byte_6014C, 0
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+cmp     eax, dword_60150
+jl      short loc_2D03A
+jmp     short loc_2D052
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_2D025
+xor     eax, eax
+mov     al, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_2CB30
+add     esp, 0Ch
+jmp     short loc_2D032
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,55 @@
+; sub_50E46  @0x50E46-0x50EED
+push    ebx
+push    edx
+mov     ebx, eax
+mov     ax, word ptr cs:(dword_4E5B4+4Eh)[edi]
+mov     edx, eax
+and     ax, ds:[ebp+8]
+cmp     ax, dx
+jnz     short loc_50E64
+mov     al, 41h ; 'A'
+mov     dh, 0
+jmp     short loc_50ED7
+not     edx
+and     ds:[ebp+8], dx
+mov     ax, [ebx+8]
+mov     edx, eax
+and     dh, 80h
+rol     dh, 1
+shl     dh, 1
+and     ax, 7FFFh
+jnz     short loc_50E98
+mov     eax, [ebx+4]
+or      eax, [ebx]
+mov     al, 44h ; 'D'
+jnz     short loc_50E96
+mov     ax, word ptr cs:(dword_4E5B4+48h)[edi]
+or      ds:[ebp+8], ax
+mov     al, 40h ; '@'
+jmp     short loc_50ED7
+cmp     ax, 7FFFh
+jnz     short loc_50EC0
+mov     ax, word ptr cs:(dword_4E5B4+4Ch)[edi]
+or      ds:[ebp+8], ax
+cmp     dword ptr [ebx], 0
+jnz     short loc_50EB8
+mov     eax, [ebx+4]
+cmp     eax, 80000000h
+mov     al, 1
+jnz     short loc_50EBE
+mov     al, 5
+jmp     short loc_50ED7
+test    byte ptr [ebx+7], 80h
+mov     al, 4
+jnz     short loc_50ED7
+mov     ax, word ptr cs:(dword_4E5B4+4Ch)[edi]
+or      ds:[ebp+8], ax
+mov     al, 44h ; 'D'
+or      al, dh
+mov     dx, ds:[ebp+4]
+and     dx, 0B8FFh
+or      dh, al
+mov     ds:[ebp+4], dx
+pop     edx
+pop     ebx
+retn

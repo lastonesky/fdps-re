@@ -1,0 +1,28 @@
+; sub_53082  @0x53082-0x530DD
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+cmp     eax, 7FFFh
+jg      short loc_530C1
+cmp     eax, 0FFFF8000h
+jl      short loc_530C8
+cmp     edx, 7FFFh
+jg      short loc_530CF
+cmp     edx, 0FFFF8000h
+jl      short loc_530D6
+xor     eax, 8000h
+xor     edx, 8000h
+mov     [edi], ax
+mov     [edi+2], dx
+add     edi, 4
+dec     ecx
+jnz     short sub_53082
+retn
+mov     eax, 7FFFh
+jmp     short loc_53098
+mov     eax, 0FFFF8000h
+jmp     short loc_53098
+mov     edx, 7FFFh
+jmp     short loc_530A8
+mov     edx, 0FFFF8000h
+jmp     short loc_530A8

@@ -1,0 +1,6 @@
+; sub_51429  @0x51429-0x51436
+push    esi
+mov     esi, 2
+call    sub_51228
+pop     esi
+retn

@@ -1,0 +1,95 @@
+; FixedPoint_Format  @0x4C6A6-0x4C789
+push    ebx
+push    esi
+push    edi
+sub     esp, 4
+mov     ebx, [esp+10h+arg_0]
+mov     eax, [esp+10h+arg_4]
+mov     esi, [esp+10h+arg_8]
+mov     [esp+10h+var_10], eax
+test    eax, eax
+jge     short loc_4C6CA
+mov     edx, eax
+mov     byte ptr [ebx], 2Dh ; '-'
+neg     edx
+inc     ebx
+mov     [esp+10h+var_10], edx
+cmp     dword ptr [esi+8], 0FFFFFFFFh
+jnz     short loc_4C6D7
+mov     dword ptr [esi+8], 4
+push    0Ah
+xor     eax, eax
+push    ebx
+mov     ax, word ptr [esp+18h+var_10+2]
+push    eax
+call    itoa
+add     esp, 0Ch
+mov     ecx, ebx
+mov     ah, [ebx]
+lea     edx, [ebx+1]
+test    ah, ah
+jz      short loc_4C6F9
+mov     ebx, edx
+jmp     short loc_4C6EC
+cmp     dword ptr [esi+8], 0
+jz      short loc_4C72B
+mov     byte ptr [ebx], 2Eh ; '.'
+xor     eax, eax
+mov     ebx, edx
+jmp     short loc_4C723
+xor     edx, edx
+mov     word ptr [esp+10h+var_10+2], dx
+mov     edi, [esp+10h+var_10]
+imul    edx, edi, 0Ah
+mov     [esp+10h+var_10], edx
+mov     dl, byte ptr [esp+10h+var_10+2]
+add     dl, 30h ; '0'
+inc     eax
+mov     [ebx], dl
+inc     ebx
+cmp     eax, [esi+8]
+jl      short loc_4C708
+mov     byte ptr [ebx], 0
+test    byte ptr [esp+10h+var_10+1], 80h
+jz      short loc_4C782
+cmp     ebx, ecx
+jnz     short loc_4C768
+lea     ebx, [ecx+1]
+mov     byte ptr [ecx], 31h ; '1'
+mov     dl, [ebx]
+lea     eax, [ebx+1]
+cmp     dl, 30h ; '0'
+jnz     short loc_4C74A
+mov     ebx, eax
+jmp     short loc_4C73C
+cmp     dl, 2Eh ; '.'
+jnz     short loc_4C75F
+mov     byte ptr [ebx], 30h ; '0'
+lea     ebx, [eax+1]
+mov     [eax], dl
+cmp     byte ptr [ebx], 30h ; '0'
+jnz     short loc_4C75F
+inc     ebx
+jmp     short loc_4C757
+mov     byte ptr [ebx], 30h ; '0'
+inc     ebx
+mov     byte ptr [ebx], 0
+jmp     short loc_4C782
+dec     ebx
+cmp     byte ptr [ebx], 2Eh ; '.'
+jnz     short loc_4C76F
+dec     ebx
+mov     al, [ebx]
+cmp     al, 39h ; '9'
+jz      short loc_4C77D
+mov     ah, al
+inc     ah
+mov     [ebx], ah
+jmp     short loc_4C782
+mov     byte ptr [ebx], 30h ; '0'
+jmp     short loc_4C732
+add     esp, 4
+pop     edi
+pop     esi
+pop     ebx
+retn

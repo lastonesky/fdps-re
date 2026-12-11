@@ -1,0 +1,21 @@
+; sub_44E50  @0x44E50-0x44E80
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+call    sub_3D7B4
+mov     edx, 0
+mov     eax, 0F4240h
+mov     ebx, [ebp+arg_4]
+div     ebx
+push    eax
+push    [ebp+arg_0]
+call    sub_3E0E4
+add     esp, 8
+call    sub_3D7B9
+pop     edi
+pop     esi
+pop     ebx
+leave
+retn

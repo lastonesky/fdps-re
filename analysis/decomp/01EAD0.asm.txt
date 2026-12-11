@@ -1,0 +1,154 @@
+; sub_1EAD0  @0x1EAD0-0x1ECC0
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 14h
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, offset aMiscVfs; "MISC.VFS"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     [ebp+var_10], eax
+push    0FA00h
+call    malloc
+add     esp, 4
+mov     [ebp+var_14], eax
+push    0FA00h
+call    malloc
+add     esp, 4
+mov     [ebp+var_C], eax
+push    0FA00h
+push    0A0000h
+mov     eax, [ebp+var_14]
+push    eax
+call    memmove
+add     esp, 0Ch
+push    0FA00h
+push    0A0000h
+mov     eax, [ebp+var_C]
+push    eax
+call    memmove
+add     esp, 0Ch
+mov     [ebp+var_8], 1
+cmp     [ebp+var_8], 6
+jl      short loc_1EB57
+jmp     loc_1EBC5
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_1EB44
+mov     eax, [ebp+var_8]
+push    eax
+push    0
+mov     eax, offset byte_643F0
+push    eax
+mov     eax, offset dword_653F0
+push    eax
+push    0C8h
+push    140h
+push    140h
+push    0A0000h
+push    140h
+mov     eax, [ebp+var_14]
+push    eax
+call    sub_2FDA0
+add     esp, 28h
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_1EB8E
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jnz     short loc_1EB9F
+mov     eax, [ebp+var_4]
+cmp     eax, dword_69D64
+jz      short loc_1EBB0
+mov     eax, dword_69D64
+mov     [ebp+var_4], eax
+jmp     short loc_1EB4F
+push    0FA00h
+push    0A0000h
+mov     eax, [ebp+var_14]
+push    eax
+call    memmove
+add     esp, 0Ch
+mov     eax, offset aPlyphaseSaf_0; "PLYPHASE.SAF"
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    strcmp
+add     esp, 8
+test    eax, eax
+jnz     short loc_1EBFD
+mov     eax, [ebp+var_14]
+push    eax
+call    sub_1E810
+add     esp, 4
+mov     eax, [ebp+var_14]
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+call    sub_1ECC0
+add     esp, 8
+mov     eax, [ebp+var_14]
+push    eax
+call    free
+add     esp, 4
+mov     [ebp+var_8], 5
+cmp     [ebp+var_8], 0
+jg      short loc_1EC33
+jmp     loc_1ECA1
+mov     eax, [ebp+var_8]
+dec     [ebp+var_8]
+jmp     short loc_1EC20
+mov     eax, [ebp+var_8]
+push    eax
+push    0
+mov     eax, offset byte_643F0
+push    eax
+mov     eax, offset dword_653F0
+push    eax
+push    0C8h
+push    140h
+push    140h
+push    0A0000h
+push    140h
+mov     eax, [ebp+var_C]
+push    eax
+call    sub_2FDA0
+add     esp, 28h
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_1EC6A
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jnz     short loc_1EC7B
+mov     eax, [ebp+var_4]
+cmp     eax, dword_69D64
+jz      short loc_1EC8C
+mov     eax, dword_69D64
+mov     [ebp+var_4], eax
+jmp     short loc_1EC2B
+mov     eax, [ebp+var_10]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_C]
+push    eax
+call    free
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,9 @@
+; sub_44CB2  @0x44CB2-0x44CBE
+push    ebx
+push    esi
+push    esi
+mov     eax, dword_605F2
+pop     esi
+pop     esi
+pop     ebx
+retn

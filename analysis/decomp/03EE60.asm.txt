@@ -1,0 +1,49 @@
+; sub_3EE60  @0x3EE60-0x3EEE2
+push    esi
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3EEA0
+cmp     edx, 1
+jz      short loc_3EE87
+cmp     dword_69E84, 0
+jz      short loc_3EEA0
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3EEA0
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3EEA0
+mov     eax, 1
+jmp     short loc_3EEA2
+xor     eax, eax
+test    eax, eax
+jz      short loc_3EEC9
+mov     edi, [esp+0Ch+arg_8]
+push    edi
+mov     ebp, [esp+10h+arg_4]
+push    ebp
+mov     eax, [esp+14h+arg_0]
+push    eax
+push    offset aAilSetSampleTy; "AIL_set_sample_type(0x%X,%d,%u)\n"
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 14h
+mov     ebx, [esp+0Ch+arg_8]
+push    ebx
+mov     ecx, [esp+10h+arg_4]
+push    ecx
+mov     esi, [esp+14h+arg_0]
+push    esi
+call    sub_47040
+jmp     loc_3D99F
+add     esp, 0Ch
+dec     dword_69E6C
+pop     ebp
+pop     edi
+pop     esi
+retn

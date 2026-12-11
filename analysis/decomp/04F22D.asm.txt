@@ -1,0 +1,6 @@
+; sub_4F22D  @0x4F22D-0x4F242
+lea     eax, [edi+ebp+1Ch]
+call    sub_50833
+mov     es:[esi], eax
+mov     es:[esi+4], edx
+jmp     loc_4EB65

@@ -1,0 +1,107 @@
+; sub_120D0  @0x120D0-0x1222C
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 18h
+mov     [ebp+var_8], 0FF00h
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_18], eax
+mov     eax, [ebp+var_18]
+movsx   eax, word ptr [eax+40h]
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_18]
+movsx   eax, word ptr [eax+42h]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_10]
+cmp     eax, [ebp+var_C]
+jz      short loc_12117
+mov     eax, [ebp+var_18]
+cmp     byte ptr [eax+25h], 0
+jz      short loc_12119
+jmp     short loc_12122
+mov     eax, [ebp+var_18]
+cmp     byte ptr [eax+26h], 0
+jz      short loc_1212E
+mov     [ebp+var_4], 0
+jmp     loc_12222
+mov     dword_69CD0, 0
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2D7E0
+add     esp, 4
+push    (offset loc_1517D+3)
+call    malloc
+add     esp, 4
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_14]
+push    eax
+call    sub_2BCF0
+add     esp, 4
+push    3
+mov     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, [ebp+var_14]
+push    eax
+call    sub_1EDE0
+add     esp, 10h
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_12176
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jnz     short loc_12187
+push    0C0h
+push    138h
+push    140h
+push    0A0504h
+push    168h
+mov     eax, [ebp+var_14]
+add     eax, 21D8h
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, offset aRestWav; "REST.WAV"
+push    eax
+call    sub_2A1C0
+add     esp, 4
+push    28h ; '('
+call    j___delay
+add     esp, 4
+mov     eax, [ebp+var_14]
+push    eax
+call    free
+add     esp, 4
+mov     ebx, 5
+mov     eax, [ebp+var_C]
+mov     edx, [ebp+var_C]
+sar     edx, 1Fh
+idiv    ebx
+add     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+cmp     eax, [ebp+var_C]
+jle     short loc_12207
+mov     eax, [ebp+var_C]
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+mov     edx, [ebp+var_18]
+mov     [edx+40h], ax
+mov     dword_69CD0, 1
+mov     [ebp+var_4], 1
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

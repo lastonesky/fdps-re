@@ -1,0 +1,20 @@
+; sub_44D05  @0x44D05-0x44D2D
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+call    sub_3D7B4
+mov     ebx, [ebp+arg_0]
+cmp     ebx, 0FFFFFFFFh
+jz      short loc_44D21
+mov     eax, [ebp+arg_4]
+xchg    eax, dword_605A0[ebx]
+push    eax
+call    sub_3D7B9
+pop     eax
+pop     edi
+pop     esi
+pop     ebx
+leave
+retn

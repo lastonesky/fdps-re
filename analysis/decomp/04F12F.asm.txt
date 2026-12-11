@@ -1,0 +1,10 @@
+; sub_4F12F  @0x4F12F-0x4F152
+mov     eax, es:[esi]
+mov     edx, es:[esi+4]
+lea     ebx, [ebp+6Ch]
+call    sub_50734
+lea     eax, [edi+ebp+1Ch]
+lea     edx, [ebp+6Ch]
+lea     ebx, [edi+ebp+1Ch]
+call    sub_5032F
+jmp     dword ptr ds:[ebp+76h]

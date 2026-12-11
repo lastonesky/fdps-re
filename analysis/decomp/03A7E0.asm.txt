@@ -1,0 +1,13 @@
+; sub_3A7E0  @0x3A7E0-0x3A7F6
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+call    sub_3A050
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

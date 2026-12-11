@@ -1,0 +1,45 @@
+; sub_456ED  @0x456ED-0x45763
+push    esi
+push    edi
+mov     esi, [esp+8+arg_0]
+mov     eax, [esi+0Ch]
+mov     edx, [eax+12h]
+shr     edx, 10h
+shl     edx, 4
+mov     eax, [eax+12h]
+and     eax, 0FFFFh
+add     eax, edx
+jz      short loc_45760
+push    eax
+call    getenv
+add     esp, 4
+test    eax, eax
+jz      short loc_45760
+push    80h
+push    eax
+mov     eax, [esi+0Ch]
+add     eax, 3Ah ; ':'
+push    eax
+call    strncpy
+add     esp, 0Ch
+push    0
+push    0
+push    303h
+push    esi
+call    sub_3DA33
+add     esp, 10h
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_45749
+xor     eax, eax
+pop     edi
+pop     esi
+retn
+mov     esi, [esi+0Ch]
+mov     ecx, 6
+mov     edi, offset unk_6A054
+lea     esi, [esi+16h]
+rep movsd
+mov     eax, offset unk_6A054
+pop     edi
+pop     esi
+retn

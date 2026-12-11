@@ -1,0 +1,13 @@
+; __init_8087  @0x44480-0x444AF
+push    ebx
+cmp     byte_60395, 0
+jz      short loc_444A0
+mov     edx, offset __save_8087
+mov     ebx, offset __rest_8087
+mov     off_6144C, edx
+mov     off_61450, ebx
+xor     eax, eax
+mov     ax, word_61448
+call    __init_80x87
+pop     ebx
+retn

@@ -1,0 +1,31 @@
+; __FDFS  @0x54AE0-0x54B2C
+push    ebx
+test    edx, 7FF00000h
+jz      short loc_54B28
+sub     ebx, ebx
+add     eax, eax
+adc     edx, edx
+rcr     ebx, 1
+add     eax, 20000000h
+adc     edx, 0
+jz      short loc_54B1F
+cmp     edx, 8FE00000h
+jnb     short loc_54B1F
+cmp     edx, 70200000h
+jb      short loc_54B28
+sub     edx, 70000000h
+add     eax, eax
+adc     edx, edx
+add     eax, eax
+adc     edx, edx
+or      edx, ebx
+mov     eax, edx
+pop     ebx
+retn
+mov     eax, 7F800000h
+or      eax, ebx
+pop     ebx
+retn
+sub     eax, eax
+pop     ebx
+retn

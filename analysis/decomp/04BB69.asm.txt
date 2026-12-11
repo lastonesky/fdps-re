@@ -1,0 +1,5 @@
+; __set_errno  @0x4BB69-0x4BB75
+call    sub_545F7
+mov     edx, [esp+arg_0]
+mov     [eax], edx
+retn

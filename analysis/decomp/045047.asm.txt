@@ -1,0 +1,63 @@
+; sub_45047  @0x45047-0x450F4
+push    esi
+push    edi
+push    ebp
+sub     esp, 8
+mov     ebp, [esp+14h+arg_0]
+xor     edx, edx
+mov     [esp+14h+var_14], edx
+mov     [esp+14h+var_10], 1
+xor     edi, edi
+jmp     loc_450CC
+lea     eax, [edi+ebp]
+xor     ebx, ebx
+mov     bl, [eax]
+cmp     ebx, 2Dh ; '-'
+jnz     short loc_45077
+neg     [esp+14h+var_10]
+jmp     short loc_450CB
+mov     al, bl
+inc     al
+and     eax, 0FFh
+mov     al, _IsTable[eax]
+and     al, 2
+and     eax, 0FFh
+jnz     short loc_450CB
+xor     ebx, ebx
+jmp     short loc_450BF
+movzx   esi, byte_6311C[ebx]
+mov     al, [edi+ebp]
+and     eax, 0FFh
+push    eax
+call    toupper
+add     esp, 4
+cmp     eax, esi
+jnz     short loc_450BE
+mov     eax, [esp+14h+var_14]
+imul    eax, [esp+14h+arg_4]
+add     eax, ebx
+mov     [esp+14h+var_14], eax
+jmp     short loc_450C5
+inc     ebx
+cmp     ebx, [esp+14h+arg_4]
+jl      short loc_45093
+cmp     ebx, [esp+14h+arg_4]
+jz      short loc_450D9
+inc     edi
+push    ebp
+call    strlen
+add     esp, 4
+cmp     edi, eax
+jb      short loc_45065
+mov     esi, [esp+14h+arg_8]
+test    esi, esi
+jz      short loc_450E5
+add     ebp, edi
+mov     [esi], ebp
+mov     eax, [esp+14h+var_14]
+imul    eax, [esp+14h+var_10]
+add     esp, 8
+pop     ebp
+pop     edi
+pop     esi
+retn

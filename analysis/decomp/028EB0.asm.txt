@@ -1,0 +1,51 @@
+; sub_28EB0  @0x28EB0-0x28F34
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     [ebp+var_4], 0
+cmp     [ebp+var_4], 3
+jl      short loc_28EE2
+jmp     short loc_28F2D
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_28ED2
+call    rand
+mov     edx, eax
+mov     ebx, 64h ; 'd'
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+cmp     edx, 14h
+jge     short loc_28F0A
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_29050
+add     esp, 4
+test    eax, eax
+jz      short loc_28F0C
+jmp     short loc_28F2B
+call    rand
+mov     edx, eax
+mov     ebx, 2
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+add     edx, 2
+mov     ebx, [ebp+var_8]
+add     ebx, [ebp+var_4]
+mov     [ebx+25h], dl
+jmp     short loc_28EDA
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

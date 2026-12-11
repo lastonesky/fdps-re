@@ -1,0 +1,44 @@
+; __Nan_Inf  @0x55790-0x55813
+push    ebx
+sub     esp, 8
+mov     edx, [esp+0Ch+arg_8]
+mov     eax, [esp+0Ch+arg_0]
+mov     [esp+0Ch+var_C], eax
+mov     eax, [esp+0Ch+arg_4]
+mov     [esp+0Ch+var_8], eax
+mov     eax, [esp+0Ch+var_8+2]
+and     eax, 7FF0h
+cmp     ax, 7FF0h
+jnz     short loc_5580C
+mov     bl, byte ptr [esp+0Ch+var_8+3]
+mov     eax, edx
+test    bl, 80h
+jz      short loc_557C7
+lea     eax, [edx+1]
+mov     byte ptr [edx], 2Dh ; '-'
+xor     ebx, ebx
+xor     edx, edx
+mov     bx, word ptr [esp+0Ch+var_C+2]
+mov     dx, word ptr [esp+0Ch+var_C]
+or      edx, ebx
+xor     ebx, ebx
+mov     bx, word ptr [esp+0Ch+var_8]
+or      edx, ebx
+mov     ebx, [esp+0Ch+var_8+2]
+and     bl, 0Fh
+xor     bh, bh
+and     ebx, 0FFFFh
+or      edx, ebx
+jnz     short loc_557FA
+mov     edx, dword_636EC
+jmp     short loc_55800
+mov     edx, dword_636F0
+mov     [eax], edx
+mov     eax, 1
+add     esp, 8
+pop     ebx
+retn
+xor     eax, eax
+add     esp, 8
+pop     ebx
+retn

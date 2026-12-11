@@ -1,0 +1,17 @@
+; segread  @0x4DC92-0x4DCBC
+push    ebx
+mov     ebx, [esp+4+arg_0]
+mov     eax, cs
+mov     [ebx+2], ax
+mov     eax, ds
+mov     [ebx+6], ax
+mov     eax, es
+mov     [ebx], ax
+mov     eax, ss
+mov     [ebx+4], ax
+mov     eax, fs
+mov     [ebx+8], ax
+mov     eax, gs
+mov     [ebx+0Ah], ax
+pop     ebx
+retn

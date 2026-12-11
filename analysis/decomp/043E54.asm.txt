@@ -1,0 +1,29 @@
+; __LastFree  @0x43E54-0x43E9F
+push    ebx
+mov     edx, dword_60388
+test    edx, edx
+jz      short loc_43E9B
+mov     edx, [edx+24h]
+mov     ebx, [edx]
+add     ebx, edx
+mov     ah, byte_6044E
+add     ebx, 4
+cmp     ah, 2
+jb      short loc_43E8F
+cmp     ah, 8
+ja      short loc_43E8F
+cmp     byte_60450, 0
+jnz     short loc_43E8F
+xor     eax, eax
+mov     eax, ds
+lsl     eax, eax
+inc     eax
+mov     dword_60420, eax
+cmp     ebx, dword_60420
+jnz     short loc_43E9B
+mov     eax, [edx]
+pop     ebx
+retn
+xor     eax, eax
+pop     ebx
+retn

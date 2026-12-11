@@ -1,0 +1,173 @@
+; sub_22BB0  @0x22BB0-0x22DF7
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 40h
+call    sub_227B0
+cmp     dword_69CF0, 0
+jz      short loc_22BD8
+push    dword_60138
+call    free
+add     esp, 4
+mov     dword_69CF0, 0
+mov     eax, (offset aRb_2+1); "rb"
+push    eax
+mov     eax, (offset aIconCel+1); "ICON.CEL"
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_4], eax
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, offset aMap02dCod; "map%02d.cod"
+push    eax
+lea     eax, [ebp+var_34]
+push    eax
+call    sprintf
+add     esp, 0Ch
+cmp     dword_60140, 0
+jz      short loc_22C26
+push    dword_60140
+call    free
+add     esp, 4
+lea     eax, [ebp+var_34]
+push    eax
+mov     eax, offset aFieldVfs; "Field.vfs"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     dword_60140, eax
+cmp     dword_60150, 0
+jz      short loc_22C54
+push    dword_69CD8
+call    free
+add     esp, 4
+mov     eax, dword_64118
+mov     dword_60150, eax
+cmp     dword_64118, 0
+jz      loc_22DB8
+imul    eax, dword_64118, 50h ; 'P'
+push    eax
+call    malloc
+add     esp, 4
+mov     dword_69CD8, eax
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, dword_64118
+jl      short loc_22C9F
+jmp     loc_22DB8
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_22C87
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_8]
+mov     [ebp+var_40], eax
+mov     eax, [ebp+var_40]
+mov     [ebp+var_3C], eax
+imul    eax, [ebp+var_3C], 50h ; 'P'
+mov     edx, dword_64108
+add     edx, eax
+mov     [ebp+var_38], edx
+mov     eax, [ebp+var_38]
+mov     [ebp+var_10], eax
+mov     eax, dword_6410C
+add     eax, [ebp+var_8]
+imul    eax, 6
+mov     edx, dword_60140
+add     eax, edx
+add     eax, 0Bh
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_8]
+cmp     eax, dword_64114
+jl      short loc_22D0F
+push    50h ; 'P'
+push    0
+mov     eax, [ebp+var_C]
+push    eax
+call    memset
+add     esp, 0Ch
+mov     eax, [ebp+var_C]
+mov     byte ptr [eax+5], 1
+jmp     loc_22DB3
+push    50h ; 'P'
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+var_C]
+push    eax
+call    memmove
+add     esp, 0Ch
+mov     eax, [ebp+var_14]
+mov     dl, [eax]
+mov     eax, [ebp+var_C]
+mov     [eax], dl
+mov     eax, [ebp+var_14]
+mov     dl, [eax+2]
+mov     eax, [ebp+var_C]
+mov     [eax+1], dl
+mov     eax, [ebp+var_4]
+push    eax
+mov     eax, [ebp+var_C]
+mov     al, [eax+7]
+and     eax, 0FFh
+push    eax
+call    sub_23020
+add     esp, 8
+mov     edx, [ebp+var_C]
+mov     [edx+2], al
+mov     eax, [ebp+var_C]
+mov     byte ptr [eax+3], 0
+mov     eax, [ebp+var_C]
+mov     byte ptr [eax+4], 0
+mov     eax, [ebp+var_C]
+mov     byte ptr [eax+5], 0
+mov     eax, [ebp+var_C]
+mov     byte ptr [eax+6], 2
+mov     eax, [ebp+var_C]
+mov     byte ptr [eax+31h], 0FFh
+mov     eax, [ebp+var_C]
+mov     dx, [eax+42h]
+mov     eax, [ebp+var_C]
+mov     [eax+40h], dx
+mov     eax, [ebp+var_C]
+mov     dx, [eax+46h]
+mov     eax, [ebp+var_C]
+mov     [eax+44h], dx
+push    6
+push    0
+mov     eax, [ebp+var_C]
+add     eax, 22h ; '"'
+push    eax
+call    memset
+add     esp, 0Ch
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_24D40
+add     esp, 4
+jmp     loc_22C97
+push    dword_60140
+call    free
+add     esp, 4
+mov     dword_60140, 0
+mov     eax, [ebp+var_4]
+push    eax
+call    fclose
+add     esp, 4
+mov     eax, 1
+push    eax
+push    0
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_23800
+add     esp, 0Ch
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

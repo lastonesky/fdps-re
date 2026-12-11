@@ -1,0 +1,21 @@
+; freopen  @0x42448-0x4247D
+push    ebx
+mov     eax, [esp+4+arg_8]
+push    eax
+call    close_file
+add     esp, 4
+test    eax, eax
+jz      short loc_4247B
+push    eax
+push    0
+mov     ebx, [esp+0Ch+arg_4]
+mov     edx, [eax+0Ch]
+push    ebx
+mov     ecx, [esp+10h+arg_0]
+and     edx, 4000h
+push    ecx
+mov     [eax+0Ch], edx
+call    __doopen
+add     esp, 10h
+pop     ebx
+retn

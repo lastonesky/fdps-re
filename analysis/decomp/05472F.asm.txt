@@ -1,0 +1,10 @@
+; getche  @0x5472F-0x5474A
+xor     edx, edx
+mov     eax, dword_60440
+mov     dword_60440, edx
+test    eax, eax
+jnz     short locret_54749
+mov     ah, 1
+int     21h; DOS - KEYBOARD INPUT
+and     eax, 0FFh
+retn

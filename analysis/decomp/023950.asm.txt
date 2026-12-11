@@ -1,0 +1,102 @@
+; sub_23950  @0x23950-0x23A8D
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 1Ch
+mov     eax, dword_64108
+mov     [ebp+var_10], eax
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, dword_60150
+jl      short loc_23983
+jmp     loc_23A86
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_2396B
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_C], eax
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+cmp     eax, dword_64114
+jl      short loc_239B1
+jmp     loc_23A81
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_23999
+mov     eax, [ebp+var_4]
+mov     [ebp+var_1C], eax
+mov     eax, [ebp+var_1C]
+mov     [ebp+var_18], eax
+imul    eax, [ebp+var_18], 50h ; 'P'
+mov     edx, dword_64108
+add     edx, eax
+mov     [ebp+var_14], edx
+mov     eax, [ebp+var_14]
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_C]
+mov     dl, [eax+8]
+mov     eax, [ebp+var_10]
+cmp     dl, [eax+8]
+jnz     loc_23A7C
+mov     eax, [ebp+var_C]
+cmp     byte ptr [eax+8], 0
+jnz     short loc_23A01
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jnz     loc_23A7C
+push    50h ; 'P'
+mov     eax, [ebp+var_C]
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+call    memmove
+add     esp, 0Ch
+push    6
+push    0
+mov     eax, [ebp+var_10]
+add     eax, 22h ; '"'
+push    eax
+call    memset
+add     esp, 0Ch
+mov     eax, [ebp+var_10]
+and     byte ptr [eax+5], 1
+mov     eax, [ebp+var_10]
+mov     al, [eax+5]
+and     eax, 0FFh
+cmp     eax, 1
+jz      short loc_23A4B
+mov     eax, [ebp+var_10]
+mov     dx, [eax+42h]
+mov     eax, [ebp+var_10]
+mov     [eax+40h], dx
+mov     eax, [ebp+var_10]
+mov     dx, [eax+46h]
+mov     eax, [ebp+var_10]
+mov     [eax+44h], dx
+mov     eax, [ebp+var_10]
+mov     al, [eax+3Ch]
+and     eax, 0FFh
+cmp     eax, 63h ; 'c'
+jle     short loc_23A70
+mov     eax, [ebp+var_10]
+mov     byte ptr [eax+3Ch], 0
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_23A90
+add     esp, 4
+jmp     loc_239A9
+jmp     loc_2397B
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

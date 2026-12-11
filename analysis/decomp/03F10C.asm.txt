@@ -1,0 +1,38 @@
+; sub_3F10C  @0x3F10C-0x3F182
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3F14B
+cmp     edx, 1
+jz      short loc_3F132
+cmp     dword_69E84, 0
+jz      short loc_3F14B
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3F14B
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3F14B
+mov     eax, 1
+jmp     short loc_3F14D
+xor     eax, eax
+test    eax, eax
+jz      short loc_3F16E
+mov     edi, [esp+8+arg_4]
+push    edi
+mov     ebp, [esp+0Ch+arg_0]
+push    ebp
+push    offset aAilSetSampleVo; "AIL_set_sample_volume(0x%X,%d)\n"
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 10h
+mov     edx, [esp+8+arg_4]
+push    edx
+mov     ebx, [esp+0Ch+arg_0]
+push    ebx
+call    sub_470A0
+jmp     loc_3D91A

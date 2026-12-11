@@ -1,0 +1,19 @@
+; radix_value  @0x4DC3C-0x4DC6B
+mov     eax, [esp+arg_0]
+cmp     eax, 30h ; '0'
+jl      short loc_4DC4E
+cmp     eax, 39h ; '9'
+jg      short loc_4DC4E
+sub     eax, 30h ; '0'
+retn
+push    eax
+call    tolower
+add     esp, 4
+cmp     eax, 61h ; 'a'
+jl      short loc_4DC65
+cmp     eax, 66h ; 'f'
+jg      short loc_4DC65
+sub     eax, 57h ; 'W'
+retn
+mov     eax, 10h
+retn

@@ -1,0 +1,23 @@
+; sub_45C40  @0x45C40-0x45C83
+push    esi
+sub     esp, 0Ch
+mov     esi, [esp+10h+arg_0]
+mov     edx, [esi+54h]
+test    edx, edx
+jnz     short loc_45C7E
+mov     ax, [esi+18h]
+mov     [esp+10h+var_A], ax
+mov     ax, [esi+14h]
+push    edx
+mov     [esp+14h+var_C], ax
+lea     eax, [esp+14h+var_10]
+push    eax
+push    401h
+mov     ebx, [esi]
+push    ebx
+call    sub_3DA33
+add     esp, 10h
+mov     dword ptr [esi+54h], 1
+add     esp, 0Ch
+pop     esi
+retn

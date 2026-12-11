@@ -1,0 +1,49 @@
+; __STOSD  @0x4C127-0x4C193
+or      ecx, ecx
+jz      short locret_4C192
+test    al, 1Fh
+jz      short loc_4C137
+mov     [eax], edx
+lea     eax, [eax+4]
+dec     ecx
+jnz     short loc_4C12B
+push    ecx
+shr     ecx, 2
+jz      short loc_4C177
+dec     ecx
+jz      short loc_4C169
+mov     [eax], edx
+mov     [eax+4], edx
+dec     ecx
+mov     [eax+8], edx
+mov     [eax+0Ch], edx
+jz      short loc_4C166
+cmp     [eax+20h], dl
+mov     [eax+10h], edx
+mov     [eax+14h], edx
+dec     ecx
+mov     [eax+18h], edx
+mov     [eax+1Ch], edx
+lea     eax, [eax+20h]
+jnz     short loc_4C140
+lea     eax, [eax-10h]
+lea     eax, [eax+10h]
+mov     [eax], edx
+mov     [eax+4], edx
+mov     [eax+8], edx
+mov     [eax+0Ch], edx
+lea     eax, [eax+10h]
+pop     ecx
+and     ecx, 3
+jz      short locret_4C192
+mov     [eax], edx
+lea     eax, [eax+4]
+dec     ecx
+jz      short locret_4C192
+mov     [eax], edx
+lea     eax, [eax+4]
+dec     ecx
+jz      short locret_4C192
+mov     [eax], edx
+lea     eax, [eax+4]
+retn

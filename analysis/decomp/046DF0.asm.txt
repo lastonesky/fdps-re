@@ -1,0 +1,27 @@
+; sub_46DF0  @0x46DF0-0x46E2C
+push    esi
+push    edi
+mov     edx, [esp+8+arg_4]
+push    edx
+mov     ebx, [esp+0Ch+arg_0]
+push    ebx
+call    sub_3E675
+mov     esi, eax
+add     esp, 8
+test    eax, eax
+jz      short loc_46E29
+mov     ecx, [esp+8+arg_8]
+push    ecx
+push    eax
+call    sub_46760
+add     esp, 8
+mov     edi, eax
+test    eax, eax
+jnz     short loc_46E27
+push    esi
+call    sub_3E768
+add     esp, 4
+mov     eax, edi
+pop     edi
+pop     esi
+retn

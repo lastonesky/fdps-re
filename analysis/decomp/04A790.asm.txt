@@ -1,0 +1,50 @@
+; sub_4A790  @0x4A790-0x4A7FE
+push    esi
+push    edi
+push    ebp
+mov     edx, [esp+0Ch+arg_0]
+test    edx, edx
+jz      short loc_4A7FA
+mov     eax, [edx]
+mov     ebx, [eax+14h]
+inc     ebx
+mov     edi, dword_6A024
+mov     [eax+14h], ebx
+xor     ecx, ecx
+mov     ebx, [edx+58h]
+mov     esi, [edx+5Ch]
+mov     eax, [edx+68h]
+test    edi, edi
+jle     short loc_4A7DB
+mov     edi, [edx+64h]
+mov     ebp, [edx+6Ch]
+add     eax, edi
+cmp     eax, ebp
+jl      short loc_4A7D0
+inc     ebx
+sub     eax, ebp
+cmp     ebx, [edx+60h]
+jl      short loc_4A7D0
+inc     esi
+xor     ebx, ebx
+mov     ebp, dword_6A024
+inc     ecx
+cmp     ecx, ebp
+jl      short loc_4A7B9
+test    esi, esi
+jge     short loc_4A7E1
+xor     esi, esi
+mov     eax, [esp+0Ch+arg_8]
+test    eax, eax
+jz      short loc_4A7EB
+mov     [eax], esi
+mov     ecx, [esp+0Ch+arg_4]
+test    ecx, ecx
+jz      short loc_4A7F5
+mov     [ecx], ebx
+mov     eax, [edx]
+dec     dword ptr [eax+14h]
+pop     ebp
+pop     edi
+pop     esi
+retn

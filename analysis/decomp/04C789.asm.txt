@@ -1,0 +1,12 @@
+; float_format  @0x4C789-0x4C7A4
+push    ebx
+mov     edx, [esp+4+arg_8]
+push    edx
+mov     ebx, [esp+8+arg_4]
+push    ebx
+mov     ecx, [esp+0Ch+arg_0]
+push    ecx
+call    off_61518; _no_support_loaded
+add     esp, 0Ch
+pop     ebx
+retn

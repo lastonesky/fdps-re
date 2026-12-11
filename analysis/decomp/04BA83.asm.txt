@@ -1,0 +1,12 @@
+; _dosret0  @0x4BA83-0x4BA9D
+mov     edx, [esp+arg_4]
+test    edx, edx
+jnz     short loc_4BA8E
+xor     eax, eax
+retn
+push    edx
+mov     ecx, [esp+4+arg_0]
+push    ecx
+call    _dosretax
+add     esp, 8
+retn

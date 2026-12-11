@@ -1,0 +1,24 @@
+; sub_3B610  @0x3B610-0x3B651
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+push    0Ch
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jz      short loc_3B634
+mov     dword_69DA0, 2
+push    0
+call    sub_109B0
+add     esp, 4
+test    eax, eax
+jz      short loc_3B64C
+mov     dword_69DA0, 1
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

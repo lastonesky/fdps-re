@@ -1,0 +1,16 @@
+; fscanf  @0x42FB3-0x42FD8
+push    ebx
+sub     esp, 4
+lea     eax, [esp+8+arg_8]
+mov     [esp+8+var_8], eax
+mov     eax, esp
+push    eax
+mov     edx, [esp+0Ch+arg_4]
+push    edx
+mov     ebx, [esp+10h+arg_0]
+push    ebx
+call    vfscanf
+add     esp, 0Ch
+add     esp, 4
+pop     ebx
+retn

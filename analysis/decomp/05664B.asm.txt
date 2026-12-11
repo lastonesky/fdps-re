@@ -1,0 +1,134 @@
+; sub_5664B  @0x5664B-0x5677D
+push    ebp
+mov     ebp, esp
+push    edi
+push    esi
+push    ebx
+mov     esi, [ebp+arg_0]
+mov     edi, [ebp+arg_4]
+mov     edx, [ebp+arg_10]
+mov     ds:word_7002E, dx
+sub     edx, [ebp+arg_8]
+mov     bx, word ptr [ebp+arg_8]
+mov     ds:word_70024, bx
+mov     bx, [ebp+arg_C]
+mov     ds:word_70022, bx
+mov     bh, [ebp+arg_18]
+xor     ecx, ecx
+xor     eax, eax
+cmp     bh, 0
+jnz     short loc_56694
+nop
+nop
+nop
+nop
+call    sub_5677D
+jmp     loc_56778
+cmp     bh, 1
+jnz     short loc_566A7
+nop
+nop
+nop
+nop
+call    sub_567FD
+jmp     loc_56778
+cmp     bh, 2
+jnz     short loc_566BA
+nop
+nop
+nop
+nop
+call    sub_56895
+jmp     loc_56778
+cmp     bh, 3
+jnz     short loc_566CD
+nop
+nop
+nop
+nop
+call    sub_56927
+jmp     loc_56778
+cmp     bh, 4
+jnz     short loc_566E0
+nop
+nop
+nop
+nop
+call    sub_569CE
+jmp     loc_56778
+cmp     bh, 5
+jnz     short loc_566F3
+nop
+nop
+nop
+nop
+call    sub_56B9A
+jmp     loc_56778
+cmp     bh, 6
+jnz     short loc_56706
+nop
+nop
+nop
+nop
+call    sub_56E84
+jmp     short loc_56778
+db 3 dup(90h)
+cmp     bh, 7
+jnz     short loc_56719
+nop
+nop
+nop
+nop
+call    sub_572C1
+jmp     short loc_56778
+db 3 dup(90h)
+cmp     bh, 8
+jnz     short loc_5672C
+nop
+nop
+nop
+nop
+call    sub_5735D
+jmp     short loc_56778
+align 4
+cmp     bh, 9
+jnz     short loc_5673F
+nop
+nop
+nop
+nop
+call    sub_5738B
+jmp     short loc_56778
+db 3 dup(90h)
+cmp     bh, 0Ah
+jnz     short loc_56752
+nop
+nop
+nop
+nop
+call    sub_57503
+jmp     short loc_56778
+db 3 dup(90h)
+cmp     bh, 0Bh
+jnz     short loc_56765
+nop
+nop
+nop
+nop
+call    sub_57686
+jmp     short loc_56778
+db 3 dup(90h)
+cmp     bh, 0Ch
+jnz     short loc_56778
+nop
+nop
+nop
+nop
+call    sub_577E4
+jmp     short loc_56778
+align 4
+pop     ebx
+pop     esi
+pop     edi
+pop     ebp
+retn

@@ -1,0 +1,27 @@
+; sub_52ED9  @0x52ED9-0x52F25
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+cmp     eax, 7FFFh
+jg      short loc_52F09
+cmp     eax, 0FFFF8000h
+jl      short loc_52F10
+cmp     edx, 7FFFh
+jg      short loc_52F17
+cmp     edx, 0FFFF8000h
+jl      short loc_52F1E
+mov     [edi], ah
+mov     [ebx], dh
+inc     edi
+inc     ebx
+dec     ecx
+jnz     short sub_52ED9
+retn
+mov     eax, 7FFFh
+jmp     short loc_52EEF
+mov     eax, 0FFFF8000h
+jmp     short loc_52EEF
+mov     edx, 7FFFh
+jmp     short loc_52EFF
+mov     edx, 0FFFF8000h
+jmp     short loc_52EFF

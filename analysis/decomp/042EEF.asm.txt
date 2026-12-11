@@ -1,0 +1,17 @@
+; _dos_gettime  @0x42EEF-0x42F0D
+mov     eax, [esp+arg_0]
+push    edx
+push    ecx
+push    ebx
+mov     ebx, eax
+mov     ah, 2Ch ; ','
+int     21h; DOS - GET CURRENT TIME
+mov     [ebx], ch
+mov     [ebx+1], cl
+mov     [ebx+2], dh
+mov     [ebx+3], dl
+sub     eax, eax
+pop     ebx
+pop     ecx
+pop     edx
+retn

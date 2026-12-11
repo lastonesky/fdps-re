@@ -1,0 +1,27 @@
+; sub_508FA  @0x508FA-0x5093F
+push    ecx
+push    ebx
+mov     ebx, edx
+sub     edx, edx
+mov     ecx, eax
+sar     ecx, 17h
+and     cx, 0FFh
+jz      short loc_50933
+shl     eax, 8
+cmp     cl, 0FFh
+jz      short loc_5091B
+add     cx, 3F80h
+jmp     short loc_50929
+mov     ch, 0FFh
+and     eax, 7FFFFFFFh
+jz      short loc_50929
+or      eax, 40000000h
+add     ecx, ecx
+rcr     cx, 1
+or      eax, 80000000h
+mov     [ebx], edx
+mov     [ebx+4], eax
+mov     [ebx+8], cx
+pop     ebx
+pop     ecx
+retn

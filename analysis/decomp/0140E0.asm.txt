@@ -1,0 +1,36 @@
+; sub_140E0  @0x140E0-0x1413F
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+mov     eax, [ebp+arg_0]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_C]
+mov     ax, [eax+0Ch]
+and     eax, 0FFFFh
+cmp     eax, [ebp+arg_4]
+jle     short loc_14109
+cmp     [ebp+arg_4], 0
+jge     short loc_14112
+mov     [ebp+var_4], 0
+jmp     short loc_14135
+mov     eax, [ebp+var_C]
+mov     edx, [ebp+arg_0]
+add     edx, [eax+0Eh]
+mov     eax, [ebp+arg_4]
+lea     eax, ds:0[eax*4]
+add     edx, eax
+mov     eax, [ebp+arg_0]
+add     eax, [edx]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

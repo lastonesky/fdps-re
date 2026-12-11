@@ -1,0 +1,4 @@
+; IF@TAN  @0x42A10-0x42A15
+fptan
+fstp    st
+retn

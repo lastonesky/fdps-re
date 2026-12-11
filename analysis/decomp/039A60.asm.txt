@@ -1,0 +1,68 @@
+; sub_39A60  @0x39A60-0x39B0D
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4Ch
+mov     [ebp+var_8], 0
+push    0Bh
+mov     eax, [ebp+arg_0]
+push    eax
+lea     eax, [ebp+var_20]
+push    eax
+call    memmove
+add     esp, 0Ch
+mov     [ebp+var_C], 0
+mov     eax, [ebp+var_C]
+cmp     eax, [ebp+var_19]
+jb      short loc_39A9B
+jmp     short loc_39AFD
+inc     [ebp+var_C]
+jmp     short loc_39A8C
+push    1Ah
+imul    edx, [ebp+var_C], 1Ah
+add     edx, [ebp+arg_0]
+xor     eax, eax
+mov     ax, [ebp+var_1B]
+add     eax, edx
+push    eax
+lea     eax, [ebp+var_4C]
+push    eax
+call    memmove
+add     esp, 0Ch
+push    0Dh
+lea     eax, [ebp+var_4C]
+push    eax
+lea     eax, [ebp+var_30]
+push    eax
+call    memmove
+add     esp, 0Ch
+mov     eax, [ebp+arg_4]
+push    eax
+call    strupr
+add     esp, 4
+push    eax
+lea     eax, [ebp+var_30]
+push    eax
+call    strcmp
+add     esp, 8
+test    eax, eax
+jnz     short loc_39AFB
+mov     eax, [ebp+var_3F]
+mov     edx, [ebp+arg_8]
+mov     [edx], eax
+mov     eax, [ebp+arg_0]
+add     eax, [ebp+var_36]
+mov     [ebp+var_8], eax
+jmp     short loc_39AFD
+jmp     short loc_39A96
+mov     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

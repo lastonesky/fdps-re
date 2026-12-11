@@ -1,0 +1,5 @@
+; sub_3C75B  @0x3C75B-0x3C76B
+mov     eax, off_60384
+mov     edx, [esp+arg_0]
+mov     off_60384, edx
+retn

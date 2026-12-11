@@ -1,0 +1,10 @@
+; sub_4F3A3  @0x4F3A3-0x4F3C4
+mov     ax, es:[esi]
+cwde
+lea     edx, [ebp+6Ch]
+call    sub_506EE
+lea     eax, [ebp+6Ch]
+lea     edx, [edi+ebp+1Ch]
+lea     ebx, [edi+ebp+1Ch]
+call    sub_5032F
+jmp     dword ptr ds:[ebp+76h]

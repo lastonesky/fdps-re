@@ -1,0 +1,118 @@
+; parse_offset  @0x51D20-0x51E37
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 0Ch
+mov     edx, [esp+1Ch+arg_0]
+cmp     byte ptr [edx], 3Ah ; ':'
+jnz     short loc_51D31
+inc     edx
+mov     esi, edx
+mov     bl, [edx]
+test    bl, bl
+jz      short loc_51D55
+cmp     bl, 2Ch ; ','
+jz      short loc_51D55
+cmp     bl, 2Dh ; '-'
+jz      short loc_51D55
+cmp     bl, 2Bh ; '+'
+jz      short loc_51D55
+cmp     bl, 30h ; '0'
+jb      short loc_51D52
+cmp     bl, 39h ; '9'
+jbe     short loc_51D55
+inc     edx
+jmp     short loc_51D33
+mov     ebp, edx
+sub     ebp, esi
+cmp     ebp, 1Eh
+jle     short loc_51D63
+mov     ebp, 1Eh
+mov     edi, [esp+1Ch+arg_4]
+mov     ecx, ebp
+add     ebp, edi
+push    es
+mov     eax, ds
+mov     es, eax
+push    edi
+mov     eax, ecx
+shr     ecx, 2
+repne movsd
+mov     cl, al
+and     cl, 3
+repne movsb
+pop     edi
+pop     es
+lea     eax, [edx+1]
+mov     byte ptr [ebp+0], 0
+xor     ebp, ebp
+cmp     bl, 2Dh ; '-'
+jnz     short loc_51D96
+mov     ebp, 1
+jmp     short loc_51D9B
+cmp     bl, 2Bh ; '+'
+jnz     short loc_51D9D
+mov     edx, eax
+mov     al, [edx]
+cmp     al, 30h ; '0'
+jb      loc_51E2D
+cmp     al, 39h ; '9'
+ja      loc_51E2D
+lea     eax, [esp+1Ch+var_14]
+xor     esi, esi
+push    eax
+mov     [esp+20h+var_1C], esi
+push    edx
+mov     [esp+24h+var_18], esi
+mov     [esp+24h+var_14], esi
+call    parse_time
+add     esp, 8
+mov     bl, [eax]
+mov     edx, eax
+cmp     bl, 3Ah ; ':'
+jnz     short loc_51DFA
+lea     edx, [esp+1Ch+var_18]
+push    edx
+inc     eax
+push    eax
+call    parse_time
+add     esp, 8
+mov     bh, [eax]
+mov     edx, eax
+cmp     bh, bl
+jnz     short loc_51DFA
+mov     edx, esp
+push    edx
+inc     eax
+push    eax
+call    parse_time
+add     esp, 8
+mov     edx, eax
+mov     esi, [esp+1Ch+var_14]
+mov     eax, esi
+shl     eax, 4
+sub     eax, esi
+mov     esi, [esp+1Ch+var_18]
+shl     eax, 2
+add     esi, eax
+mov     eax, esi
+shl     eax, 4
+sub     eax, esi
+mov     esi, [esp+1Ch+var_1C]
+shl     eax, 2
+add     esi, eax
+mov     eax, [esp+1Ch+arg_8]
+mov     [eax], esi
+test    ebp, ebp
+jz      short loc_51E2D
+mov     ebx, esi
+neg     ebx
+mov     [eax], ebx
+mov     eax, edx
+add     esp, 0Ch
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

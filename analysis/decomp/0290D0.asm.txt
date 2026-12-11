@@ -1,0 +1,76 @@
+; sub_290D0  @0x290D0-0x291D2
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 7Ch
+mov     ecx, 0Ah
+lea     edi, [ebp+var_7C]
+mov     esi, offset a99; "??????????99????????????"
+rep movsd
+mov     ecx, 0Ah
+lea     edi, [ebp+var_54]
+mov     esi, (offset asc_2765D+0Fh); ""
+rep movsd
+mov     ecx, 0Ah
+lea     edi, [ebp+var_2C]
+mov     esi, (offset asc_2768C+8); ""
+rep movsd
+mov     [ebp+var_4], 0
+cmp     [ebp+var_4], 4
+jl      short loc_29123
+jmp     loc_291CB
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_29110
+push    0
+push    3C8h
+call    outp
+add     esp, 8
+mov     eax, [ebp+arg_0]
+mov     al, [eax+ebp-7Ch]
+and     eax, 0FFh
+push    eax
+push    3C9h
+call    outp
+add     esp, 8
+mov     eax, [ebp+arg_0]
+mov     al, [eax+ebp-54h]
+and     eax, 0FFh
+push    eax
+push    3C9h
+call    outp
+add     esp, 8
+mov     eax, [ebp+arg_0]
+mov     al, [eax+ebp-2Ch]
+and     eax, 0FFh
+push    eax
+push    3C9h
+call    outp
+add     esp, 8
+call    sub_2BC40
+push    0
+push    3C8h
+call    outp
+add     esp, 8
+push    0
+push    3C9h
+call    outp
+add     esp, 8
+push    0
+push    3C9h
+call    outp
+add     esp, 8
+push    0
+push    3C9h
+call    outp
+add     esp, 8
+call    sub_2BC40
+jmp     loc_2911B
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,19 @@
+; sprintf  @0x42AB1-0x42AE4
+push    ebx
+sub     esp, 4
+lea     eax, [esp+8+arg_8]
+push    offset mem_putc
+mov     [esp+0Ch+var_8], eax
+lea     eax, [esp+0Ch+var_8]
+push    eax
+mov     edx, [esp+10h+arg_4]
+push    edx
+mov     ebx, [esp+14h+arg_0]
+push    ebx
+call    __prtf
+mov     edx, ebx
+add     esp, 10h
+mov     byte ptr [edx+eax], 0
+add     esp, 4
+pop     ebx
+retn

@@ -1,0 +1,42 @@
+; sub_19230  @0x19230-0x192A0
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+imul    eax, [ebp+arg_8], 271h
+mov     edx, dword_64000
+add     edx, eax
+mov     [ebp+var_4], edx
+cmp     [ebp+arg_C], 0
+jge     short loc_1925B
+mov     [ebp+arg_C], 0
+cmp     [ebp+arg_8], 2
+jge     short loc_19277
+mov     eax, 7Dh ; '}'
+sub     eax, [ebp+arg_C]
+add     [ebp+var_4], eax
+mov     eax, 7Dh ; '}'
+sub     eax, [ebp+arg_C]
+add     [ebp+arg_0], eax
+cmp     [ebp+arg_C], 7Dh ; '}'
+jg      short loc_19299
+push    5
+mov     eax, [ebp+arg_C]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+push    7Dh ; '}'
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_2F120
+add     esp, 18h
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

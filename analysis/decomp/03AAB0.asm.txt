@@ -1,0 +1,20 @@
+; sub_3AAB0  @0x3AAB0-0x3AAE8
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+call    sub_39B80
+call    sub_23950
+mov     eax, (offset aDawin16Dat+2); "Win16.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+call    sub_39BE0
+mov     dword_69CF4, 11h
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,6 @@
+; sub_4ECA4  @0x4ECA4-0x4ECAF
+mov     ebx, [esi]
+add     esi, 4
+add     ebx, [ebp+18h]
+mov     ecx, edx
+retn

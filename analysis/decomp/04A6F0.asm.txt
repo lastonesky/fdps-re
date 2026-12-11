@@ -1,0 +1,20 @@
+; sub_4A6F0  @0x4A6F0-0x4A71C
+push    esi
+mov     ecx, [esp+4+arg_0]
+mov     edx, [ecx+1Ch]
+xor     ebx, ebx
+xor     eax, eax
+test    edx, edx
+jle     short loc_4A718
+mov     edx, [ecx+18h]
+cmp     dword ptr [edx+4], 4
+jnz     short loc_4A70A
+inc     ebx
+inc     eax
+mov     esi, [ecx+1Ch]
+add     edx, 6D4h
+cmp     eax, esi
+jl      short loc_4A703
+mov     eax, ebx
+pop     esi
+retn

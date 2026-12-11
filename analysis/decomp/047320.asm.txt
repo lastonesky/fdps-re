@@ -1,0 +1,53 @@
+; sub_47320  @0x47320-0x473B8
+push    esi
+push    edi
+push    ebp
+mov     ecx, [esp+0Ch+arg_0]
+mov     esi, [esp+0Ch+arg_4]
+mov     eax, [esp+0Ch+arg_8]
+cmp     eax, 3; switch 4 cases
+ja      short def_47334; jumptable 00047334 default case
+jmp     cs:jpt_47334[eax*4]; switch jump
+mov     edx, 1; jumptable 00047334 case 0
+jmp     short def_47334; jumptable 00047334 default case
+mov     edx, 2; jumptable 00047334 cases 1,2
+jmp     short def_47334; jumptable 00047334 default case
+mov     edx, 4; jumptable 00047334 case 3
+mov     ebx, [ecx+3Ch]; jumptable 00047334 default case
+imul    ebx, [ecx+40h]
+mov     ebp, [ecx+10h]
+imul    edx, ebp
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+imul    eax, esi
+mov     edx, eax
+mov     ebx, [ecx+14h]
+sar     edx, 1Fh
+idiv    ebx
+mov     edx, dword_6A008
+imul    edx, eax
+mov     ebx, eax
+mov     eax, edx
+sar     edx, 1Fh
+shl     edx, 0Fh
+sbb     eax, edx
+sar     eax, 0Fh
+mov     edi, [ecx+14h]
+add     ebx, eax
+cmp     esi, edi
+jz      short loc_473AA
+lea     eax, ds:0[esi*2]
+cmp     eax, edi
+jz      short loc_473AA
+lea     esi, ds:0[esi*4]
+cmp     esi, edi
+jz      short loc_473AA
+add     ebx, 4
+add     ebx, 0FFh
+xor     bl, bl
+mov     eax, ebx
+pop     ebp
+pop     edi
+pop     esi
+retn

@@ -1,0 +1,40 @@
+; sub_36860  @0x36860-0x368C5
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+cmp     eax, dword_64114
+jl      short loc_36888
+jmp     short loc_368BE
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_36873
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_25210
+add     esp, 4
+cmp     eax, 8
+jz      short loc_368AA
+cmp     dword_69CF4, 17h
+jl      short loc_368A8
+cmp     [ebp+var_4], 3
+jz      short loc_368AA
+jmp     short loc_368AC
+jmp     short loc_368BC
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_25CF0
+add     esp, 8
+jmp     short loc_36880
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

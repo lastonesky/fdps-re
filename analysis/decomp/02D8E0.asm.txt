@@ -1,0 +1,28 @@
+; sub_2D8E0  @0x2D8E0-0x2D927
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+mov     [ebp+var_8], 0
+mov     eax, [ebp+var_8]
+cmp     eax, dword_60150
+jl      short loc_2D908
+jmp     short loc_2D920
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_2D8F3
+imul    eax, [ebp+var_8], 50h ; 'P'
+mov     edx, dword_69CD8
+add     edx, eax
+mov     [ebp+var_4], edx
+mov     eax, [ebp+var_4]
+and     byte ptr [eax+5], 7Fh
+jmp     short loc_2D900
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

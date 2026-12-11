@@ -1,0 +1,12 @@
+; sub_52B2E  @0x52B2E-0x52B4F
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+xor     eax, 8000h
+xor     edx, 8000h
+mov     [edi], dx
+mov     [edi+2], ax
+add     edi, 4
+dec     ecx
+jnz     short sub_52B2E
+retn

@@ -1,0 +1,144 @@
+; fseek  @0x42BF6-0x42D49
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebx, [esp+10h+arg_0]
+mov     esi, [esp+10h+arg_4]
+mov     edi, [esp+10h+arg_8]
+mov     ah, [ebx+0Ch]
+test    ah, 6
+jz      short loc_42C76
+test    byte ptr [ebx+0Dh], 10h
+jz      short loc_42C3D
+push    ebx
+call    __flush
+add     esp, 4
+test    eax, eax
+jz      short loc_42C51
+test    edi, edi
+jnz     short loc_42C33
+test    esi, esi
+jge     short loc_42C33
+push    9
+call    __set_errno
+add     esp, 4
+mov     eax, 0FFFFFFFFh
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn
+cmp     edi, 1
+jnz     short loc_42C45
+sub     esi, [ebx+4]
+mov     eax, [ebx+8]
+mov     dword ptr [ebx+4], 0
+mov     [ebx], eax
+push    edi
+mov     cl, [ebx+0Ch]
+push    esi
+mov     eax, [ebx+10h]
+and     cl, 0EBh
+push    eax
+mov     [ebx+0Ch], cl
+call    lseek
+add     esp, 0Ch
+cmp     eax, 0FFFFFFFFh
+jnz     loc_42D42
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn
+cmp     edi, 1
+jb      short loc_42C8B
+jbe     short loc_42C94
+cmp     edi, 2
+jz      loc_42D02
+jmp     loc_42D2E
+test    edi, edi
+jz      short loc_42CC7
+jmp     loc_42D2E
+push    ebx
+push    esi
+mov     ebp, [ebx+4]
+call    __update_buffer
+add     esp, 8
+test    eax, eax
+jz      loc_42D42
+push    edi
+sub     esi, ebp
+push    esi
+mov     ecx, [ebx+10h]
+push    ecx
+call    lseek
+add     esp, 0Ch
+cmp     eax, 0FFFFFFFFh
+jnz     loc_42D42
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn
+mov     ebp, [ebx+10h]
+push    ebp
+call    tell
+add     esp, 4
+mov     edx, [ebx+4]
+mov     ebp, esi
+sub     eax, edx
+push    ebx
+sub     ebp, eax
+push    ebp
+call    __update_buffer
+add     esp, 8
+test    eax, eax
+jz      short loc_42D42
+push    edi
+push    esi
+mov     ecx, [ebx+10h]
+push    ecx
+call    lseek
+add     esp, 0Ch
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_42D42
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn
+mov     dl, ah
+mov     dword ptr [ebx+4], 0
+and     dl, 0EFh
+push    edi
+mov     [ebx+0Ch], dl
+push    esi
+mov     edx, [ebx+10h]
+mov     eax, [ebx+8]
+push    edx
+mov     [ebx], eax
+call    lseek
+add     esp, 0Ch
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_42D42
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn
+push    9
+call    __set_errno
+mov     eax, 0FFFFFFFFh
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn
+xor     eax, eax
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

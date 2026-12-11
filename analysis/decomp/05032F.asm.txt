@@ -1,0 +1,19 @@
+; sub_5032F  @0x5032F-0x50359
+push    esi
+push    ecx
+push    ebx
+mov     si, [edx+8]
+mov     ecx, [edx+4]
+mov     ebx, [edx]
+shl     esi, 10h
+mov     si, [eax+8]
+mov     edx, [eax+4]
+mov     eax, [eax]
+call    sub_50359
+pop     ebx
+mov     [ebx], eax
+mov     [ebx+4], edx
+mov     [ebx+8], si
+pop     ecx
+pop     esi
+retn

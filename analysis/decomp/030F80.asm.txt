@@ -1,0 +1,214 @@
+; sub_30F80  @0x30F80-0x312AA
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 18h
+mov     [ebp+var_C], 0
+call    sub_56523
+cmp     byte_643EB, 0
+jz      short loc_30FAD
+mov     [ebp+var_4], 0
+jmp     loc_312A0
+cmp     dword_69CF4, 0Fh
+jle     short loc_30FBF
+cmp     dword_69CF4, 11h
+jle     short loc_30FC8
+cmp     dword_69CF4, 15h
+jnz     short loc_30FCA
+jmp     short loc_30FD3
+cmp     dword_69CF4, 16h
+jnz     short loc_30FD5
+jmp     short loc_30FE2
+cmp     dword_69CF4, 19h
+jle     loc_31064
+push    0FFFFFFFFh
+call    sub_30960
+add     esp, 4
+cmp     byte_60131, 0
+jnz     short loc_3105F
+push    0FA00h
+push    0
+push    0A0000h
+call    memset
+add     esp, 0Ch
+push    0
+push    0
+push    0
+push    0FFh
+push    0
+push    dword_643CC
+call    sub_22F10
+add     esp, 18h
+push    0FA00h
+call    malloc
+add     esp, 4
+mov     [ebp+var_10], eax
+push    0FA00h
+push    0
+mov     eax, [ebp+var_10]
+push    eax
+call    memset
+add     esp, 0Ch
+mov     eax, [ebp+var_10]
+push    eax
+call    sub_241B0
+add     esp, 4
+mov     eax, [ebp+var_10]
+push    eax
+call    free
+add     esp, 4
+jmp     loc_31245
+mov     byte_60070, 1
+mov     eax, offset aShopwinCel; "ShopWin.Cel"
+push    eax
+mov     eax, offset aMiscVfs; "MISC.VFS"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     dword_69D84, eax
+call    sub_312B0
+push    2
+call    sub_30960
+add     esp, 4
+jmp     short loc_310AC
+align 4
+dd offset loc_3119D; jump table for switch statement
+dd offset loc_311DC
+dd offset loc_311E3
+dd offset loc_311EA
+dd offset loc_311F1
+push    0FA00h
+call    malloc
+add     esp, 4
+mov     [ebp+var_10], eax
+mov     eax, offset aVillageCel; "Village.cel"
+push    eax
+mov     eax, offset aMiscVfs; "MISC.VFS"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     [ebp+var_14], eax
+push    0
+push    0
+push    0
+push    0
+push    140h
+mov     eax, [ebp+var_10]
+push    eax
+push    0
+mov     eax, [ebp+var_14]
+push    eax
+call    sub_2D930
+add     esp, 20h
+mov     eax, [ebp+var_14]
+push    eax
+call    free
+add     esp, 4
+mov     eax, 1
+push    eax
+mov     eax, [ebp+var_C]
+lea     eax, ds:0[eax*4]
+push    dword_6018C[eax]
+mov     eax, [ebp+var_C]
+lea     eax, ds:0[eax*4]
+push    dword_60174[eax]
+mov     eax, [ebp+var_10]
+push    eax
+call    sub_314F0
+add     esp, 10h
+lea     eax, [ebp+var_C]
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+call    sub_31930
+add     esp, 8
+xor     eax, eax
+push    eax
+mov     eax, [ebp+var_C]
+lea     eax, ds:0[eax*4]
+push    dword_6018C[eax]
+mov     eax, [ebp+var_C]
+lea     eax, ds:0[eax*4]
+push    dword_60174[eax]
+mov     eax, [ebp+var_10]
+push    eax
+call    sub_314F0
+add     esp, 10h
+mov     eax, [ebp+var_10]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_C]
+dec     eax; switch 5 cases
+mov     [ebp+var_18], eax
+cmp     [ebp+var_18], 4
+ja      def_31196; jumptable 00031196 default case
+mov     eax, [ebp+var_18]
+lea     eax, ds:0[eax*4]
+jmp     cs:jpt_31196[eax]; switch jump
+call    sub_35A30; jumptable 00031196 case 1
+cmp     dword_69CF4, 0Fh
+jle     short loc_311B4
+cmp     dword_69CF4, 11h
+jle     short loc_311BD
+cmp     dword_69CF4, 15h
+jnz     short loc_311BF
+jmp     short loc_311C8
+cmp     dword_69CF4, 16h
+jnz     short loc_311CA
+jmp     short loc_311D3
+cmp     dword_69CF4, 19h
+jle     short loc_311DA
+mov     [ebp+var_C], 0
+jmp     short def_31196; jumptable 00031196 default case
+call    sub_35810; jumptable 00031196 case 2
+jmp     short def_31196; jumptable 00031196 default case
+call    sub_355D0; jumptable 00031196 case 3
+jmp     short def_31196; jumptable 00031196 default case
+call    sub_35D40; jumptable 00031196 case 4
+jmp     short def_31196; jumptable 00031196 default case
+call    sub_35F80; jumptable 00031196 case 5
+call    sub_56523; jumptable 00031196 default case
+cmp     [ebp+var_C], 0
+jz      short loc_3120E
+cmp     byte_643EB, 0
+jz      loc_310AC
+push    dword_69D84
+call    free
+add     esp, 4
+push    dword_69D80
+call    free
+add     esp, 4
+mov     byte_60070, 0
+mov     dword_60150, 0
+mov     dword_69CD8, 0
+xor     eax, eax
+mov     al, byte_60158
+mov     [ebp+var_8], eax
+mov     byte_60158, 0
+push    0FFFFFFFFh
+call    sub_30960
+add     esp, 4
+cmp     byte_643EB, 0
+jnz     short loc_3127B
+mov     eax, dword_69CF4
+lea     eax, ds:0[eax*4]
+call    funcs_2A82E[eax]
+mov     al, byte ptr [ebp+var_8]
+mov     byte_60158, al
+mov     byte_60131, 0
+push    0
+push    dword_69CF4
+call    sub_30A30
+add     esp, 8
+mov     eax, [ebp+var_C]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

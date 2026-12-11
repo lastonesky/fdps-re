@@ -1,0 +1,4 @@
+; sub_3C750  @0x3C750-0x3C75B
+mov     edx, [esp+arg_0]
+mov     off_60380, edx
+retn

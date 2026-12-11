@@ -1,0 +1,38 @@
+; sub_2E370  @0x2E370-0x2E3CF
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+imul    eax, [ebp+arg_4], 140h
+add     eax, 0A0000h
+mov     edx, [ebp+arg_0]
+add     edx, eax
+mov     [ebp+var_8], edx
+mov     [ebp+var_4], 0
+mov     eax, [ebp+arg_C]
+dec     eax
+cmp     eax, [ebp+var_4]
+jg      short loc_2E3AA
+jmp     short loc_2E3C8
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_2E397
+mov     eax, [ebp+arg_C]
+dec     eax
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+call    memset
+add     esp, 0Ch
+add     [ebp+var_8], 140h
+jmp     short loc_2E3A2
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

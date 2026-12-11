@@ -1,0 +1,251 @@
+; sub_3DBAD  @0x3DBAD-0x3DF06
+push    esi
+push    edi
+push    ebp
+mov     esi, [esp+0Ch+arg_0]
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3DBF1
+cmp     edx, 1
+jz      short loc_3DBD8
+cmp     dword_69E84, 0
+jz      short loc_3DBF1
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3DBF1
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3DBF1
+mov     eax, 1
+jmp     short loc_3DBF3
+xor     eax, eax
+test    eax, eax
+jz      short loc_3DC10
+mov     ebp, [esp+0Ch+arg_4]
+push    ebp
+push    esi
+push    offset aAilApiReadIni0; "AIL_API_read_INI(0x%X,%s)\n"
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 10h
+mov     edx, [esp+0Ch+arg_4]
+push    edx
+push    esi
+call    sub_450F4
+add     esp, 8
+mov     edi, eax
+test    eax, eax
+jz      loc_3DE7C
+cmp     dword_69E80, 0
+jz      loc_3DEFA
+cmp     dword_69E6C, 1
+jz      short loc_3DC4B
+cmp     dword_69E84, 0
+jz      loc_3DEFA
+call    sub_44CB2
+test    eax, eax
+jnz     loc_3DEFA
+xor     ebx, ebx
+jmp     short loc_3DC71
+push    offset asc_62277; " "
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_3DC5C
+mov     ebx, 1
+jmp     short loc_3DC91
+push    offset unk_62279
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_3DC7D
+lea     eax, [esi+80h]
+push    eax
+push    offset aDriverS; "Driver = %s\n"
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 0Ch
+xor     ebx, ebx
+jmp     short loc_3DCCD
+push    offset asc_62277; " "
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_3DCB8
+mov     ebx, 1
+jmp     short loc_3DCED
+push    offset unk_62279
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_3DCD9
+push    esi
+push    offset aDeviceS; "Device = %s\n"
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 0Ch
+xor     ebx, ebx
+jmp     short loc_3DD23
+push    offset asc_62277; " "
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_3DD0E
+mov     ebx, 1
+jmp     short loc_3DD43
+push    offset unk_62279
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_3DD2F
+movsx   eax, word ptr [esi+100h]
+push    eax
+push    offset aIoX; "IO     = %X\n"
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 0Ch
+xor     ebx, ebx
+jmp     short loc_3DD80
+push    offset asc_62277; " "
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_3DD6B
+mov     ebx, 1
+jmp     short loc_3DDA0
+push    offset unk_62279
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_3DD8C
+movsx   eax, word ptr [esi+102h]
+push    eax
+push    offset aIrqD; "IRQ    = %d\n"
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 0Ch
+xor     ebx, ebx
+jmp     short loc_3DDDD
+push    offset asc_62277; " "
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_3DDC8
+mov     ebx, 1
+jmp     short loc_3DDFD
+push    offset unk_62279
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_3DDE9
+movsx   eax, word ptr [esi+104h]
+push    eax
+push    offset aDma8D; "DMA_8  = %d\n"
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 0Ch
+xor     ebx, ebx
+jmp     short loc_3DE3A
+push    offset asc_62277; " "
+mov     edx, dword_69E7C
+push    edx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_3DE25
+mov     ebx, 1
+jmp     short loc_3DE5B
+push    offset unk_62279
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_3DE46
+movsx   eax, word ptr [esi+106h]
+push    eax
+push    offset aDma16D; "DMA_16 = %d\n"
+mov     esi, dword_69E7C
+push    esi
+jmp     loc_3DEF2
+cmp     dword_69E80, 0
+jz      loc_3DEFA
+cmp     dword_69E6C, 1
+jz      short loc_3DE9B
+cmp     dword_69E84, 0
+jz      short loc_3DEFA
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3DEFA
+xor     ebx, ebx
+jmp     short loc_3DEBD
+push    offset asc_62277; " "
+mov     ecx, dword_69E7C
+push    ecx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_3DEA8
+mov     ebx, 1
+jmp     short loc_3DEDD
+push    offset unk_62279
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_3DEC9
+push    edi
+push    offset aResultU; "Result = %u\n"
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 0Ch
+dec     dword_69E6C
+mov     eax, edi
+pop     ebp
+pop     edi
+pop     esi
+retn

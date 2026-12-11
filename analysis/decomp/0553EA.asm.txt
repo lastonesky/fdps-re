@@ -1,0 +1,18 @@
+; x_dospawn  @0x553EA-0x55419
+push    ebp
+mov     ebp, esp
+push    0
+push    [ebp+arg_8]
+push    [ebp+arg_10]
+push    [ebp+arg_4]
+call    __ccmdline
+add     esp, 10h
+push    [ebp+arg_10]
+push    [ebp+arg_C]
+push    [ebp+arg_8]
+push    [ebp+arg_4]
+push    [ebp+arg_0]
+call    __dospawn
+add     esp, 14h
+pop     ebp
+retn

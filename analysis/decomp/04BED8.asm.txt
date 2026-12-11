@@ -1,0 +1,76 @@
+; __flush  @0x4BED8-0x4BF9C
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebx, [esp+10h+arg_0]
+mov     ah, [ebx+0Dh]
+xor     esi, esi
+test    ah, 10h
+jz      short loc_4BF4A
+mov     ch, ah
+and     ch, 0EFh
+mov     al, [ebx+0Ch]
+mov     [ebx+0Dh], ch
+test    al, 2
+jz      loc_4BF89
+mov     edi, [ebx+8]
+test    edi, edi
+jz      loc_4BF89
+mov     ebp, [ebx+4]
+push    ebp
+push    edi
+mov     edx, [ebx+10h]
+push    edx
+call    __qwrite
+add     esp, 0Ch
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_4BF2B
+mov     dl, [ebx+0Ch]
+or      dl, 20h
+mov     esi, eax
+mov     [ebx+0Ch], dl
+jmp     short loc_4BF89
+cmp     eax, [ebx+4]
+jz      short loc_4BF89
+push    0Ch
+call    __set_errno
+mov     ah, [ebx+0Ch]
+mov     esi, 0FFFFFFFFh
+or      ah, 20h
+add     esp, 4
+mov     [ebx+0Ch], ah
+jmp     short loc_4BF89
+cmp     dword ptr [ebx+8], 0
+jz      short loc_4BF89
+mov     dl, [ebx+0Ch]
+and     dl, 0EFh
+mov     dh, [ebx+0Dh]
+mov     [ebx+0Ch], dl
+test    dh, 20h
+jnz     short loc_4BF89
+mov     eax, [ebx+4]
+test    eax, eax
+jz      short loc_4BF79
+push    1
+neg     eax
+push    eax
+mov     ecx, [ebx+10h]
+push    ecx
+call    lseek
+add     esp, 0Ch
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_4BF89
+mov     cl, [ebx+0Ch]
+or      cl, 20h
+mov     esi, eax
+mov     [ebx+0Ch], cl
+mov     eax, [ebx+8]
+mov     dword ptr [ebx+4], 0
+mov     [ebx], eax
+mov     eax, esi
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

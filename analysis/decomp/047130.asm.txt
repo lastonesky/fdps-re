@@ -1,0 +1,8 @@
+; sub_47130  @0x47130-0x47142
+mov     eax, [esp+arg_0]
+test    eax, eax
+jnz     short loc_4713E
+mov     eax, 0FFFFFFFFh; W?seekoff$:streambuf$n(lii)l
+retn
+mov     eax, [eax+30h]
+retn

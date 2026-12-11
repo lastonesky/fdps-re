@@ -1,0 +1,139 @@
+; sub_25AF0  @0x25AF0-0x25C89
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 20h
+mov     [ebp+var_1C], 0
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_C], eax
+xor     eax, eax
+mov     edx, [ebp+var_C]
+mov     al, [edx+2]
+mov     [ebp+var_10], eax
+mov     [ebp+var_18], 0
+cmp     [ebp+var_18], 8
+jl      short loc_25B34
+jmp     short loc_25B52
+mov     eax, [ebp+var_18]
+inc     [ebp+var_18]
+jmp     short loc_25B24
+mov     eax, [ebp+var_18]
+add     eax, eax
+add     eax, [ebp+var_C]
+mov     al, [eax+0Ah]
+and     al, 80h
+and     eax, 0FFh
+test    eax, eax
+jnz     short loc_25B50
+mov     eax, [ebp+var_1C]
+inc     [ebp+var_1C]
+jmp     short loc_25B2C
+push    95h
+push    97h
+push    140h
+mov     eax, [ebp+arg_8]
+add     eax, 3B58h
+push    eax
+push    97h
+mov     eax, [ebp+arg_C]
+push    eax
+call    sub_2F080
+add     esp, 18h
+push    140h
+mov     eax, [ebp+arg_8]
+add     eax, 3B58h
+push    eax
+mov     eax, [ebp+arg_10]
+push    dword ptr [eax]
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_24E70
+add     esp, 10h
+xor     eax, eax
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+arg_8]
+push    eax
+call    sub_170B0
+add     esp, 0Ch
+mov     [ebp+var_20], eax
+cmp     [ebp+var_20], 48h ; 'H'
+jnz     short loc_25BE1
+mov     eax, offset aBeepWav_0; "Beep.wav"
+push    eax
+call    sub_2A1C0
+add     esp, 4
+mov     eax, [ebp+arg_10]
+cmp     dword ptr [eax], 0
+jnz     short loc_25BD7
+mov     eax, [ebp+var_1C]
+dec     eax
+mov     edx, [ebp+arg_10]
+mov     [edx], eax
+jmp     short loc_25BDC
+mov     eax, [ebp+arg_10]
+dec     dword ptr [eax]
+jmp     loc_25C7A
+cmp     [ebp+var_20], 50h ; 'P'
+jnz     short loc_25C15
+mov     eax, offset aBeepWav_0; "Beep.wav"
+push    eax
+call    sub_2A1C0
+add     esp, 4
+mov     edx, [ebp+var_1C]
+dec     edx
+mov     eax, [ebp+arg_10]
+cmp     edx, [eax]
+jnz     short loc_25C0B
+mov     eax, [ebp+arg_10]
+mov     dword ptr [eax], 0
+jmp     short loc_25C10
+mov     eax, [ebp+arg_10]
+inc     dword ptr [eax]
+jmp     loc_25C7A
+cmp     [ebp+var_20], 1Ch
+jz      short loc_25C21
+cmp     [ebp+var_20], 39h ; '9'
+jnz     short loc_25C65
+cmp     [ebp+arg_4], 0
+jnz     short loc_25C30
+mov     [ebp+var_4], 1
+jmp     short loc_25C7F
+mov     eax, [ebp+arg_10]
+mov     edx, [eax]
+add     edx, edx
+add     edx, [ebp+var_C]
+xor     eax, eax
+mov     al, [edx+0Bh]
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_14]
+push    eax
+call    sub_18B30
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+cmp     byte ptr [eax+0Dh], 0
+jz      short loc_25C63
+mov     [ebp+var_4], 1
+jmp     short loc_25C7F
+jmp     short loc_25C7A
+cmp     [ebp+var_20], 1
+jz      short loc_25C71
+cmp     [ebp+var_20], 53h ; 'S'
+jnz     short loc_25C7A
+mov     [ebp+var_4], 0FFFFFFFFh
+jmp     short loc_25C7F
+jmp     loc_25B52
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

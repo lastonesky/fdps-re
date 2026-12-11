@@ -1,0 +1,4 @@
+; sub_4EC0A  @0x4EC0A-0x4EC10
+xor     ebx, ebx
+add     ebx, [ebp+28h]
+retn

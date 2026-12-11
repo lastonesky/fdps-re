@@ -1,0 +1,35 @@
+; _DoINTR_  @0x4E015-0x4E062
+pusha
+push    gs
+push    fs
+push    es
+push    ds
+push    edx
+call    sub_4E062
+push    ebx
+push    ds
+push    ebp
+mov     ebp, esp
+mov     ebx, [ebp+0Ch]
+mov     ds, word ptr [ebp+10h]
+mov     [ebx], eax
+pushf
+pop     eax
+mov     [ebx+24h], ax
+mov     [ebx+8], ecx
+mov     [ebx+0Ch], edx
+mov     [ebx+14h], esi
+mov     [ebx+18h], edi
+pop     dword ptr [ebx+10h]
+pop     eax
+mov     [ebx+1Ch], ax
+pop     dword ptr [ebx+4]
+mov     word ptr [ebx+1Eh], es
+mov     word ptr [ebx+20h], fs
+mov     word ptr [ebx+22h], gs
+add     esp, 8
+pop     es
+pop     fs
+pop     gs
+popa
+retn

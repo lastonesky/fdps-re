@@ -1,0 +1,27 @@
+; sub_49CD0  @0x49CD0-0x49D23
+push    esi
+push    edi
+sub     esp, 118h
+push    (offset aRmdiIni+1); "MDI.INI"
+lea     eax, [esp+124h+var_120]
+push    eax
+call    sub_3DBAD
+add     esp, 8
+test    eax, eax
+jnz     short loc_49D02
+mov     ecx, 7
+mov     edi, offset byte_69EF0
+mov     esi, offset aUnableToOpenFi_0; "Unable to open file MDI.INI\n"
+rep movsd; "Unable to open file MDI.INI\n"
+movsb
+jmp     short loc_49D1A
+lea     eax, [esp+120h+var_20]
+push    eax
+lea     eax, [esp+124h+var_A0]
+push    eax
+call    sub_40293
+add     esp, 8
+add     esp, 118h
+pop     edi
+pop     esi
+retn

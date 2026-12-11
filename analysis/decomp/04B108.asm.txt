@@ -1,0 +1,175 @@
+; sub_4B108  @0x4B108-0x4B2BD
+push    esi
+push    edi
+mov     edi, [esp+8+arg_0]
+mov     edx, [esp+8+arg_8]
+mov     ebx, [esp+8+arg_C]
+mov     esi, [esp+8+arg_4]
+and     esi, 0F0h
+mov     ecx, [esp+8+arg_4]
+and     ecx, 0Fh
+mov     eax, ecx
+shl     eax, 2
+add     eax, edi
+cmp     esi, 0C0h
+jb      short loc_4B143
+jbe     short loc_4B14E
+cmp     esi, 0E0h
+jz      short loc_4B159
+pop     edi
+pop     esi
+retn
+cmp     esi, 0B0h
+jz      short loc_4B16F
+pop     edi
+pop     esi
+retn
+and     edx, 0FFh
+mov     [eax], edx
+pop     edi
+pop     esi
+retn
+and     edx, 0FFh
+mov     [eax+40h], edx
+xor     edx, edx
+mov     dl, bl
+mov     [eax+80h], edx
+pop     edi
+pop     esi
+retn
+cmp     edx, 5Bh ; '['
+jb      short loc_4B1BD
+jbe     loc_4B295
+cmp     edx, 70h ; 'p'
+jb      short loc_4B1A8
+jbe     loc_4B21C
+cmp     edx, 73h ; 's'
+jb      short loc_4B19C
+jbe     loc_4B236
+cmp     edx, 77h ; 'w'
+jz      loc_4B243
+pop     edi
+pop     esi
+retn
+cmp     edx, 72h ; 'r'
+jz      loc_4B229
+pop     edi
+pop     esi
+retn
+cmp     edx, 6Eh ; 'n'
+jb      short loc_4B1B1
+jbe     short loc_4B202
+jmp     short loc_4B20F
+cmp     edx, 5Dh ; ']'
+jz      loc_4B2A2
+pop     edi
+pop     esi
+retn
+cmp     edx, 7
+jb      short loc_4B1EB
+jbe     loc_4B25E
+cmp     edx, 0Bh
+jb      short loc_4B1DF
+jbe     loc_4B27A
+cmp     edx, 40h ; '@'
+jz      loc_4B288
+pop     edi
+pop     esi
+retn
+cmp     edx, 0Ah
+jz      loc_4B26C
+pop     edi
+pop     esi
+retn
+cmp     edx, 1
+jb      loc_4B2BA
+jbe     short loc_4B250
+cmp     edx, 6
+jz      loc_4B2AF
+pop     edi
+pop     esi
+retn
+xor     edx, edx
+mov     dl, bl
+mov     [eax+0C0h], edx
+pop     edi
+pop     esi
+retn
+xor     edx, edx
+mov     dl, bl
+mov     [eax+100h], edx
+pop     edi
+pop     esi
+retn
+xor     edx, edx
+mov     dl, bl
+mov     [eax+140h], edx
+pop     edi
+pop     esi
+retn
+xor     edx, edx
+mov     dl, bl
+mov     [eax+180h], edx
+pop     edi
+pop     esi
+retn
+xor     edx, edx
+mov     dl, bl
+mov     [eax+1C0h], edx
+pop     edi
+pop     esi
+retn
+xor     edx, edx
+mov     dl, bl
+mov     [eax+200h], edx
+pop     edi
+pop     esi
+retn
+xor     eax, eax
+mov     al, bl
+mov     [edi+ecx*4+240h], eax
+pop     edi
+pop     esi
+retn
+xor     eax, eax
+mov     al, bl
+mov     [edi+ecx*4+280h], eax
+pop     edi
+pop     esi
+retn
+xor     eax, eax
+mov     al, bl
+mov     [edi+ecx*4+2C0h], eax
+pop     edi
+pop     esi
+retn
+xor     eax, eax
+mov     al, bl
+mov     [edi+ecx*4+300h], eax
+pop     edi
+pop     esi
+retn
+xor     edx, edx
+mov     dl, bl
+mov     [eax+340h], edx
+pop     edi
+pop     esi
+retn
+xor     edx, edx
+mov     dl, bl
+mov     [eax+380h], edx
+pop     edi
+pop     esi
+retn
+xor     edx, edx
+mov     dl, bl
+mov     [eax+3C0h], edx
+pop     edi
+pop     esi
+retn
+xor     eax, eax
+mov     al, bl
+mov     [edi+ecx*4+400h], eax
+pop     edi
+pop     esi
+retn

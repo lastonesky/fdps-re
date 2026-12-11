@@ -1,0 +1,239 @@
+; _FtoS  @0x54F63-0x551B3
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+sub     esp, 3Ch
+mov     edi, [ebp+arg_0]
+mov     esi, [ebp+arg_10]
+lea     eax, [ebp+var_48]
+push    eax
+mov     eax, [ebp+arg_4]
+mov     edx, [eax+4]
+push    edx
+mov     ebx, [eax]
+push    ebx
+call    __Nan_Inf
+add     esp, 0Ch
+test    eax, eax
+jz      short loc_54FA7
+mov     eax, edi
+xor     ebx, ebx
+jmp     short loc_54F9A
+cmp     ebx, esi
+jge     short loc_54F98
+mov     [eax], ch
+inc     eax
+inc     ebx
+mov     ch, [ebx+ebp-48h]
+test    ch, ch
+jnz     short loc_54F92
+jmp     loc_5519E
+mov     al, [ebp+arg_20]
+mov     [ebp+var_10], al
+cmp     al, 47h ; 'G'
+jnz     loc_5503E
+mov     eax, [ebp+arg_4]
+fld     qword ptr [eax]
+fabs
+fstp    [ebp+var_24]
+mov     ecx, dword ptr [ebp+var_24+4]
+mov     eax, dword ptr [ebp+var_24]
+test    ecx, 7FFFFFFFh
+jnz     short loc_54FD1
+test    eax, eax
+jz      short loc_55035
+fld     [ebp+var_24]
+fldlg2
+fxch    st(1)
+fyl2x
+fstp    [ebp+var_24]
+mov     ebx, dword ptr [ebp+var_24+4]
+push    ebx
+mov     ecx, dword ptr [ebp+var_24]
+push    ecx; double
+call    floor
+mov     dword ptr [ebp+var_2C], eax
+mov     dword ptr [ebp+var_2C+4], edx
+fld     [ebp+var_2C]
+call    __CHP
+fistp   [ebp+var_14]
+mov     eax, [ebp+var_14]
+add     esp, 8
+cmp     eax, 0FFFFFFFCh
+jl      short loc_5500B
+cmp     eax, [ebp+arg_8]
+jl      short loc_55011
+mov     [ebp+var_10], 45h ; 'E'
+jmp     short loc_5503E
+fldz
+fcomp   [ebp+var_24]
+fnstsw  ax
+sahf
+ja      short loc_5501E
+inc     [ebp+var_14]
+mov     eax, [ebp+var_14]
+mov     dh, 46h ; 'F'
+mov     ecx, [ebp+arg_8]
+mov     [ebp+var_10], dh
+sub     ecx, eax
+xor     eax, eax
+mov     [ebp+arg_8], ecx
+mov     [ebp+arg_14], eax
+jmp     short loc_5503E
+xor     edx, edx
+mov     [ebp+arg_14], edx
+mov     [ebp+var_10], 46h ; 'F'
+cmp     [ebp+var_10], 45h ; 'E'
+jnz     short loc_55068
+mov     eax, [ebp+arg_8]
+mov     edx, [ebp+arg_14]
+neg     eax
+cmp     eax, edx
+jge     short loc_5505A
+mov     eax, [ebp+arg_8]
+add     eax, 2
+cmp     eax, edx
+jg      short loc_55068
+push    esi
+push    2Ah ; '*'
+push    edi
+call    memset
+jmp     loc_54F58
+mov     cl, [ebp+arg_20]
+mov     ebx, [ebp+arg_8]
+cmp     cl, 45h ; 'E'
+jnz     short loc_55081
+mov     ecx, [ebp+arg_14]
+test    ecx, ecx
+jle     short loc_5507D
+inc     ebx
+jmp     short loc_55081
+jge     short loc_55081
+add     ebx, ecx
+mov     eax, [ebp+arg_4]
+mov     eax, [eax]
+mov     dword ptr [ebp+var_34], eax
+mov     eax, [ebp+arg_4]
+mov     eax, [eax+4]
+mov     dword ptr [ebp+var_34+4], eax
+test    eax, 7FFFFFFFh
+jnz     short loc_5509F
+cmp     dword ptr [ebp+var_34], 0
+jz      short loc_550CF
+cmp     [ebp+var_10], 45h ; 'E'
+jz      short loc_550CF
+mov     edx, [ebp+arg_14]
+test    edx, edx
+jz      short loc_550CF
+push    edx; int
+mov     eax, dword ptr [ebp+var_34+4]
+push    eax
+mov     edx, dword ptr [ebp+var_34]
+push    edx; double
+call    _Scale10V
+mov     dword ptr [ebp+var_2C], eax
+mov     dword ptr [ebp+var_2C+4], edx
+add     esp, 0Ch
+mov     eax, dword ptr [ebp+var_2C]
+mov     dword ptr [ebp+var_34], eax
+mov     eax, dword ptr [ebp+var_2C+4]
+mov     dword ptr [ebp+var_34+4], eax
+lea     eax, [ebp+var_48]
+push    eax; int
+xor     eax, eax
+mov     al, [ebp+var_10]
+push    eax; int
+lea     eax, [ebp+var_1C]
+push    eax; int
+lea     eax, [ebp+var_18]
+push    eax; int
+push    ebx; int
+mov     ecx, dword ptr [ebp+var_34+4]
+push    ecx
+mov     eax, dword ptr [ebp+var_34]
+push    eax; double
+call    __cvt
+mov     ecx, [ebp+var_1C]
+add     esp, 1Ch
+mov     edx, edi
+lea     eax, [edi+1]
+test    ecx, ecx
+jz      short loc_55105
+mov     edx, eax
+mov     byte ptr [edi], 2Dh ; '-'
+jmp     short loc_55110
+cmp     [ebp+arg_C], 0
+jz      short loc_55110
+mov     edx, eax
+mov     byte ptr [edi], 2Bh ; '+'
+cmp     [ebp+var_10], 45h ; 'E'
+jnz     short loc_55173
+mov     ecx, [ebp+arg_14]
+sub     ebx, ecx
+push    ebx
+push    ecx
+lea     eax, [ebp+var_48]
+push    eax
+push    edx
+call    DoFFormat
+mov     cl, [ebp+arg_1C]
+add     esp, 10h
+mov     ebx, eax
+mov     edx, eax
+sub     ebx, edi
+test    cl, cl
+jz      short loc_55141
+cmp     ebx, esi
+jge     short loc_55141
+lea     edx, [eax+1]
+inc     ebx
+mov     [eax], cl
+mov     ecx, dword ptr [ebp+var_34+4]
+mov     eax, dword ptr [ebp+var_34]
+test    ecx, 7FFFFFFFh
+jnz     short loc_55153
+test    eax, eax
+jz      short loc_55159
+mov     eax, [ebp+arg_14]
+sub     [ebp+var_18], eax
+mov     eax, esi
+sub     eax, ebx
+push    eax
+mov     eax, [ebp+arg_18]
+push    eax
+mov     ecx, [ebp+var_18]
+push    ecx
+push    edx
+call    DoEFormat
+add     esp, 10h
+add     ebx, eax
+jmp     short loc_5519E
+mov     ecx, [ebp+var_18]
+mov     eax, edx
+inc     ecx
+sub     eax, edi
+add     ecx, ebx
+add     eax, ecx
+cmp     esi, eax
+jge     short loc_55188
+lea     ebx, [esi+1]
+jmp     short loc_5519E
+push    ebx
+mov     eax, [ebp+var_18]
+push    eax
+lea     eax, [ebp+var_48]
+push    eax
+push    edx
+call    DoFFormat
+mov     ebx, eax
+add     esp, 10h
+sub     ebx, edi
+cmp     ebx, esi
+jg      loc_5505A
+push    esi
+push    ebx
+push    edi
+call    AdjField
+jmp     loc_54F58

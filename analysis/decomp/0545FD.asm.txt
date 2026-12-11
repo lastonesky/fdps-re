@@ -1,0 +1,3 @@
+; sub_545FD  @0x545FD-0x54603
+mov     eax, offset unk_6A3AC
+retn

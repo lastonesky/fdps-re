@@ -1,0 +1,87 @@
+; sub_44516  @0x44516-0x4463C
+cmp     cs:dword_605F2, 0
+ja      loc_44635
+pusha
+push    ds
+push    es
+push    fs
+push    gs
+mov     ebp, esp
+cld
+mov     ds, cs:word_605FA
+mov     es, cs:word_605FA
+inc     dword_605F2
+mov     word_61008, ss
+mov     dword_6100C, esp
+mov     ax, ds
+mov     ss, ax
+mov     esp, offset word_61008
+mov     edx, dword_605EE
+mov     edi, 0
+cmp     dword_604A0[edi], 2
+jnz     short loc_44591
+mov     eax, dword_604E0[edi]
+add     eax, edx
+cmp     eax, dword_60520[edi]
+jb      short loc_4458B
+sub     eax, dword_60520[edi]
+inc     dword_60560[edi]
+mov     dword_604E0[edi], eax
+add     edi, 4
+cmp     edi, 40h ; '@'
+jb      short loc_44566
+mov     al, 20h ; ' '
+out     20h, al; Interrupt controller, 8259A.
+sti
+cmp     dword_605F6, 0
+jg      short loc_445D6
+mov     edi, 0
+cmp     dword_60560[edi], 0
+jz      short loc_445CE
+dec     dword_60560[edi]
+mov     esi, esp
+mov     eax, dword_605A0[edi]
+push    eax
+call    dword_60460[edi]
+mov     esp, esi
+jmp     short loc_445AC
+add     edi, 4
+cmp     edi, 3Ch ; '<'
+jb      short loc_445AC
+cmp     dword_6059C, 0
+jz      short loc_44619
+dec     dword_6059C
+dec     dword_605F2
+mov     ss, word_61008
+mov     esp, dword_6100C
+mov     ecx, dword_605E0
+movzx   eax, word_605E4
+mov     esp, ebp
+xchg    ecx, [ebp+28h]
+xchg    eax, [ebp+2Ch]
+pop     gs
+pop     fs
+pop     es
+pop     ds
+pop     edi
+pop     esi
+pop     ebp
+pop     ebx
+pop     ebx
+pop     edx
+retf
+dec     dword_605F2
+mov     ss, word_61008
+mov     esp, dword_6100C
+mov     esp, ebp
+pop     gs
+pop     fs
+pop     es
+pop     ds
+popa
+iret
+push    eax
+mov     al, 20h ; ' '
+out     20h, al; Interrupt controller, 8259A.
+pop     eax
+iret

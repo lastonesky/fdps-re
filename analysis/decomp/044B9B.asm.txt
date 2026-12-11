@@ -1,0 +1,75 @@
+; sub_44B9B  @0x44B9B-0x44C75
+push    ebp
+mov     ebp, esp
+add     esp, 0FFFFFFC4h
+push    ebx
+push    esi
+push    edi
+push    ds
+push    es
+call    sub_3D7B4
+cld
+mov     ecx, 32h ; '2'
+push    ds
+pop     es
+lea     edi, [ebp+var_3A]
+mov     eax, 0
+push    ecx
+and     ecx, 3
+rep stosb
+pop     ecx
+shr     ecx, 2
+rep stosd
+mov     [ebp+var_16], 0
+mov     [ebp+var_18], 0
+pushfw
+pop     ax
+mov     [ebp+var_1A], ax
+mov     eax, [ebp+arg_4]
+mov     [ebp+var_1E], ax
+mov     ebx, [ebp+arg_8]
+cmp     ebx, 0
+jz      short loc_44C0A
+mov     cx, [ebx+4]
+mov     dx, [ebx+6]
+mov     si, [ebx+8]
+mov     di, [ebx+0Ah]
+mov     [ebp+var_22], cx
+mov     [ebp+var_26], dx
+mov     [ebp+var_36], si
+mov     [ebp+var_3A], di
+mov     ebx, [ebp+arg_0]
+mov     ebx, [ebx+8]
+movsx   ebx, word ptr [ebx+32h]
+mov     [ebp+var_2A], bx
+mov     eax, 300h
+mov     ebx, 66h ; 'f'
+mov     ecx, 0
+lea     edi, [ebp+var_3A]
+int     31h; DPMI Services   ax=func xxxxh
+mov     ebx, [ebp+arg_C]
+cmp     ebx, 0
+jz      short loc_44C63
+mov     ax, [ebp+var_1E]
+mov     cx, [ebp+var_22]
+mov     dx, [ebp+var_26]
+mov     si, [ebp+var_36]
+mov     di, [ebp+var_3A]
+mov     [ebx], ax
+mov     [ebx+4], cx
+mov     [ebx+6], dx
+mov     [ebx+8], si
+mov     [ebx+0Ah], di
+mov     ax, [ebp+var_2A]
+mov     [ebx+2], ax
+movsx   eax, [ebp+var_1E]
+push    eax
+call    sub_3D7B9
+pop     eax
+pop     es
+pop     ds
+pop     edi
+pop     esi
+pop     ebx
+leave
+retn

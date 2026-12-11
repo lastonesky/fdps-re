@@ -1,0 +1,54 @@
+; sub_32240  @0x32240-0x322E0
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+imul    eax, [ebp+arg_4], 1Ah
+mov     edx, 12Bh
+sub     edx, eax
+mov     [ebp+var_10], edx
+mov     [ebp+var_C], 0
+mov     eax, [ebp+var_C]
+cmp     eax, [ebp+arg_4]
+jl      short loc_32273
+jmp     short loc_322D4
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_32261
+mov     eax, [ebp+arg_8]
+cmp     eax, [ebp+var_C]
+jnz     short loc_32284
+mov     [ebp+var_8], 1Ah
+jmp     short loc_3228B
+mov     [ebp+var_8], 1Bh
+imul    eax, [ebp+var_C], 1Ah
+mov     edx, [ebp+var_10]
+add     edx, 0A8480h
+add     edx, eax
+mov     [ebp+var_4], edx
+mov     eax, [ebp+var_8]
+push    eax
+push    140h
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_15B80
+add     esp, 0Ch
+mov     eax, [ebp+var_C]
+lea     eax, ds:0[eax*4]
+add     eax, [ebp+arg_0]
+push    dword ptr [eax]
+push    140h
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_15B80
+add     esp, 0Ch
+jmp     short loc_3226B
+call    sub_15BD0
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

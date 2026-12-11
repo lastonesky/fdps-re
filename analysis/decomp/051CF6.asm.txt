@@ -1,0 +1,20 @@
+; parse_time  @0x51CF6-0x51D20
+push    ebx
+mov     eax, [esp+4+arg_0]
+xor     edx, edx
+mov     bl, [eax]
+cmp     bl, 30h ; '0'
+jb      short loc_51D18
+cmp     bl, 39h ; '9'
+ja      short loc_51D18
+imul    edx, 0Ah
+xor     ebx, ebx
+mov     bl, [eax]
+add     edx, ebx
+inc     eax
+sub     edx, 30h ; '0'
+jmp     short loc_51CFD
+mov     ebx, [esp+4+arg_4]
+mov     [ebx], edx
+pop     ebx
+retn

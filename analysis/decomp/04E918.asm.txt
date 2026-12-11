@@ -1,0 +1,15 @@
+; __int7_pl3  @0x4E918-0x4E939
+sti
+pusha
+mov     ebp, esp
+push    dword ptr [ebp+40h]
+push    dword ptr [ebp+44h]
+mov     cx, [ebp+3Ch]
+mov     [ebp-6], cx
+mov     ecx, [ebp+38h]
+mov     [ebp+0Ch], ecx
+call    sub_4E9AC
+pop     ds
+pop     es
+popa
+iret

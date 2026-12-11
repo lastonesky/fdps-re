@@ -1,0 +1,117 @@
+; sub_50C02  @0x50C02-0x50D65
+push    edi
+push    esi
+push    ecx
+mov     edi, eax
+mov     ch, 0
+mov     cl, [edi+9]
+and     byte ptr [edi+9], 7Fh
+cmp     word ptr [edi+8], 3FFFh
+jnz     short loc_50C44
+cmp     dword ptr [edi+4], 80000000h
+jnz     short loc_50C44
+cmp     dword ptr [edi], 0
+jnz     short loc_50C44
+mov     dword ptr [edi], 2168C235h
+mov     dword ptr [edi+4], 0C90FDAA2h
+mov     ax, 3FFEh
+and     cl, 80h
+or      ah, cl
+mov     [edi+8], ax
+pop     ecx
+pop     esi
+pop     edi
+retn
+push    edx
+push    ebx
+cmp     word ptr [edi+8], 3FFFh
+jl      short loc_50C7A
+push    ecx
+mov     si, [edi+8]
+mov     ecx, [edi+4]
+mov     ebx, [edi]
+shl     esi, 10h
+mov     si, 3FFFh
+mov     edx, 80000000h
+mov     eax, 0
+call    sub_50359
+mov     [edi], eax
+mov     [edi+4], edx
+mov     [edi+8], si
+pop     ecx
+mov     ch, 2
+mov     ax, [edi+8]
+cmp     ax, 3FFDh
+jnz     short loc_50C95
+mov     eax, [edi+4]
+cmp     eax, 8930A2F4h
+jnz     short loc_50C95
+mov     eax, [edi]
+cmp     eax, 0F66AB09Bh
+jbe     short loc_50D08
+push    ecx
+mov     ebx, 0C265539Eh
+mov     ecx, 0DDB3D742h
+mov     esi, 3FFF0000h
+mov     eax, [edi]
+mov     edx, [edi+4]
+mov     si, [edi+8]
+call    sub_5012A
+push    eax
+push    edx
+push    esi
+mov     ebx, 0C265539Eh
+mov     ecx, 0DDB3D742h
+mov     esi, 3FFF0000h
+mov     eax, [edi]
+mov     edx, [edi+4]
+mov     si, [edi+8]
+call    sub_5052E
+sub     ebx, ebx
+mov     ecx, 80000000h
+rol     esi, 10h
+mov     si, 0BFFFh
+rol     esi, 10h
+call    sub_5012A
+pop     ebx
+shl     ebx, 10h
+mov     bx, si
+mov     esi, ebx
+pop     ecx
+pop     ebx
+call    sub_50359
+mov     [edi], eax
+mov     [edi+4], edx
+mov     [edi+8], si
+pop     ecx
+or      ch, 1
+mov     eax, edi
+lea     edx, word_50AF2
+mov     ebx, 8
+call    sub_5177E
+shr     ch, 1
+jnb     short loc_50D36
+mov     eax, edi
+push    3FFEh
+push    860A91C1h
+push    6B9B2C23h
+mov     ebx, edi
+call    sub_500FA
+shr     ch, 1
+jnb     short loc_50D56
+push    0BFFFh
+push    0C90FDAA2h
+push    2168C235h
+mov     eax, edi
+mov     ebx, edi
+call    sub_500FA
+xor     byte ptr [ebx+9], 80h
+cmp     cl, 0
+jns     short loc_50D5F
+xor     byte ptr [edi+9], 80h
+pop     ebx
+pop     edx
+pop     ecx
+pop     esi
+pop     edi
+retn

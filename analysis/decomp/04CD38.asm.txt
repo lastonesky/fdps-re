@@ -1,0 +1,8 @@
+; __setEFGfmt  @0x4CD38-0x4CD51
+push    ebx
+mov     edx, offset _EFG_Format
+mov     ebx, offset __cnvs2d
+mov     off_61518, edx
+mov     off_6151C, ebx
+pop     ebx
+retn

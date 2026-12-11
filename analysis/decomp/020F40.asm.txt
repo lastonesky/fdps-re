@@ -1,0 +1,24 @@
+; sub_20F40  @0x20F40-0x20F7D
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+push    1
+call    sub_23B90
+add     esp, 4
+call    sub_22720
+mov     eax, (offset a3icon03Dat+1); "Icon03.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+call    sub_20C30
+push    0
+call    sub_2D7E0
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

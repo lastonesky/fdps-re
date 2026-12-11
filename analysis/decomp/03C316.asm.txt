@@ -1,0 +1,38 @@
+; sub_3C316  @0x3C316-0x3C3A6
+push    2Ch
+call    __CHK
+sub     esp, 1Ch
+mov     [esp+1Ch+var_1C], 1Ah
+mov     [esp+1Ch+var_1B], 0
+mov     [esp+1Ch+var_1A], 3
+mov     [esp+1Ch+var_6], 0
+mov     [esp+1Ch+var_8], 0
+mov     [esp+1Ch+var_F], 0
+mov     eax, dword_69DA8
+mov     [esp+1Ch+var_E], eax
+mov     [esp+1Ch+var_A], 6
+mov     eax, [esp+1Ch+arg_0]
+mov     byte ptr [eax], 0Ch
+push    1Ah
+lea     eax, [esp+20h+var_1C]
+push    eax
+push    dword_69DE8
+call    memcpy
+add     esp, 0Ch
+push    0Bh
+push    [esp+20h+arg_0]
+push    dword_69DA4
+call    memcpy
+add     esp, 0Ch
+call    sub_3B8ED
+push    1Ah
+push    dword_69DE8
+lea     eax, [esp+24h+var_1C]
+push    eax
+call    memcpy
+add     esp, 0Ch
+push    0Bh
+jmp     loc_3BB97
+push    dword_69DA4
+push    [esp+24h+arg_0]
+jmp     loc_3C300

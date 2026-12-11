@@ -1,0 +1,140 @@
+; getprintspecs  @0x4C44A-0x4C58A
+push    ebx
+push    esi
+push    edi
+mov     eax, [esp+0Ch+arg_0]
+mov     esi, [esp+0Ch+arg_4]
+mov     ebx, [esp+0Ch+arg_8]
+push    ebx
+mov     byte ptr [ebx+17h], 0
+push    eax
+mov     byte ptr [ebx+16h], 20h ; ' '
+call    evalflags
+mov     dword ptr [ebx+4], 0
+mov     edx, eax
+mov     cl, [eax]
+add     esp, 8
+cmp     cl, 30h ; '0'
+jb      short loc_4C49F
+cmp     cl, 39h ; '9'
+ja      short loc_4C49F
+imul    ecx, [ebx+4], 0Ah
+xor     edx, edx
+mov     dl, [eax]
+sub     edx, 30h ; '0'
+add     ecx, edx
+inc     eax
+mov     [ebx+4], ecx
+mov     cl, [eax]
+cmp     cl, 30h ; '0'
+jb      short loc_4C4C6
+cmp     cl, 39h ; '9'
+jbe     short loc_4C480
+jmp     short loc_4C4C6
+cmp     byte ptr [eax], 2Ah ; '*'
+jnz     short loc_4C4C6
+mov     edx, [esi]
+add     edx, 4
+mov     [esi], edx
+mov     edx, [edx-4]
+mov     [ebx+4], edx
+test    edx, edx
+jge     short loc_4C4C5
+mov     edi, edx
+mov     dh, [ebx+14h]
+neg     edi
+or      dh, 8
+mov     [ebx+4], edi
+mov     [ebx+14h], dh
+inc     eax
+mov     dword ptr [ebx+8], 0FFFFFFFFh
+cmp     byte ptr [eax], 2Eh ; '.'
+jnz     short loc_4C519
+inc     eax
+mov     dword ptr [ebx+8], 0
+cmp     byte ptr [eax], 2Ah ; '*'
+jnz     short loc_4C4FA
+mov     edx, [esi]
+add     edx, 4
+mov     [esi], edx
+mov     edx, [edx-4]
+mov     [ebx+8], edx
+test    edx, edx
+jge     short loc_4C4F7
+mov     dword ptr [ebx+8], 0FFFFFFFFh
+inc     eax
+jmp     short loc_4C519
+mov     cl, [eax]
+cmp     cl, 30h ; '0'
+jb      short loc_4C519
+cmp     cl, 39h ; '9'
+ja      short loc_4C519
+imul    ecx, [ebx+8], 0Ah
+xor     edx, edx
+mov     dl, [eax]
+sub     edx, 30h ; '0'
+add     ecx, edx
+inc     eax
+mov     [ebx+8], ecx
+jmp     short loc_4C4FA
+mov     cl, [eax]
+lea     edx, [eax+1]
+cmp     cl, 4Eh ; 'N'
+jb      short loc_4C53E
+jbe     short loc_4C57B
+cmp     cl, 6Ch ; 'l'
+jb      short loc_4C535
+jbe     short loc_4C54E
+cmp     cl, 77h ; 'w'
+jz      short loc_4C54E
+pop     edi
+pop     esi
+pop     ebx
+retn
+cmp     cl, 68h ; 'h'
+jz      short loc_4C55C
+pop     edi
+pop     esi
+pop     ebx
+retn
+cmp     cl, 46h ; 'F'
+jb      short loc_4C586
+jbe     short loc_4C575
+cmp     cl, 4Ch ; 'L'
+jz      short loc_4C56B
+pop     edi
+pop     esi
+pop     ebx
+retn
+mov     dl, [ebx+14h]
+or      dl, 20h
+inc     eax
+mov     [ebx+14h], dl
+pop     edi
+pop     esi
+pop     ebx
+retn
+mov     cl, [ebx+14h]
+or      cl, 10h
+mov     eax, edx
+mov     [ebx+14h], cl
+pop     edi
+pop     esi
+pop     ebx
+retn
+or      byte ptr [ebx+14h], 40h
+mov     eax, edx
+pop     edi
+pop     esi
+pop     ebx
+retn
+or      byte ptr [ebx+14h], 80h
+jmp     short loc_4C56F
+mov     ch, [ebx+14h]
+or      ch, 40h
+mov     eax, edx
+mov     [ebx+14h], ch
+pop     edi
+pop     esi
+pop     ebx
+retn

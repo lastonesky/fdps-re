@@ -1,0 +1,4 @@
+; sub_4EEC9  @0x4EEC9-0x4EED7
+mov     ax, ds:[ebp+0]
+mov     es:[esi], ax
+jmp     sub_4E9AC

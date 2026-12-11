@@ -1,0 +1,16 @@
+; strchr  @0x55772-0x55790
+push    ebx
+mov     eax, [esp+4+arg_0]
+mov     ebx, [esp+4+arg_4]
+xor     edx, edx
+mov     dl, [eax]
+cmp     edx, ebx
+jz      short loc_5578E
+mov     edx, eax
+mov     cl, [edx]
+inc     eax
+test    cl, cl
+jnz     short loc_5577B
+xor     eax, eax
+pop     ebx
+retn

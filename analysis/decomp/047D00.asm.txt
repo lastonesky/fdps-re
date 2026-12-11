@@ -1,0 +1,21 @@
+; sub_47D00  @0x47D00-0x47D4D
+push    esi
+sub     esp, 0Ch
+mov     esi, [esp+10h+arg_0]
+cmp     dword ptr [esi+1A8h], 0
+jle     short loc_47D48
+mov     ax, [esi+1A8h]
+push    0
+mov     [esp+14h+var_C], ax
+lea     eax, [esp+14h+var_10]
+push    eax
+push    502h
+mov     ebx, [esi]
+push    ebx
+call    sub_3DA33
+mov     dword ptr [esi+1A8h], 0
+add     esp, 10h
+mov     dword ptr [esi+1ACh], 0
+add     esp, 0Ch
+pop     esi
+retn

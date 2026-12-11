@@ -1,0 +1,69 @@
+; sub_2B790  @0x2B790-0x2B86B
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+mov     eax, dword_69CB0
+movsx   eax, word ptr [eax+7]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+arg_4]
+imul    eax, [ebp+var_4]
+add     eax, [ebp+arg_0]
+add     eax, eax
+mov     edx, dword_69CB0
+add     eax, edx
+add     eax, 0Bh
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+movsx   eax, word ptr [eax]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+mov     word_69D04, ax
+mov     eax, dword_69C98
+mov     edx, [ebp+var_8]
+lea     edx, ds:0[edx*4]
+add     eax, 11h
+add     eax, edx
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_C]
+mov     al, [eax+2]
+mov     byte_69D09, al
+mov     eax, [ebp+var_C]
+mov     al, [eax]
+mov     byte_69D08, al
+mov     eax, [ebp+var_C]
+mov     al, [eax+1]
+mov     byte_69D0A, al
+mov     eax, [ebp+var_C]
+mov     al, [eax+3]
+mov     byte_69D0B, al
+mov     eax, [ebp+arg_4]
+imul    eax, [ebp+var_4]
+add     eax, [ebp+arg_0]
+add     eax, eax
+mov     edx, dword_60144
+add     eax, edx
+add     eax, 4
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_10]
+mov     al, [eax+1]
+mov     byte_69D0C, al
+mov     eax, dword_60148
+movsx   eax, word ptr [eax+7]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+arg_4]
+imul    eax, [ebp+var_4]
+add     eax, [ebp+arg_0]
+mov     edx, dword_60148
+add     eax, edx
+mov     al, [eax+10h]
+xor     ah, ah
+mov     word_69D06, ax
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

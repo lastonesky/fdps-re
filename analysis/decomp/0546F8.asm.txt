@@ -1,0 +1,26 @@
+; __flushall  @0x546F8-0x5472F
+push    ebx
+push    esi
+push    edi
+mov     edi, [esp+0Ch+arg_0]
+mov     ebx, dword_6A300
+xor     esi, esi
+jmp     short loc_54725
+mov     eax, [ebx+4]
+test    [eax+0Ch], edi
+jz      short loc_54723
+mov     dl, [eax+0Dh]
+inc     esi
+test    dl, 10h
+jz      short loc_54723
+push    eax
+call    __flush
+add     esp, 4
+mov     ebx, [ebx]
+test    ebx, ebx
+jnz     short loc_54709
+mov     eax, esi
+pop     edi
+pop     esi
+pop     ebx
+retn

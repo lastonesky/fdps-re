@@ -1,0 +1,129 @@
+; mktime  @0x51B82-0x51CDA
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     edi, [esp+10h+arg_0]
+mov     eax, [edi+10h]
+mov     edx, eax
+mov     ebx, 0Ch
+sar     edx, 1Fh
+idiv    ebx
+mov     ebp, (offset dword_63842+2)
+mov     ebx, [edi+14h]
+mov     esi, edx
+cmp     ebx, 0F4FB7EA1h
+jge     short loc_51BB5
+mov     eax, 0FFFFFFFFh
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn
+mov     eax, [edi+10h]
+mov     edx, eax
+mov     ecx, 0Ch
+sar     edx, 1Fh
+idiv    ecx
+add     ebx, eax
+test    esi, esi
+jge     short loc_51BD0
+dec     ebx
+add     esi, 0Ch
+jmp     short loc_51BC6
+test    ebx, ebx
+jl      short loc_51BAB
+lea     eax, [ebx+76Ch]
+push    eax
+call    __leapyear
+add     esp, 4
+test    eax, eax
+jz      short loc_51BEC
+mov     ebp, (offset dword_6385C+2)
+mov     eax, ebx
+shl     eax, 3
+add     eax, ebx
+shl     eax, 3
+add     eax, ebx
+lea     ecx, [ebx+3]
+mov     edx, eax
+shl     eax, 2
+sar     ecx, 2
+add     eax, edx
+lea     edx, [eax+ecx]
+movsx   eax, word ptr [ebp+esi*2+0]
+mov     esi, [edi+0Ch]
+add     eax, edx
+add     esi, eax
+dec     esi
+test    ebx, ebx
+jz      short loc_51C1A
+dec     esi
+mov     edx, [edi+8]
+mov     eax, edx
+shl     eax, 4
+sub     eax, edx
+shl     eax, 2
+mov     edx, [edi+4]
+add     edx, eax
+mov     eax, edx
+shl     eax, 4
+sub     eax, edx
+mov     ebx, [edi]
+shl     eax, 2
+add     ebx, eax
+test    ebx, ebx
+jge     short loc_51C47
+dec     esi
+add     ebx, 15180h
+jmp     short loc_51C3A
+push    edi
+push    0
+push    ebx
+push    esi
+call    __brktime
+add     esp, 10h
+call    tzset
+mov     edx, dword_614A4
+mov     ecx, [edi+20h]
+add     ebx, edx
+test    ecx, ecx
+jge     short loc_51C71
+push    edi
+call    __isindst
+add     esp, 4
+cmp     dword ptr [edi+20h], 0
+jle     short loc_51C7D
+sub     ebx, dword_614A8
+test    ebx, ebx
+jge     short loc_51C8A
+dec     esi
+add     ebx, 15180h
+jmp     short loc_51C7D
+cmp     esi, 63DEh
+jl      loc_51BAB
+jnz     short loc_51CB5
+mov     edx, dword_614A4
+sub     ebx, 15180h
+test    edx, edx
+jle     loc_51BAB
+test    ebx, ebx
+jge     short loc_51CD3
+jmp     loc_51BAB
+lea     eax, [esi-63DFh]
+mov     esi, eax
+shl     esi, 3
+sub     esi, eax
+shl     esi, 5
+add     esi, eax
+shl     esi, 7
+mov     eax, esi
+shl     esi, 2
+sub     esi, eax
+add     ebx, esi
+mov     eax, ebx
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

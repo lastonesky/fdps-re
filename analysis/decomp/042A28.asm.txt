@@ -1,0 +1,5 @@
+; outp  @0x42A28-0x42A32
+mov     edx, [esp+arg_0]
+mov     al, [esp+arg_4]
+out     dx, al
+retn

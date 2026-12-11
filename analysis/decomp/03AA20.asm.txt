@@ -1,0 +1,13 @@
+; sub_3AA20  @0x3AA20-0x3AA36
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+call    sub_3A050
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

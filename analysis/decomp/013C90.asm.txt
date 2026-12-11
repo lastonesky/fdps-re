@@ -1,0 +1,110 @@
+; sub_13C90  @0x13C90-0x13E0A
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 40h
+push    dword_63F90
+call    sub_18BC0
+add     esp, 4
+mov     [ebp+var_C], eax
+cmp     [ebp+arg_4], 0
+jnz     short loc_13CCE
+mov     eax, [ebp+var_C]
+cmp     byte ptr [eax+6], 0
+jnz     short loc_13CC5
+mov     [ebp+var_8], 1
+jmp     short loc_13CCC
+mov     [ebp+var_8], 0
+jmp     short loc_13CD9
+xor     eax, eax
+mov     edx, [ebp+var_C]
+mov     al, [edx+6]
+mov     [ebp+var_8], eax
+cmp     dword_63F88, 6
+jl      loc_13DF9
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2D7E0
+add     esp, 4
+mov     eax, [ebp+var_8]
+push    eax
+push    0
+mov     eax, [ebp+var_C]
+mov     al, [eax+4]
+and     eax, 0FFh
+push    eax
+lea     eax, [ebp+var_40]
+push    eax
+push    dword_63FA0
+push    dword_63F9C
+call    sub_11E50
+add     esp, 18h
+mov     [ebp+var_14], eax
+call    sub_10B20
+mov     eax, [ebp+var_C]
+mov     al, [eax+4]
+and     eax, 0FFh
+add     eax, 2
+mov     dword_69CD0, eax
+imul    eax, dword_63FA0, 18h
+push    eax
+imul    eax, dword_63F9C, 18h
+push    eax
+call    sub_2D550
+add     esp, 8
+push    0C8h
+call    j___delay
+add     esp, 4
+mov     dword_69CD0, 0
+call    sub_2BC40
+xor     eax, eax
+mov     al, byte_60010
+cmp     eax, 1
+jnz     short loc_13D93
+lea     eax, [ebp+var_40]
+push    eax
+mov     eax, [ebp+var_14]
+push    eax
+push    dword_63F90
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_1A4A0
+add     esp, 10h
+jmp     short loc_13DAD
+lea     eax, [ebp+var_40]
+push    eax
+mov     eax, [ebp+var_14]
+push    eax
+push    dword_63F90
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_288C0
+add     esp, 10h
+lea     eax, [ebp+var_20]
+push    eax
+call    sub_274B0
+add     esp, 4
+mov     [ebp+var_10], eax
+call    sub_2BC40
+call    sub_1D690
+lea     eax, [ebp+var_20]
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+push    dword_63F74
+call    sub_1D960
+add     esp, 0Ch
+mov     dword_69CEC, 0
+mov     dword_69CD0, 0
+mov     [ebp+var_4], 1
+jmp     short loc_13E00
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

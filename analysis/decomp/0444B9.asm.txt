@@ -1,0 +1,23 @@
+; __chk8087  @0x444B9-0x444F9
+push    ebx
+mov     ah, byte_60394
+test    ah, ah
+jnz     short loc_444F7
+mov     byte_60395, ah
+sub     eax, eax
+push    eax
+fninit
+fnstcw  [esp+8+var_8]
+pop     eax
+mov     al, ah
+xor     bl, bl
+cmp     al, 3
+jnz     short loc_444E2
+call    __init_8087
+mov     bl, al
+cmp     byte ptr word_6044C, 0
+jnz     short loc_444F7
+mov     byte_60394, bl
+mov     byte_60395, bl
+pop     ebx
+retn

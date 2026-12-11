@@ -1,0 +1,6 @@
+; _toupper  @0x51979-0x51987
+mov     edx, [esp+arg_0]
+push    edx
+call    toupper
+add     esp, 4
+retn

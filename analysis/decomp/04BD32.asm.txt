@@ -1,0 +1,18 @@
+; __qread  @0x4BD32-0x4BD5D
+push    ebx
+mov     ebx, [esp+4+arg_0]
+mov     edx, [esp+4+arg_4]
+mov     ecx, [esp+4+arg_8]
+mov     ah, 3Fh ; '?'
+int     21h; DOS - 2+ - READ FROM FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+mov     edx, eax
+test    eax, eax
+jge     short loc_4BD5B
+and     eax, 0FFFFh
+push    eax
+call    __set_errno_dos
+add     esp, 4
+pop     ebx
+retn

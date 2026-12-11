@@ -1,0 +1,101 @@
+; sub_39940  @0x39940-0x39A57
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 28h
+mov     [ebp+var_C], 0
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_39700
+add     esp, 8
+mov     [ebp+var_18], eax
+cmp     [ebp+var_18], 0FFFFFFFFh
+jz      loc_39A35
+push    0Dh
+mov     eax, [ebp+arg_4]
+add     eax, 4
+push    eax
+lea     eax, [ebp+var_28]
+push    eax
+call    memcpy
+add     esp, 0Ch
+mov     eax, offset aRb_0; "rb"
+push    eax
+lea     eax, [ebp+var_28]
+push    eax
+call    fopen
+add     esp, 8
+mov     [ebp+var_8], eax
+cmp     [ebp+var_8], 0
+jz      loc_39A21
+imul    eax, [ebp+var_18], 1Ah
+add     eax, [ebp+arg_4]
+mov     eax, [eax+1Eh]
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_14]
+push    eax
+call    malloc
+add     esp, 4
+mov     [ebp+var_C], eax
+cmp     [ebp+var_C], 0
+jz      short loc_399FD
+imul    eax, [ebp+var_18], 1Ah
+add     eax, [ebp+arg_4]
+mov     eax, [eax+27h]
+mov     [ebp+var_10], eax
+push    0
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+call    fseek
+add     esp, 0Ch
+mov     eax, [ebp+var_8]
+push    eax
+push    1
+mov     eax, [ebp+var_14]
+push    eax
+mov     eax, [ebp+var_C]
+push    eax
+call    fread
+add     esp, 10h
+jmp     short loc_39A13
+mov     eax, [ebp+var_14]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, offset aCanTAllocateMe; "Can't allocate memory for VFS_file: %s("...
+push    eax
+call    printf
+add     esp, 0Ch
+mov     eax, [ebp+var_8]
+push    eax
+call    fclose
+add     esp, 4
+jmp     short loc_39A33
+lea     eax, [ebp+var_28]
+push    eax
+mov     eax, offset aCanTOpenTheSou; "Can't open the source VFS_file: %s\n"
+push    eax
+call    printf
+add     esp, 8
+jmp     short loc_39A47
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, offset aCanTFindTheStr; "Can't find the string: %s\n"
+push    eax
+call    printf
+add     esp, 8
+mov     eax, [ebp+var_C]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

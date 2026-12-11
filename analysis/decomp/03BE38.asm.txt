@@ -1,0 +1,54 @@
+; sub_3BE38  @0x3BE38-0x3BF11
+push    34h
+call    __CHK
+sub     esp, 24h
+mov     [esp+24h+var_24], 1Ah
+mov     [esp+24h+var_23], 0
+mov     [esp+24h+var_22], 3
+mov     [esp+24h+var_E], 0
+mov     [esp+24h+var_10], 0
+mov     [esp+24h+var_17], 0
+mov     eax, dword_69DA8
+mov     [esp+24h+var_16], eax
+mov     [esp+24h+var_12], 7
+mov     [esp+24h+var_8], 0Bh
+mov     al, byte ptr [esp+24h+arg_0]
+mov     [esp+24h+var_7], al
+push    1Ah
+lea     eax, [esp+28h+var_24]
+push    eax
+push    dword_69DE8
+call    memcpy
+add     esp, 0Ch
+push    7
+lea     eax, [esp+28h+var_8]
+push    eax
+push    dword_69DA4
+call    memcpy
+add     esp, 0Ch
+call    sub_3B8ED
+push    1Ah
+push    dword_69DE8
+lea     eax, [esp+2Ch+var_24]
+push    eax
+call    memcpy
+add     esp, 0Ch
+push    7
+push    dword_69DA4
+lea     eax, [esp+2Ch+var_8]
+push    eax
+call    memcpy
+add     esp, 0Ch
+mov     eax, [esp+24h+var_21]
+mov     word_69E20, ax
+push    [esp+24h+var_6]
+call    sub_3B9E8
+add     esp, 4
+mov     dword_69E01, eax
+mov     eax, [esp+24h+arg_0]
+mov     word_69DFF, ax
+mov     al, [esp+24h+var_2]
+and     al, 0D0h
+mov     byte_69E05, al
+add     esp, 24h
+retn

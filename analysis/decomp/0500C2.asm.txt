@@ -1,0 +1,7 @@
+; sub_500C2  @0x500C2-0x500D0
+push    esi
+push    ecx
+push    ebx
+mov     si, [edx+8]
+xor     si, 8000h
+jmp     short loc_500D7

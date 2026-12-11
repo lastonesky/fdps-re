@@ -1,0 +1,47 @@
+; sub_3B570  @0x3B570-0x3B602
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+push    0A2h
+push    0
+call    sub_34290
+add     esp, 8
+mov     [ebp+var_4], eax
+cmp     [ebp+var_4], 0FFFFFFFFh
+jnz     short loc_3B5A3
+push    0
+call    sub_25210
+add     esp, 4
+cmp     eax, 8
+jnz     short loc_3B5A5
+jmp     short loc_3B5D4
+push    6Dh ; 'm'
+push    0
+push    0D0h
+push    140h
+push    0A0000h
+push    18h
+push    dword_60124
+call    sub_1FF30
+add     esp, 1Ch
+push    62h ; 'b'
+push    0
+call    sub_25CF0
+add     esp, 8
+call    sub_39B80
+call    sub_23950
+mov     eax, (offset aDawin25Dat+2); "Win25.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+call    sub_39BE0
+mov     dword_69CF4, 1Ah
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

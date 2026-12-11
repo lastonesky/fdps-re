@@ -1,0 +1,5 @@
+; __save_8087  @0x4446F-0x44478
+mov     eax, [esp+4]
+fsave   byte ptr [eax]
+wait
+retn

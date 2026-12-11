@@ -1,0 +1,53 @@
+; AdjField  @0x54EF3-0x54F63
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+sub     esp, 8
+mov     edi, [ebp+arg_0]
+mov     esi, [ebp+arg_4]
+mov     ebx, [ebp+arg_8]
+cmp     esi, ebx
+jz      short loc_54F5B
+mov     [ebp+var_14], edi
+mov     al, [edi+1]
+lea     edx, [ebx+edi]
+mov     [ebp+var_10], al
+lea     eax, [esi+edi]
+dec     eax
+dec     edx
+mov     cl, [eax]
+dec     esi
+mov     [edx], cl
+mov     ecx, [ebp+var_14]
+dec     ebx
+cmp     eax, ecx
+jnz     short loc_54F18
+mov     ah, [edi]
+cmp     ah, 2Eh ; '.'
+jnz     short loc_54F35
+dec     ebx
+mov     byte ptr [edi+ebx], 30h ; '0'
+jmp     short loc_54F4F
+cmp     ah, 2Bh ; '+'
+jz      short loc_54F3F
+cmp     ah, 2Dh ; '-'
+jnz     short loc_54F4F
+cmp     [ebp+var_10], 2Eh ; '.'
+jnz     short loc_54F4F
+mov     byte ptr [edi+ebx], 30h ; '0'
+dec     ebx
+mov     dl, [edi]
+mov     [edi+ebx], dl
+push    ebx
+push    20h ; ' '
+push    edi
+call    memset
+add     esp, 0Ch
+lea     esp, [ebp-0Ch]
+pop     edi
+pop     esi
+pop     ebx
+pop     ebp
+retn

@@ -1,0 +1,45 @@
+; sub_1E340  @0x1E340-0x1E3BA
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+xor     eax, eax
+mov     edx, [ebp+arg_4]
+mov     al, [edx]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+arg_4]
+mov     al, [eax+1]
+and     eax, 0FFh
+sub     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+cmp     [ebp+var_4], 0
+jz      short loc_1E37F
+call    rand
+mov     edx, eax
+mov     eax, edx
+sar     edx, 1Fh
+idiv    [ebp+var_4]
+mov     [ebp+var_4], edx
+mov     eax, [ebp+var_8]
+add     eax, [ebp+var_4]
+mov     dword_64038, eax
+xor     eax, eax
+push    eax
+push    0
+push    dword_64038
+push    0A4h
+mov     eax, [ebp+arg_8]
+push    eax
+call    sub_17520
+add     esp, 14h
+mov     dx, word ptr dword_64038
+mov     eax, [ebp+arg_0]
+add     [eax], dx
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

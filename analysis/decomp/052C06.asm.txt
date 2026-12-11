@@ -1,0 +1,11 @@
+; sub_52C06  @0x52C06-0x52C1E
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+mov     [edi], ax
+mov     [ebx], dx
+add     edi, 2
+add     ebx, 2
+dec     ecx
+jnz     short sub_52C06
+retn

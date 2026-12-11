@@ -1,0 +1,136 @@
+; sub_569CE  @0x569CE-0x56B39
+mov     dx, [ebp+1Ch]
+mov     ds:word_70028, dx
+mov     dx, [ebp+1Eh]
+mov     ds:word_7002A, dx
+xor     ebp, ebp
+mov     bp, ds:word_7002A
+mov     ds:word_7002C, bp
+mov     ds:word_70026, bp
+mov     bp, ds:word_7002E
+sub     bp, ds:word_70028
+mov     ds:dword_70030, ebp
+mov     dx, ds:word_70024
+mov     bx, ds:word_70028
+mov     bp, bx
+push    esi
+lodsb
+mov     cl, al
+shl     cl, 1
+jb      short loc_56A98
+nop
+nop
+nop
+nop
+shl     cl, 1
+jb      short loc_56A5D
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+lodsb
+cmp     bp, dx
+jnb     short loc_56A50
+nop
+nop
+nop
+nop
+add     bp, ds:word_70028
+dec     cl
+jnz     short loc_56A3A
+jmp     short loc_56A21
+sub     bp, dx
+stosb
+dec     bx
+jnz     short loc_56A3A
+jmp     loc_56AF4
+shr     cl, 2
+inc     cl
+shl     cx, 1
+lodsb
+xor     ah, ah
+cmp     bp, dx
+jnb     short loc_56A81
+nop
+nop
+nop
+nop
+add     bp, ds:word_70028
+xor     ah, 1
+dec     cl
+jnz     short loc_56A68
+jmp     short loc_56A21
+sub     bp, dx
+or      ah, ah
+jz      short loc_56A8E
+nop
+nop
+nop
+nop
+mov     [edi], al
+inc     edi
+dec     bx
+jnz     short loc_56A68
+jmp     short loc_56AF4
+align 4
+shl     cl, 1
+jb      short loc_56ACE
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+cmp     bp, dx
+jnb     short loc_56ABF
+nop
+nop
+nop
+nop
+add     bp, ds:word_70028
+inc     esi
+dec     cl
+jnz     short loc_56AA5
+jmp     loc_56A21
+sub     bp, dx
+mov     al, [esi]
+stosb
+dec     bx
+jnz     short loc_56AA5
+jmp     short loc_56AF4
+db 3 dup(90h)
+shr     cl, 2
+inc     cl
+cmp     bp, dx
+jnb     short loc_56AEC
+nop
+nop
+nop
+nop
+add     bp, ds:word_70028
+dec     cl
+jnz     short loc_56AD3
+jmp     loc_56A21
+sub     bp, dx
+inc     edi
+dec     bx
+jnz     short loc_56AD3
+pop     esi
+mov     bp, ds:word_70026
+cmp     bp, ds:word_70022
+ja      short loc_56B17
+nop
+nop
+nop
+nop
+call    sub_56B39
+add     bp, ds:word_7002A
+jmp     short loc_56AFC
+sub     bp, ds:word_70022
+mov     ds:word_70026, bp
+add     edi, ds:dword_70030
+dec     ds:word_7002C
+jnz     loc_56A16
+retn

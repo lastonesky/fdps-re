@@ -1,0 +1,30 @@
+; sub_2A1C0  @0x2A1C0-0x2A204
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+lea     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+push    dword_643AC
+call    sub_39A60
+add     esp, 0Ch
+mov     [ebp+var_4], eax
+cmp     [ebp+var_4], 0
+jz      short loc_2A1FD
+push    0FFFFFFFFh
+push    0FFFFFFFFh
+push    1
+mov     eax, [ebp+var_4]
+push    eax
+call    sub_30790
+add     esp, 10h
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

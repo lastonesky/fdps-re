@@ -1,0 +1,61 @@
+; sub_2A110  @0x2A110-0x2A1B7
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 24h
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_39820
+add     esp, 4
+mov     [ebp+var_C], eax
+cmp     [ebp+var_C], 0
+jnz     short loc_2A14D
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, offset aFileNotFoundS_2; "file not found: '%s'\n"
+push    eax
+call    printf
+add     esp, 8
+push    1; status
+call    exit
+add     esp, 4
+mov     eax, [ebp+var_C]
+mov     [ebp+var_24], eax
+mov     eax, [ebp+arg_4]
+mov     [ebp+var_20], eax
+lea     eax, [ebp+var_8]
+mov     [ebp+var_1C], eax
+mov     eax, [ebp+var_24]
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_20]
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_1C]
+mov     [ebp+var_18], eax
+push    [ebp+var_10]
+push    [ebp+var_14]
+call    sub_39940
+add     esp, 8
+mov     edx, [ebp+var_18]
+mov     [edx], eax
+mov     eax, [ebp+var_18]
+cmp     dword ptr [eax], 0
+jnz     short loc_2A19B
+call    sub_56510
+push    1; status
+call    exit
+add     esp, 4
+mov     eax, [ebp+var_C]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

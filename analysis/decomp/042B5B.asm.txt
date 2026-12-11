@@ -1,0 +1,13 @@
+; printf  @0x42B5B-0x42B7E
+sub     esp, 4
+lea     eax, [esp+4+arg_4]
+mov     [esp+4+var_4], eax
+mov     eax, esp
+push    eax
+mov     edx, [esp+8+arg_0]
+push    edx
+push    offset unk_6116A
+call    __fprtf
+add     esp, 0Ch
+add     esp, 4
+retn

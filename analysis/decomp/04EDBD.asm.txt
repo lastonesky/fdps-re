@@ -1,0 +1,9 @@
+; sub_4EDBD  @0x4EDBD-0x4EDDC
+mov     eax, es:[esi]
+lea     edx, [ebp+6Ch]
+call    sub_508FA
+lea     eax, [edi+ebp+1Ch]
+lea     edx, [ebp+6Ch]
+lea     ebx, [edi+ebp+1Ch]
+call    sub_5032F
+jmp     dword ptr ds:[ebp+76h]

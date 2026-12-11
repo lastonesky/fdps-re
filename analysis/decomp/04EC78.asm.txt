@@ -1,0 +1,5 @@
+; sub_4EC78  @0x4EC78-0x4EC80
+movsx   ebx, byte ptr [esi]
+inc     esi
+add     ebx, [ebp+0Ch]
+retn

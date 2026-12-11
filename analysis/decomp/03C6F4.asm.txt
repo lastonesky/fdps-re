@@ -1,0 +1,36 @@
+; sub_3C6F4  @0x3C6F4-0x3C74B
+push    esi
+push    edi
+push    ebp
+mov     eax, [esp+0Ch+arg_4]
+mov     ebx, [esp+0Ch+arg_10]
+add     ebx, eax
+test    [esp+0Ch+arg_8], 1
+jz      short loc_3C71E
+mov     ebp, [esp+0Ch+arg_10]
+push    ebp
+add     eax, [esp+10h+arg_0]
+push    eax
+mov     ecx, [esp+14h+arg_C]
+push    ecx
+call    memcpy
+jmp     short loc_3C742
+push    0
+push    eax
+mov     edx, [esp+14h+arg_0]
+push    edx
+call    lseek
+add     esp, 0Ch
+mov     ecx, [esp+0Ch+arg_10]
+push    ecx
+mov     esi, [esp+10h+arg_C]
+push    esi
+mov     edi, [esp+14h+arg_0]
+push    edi
+call    read
+add     esp, 0Ch
+mov     eax, ebx
+pop     ebp
+pop     edi
+pop     esi
+retn

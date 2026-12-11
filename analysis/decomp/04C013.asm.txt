@@ -1,0 +1,87 @@
+; fputc  @0x4C013-0x4C0E1
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebx, [esp+10h+arg_4]
+test    byte ptr [ebx+0Ch], 2
+jnz     short loc_4C03E
+push    4
+call    __set_errno
+mov     ch, [ebx+0Ch]
+mov     eax, 0FFFFFFFFh
+or      ch, 20h
+add     esp, 4
+mov     [ebx+0Ch], ch
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn
+cmp     dword ptr [ebx+8], 0
+jnz     short loc_4C04D
+push    ebx
+call    __ioalloc
+add     esp, 4
+mov     ecx, [esp+10h+arg_0]
+mov     esi, 400h
+cmp     ecx, 0Ah
+jnz     short loc_4C0A0
+mov     dl, [ebx+0Ch]
+mov     esi, 600h
+test    dl, 40h
+jnz     short loc_4C0A0
+mov     dh, [ebx+0Dh]
+or      dh, 10h
+mov     eax, [ebx]
+mov     [ebx+0Dh], dh
+mov     byte ptr [eax], 0Dh
+mov     edi, [ebx]
+inc     edi
+mov     ebp, [ebx+4]
+mov     [ebx], edi
+inc     ebp
+mov     edx, [ebx+14h]
+mov     [ebx+4], ebp
+cmp     ebp, edx
+jnz     short loc_4C0A0
+push    ebx
+call    __flush
+add     esp, 4
+test    eax, eax
+jz      short loc_4C0A0
+mov     eax, 0FFFFFFFFh
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn
+mov     cl, [ebx+0Dh]
+mov     eax, [ebx]
+or      cl, 10h
+mov     dl, byte ptr [esp+10h+arg_0]
+mov     [ebx+0Dh], cl
+mov     [eax], dl
+mov     ecx, [ebx]
+inc     ecx
+mov     edi, [ebx+4]
+mov     [ebx], ecx
+inc     edi
+mov     ebp, [ebx+0Ch]
+mov     [ebx+4], edi
+test    esi, ebp
+jnz     short loc_4C0C9
+cmp     edi, [ebx+14h]
+jnz     short loc_4C0D6
+push    ebx
+call    __flush
+add     esp, 4
+test    eax, eax
+jnz     short loc_4C096
+xor     eax, eax
+mov     al, byte ptr [esp+10h+arg_0]
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

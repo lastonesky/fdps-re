@@ -1,0 +1,58 @@
+; sub_27810  @0x27810-0x278AB
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 18h
+mov     [ebp+var_10], 0
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_18], eax
+mov     [ebp+var_C], 0
+cmp     [ebp+var_C], 5
+jl      short loc_27849
+jmp     short loc_2789B
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_27839
+mov     edx, [ebp+var_18]
+add     edx, [ebp+var_C]
+xor     eax, eax
+mov     al, [edx+1Ah]
+mov     [ebp+var_8], eax
+mov     [ebp+var_14], 0
+cmp     [ebp+var_14], 8
+jl      short loc_2786E
+jmp     short loc_27899
+mov     eax, [ebp+var_14]
+inc     [ebp+var_14]
+jmp     short loc_2785E
+mov     cl, byte ptr [ebp+var_14]
+mov     eax, [ebp+var_8]
+sar     eax, cl
+test    al, 1
+jz      short loc_27897
+cmp     [ebp+arg_4], 0
+jz      short loc_27891
+mov     al, byte ptr [ebp+var_C]
+shl     al, 3
+add     al, byte ptr [ebp+var_14]
+mov     edx, [ebp+arg_4]
+add     edx, [ebp+var_10]
+mov     [edx], al
+mov     eax, [ebp+var_10]
+inc     [ebp+var_10]
+jmp     short loc_27866
+jmp     short loc_27841
+mov     eax, [ebp+var_10]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

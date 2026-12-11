@@ -1,0 +1,28 @@
+; check_order  @0x5227F-0x522BB
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     edx, [esp+10h+arg_8]
+push    edx
+mov     ecx, [esp+14h+arg_0]
+push    ecx
+call    calc_yday
+add     esp, 8
+mov     edi, [esp+10h+arg_8]
+push    edi
+mov     ebp, [esp+14h+arg_4]
+push    ebp
+xor     ebx, ebx
+mov     esi, eax
+call    calc_yday
+add     esp, 8
+cmp     esi, eax
+jle     short loc_522B4
+mov     ebx, 1
+mov     eax, ebx
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,64 @@
+; sub_47BA0  @0x47BA0-0x47C93
+push    ebx
+cmp     dword_61128, 0
+jnz     loc_47C91
+push    offset sub_4ADF0
+push    offset sub_47BA0
+call    sub_3C871
+add     esp, 8
+push    80h
+push    offset aSample; "SAMPLE"
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_61124
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0D8
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0DC
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0E0
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0F0
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0E4
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0E8
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0D4
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0EC
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0F8
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0F4
+call    sub_3C903
+add     esp, 8
+push    4
+push    offset dword_6A0D0
+call    sub_3C903
+mov     ebx, 1
+add     esp, 8
+mov     dword_61128, ebx
+pop     ebx
+retn

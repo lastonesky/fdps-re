@@ -1,0 +1,6 @@
+; exit  @0x42B7F-0x42B95
+call    off_603A0
+call    off_603A4
+mov     edx, [esp+status]
+push    edx; status
+call    _exit

@@ -1,0 +1,16 @@
+; __shutdown_stream  @0x4265B-0x42681
+push    ebx
+mov     edx, [esp+4+arg_4]
+push    edx
+mov     ebx, [esp+8+arg_0]
+push    ebx
+call    __doclose
+add     esp, 8
+mov     ecx, [esp+4+arg_0]
+push    ecx
+mov     ebx, eax
+call    __freefp
+add     esp, 4
+mov     eax, ebx
+pop     ebx
+retn

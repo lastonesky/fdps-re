@@ -1,0 +1,14 @@
+; sub_53876  @0x53876-0x5389D
+cmp     esi, dword_61500
+jnb     short locret_5389C
+mov     ah, [esi]
+mov     bh, [esi+1]
+add     esi, 2
+movsx   ebp, ax
+add     [edi], ebp
+movsx   ebp, bx
+add     [edi+4], ebp
+add     edi, 8
+cmp     edi, dword_61508
+jb      short sub_53876
+retn

@@ -1,0 +1,14 @@
+; sub_4DFF0  @0x4DFF0-0x4E015
+lea     esi, [esi+esi*2]
+lea     eax, word_4E096[esi]
+push    eax
+mov     es, word ptr [ebx]
+mov     bp, [ebx+6]
+mov     eax, [edi]
+mov     ebx, [edi+4]
+mov     ecx, [edi+8]
+mov     edx, [edi+0Ch]
+mov     esi, [edi+10h]
+mov     edi, [edi+14h]
+mov     ds, ebp
+retn

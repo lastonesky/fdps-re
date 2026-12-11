@@ -1,0 +1,105 @@
+; sub_1FBD0  @0x1FBD0-0x1FD1E
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 14h
+mov     [ebp+var_4], 0
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_14], eax
+xor     eax, eax
+mov     ebx, [ebp+var_14]
+mov     al, [ebx]
+mov     [ebp+var_10], eax
+xor     eax, eax
+mov     ebx, [ebp+var_14]
+mov     al, [ebx+1]
+mov     [ebp+var_C], eax
+mov     ebx, 18h
+mov     eax, dword_69CE4
+mov     edx, dword_69CE4
+sar     edx, 1Fh
+idiv    ebx
+dec     eax
+cmp     eax, [ebp+var_10]
+jge     short loc_1FC3F
+mov     ebx, 18h
+mov     eax, dword_69CE4
+mov     edx, dword_69CE4
+sar     edx, 1Fh
+idiv    ebx
+add     eax, 0Dh
+cmp     eax, [ebp+var_10]
+jg      short loc_1FC41
+jmp     short loc_1FC5C
+mov     ebx, 18h
+mov     eax, dword_69CE0
+mov     edx, dword_69CE0
+sar     edx, 1Fh
+idiv    ebx
+dec     eax
+cmp     eax, [ebp+var_C]
+jle     short loc_1FC5E
+jmp     short loc_1FC7B
+mov     ebx, 18h
+mov     eax, dword_69CE0
+mov     edx, dword_69CE0
+sar     edx, 1Fh
+idiv    ebx
+add     eax, 8
+cmp     eax, [ebp+var_C]
+jge     short loc_1FC80
+jmp     loc_1FD17
+mov     [ebp+var_8], 0
+cmp     [ebp+var_8], 4
+jl      short loc_1FC9A
+jmp     loc_1FD0E
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_1FC87
+mov     eax, [ebp+arg_4]
+add     eax, [ebp+var_8]
+cmp     byte ptr [eax], 0
+jz      short loc_1FD0C
+cmp     [ebp+var_8], 1
+jnz     short loc_1FCC5
+mov     al, byte ptr [ebp+var_8]
+mov     ah, 6
+mul     ah
+add     al, 2
+mov     edx, dword_64378
+add     edx, [ebp+var_8]
+mov     byte_64120[edx], al
+jmp     short loc_1FCDD
+mov     al, byte ptr [ebp+var_8]
+mov     ah, 6
+mul     ah
+inc     al
+mov     edx, dword_64378
+add     edx, [ebp+var_8]
+mov     byte_64120[edx], al
+mov     edx, dword_64378
+add     edx, [ebp+var_8]
+mov     al, byte ptr [ebp+arg_0]
+mov     byte_641E8[edx], al
+mov     eax, [ebp+arg_4]
+add     eax, [ebp+var_8]
+mov     edx, dword_64378
+add     edx, [ebp+var_8]
+mov     al, [eax]
+mov     byte_642B0[edx], al
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_1FC92
+mov     eax, [ebp+var_4]
+add     dword_64378, eax
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

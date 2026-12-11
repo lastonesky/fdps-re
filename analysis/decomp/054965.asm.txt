@@ -1,0 +1,12 @@
+; _ltoa  @0x54965-0x5497F
+push    ebx
+mov     edx, [esp+4+radix]
+push    edx
+mov     ebx, [esp+8+buf]
+push    ebx
+mov     ecx, [esp+0Ch+value]
+push    ecx
+call    ltoa
+add     esp, 0Ch
+pop     ebx
+retn

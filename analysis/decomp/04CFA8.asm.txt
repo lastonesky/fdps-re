@@ -1,0 +1,67 @@
+; ungetc  @0x4CFA8-0x4D04A
+push    ebx
+push    esi
+push    ebp
+mov     ebx, [esp+0Ch+arg_4]
+mov     edx, [esp+0Ch+arg_0]
+cmp     edx, 0FFFFFFFFh
+jnz     short loc_4CFBE
+mov     eax, edx
+pop     ebp
+pop     esi
+pop     ebx
+retn
+test    byte ptr [ebx+0Dh], 10h
+jz      short loc_4CFCD
+mov     eax, 0FFFFFFFFh
+pop     ebp
+pop     esi
+pop     ebx
+retn
+test    byte ptr [ebx+0Ch], 1
+jz      short loc_4CFC4
+cmp     dword ptr [ebx+8], 0
+jnz     short loc_4CFE2
+push    ebx
+call    __ioalloc
+add     esp, 4
+mov     esi, [ebx+4]
+test    esi, esi
+jnz     short loc_4D00A
+mov     eax, [ebx+8]
+add     eax, [ebx+14h]
+mov     dword ptr [ebx+4], 1
+dec     eax
+mov     cl, [ebx+0Ch]
+mov     [ebx], eax
+or      cl, 4
+mov     eax, [ebx]
+mov     dl, byte ptr [esp+0Ch+arg_0]
+mov     [ebx+0Ch], cl
+jmp     short loc_4D035
+mov     eax, [ebx]
+cmp     eax, [ebx+8]
+jz      short loc_4CFC4
+mov     eax, [ebx]
+lea     ebp, [esi+1]
+dec     eax
+mov     [ebx+4], ebp
+mov     [ebx], eax
+mov     al, [eax]
+mov     edx, [esp+0Ch+arg_0]
+and     eax, 0FFh
+cmp     eax, edx
+jz      short loc_4D02F
+or      byte ptr [ebx+0Ch], 4
+mov     eax, [ebx]
+mov     dl, byte ptr [esp+0Ch+arg_0]
+mov     [eax], dl
+mov     ch, [ebx+0Ch]
+xor     eax, eax
+and     ch, 0EFh
+mov     al, byte ptr [esp+0Ch+arg_0]
+mov     [ebx+0Ch], ch
+pop     ebp
+pop     esi
+pop     ebx
+retn

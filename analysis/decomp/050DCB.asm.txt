@@ -1,0 +1,55 @@
+; sub_50DCB  @0x50DCB-0x50E46
+push    esi
+push    edi
+and     esi, 7FFFh
+and     edi, 7FFFh
+sub     esi, edi
+jl      short loc_50E2A
+sub     edi, edi
+cmp     ecx, edx
+jnz     short loc_50DEB
+cmp     ebx, eax
+jz      loc_50DED
+jnb     short loc_50DF2
+sub     eax, ebx
+sbb     edx, ecx
+stc
+adc     edi, edi
+dec     esi
+jl      loc_50E07
+add     eax, eax
+adc     edx, edx
+jb      short loc_50DED
+or      edx, edx
+js      short loc_50DDF
+jmp     short loc_50DF2
+sub     esi, esi
+or      eax, eax
+jnz     short loc_50E13
+or      edx, edx
+jnz     short loc_50E13
+jmp     short loc_50E28
+or      edx, edx
+js      short loc_50E1E
+adc     eax, eax
+adc     edx, edx
+dec     esi
+jmp     short loc_50E13
+pop     ecx
+push    ecx
+and     ecx, 7FFFh
+add     esi, ecx
+jmp     short loc_50E2E
+add     esi, edi
+sub     edi, edi
+pop     ecx
+pop     ebx
+and     ebx, 8000h
+or      esi, ebx
+or      edx, edx
+jnz     short loc_50E3E
+sub     esi, esi
+xor     bx, cx
+jns     short locret_50E45
+neg     edi
+retn

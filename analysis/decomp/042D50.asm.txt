@@ -1,0 +1,73 @@
+; strcmp  @0x42D50-0x42DFC
+push    edx
+mov     eax, [esp+4+arg_0]
+mov     edx, [esp+4+arg_4]
+push    ebx
+push    ecx
+mov     ebx, eax
+cmp     eax, edx
+jz      short loc_42DCD
+mov     eax, [ebx]
+mov     ecx, [edx]
+cmp     ecx, eax
+jnz     short loc_42DD3
+not     ecx
+add     eax, 0FEFEFEFFh
+and     eax, ecx
+and     eax, 80808080h
+jnz     short loc_42DCD
+mov     eax, [ebx+4]
+mov     ecx, [edx+4]
+cmp     ecx, eax
+jnz     short loc_42DD3
+not     ecx
+add     eax, 0FEFEFEFFh
+and     eax, ecx
+and     eax, 80808080h
+jnz     short loc_42DCD
+mov     eax, [ebx+8]
+mov     ecx, [edx+8]
+cmp     ecx, eax
+jnz     short loc_42DD3
+not     ecx
+add     eax, 0FEFEFEFFh
+and     eax, ecx
+and     eax, 80808080h
+jnz     short loc_42DCD
+mov     eax, [ebx+0Ch]
+mov     ecx, [edx+0Ch]
+cmp     ecx, eax
+jnz     short loc_42DD3
+add     ebx, 10h
+add     edx, 10h
+not     ecx
+add     eax, 0FEFEFEFFh
+and     eax, ecx
+and     eax, 80808080h
+jz      short loc_42D61
+sub     eax, eax
+pop     ecx
+pop     ebx
+pop     edx
+retn
+cmp     al, cl
+jnz     short loc_42DF4
+cmp     al, 0
+jz      short loc_42DCD
+cmp     ah, ch
+jnz     short loc_42DF4
+cmp     ah, 0
+jz      short loc_42DCD
+shr     eax, 10h
+shr     ecx, 10h
+cmp     al, cl
+jnz     short loc_42DF4
+cmp     al, 0
+jz      short loc_42DCD
+cmp     ah, ch
+sbb     eax, eax
+or      al, 1
+pop     ecx
+pop     ebx
+pop     edx
+retn

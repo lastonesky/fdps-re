@@ -1,0 +1,69 @@
+; sub_25110  @0x25110-0x251CB
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 18h
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_18], eax
+mov     [ebp+var_C], 0
+cmp     [ebp+var_C], 8
+jl      short loc_25145
+jmp     loc_251BA
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_25132
+mov     eax, [ebp+var_C]
+add     eax, eax
+add     eax, [ebp+var_18]
+add     eax, 0Ah
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_14]
+mov     al, [eax]
+and     al, 40h
+and     eax, 0FFh
+test    eax, eax
+jz      short loc_251B8
+mov     eax, [ebp+var_14]
+mov     al, [eax+1]
+and     eax, 0FFh
+push    eax
+call    sub_18B30
+add     esp, 4
+mov     [ebp+var_10], eax
+xor     eax, eax
+mov     edx, [ebp+var_10]
+mov     al, [edx]
+mov     [ebp+var_8], eax
+cmp     [ebp+arg_4], 0
+jnz     short loc_251A2
+cmp     [ebp+var_8], 0
+jle     short loc_25196
+cmp     [ebp+var_8], 15h
+jle     short loc_25198
+jmp     short loc_251A0
+mov     eax, [ebp+var_C]
+mov     [ebp+var_4], eax
+jmp     short loc_251C1
+jmp     short loc_251B8
+cmp     [ebp+var_8], 15h
+jle     short loc_251AE
+cmp     [ebp+var_8], 27h ; '''
+jle     short loc_251B0
+jmp     short loc_251B8
+mov     eax, [ebp+var_C]
+mov     [ebp+var_4], eax
+jmp     short loc_251C1
+jmp     short loc_2513D
+mov     [ebp+var_4], 0FFFFFFFFh
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

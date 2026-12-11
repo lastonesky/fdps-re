@@ -1,0 +1,5 @@
+; unknown_libname_9  @0x4E40B-0x4E41B
+mov     edx, [esp+arg_0]
+mov     eax, dword_613C0
+mov     dword_613C0, edx
+retn

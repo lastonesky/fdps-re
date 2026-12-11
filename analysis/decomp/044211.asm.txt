@@ -1,0 +1,3 @@
+; sub_44211  @0x44211-0x44214
+xor     eax, eax
+retn

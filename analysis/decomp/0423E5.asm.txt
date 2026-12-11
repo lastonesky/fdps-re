@@ -1,0 +1,40 @@
+; close_file  @0x423E5-0x42448
+push    ebx
+mov     ebx, [esp+4+arg_0]
+mov     eax, dword_6A300
+test    eax, eax
+jz      short loc_42413
+mov     edx, [eax+4]
+cmp     ebx, edx
+jnz     short loc_4240F
+test    byte ptr [edx+0Ch], 3
+jz      short loc_4240B
+push    1
+push    edx
+call    __doclose
+add     esp, 8
+mov     eax, ebx
+pop     ebx
+retn
+mov     eax, [eax]
+jmp     short loc_423EF
+mov     edx, offset dword_6A2FC
+mov     eax, [edx]
+test    eax, eax
+jz      short loc_4243A
+cmp     ebx, [eax+4]
+jnz     short loc_42436
+mov     ecx, [eax]
+mov     [edx], ecx
+mov     edx, dword_6A300
+mov     dword_6A300, eax
+mov     [eax], edx
+jmp     short loc_4240B
+mov     edx, eax
+jmp     short loc_42418
+push    4
+call    __set_errno
+add     esp, 4
+xor     eax, eax
+pop     ebx
+retn

@@ -1,0 +1,10 @@
+; _access  @0x42193-0x421A8
+push    ebx
+mov     edx, [esp+4+mode]
+push    edx
+mov     ebx, [esp+8+path]
+push    ebx
+call    access
+add     esp, 8
+pop     ebx
+retn

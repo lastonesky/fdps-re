@@ -1,0 +1,12 @@
+; __STK  @0x4339D-0x433BB
+cmp     eax, esp
+jnb     short loc_433AE
+sub     eax, esp
+neg     eax
+cmp     eax, dword_60430
+jbe     short loc_433AE
+retn
+mov     ax, ss
+cmp     ax, word_603BC
+jz      short __STKOVERFLOW
+retn

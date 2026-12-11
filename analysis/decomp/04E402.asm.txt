@@ -1,0 +1,4 @@
+; sub_4E402  @0x4E402-0x4E40B
+mov     eax, esp
+sub     eax, dword_60430
+retn

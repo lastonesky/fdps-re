@@ -1,0 +1,56 @@
+; __Bin2String  @0x56359-0x563C3
+push    ebp
+push    edi
+push    ecx
+push    ebx
+mov     ebp, eax
+mov     ecx, [ebp+0]
+mov     eax, [ebp+4]
+mov     ebp, edx
+add     ebp, ebx
+mov     byte ptr [ebp+0], 0
+push    eax
+pop     eax
+mov     edi, 2710h
+sub     edx, edx
+or      eax, eax
+jnz     short loc_56381
+or      ecx, ecx
+jnz     short loc_56383
+push    eax
+jmp     short loc_56399
+div     edi
+xchg    eax, ecx
+div     edi
+xchg    eax, ecx
+push    eax
+mov     eax, edx
+mov     dl, 64h ; 'd'
+div     dl
+mov     dl, ah
+mov     ah, 0
+aam
+xchg    eax, edx
+mov     ah, 0
+aam
+add     ax, 3030h
+add     dx, 3030h
+sub     ebp, 4
+mov     [ebp+3], al
+dec     ebx
+jz      short loc_563BD
+mov     [ebp+2], ah
+dec     ebx
+jz      short loc_563BD
+mov     [ebp+1], dl
+dec     ebx
+jz      short loc_563BD
+mov     [ebp+0], dh
+dec     ebx
+jnz     short loc_5636E
+pop     eax
+pop     ebx
+pop     ecx
+pop     edi
+pop     ebp
+retn

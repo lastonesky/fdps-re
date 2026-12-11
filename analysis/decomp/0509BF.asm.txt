@@ -1,0 +1,106 @@
+; sub_509BF  @0x509BF-0x50AF2
+push    edi
+mov     edi, eax
+sub     ebx, ebx
+mov     bx, [edi+8]
+cmp     dx, 400h
+jz      short loc_509D4
+cmp     dx, 800h
+jnz     short loc_509DF
+or      bh, bh
+jns     short loc_509DF
+xor     dx, 0C00h
+cmp     dx, 0C00h
+jnz     short loc_509EA
+mov     dx, 400h
+and     bx, 7FFFh
+sub     bx, 403Fh
+jl      short loc_509F8
+pop     edi
+retn
+mov     ecx, [edi]
+add     bx, 20h ; ' '
+jl      short loc_50A4E
+mov     eax, cs:dword_5093F[ebx*4]
+and     ecx, eax
+xor     [edi], ecx
+inc     eax
+cmp     dx, 400h
+jz      short loc_50A4C
+cmp     dx, 0
+jnz     short loc_50A39
+add     ecx, ecx
+cmp     eax, ecx
+ja      loc_50A4C
+jnz     short loc_50A39
+rol     eax, 1
+jnb     short loc_50A2F
+test    [edi+4], eax
+jmp     short loc_50A31
+test    [edi], eax
+jz      loc_50A4C
+ror     eax, 1
+or      ecx, ecx
+jz      short loc_50A4C
+add     [edi], eax
+adc     dword ptr [edi+4], 0
+jnb     short loc_50A4C
+rcr     dword ptr [edi+4], 1
+inc     word ptr [edi+8]
+pop     edi
+retn
+push    esi
+mov     dword ptr [edi], 0
+mov     esi, [edi+4]
+add     bx, 20h ; ' '
+jl      short loc_50AB1
+mov     eax, cs:dword_5093F[ebx*4]
+and     esi, eax
+xor     [edi+4], esi
+inc     eax
+cmp     dx, 400h
+jz      short loc_50AAE
+cmp     dx, 0
+jnz     short loc_50A9E
+rol     ecx, 1
+adc     esi, esi
+cmp     eax, esi
+ja      loc_50AAE
+jnz     short loc_50A9E
+or      ecx, ecx
+jnz     loc_50AA2
+add     eax, eax
+jb      short loc_50A96
+test    [edi+4], eax
+jz      loc_50AAE
+shr     eax, 1
+or      ecx, esi
+jz      short loc_50AAE
+add     [edi+4], eax
+jnb     short loc_50AAE
+rcr     dword ptr [edi+4], 1
+inc     word ptr [edi+8]
+pop     esi
+pop     edi
+retn
+cmp     dx, 400h
+jz      short loc_50AE6
+cmp     dx, 0
+jnz     short loc_50AD6
+inc     bx
+jnz     loc_50AE6
+cmp     esi, 80000000h
+jnz     short loc_50AD6
+or      ecx, ecx
+jz      loc_50AE6
+mov     dword ptr [edi+4], 80000000h
+or      word ptr [edi+8], 3FFFh
+pop     esi
+pop     edi
+retn
+sub     eax, eax
+mov     [edi+4], eax
+mov     [edi+8], ax
+pop     esi
+pop     edi
+retn

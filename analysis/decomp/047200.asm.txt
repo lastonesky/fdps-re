@@ -1,0 +1,8 @@
+; sub_47200  @0x47200-0x47216
+mov     eax, [esp+arg_0]
+test    eax, eax
+jz      short locret_47215
+cmp     dword ptr [eax+4], 8
+jnz     short locret_47215
+mov     dword ptr [eax+4], 4
+retn

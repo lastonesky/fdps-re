@@ -1,0 +1,17 @@
+; setbuf  @0x45935-0x45962
+push    ebx
+mov     edx, [esp+4+arg_4]
+mov     eax, 100h
+test    edx, edx
+jnz     short loc_45948
+mov     eax, 400h
+push    1000h
+push    eax
+mov     ebx, [esp+0Ch+arg_4]
+push    ebx
+mov     ecx, [esp+10h+arg_0]
+push    ecx
+call    setvbuf
+add     esp, 10h
+pop     ebx
+retn

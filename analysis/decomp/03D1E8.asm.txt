@@ -1,0 +1,6 @@
+; free  @0x3D1E8-0x3D1F6
+mov     edx, [esp+arg_0]
+push    edx
+call    _nfree
+add     esp, 4
+retn

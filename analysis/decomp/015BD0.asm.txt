@@ -1,0 +1,77 @@
+; sub_15BD0  @0x15BD0-0x15CE2
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4Ch
+mov     ecx, 6
+lea     edi, [ebp+var_34]
+mov     esi, offset dword_14730
+rep movsd
+mov     ecx, 6
+lea     edi, [ebp+var_4C]
+mov     esi, offset dword_14748
+rep movsd
+mov     ecx, 6
+lea     edi, [ebp+var_1C]
+mov     esi, offset dword_14760
+rep movsd
+push    3DAh
+call    inp
+add     esp, 4
+test    al, 8
+jz      short loc_15C09
+mov     eax, dword_63FBC
+cmp     eax, dword_69D64
+jz      loc_15CDB
+mov     eax, dword_69D64
+mov     dword_63FBC, eax
+mov     [ebp+var_4], 0
+cmp     [ebp+var_4], 8
+jl      short loc_15C4F
+jmp     loc_15CC2
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_15C3C
+mov     eax, [ebp+var_4]
+add     eax, 8
+push    eax
+push    3C8h
+call    outp
+add     esp, 8
+mov     eax, dword_60014
+add     eax, [ebp+var_4]
+mov     al, [eax+ebp-34h]
+and     eax, 0FFh
+push    eax
+push    3C9h
+call    outp
+add     esp, 8
+mov     eax, dword_60014
+add     eax, [ebp+var_4]
+mov     al, [eax+ebp-4Ch]
+and     eax, 0FFh
+push    eax
+push    3C9h
+call    outp
+add     esp, 8
+mov     eax, dword_60014
+add     eax, [ebp+var_4]
+mov     al, [eax+ebp-1Ch]
+and     eax, 0FFh
+push    eax
+push    3C9h
+call    outp
+add     esp, 8
+jmp     short loc_15C47
+dec     dword_60014
+cmp     dword_60014, 0FFFFFFFFh
+jnz     short loc_15CDB
+mov     dword_60014, 0Fh
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

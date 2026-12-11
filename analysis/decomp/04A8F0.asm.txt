@@ -1,0 +1,6 @@
+; sub_4A8F0  @0x4A8F0-0x4A905
+mov     edx, [esp+arg_0]
+mov     ebx, [esp+arg_4]
+mov     eax, [edx+1A0h]
+mov     [edx+1A0h], ebx
+retn

@@ -1,0 +1,78 @@
+; sub_41FFE  @0x41FFE-0x42100
+push    esi
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_4203E
+cmp     edx, 1
+jz      short loc_42025
+cmp     dword_69E84, 0
+jz      short loc_4203E
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_4203E
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_4203E
+mov     eax, 1
+jmp     short loc_42040
+xor     eax, eax
+test    eax, eax
+jz      short loc_4206C
+mov     edi, [esp+0Ch+arg_C]
+push    edi
+mov     ebp, [esp+10h+arg_8]
+push    ebp
+mov     eax, [esp+14h+arg_4]
+push    eax
+mov     edx, [esp+18h+arg_0]
+push    edx
+push    offset aAilCreateWaveS; "AIL_create_wave_synthesizer(0x%X,0x%X,0"...
+mov     ebx, dword_69E7C
+push    ebx
+call    fprintf
+add     esp, 18h
+mov     ecx, [esp+0Ch+arg_C]
+push    ecx
+mov     esi, [esp+10h+arg_8]
+push    esi
+mov     edi, [esp+14h+arg_4]
+push    edi
+mov     ebp, [esp+18h+arg_0]
+push    ebp
+call    sub_4B891
+mov     esi, eax
+add     esp, 10h
+cmp     dword_69E80, 0
+jz      loc_3E8B4
+cmp     dword_69E6C, 1
+jz      short loc_420AD
+cmp     dword_69E84, 0
+jz      loc_3E8B4
+call    sub_44CB2
+test    eax, eax
+jnz     loc_3E8B4
+xor     ebx, ebx
+jmp     short loc_420D3
+push    offset asc_62277; " "
+mov     ecx, dword_69E7C
+push    ecx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_420BE
+mov     ebx, 1
+jmp     short loc_420F3
+push    offset unk_62279
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_420DF
+jmp     loc_3E89F

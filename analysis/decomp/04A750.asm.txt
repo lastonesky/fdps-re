@@ -1,0 +1,23 @@
+; sub_4A750  @0x4A750-0x4A78A
+mov     ecx, [esp+arg_0]
+test    ecx, ecx
+jnz     short loc_4A75B
+xor     eax, eax
+retn
+mov     ebx, [esp+arg_4]
+mov     eax, ecx
+xor     edx, edx
+dec     ebx
+add     ecx, 40h ; '@'
+lea     eax, [eax+0]
+lea     edx, [edx+0]
+cmp     ebx, [eax+514h]
+jnz     short loc_4A780
+inc     edx
+lea     eax, [eax+0]
+nop
+add     eax, 4
+cmp     eax, ecx
+jnz     short loc_4A770
+mov     eax, edx
+retn

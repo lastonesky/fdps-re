@@ -1,0 +1,15 @@
+; sub_54134  @0x54134-0x54163
+cmp     esi, dword_61500
+jnb     short locret_54162
+mov     bl, [esi]
+mov     al, [esi+1]
+xor     ebp, ebp
+add     ecx, dword ptr qword_6150C
+adc     ebp, ebp
+add     esi, dword ptr (qword_6150C+4)[ebp*4]
+mov     ebp, [edx+eax*4]
+add     [edi], ebp
+add     edi, 4
+cmp     edi, dword_61508
+jb      short sub_54134
+retn

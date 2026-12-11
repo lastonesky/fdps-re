@@ -1,0 +1,16 @@
+; sub_5170C  @0x5170C-0x5172C
+push    esi
+push    ecx
+push    eax
+mov     ecx, edx
+mov     si, [eax+8]
+mov     edx, [eax+4]
+mov     eax, [eax]
+call    sub_5172C
+pop     ecx
+mov     [ecx], eax
+mov     [ecx+4], edx
+mov     [ecx+8], si
+pop     ecx
+pop     esi
+retn

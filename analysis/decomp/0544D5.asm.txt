@@ -1,0 +1,54 @@
+; sub_544D5  @0x544D5-0x54567
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+push    ds
+push    es
+mov     ebx, [ebp+arg_0]
+mov     eax, [ebx+1Ch]
+and     eax, 0Fh
+cmp     dword ptr [ebx+18h], 2
+jz      short loc_544F2
+cmp     dword ptr [ebx+18h], 3
+jnz     short loc_544F5
+or      eax, 10h
+cmp     dword ptr [ebx+18h], 1
+jz      short loc_54501
+cmp     dword ptr [ebx+18h], 3
+jnz     short loc_54504
+or      eax, 20h
+cmp     dword ptr [ebx+64h], 0
+jz      short loc_5450D
+or      eax, 40h
+mov     dword_614F8, eax
+mov     esi, [ebx+50h]
+mov     ecx, [ebx+48h]
+test    dword ptr [ebx+1Ch], 20h
+jnz     short loc_5453B
+mov     eax, [ebp+arg_4]
+mov     edi, [ebx+eax*4+2Ch]
+test    dword ptr [ebx+1Ch], 8
+jz      short loc_54554
+mov     eax, [ebx+10h]
+shr     eax, 1
+lea     ebx, [eax+edi]
+jmp     short loc_54554
+or      dword_614F8, 8
+mov     eax, [ebx+10h]
+mov     edi, [ebx+2Ch]
+lea     ebx, [eax+edi]
+shr     eax, 1
+mul     [ebp+arg_4]
+add     edi, eax
+add     ebx, eax
+mov     eax, dword_614F8
+call    ds:off_525CC[eax*4]
+pop     es
+pop     ds
+pop     edi
+pop     esi
+pop     ebx
+leave
+retn

@@ -1,0 +1,42 @@
+; __ioalloc  @0x4BCB2-0x4BD32
+push    ebx
+mov     ebx, [esp+4+arg_0]
+push    ebx
+call    __chktty
+mov     edx, [ebx+14h]
+add     esp, 4
+test    edx, edx
+jnz     short loc_4BCED
+mov     ah, [ebx+0Dh]
+test    ah, 2
+jz      short loc_4BCD8
+mov     dword ptr [ebx+14h], 86h
+jmp     short loc_4BCED
+test    ah, 4
+jz      short loc_4BCE6
+mov     dword ptr [ebx+14h], 1
+jmp     short loc_4BCED
+mov     dword ptr [ebx+14h], 1000h
+mov     ecx, [ebx+14h]
+push    ecx
+call    malloc
+add     esp, 4
+mov     [ebx+8], eax
+test    eax, eax
+jnz     short loc_4BD20
+lea     eax, [ebx+18h]
+mov     cl, [ebx+0Dh]
+mov     dword ptr [ebx+14h], 1
+and     cl, 0F8h
+mov     [ebx+8], eax
+mov     ch, cl
+mov     [ebx+0Dh], cl
+or      ch, 4
+mov     [ebx+0Dh], ch
+jmp     short loc_4BD24
+or      byte ptr [ebx+0Ch], 8
+mov     eax, [ebx+8]
+mov     dword ptr [ebx+4], 0
+mov     [ebx], eax
+pop     ebx
+retn

@@ -1,0 +1,169 @@
+; sopen  @0x4358A-0x43766
+push    ebx
+push    esi
+push    edi
+sub     esp, 0Ch
+mov     esi, [esp+18h+arg_0]
+cmp     byte ptr [esi], 20h ; ' '
+jnz     short loc_4359C
+inc     esi
+jmp     short loc_43594
+mov     eax, [esp+18h+arg_4]
+mov     edx, 0FFFFFFFFh
+and     eax, 83h
+mov     [esp+18h+var_14], edx
+mov     [esp+18h+var_18], eax
+mov     dl, [esp+18h+arg_8]
+mov     al, byte ptr [esp+18h+var_18]
+or      al, dl
+mov     edx, esi
+mov     ah, 3Dh ; '='
+int     21h; DOS - 2+ - OPEN DISK FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+mov     edi, eax
+test    eax, eax
+jl      short loc_435D3
+xor     eax, eax
+mov     ax, di
+mov     [esp+18h+var_14], eax
+test    byte ptr [esp+18h+arg_4], 3
+jz      loc_43657
+mov     ebx, [esp+18h+var_14]
+cmp     ebx, 0FFFFFFFFh
+jz      loc_43657
+push    ebx
+call    isatty
+add     esp, 4
+test    eax, eax
+jnz     short loc_43657
+test    byte ptr [esp+18h+arg_4+1], 4
+jz      short loc_43619
+mov     ebx, [esp+18h+var_14]
+mov     ah, 3Eh ; '>'
+int     21h; DOS - 2+ - CLOSE A FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+push    7
+call    __set_errno
+mov     eax, 0FFFFFFFFh
+jmp     short loc_4364F
+test    byte ptr [esp+18h+arg_4], 40h
+jz      short loc_43657
+mov     ebx, [esp+18h+var_14]
+lea     edx, [esp+18h+var_10]
+xor     ecx, ecx
+mov     ah, 40h ; '@'
+int     21h; DOS - 2+ - WRITE TO FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+mov     edi, eax
+test    eax, eax
+jge     short loc_43657
+mov     ebx, [esp+18h+var_14]
+mov     ah, 3Eh ; '>'
+int     21h; DOS - 2+ - CLOSE A FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+xor     eax, eax
+mov     ax, di
+push    eax
+call    __set_errno_dos
+add     esp, 4
+jmp     loc_4375F
+cmp     [esp+18h+var_14], 0FFFFFFFFh
+jnz     loc_436DF
+test    byte ptr [esp+18h+arg_4], 20h
+jz      short loc_43644
+cmp     di, 2
+jnz     short loc_43644
+lea     eax, [esp+18h+arg_C]
+add     eax, 4
+mov     eax, [eax-4]
+test    eax, eax
+jnz     short loc_43682
+mov     eax, 180h
+xor     eax, dword_613BC
+xor     ecx, ecx
+test    al, 80h
+jnz     short loc_43693
+mov     ecx, 1
+mov     edx, esi
+and     ecx, 0FFh
+mov     ah, 3Ch ; '<'
+int     21h; DOS - 2+ - CREATE A FILE WITH HANDLE (CREAT)
+rcl     eax, 1
+ror     eax, 1
+mov     edi, eax
+test    eax, eax
+jl      short loc_43644
+mov     ebx, eax
+mov     ah, 3Eh ; '>'
+int     21h; DOS - 2+ - CLOSE A FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+mov     edi, eax
+test    eax, eax
+jl      short loc_43644
+mov     al, byte ptr [esp+18h+var_18]
+mov     ch, [esp+18h+arg_8]
+mov     edx, esi
+or      al, ch
+mov     ah, 3Dh ; '='
+int     21h; DOS - 2+ - OPEN DISK FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+mov     edi, eax
+test    eax, eax
+jl      loc_43644
+xor     eax, eax
+mov     ax, di
+mov     [esp+18h+var_14], eax
+mov     ebx, [esp+18h+var_14]
+push    ebx
+call    __IOMode
+add     esp, 4
+mov     ecx, [esp+18h+var_14]
+and     al, 3Ch
+push    ecx
+mov     ebx, eax
+call    isatty
+add     esp, 4
+test    eax, eax
+jz      short loc_43704
+or      bh, 20h
+and     byte ptr [esp+18h+var_18], 7Fh
+cmp     [esp+18h+var_18], 2
+jnz     short loc_43711
+or      bl, 3
+cmp     [esp+18h+var_18], 0
+jnz     short loc_4371A
+or      bl, 1
+cmp     [esp+18h+var_18], 1
+jnz     short loc_43723
+or      bl, 2
+test    byte ptr [esp+18h+arg_4], 10h
+jz      short loc_4372D
+or      bl, 80h
+mov     eax, ebx
+mov     dl, byte ptr [esp+18h+arg_4+1]
+or      al, 40h
+test    dl, 3
+jz      short loc_43741
+test    dl, 2
+jz      short loc_4374F
+jmp     short loc_4374D
+cmp     dword_61359, 200h
+jnz     short loc_4374F
+mov     ebx, eax
+push    ebx
+mov     ebx, [esp+1Ch+var_14]
+push    ebx
+call    __SetIOMode
+add     esp, 8
+mov     eax, ebx
+add     esp, 0Ch
+pop     edi
+pop     esi
+pop     ebx
+retn

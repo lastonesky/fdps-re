@@ -1,0 +1,70 @@
+; sub_4168C  @0x4168C-0x41779
+push    esi
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_416CC
+cmp     edx, 1
+jz      short loc_416B3
+cmp     dword_69E84, 0
+jz      short loc_416CC
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_416CC
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_416CC
+mov     eax, 1
+jmp     short loc_416CE
+xor     eax, eax
+test    eax, eax
+jz      short loc_416EF
+mov     edi, [esp+0Ch+arg_4]
+push    edi
+mov     ebp, [esp+10h+arg_0]
+push    ebp
+push    offset aAilRegisterTri; "AIL_register_trigger_callback(0x%X,0x%X"...
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 10h
+mov     edx, [esp+0Ch+arg_4]
+push    edx
+mov     ebx, [esp+10h+arg_0]
+push    ebx
+call    sub_4A8B0
+mov     esi, eax
+add     esp, 8
+cmp     dword_69E80, 0
+jz      loc_3E8B4
+cmp     dword_69E6C, 1
+jz      short loc_41726
+cmp     dword_69E84, 0
+jz      loc_3E8B4
+call    sub_44CB2
+test    eax, eax
+jnz     loc_3E8B4
+xor     ebx, ebx
+jmp     short loc_4174B
+push    offset asc_62277; " "
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_41737
+mov     ebx, 1
+jmp     short loc_4176C
+push    offset unk_62279
+mov     ecx, dword_69E7C
+push    ecx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_41757
+jmp     loc_3E75D

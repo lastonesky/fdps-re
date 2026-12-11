@@ -1,0 +1,14 @@
+; sub_3C5CB  @0x3C5CB-0x3C602
+push    0Ch
+call    __CHK
+call    sub_3C217
+movsx   eax, [esp+arg_0]
+push    eax
+call    sub_3BE38
+add     esp, 4
+call    sub_3C573
+push    dword_69DE4
+push    dword_69DEC
+call    sub_3C1C2
+add     esp, 8
+retn

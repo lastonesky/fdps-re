@@ -1,0 +1,10 @@
+; sub_47110  @0x47110-0x4712C
+mov     edx, [esp+arg_0]
+test    edx, edx
+jz      short locret_4712B
+mov     eax, [edx+28h]
+lea     eax, ds:0[eax*4]
+add     eax, edx
+mov     edx, [esp+arg_4]
+mov     [eax+18h], edx
+retn

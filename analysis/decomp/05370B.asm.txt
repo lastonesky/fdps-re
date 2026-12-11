@@ -1,0 +1,12 @@
+; sub_5370B  @0x5370B-0x5372F
+cmp     esi, dword_61500
+jnb     short locret_5372E
+mov     ax, [esi]
+xor     eax, 8000h
+add     esi, 2
+movsx   ebp, ax
+add     [edi], ebp
+add     edi, 4
+cmp     edi, dword_61508
+jb      short sub_5370B
+retn

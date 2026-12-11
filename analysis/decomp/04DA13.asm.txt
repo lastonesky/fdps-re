@@ -1,0 +1,188 @@
+; scan_int  @0x4DA13-0x4DC3C
+push    ebx
+push    esi
+push    edi
+push    es
+push    ebp
+sub     esp, 0Ch
+mov     ebx, [esp+20h+arg_0]
+mov     ebp, [esp+20h+arg_8]
+xor     edi, edi
+xor     esi, esi
+mov     [esp+20h+var_18], edi
+push    ebx
+call    dword ptr [ebx]
+add     esp, 4
+mov     [esp+20h+var_1C], eax
+mov     dl, byte ptr [esp+20h+var_1C]
+inc     dl
+and     edx, 0FFh
+test    _IsTable[edx], 2
+jz      short loc_4DA50
+inc     [esp+20h+var_18]
+jmp     short loc_4DA2B
+test    byte ptr [ebx+10h], 2
+jnz     loc_4DBC4
+mov     edx, [ebx+0Ch]
+lea     ecx, [edx-1]
+mov     [ebx+0Ch], ecx
+test    edx, edx
+jz      loc_4DBB8
+mov     edx, 2Bh ; '+'
+mov     ecx, [esp+20h+arg_C]
+mov     [esp+20h+var_20], edx
+test    ecx, ecx
+jz      short loc_4DAAA
+cmp     eax, edx
+jz      short loc_4DA84
+cmp     eax, 2Dh ; '-'
+jnz     short loc_4DAAA
+mov     eax, [esp+20h+var_1C]
+mov     [esp+20h+var_20], eax
+mov     eax, [esp+20h+var_18]
+inc     eax
+push    ebx
+mov     [esp+24h+var_18], eax
+call    cgetw
+add     esp, 4
+mov     [esp+20h+var_1C], eax
+cmp     eax, 0FFFFFFFFh
+jz      loc_4DBC4
+test    ebp, ebp
+jnz     short loc_4DB12
+cmp     [esp+20h+var_1C], 30h ; '0'
+jnz     short loc_4DB0B
+push    ebx
+call    cgetw
+add     esp, 4
+mov     esi, 1
+mov     [esp+20h+var_1C], eax
+cmp     eax, 0FFFFFFFFh
+jz      loc_4DBC4
+cmp     eax, 78h ; 'x'
+jz      short loc_4DADA
+cmp     eax, 58h ; 'X'
+jnz     short loc_4DB04
+mov     eax, [esp+20h+var_18]
+add     eax, 2
+push    ebx
+mov     [esp+24h+var_18], eax
+call    cgetw
+add     esp, 4
+xor     esi, esi
+mov     [esp+20h+var_1C], eax
+cmp     eax, 0FFFFFFFFh
+jz      loc_4DBC4
+mov     ebp, 10h
+jmp     short loc_4DB62
+mov     ebp, 8
+jmp     short loc_4DB62
+mov     ebp, 0Ah
+jmp     short loc_4DB62
+cmp     ebp, 10h
+jnz     short loc_4DB62
+cmp     [esp+20h+var_1C], 30h ; '0'
+jnz     short loc_4DB62
+push    ebx
+call    cgetw
+add     esp, 4
+mov     esi, 1
+mov     [esp+20h+var_1C], eax
+cmp     eax, 0FFFFFFFFh
+jz      loc_4DBC4
+cmp     eax, 78h ; 'x'
+jz      short loc_4DB43
+cmp     eax, 58h ; 'X'
+jnz     short loc_4DB62
+mov     ecx, [esp+20h+var_18]
+add     ecx, 2
+push    ebx
+mov     [esp+24h+var_18], ecx
+call    cgetw
+add     esp, 4
+xor     esi, esi
+mov     [esp+20h+var_1C], eax
+cmp     eax, 0FFFFFFFFh
+jz      short loc_4DBC4
+mov     edx, [esp+20h+var_1C]
+push    edx
+call    radix_value
+add     esp, 4
+cmp     eax, ebp
+jge     short loc_4DB84
+imul    edi, ebp
+push    ebx
+add     edi, eax
+call    cgetw
+add     esp, 4
+inc     esi
+jmp     short loc_4DB59
+cmp     [esp+20h+var_1C], 3Ah ; ':'
+jnz     short loc_4DBB8
+test    byte ptr [ebx+10h], 80h
+jz      short loc_4DBB8
+push    ebx
+call    cgetw
+add     esp, 4
+inc     esi
+mov     [esp+20h+var_1C], eax
+cmp     eax, 0FFFFFFFFh
+jz      short loc_4DBC4
+push    eax
+call    radix_value
+add     esp, 4
+cmp     eax, ebp
+jge     short loc_4DBB8
+imul    edi, ebp
+add     edi, eax
+jmp     short loc_4DB91
+push    ebx
+mov     ebp, [esp+24h+var_1C]
+push    ebp
+call    dword ptr [ebx+4]
+add     esp, 8
+cmp     [esp+20h+var_20], 2Dh ; '-'
+jnz     short loc_4DBCC
+neg     edi
+test    esi, esi
+jle     short loc_4DC32
+mov     edx, [esp+20h+var_18]
+mov     ah, [ebx+10h]
+add     esi, edx
+test    ah, 1
+jz      short loc_4DC32
+test    ah, 4
+jz      short loc_4DBF3
+mov     eax, [esp+20h+arg_4]
+mov     edx, [eax]
+add     edx, 8
+mov     [eax], edx
+les     eax, [edx-8]
+jmp     short loc_4DC1E
+test    ah, 8
+jz      short loc_4DC0C
+mov     eax, [esp+20h+arg_4]
+mov     ebp, [eax]
+add     ebp, 4
+mov     edx, ds
+mov     [eax], ebp
+mov     es, edx
+mov     eax, [ebp-4]
+jmp     short loc_4DC1E
+mov     eax, [esp+20h+arg_4]
+mov     ecx, [eax]
+add     ecx, 4
+mov     edx, ds
+mov     [eax], ecx
+mov     es, edx
+mov     eax, [ecx-4]
+mov     cl, [ebx+10h]
+test    cl, 10h
+jz      short loc_4DC2C
+mov     es:[eax], di
+jmp     short loc_4DC32
+test    cl, 20h
+mov     es:[eax], edi
+mov     eax, esi
+add     esp, 0Ch
+jmp     loc_4D3FC

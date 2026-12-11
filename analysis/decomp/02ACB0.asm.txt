@@ -1,0 +1,26 @@
+; sub_2ACB0  @0x2ACB0-0x2ACE4
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+xor     eax, eax
+mov     al, [ebp+arg_0]
+shl     eax, 10h
+mov     edx, eax
+xor     eax, eax
+mov     al, [ebp+arg_4]
+shl     eax, 8
+or      edx, eax
+xor     eax, eax
+mov     al, [ebp+arg_8]
+or      edx, eax
+mov     [ebp+var_4], edx
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

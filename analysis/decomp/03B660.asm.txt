@@ -1,0 +1,52 @@
+; sub_3B660  @0x3B660-0x3B6FF
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+call    sub_39B80
+push    0B3h
+push    0
+call    sub_34290
+add     esp, 8
+mov     [ebp+var_8], eax
+push    0DCh
+push    3
+call    sub_34290
+add     esp, 8
+mov     [ebp+var_4], eax
+cmp     [ebp+var_8], 0FFFFFFFFh
+jz      short loc_3B6A1
+cmp     [ebp+var_4], 0FFFFFFFFh
+jnz     short loc_3B6A3
+jmp     short loc_3B6DE
+mov     eax, [ebp+var_8]
+push    eax
+push    0
+call    sub_25C90
+add     esp, 8
+mov     eax, [ebp+var_4]
+push    eax
+push    3
+call    sub_25C90
+add     esp, 8
+mov     eax, offset aWinga26Dat; "WinGA26.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+call    sub_39BE0
+mov     dword_69CF4, 1Bh
+jmp     short loc_3B6F8
+mov     eax, offset aWin26Dat; "Win26.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+call    sub_1BA10
+mov     byte_643EB, 1
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

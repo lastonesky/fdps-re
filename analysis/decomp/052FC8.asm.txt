@@ -1,0 +1,17 @@
+; sub_52FC8  @0x52FC8-0x52FF8
+mov     eax, [esi]
+add     esi, 4
+cmp     eax, 7FFFh
+jg      short loc_52FEA
+cmp     eax, 0FFFF8000h
+jl      short loc_52FF1
+xor     eax, 8000h
+mov     [edi], ax
+add     edi, 2
+dec     ecx
+jnz     short sub_52FC8
+retn
+mov     eax, 7FFFh
+jmp     short loc_52FDB
+mov     eax, 0FFFF8000h
+jmp     short loc_52FDB

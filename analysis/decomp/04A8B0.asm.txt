@@ -1,0 +1,10 @@
+; sub_4A8B0  @0x4A8B0-0x4A8C6
+mov     eax, [esp+arg_0]
+test    eax, eax
+jnz     short loc_4A8B9
+retn
+mov     ebx, [esp+arg_4]
+mov     edx, [eax+20h]
+mov     [eax+20h], ebx
+mov     eax, edx
+retn

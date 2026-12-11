@@ -1,0 +1,70 @@
+; sub_2CA60  @0x2CA60-0x2CB2E
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 18h
+mov     [ebp+var_8], 0
+lea     edi, [ebp+var_18]
+mov     esi, offset asc_2B01E; "#\"$%'"
+movsd; "#\"$%'"
+movsb
+imul    eax, [ebp+arg_0], 50h ; 'P'
+mov     edx, dword_69CD8
+add     edx, eax
+mov     [ebp+var_10], edx
+mov     [ebp+var_C], 0
+cmp     [ebp+var_C], 5
+jl      short loc_2CAA3
+jmp     short loc_2CABF
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_2CA93
+mov     eax, [ebp+var_C]
+mov     al, [eax+ebp-18h]
+and     eax, 0FFh
+add     eax, [ebp+var_10]
+cmp     byte ptr [eax], 0
+jz      short loc_2CABD
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_2CA9B
+cmp     [ebp+var_8], 0
+jnz     short loc_2CACE
+mov     [ebp+var_4], 0FFFFFFFFh
+jmp     short loc_2CB24
+mov     eax, [ebp+arg_4]
+mov     edx, [ebp+arg_4]
+sar     edx, 1Fh
+idiv    [ebp+var_8]
+inc     edx
+mov     [ebp+arg_4], edx
+mov     [ebp+var_C], 0
+cmp     [ebp+var_C], 5
+jl      short loc_2CAF5
+jmp     short loc_2CB1D
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_2CAE5
+mov     eax, [ebp+var_C]
+mov     al, [eax+ebp-18h]
+and     eax, 0FFh
+add     eax, [ebp+var_10]
+cmp     byte ptr [eax], 0
+jz      short loc_2CB1B
+add     [ebp+arg_4], 0FFFFFFFFh
+cmp     [ebp+arg_4], 0
+jnz     short loc_2CB1B
+mov     eax, [ebp+var_C]
+mov     [ebp+var_4], eax
+jmp     short loc_2CB24
+jmp     short loc_2CAED
+mov     [ebp+var_4], 0FFFFFFFFh
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

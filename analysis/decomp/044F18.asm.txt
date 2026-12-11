@@ -1,0 +1,50 @@
+; getenv  @0x44F18-0x44F73
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, [esp+10h+arg_0]
+mov     ebx, dword_61454
+test    ebx, ebx
+jz      short loc_44F6C
+test    ebp, ebp
+jz      short loc_44F6C
+mov     edi, ebp
+push    es
+mov     eax, ds
+mov     es, eax
+sub     ecx, ecx
+dec     ecx
+xor     eax, eax
+repne scasb
+not     ecx
+dec     ecx
+pop     es
+mov     edi, ecx
+jmp     short loc_44F66
+push    edi
+push    ebp
+push    esi
+call    strnicmp
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_44F63
+cmp     byte ptr [edi+esi], 3Dh ; '='
+jnz     short loc_44F63
+lea     eax, [edi+1]
+add     eax, esi
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn
+add     ebx, 4
+mov     esi, [ebx]
+test    esi, esi
+jnz     short loc_44F44
+xor     eax, eax
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

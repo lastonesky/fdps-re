@@ -4,6 +4,13 @@
 下文用 `<GAME_DIR>` 指代原始游戏安装目录（含 `*.VFS`、`FDPS.EXE`、`FDE.SAV` 等）。
 所有工具只读 `<GAME_DIR>`；生成的提取文件与分析产物在 `extracted/` 和 `analysis/`。
 
+> **方法已修正（2026-12-11）**：此前 `host/` 是“边逆向边自行实现”的可玩原型，
+> 其游戏逻辑并非原版逻辑。现在以 `FDPS.EXE.i64` 的全量反编译
+> （`analysis/decomp/`，1357 个函数）为唯一事实来源，按 1:1 还原到
+> `reconstruct/`。规则见 `docs/METHODOLOGY.md`，分阶段计划见 `docs/PLAN.md`，
+> 进度见 `docs/RECON_STATUS.md`。
+> `host/` 仅保留作验证/对照，不再向其中添加猜测逻辑。
+
 > 路径约定：`<GAME_DIR>` 为游戏安装目录，`<REPO>` 为本仓库根目录。
 > 工具默认读取本机游戏目录；`fdps_vfs.py` 支持 `--data <GAME_DIR>` 覆盖，
 > 其余工具与原生 host 通过源码中的默认数据目录常量指定（可按本地环境修改）。
@@ -75,9 +82,29 @@ make -C host headless && (cd host && ./fdps_headless)
 | `fdps_face_character.py` / `fdps_viewer.py` | 头像与角色对应校对 |
 | `fdps_sav.py` | 存档解混淆/校验/只读布局 |
 | `fdps_gen_headers.py` | 从 IDA 函数清单生成 C 头文件 |
+| `fdps_ida_export.py` | 从 IDA 全量导出反汇编/反编译到 `analysis/decomp/` |
+
+## 忠实还原（权威路径）
+
+```bash
+# 从 IDA 数据库重新导出全量语料（在 IDA Python 中执行）
+exec(compile(open('tools/fdps_ida_export.py').read(), 'fdps_ida_export.py', 'exec'), globals()); run(db)
+
+make -C reconstruct      # 编译 1:1 还原代码树
+make -C reconstruct check
+make -C reconstruct container-verify   # CEL/SAF/FON 与 Python 逐字节对照
+sh tools/fdps_verify.sh  # 一条命令全量回归
+python3 tools/fdps_golden.py record --scene title  # 从原版录制 golden
+python3 tools/fdps_golden.py report               # 还原版比对报告
+make -C reconstruct title-golden                   # 首次运行时 golden：title 0/64000
+```
 
 ## 状态
 
-- 已完成：资源层、字形、对白、姓名对应、剧本浏览器、主流程逆向、事件 VM、存档读/写回、
-  原生 host（C+Sokol）、CD 音乐流、战斗网格寻路。
-- 待核对（不影响可玩）：剧情分支 TXT 文本逐条校验、CD 音轨与场景对应确认、战斗菜单排版。
+- 静态分析：1357 个函数的反汇编 + 1355 个反编译已全量导出到 `analysis/decomp/`。
+- 忠实还原：见 `docs/RECON_STATUS.md`（当前 110 个函数逐字还原，2 个 PARTIAL，
+  其余为显式 STUB；未还原调用一律中止而非猜测）。CEL/SAF/FON 容器层已与
+  Python 解码器对 690 个文件逐字节验证通过。
+- 旧原型：资源层、字形、对白、剧本浏览器、原生 host、CD 音乐等仍可运行/对照，
+  但游戏逻辑不作为原版依据；详见 `docs/HOST_PROGRESS.md` 的顶部说明。
+- 待办：按调用图自底向上继续还原，之后逐场景做原版 golden 比对，最后才做现代系统适配。

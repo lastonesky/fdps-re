@@ -1,0 +1,18 @@
+; sub_2CFA0  @0x2CFA0-0x2CFC5
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+imul    eax, [ebp+arg_0], 50h ; 'P'
+mov     edx, dword_69CD8
+add     edx, eax
+mov     [ebp+var_4], edx
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

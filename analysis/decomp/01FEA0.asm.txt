@@ -1,0 +1,50 @@
+; sub_1FEA0  @0x1FEA0-0x1FF26
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+mov     [ebp+var_8], 0
+xor     eax, eax
+mov     al, byte_6403D
+cmp     eax, [ebp+var_8]
+jg      short loc_1FEC9
+jmp     short loc_1FF1F
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_1FEB3
+mov     [ebp+var_C], 0
+xor     eax, eax
+mov     al, byte_6403C
+cmp     eax, [ebp+var_C]
+jg      short loc_1FEE6
+jmp     short loc_1FF17
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_1FED0
+test    [ebp+var_C], 7
+jnz     short loc_1FEFE
+mov     edx, [ebp+arg_8]
+inc     [ebp+arg_8]
+xor     eax, eax
+mov     al, [edx]
+mov     [ebp+var_4], eax
+jmp     short loc_1FF01
+shl     [ebp+var_4], 1
+test    [ebp+var_4], 80h
+jz      short loc_1FF15
+mov     edx, [ebp+arg_0]
+add     edx, [ebp+var_C]
+mov     al, [ebp+arg_C]
+mov     [edx], al
+jmp     short loc_1FEDE
+mov     eax, [ebp+arg_4]
+add     [ebp+arg_0], eax
+jmp     short loc_1FEC1
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,28 @@
+; sub_3CEED  @0x3CEED-0x3CF42
+push    esi
+xor     edx, edx
+mov     dword_6037C, edx
+push    200h
+mov     ebx, [esp+8+arg_0]
+push    ebx
+call    open
+add     esp, 8
+mov     ebx, eax
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_3CF1B
+mov     dword_6037C, 3
+pop     esi
+retn
+push    eax
+call    filelength
+add     esp, 4
+mov     esi, eax
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_3CF35
+mov     dword_6037C, 5
+push    ebx
+call    close
+add     esp, 4
+mov     eax, esi
+pop     esi
+retn

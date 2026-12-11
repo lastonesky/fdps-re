@@ -1,0 +1,37 @@
+; sub_5062F  @0x5062F-0x5067F
+push    ebx
+mov     bh, [eax+9]
+push    ecx
+mov     cx, [eax+8]
+and     cx, 7FFFh
+jnz     short loc_50643
+sub     eax, eax
+jmp     short loc_5067C
+sub     cx, 3FFEh
+jg      short loc_50650
+add     bh, bh
+sbb     eax, eax
+jmp     short loc_5067C
+cmp     cx, 1Fh
+jle     short loc_5065D
+mov     eax, 80000000h
+jmp     short loc_5067C
+mov     ch, bh
+mov     ebx, [eax]
+mov     eax, [eax+4]
+push    edx
+sub     edx, edx
+shld    edx, eax, cl
+shl     eax, cl
+or      ebx, eax
+mov     eax, edx
+pop     edx
+add     ch, ch
+jnb     short loc_5067C
+or      ebx, ebx
+jz      short loc_5067A
+inc     eax
+neg     eax
+pop     ecx
+pop     ebx
+retn

@@ -1,0 +1,72 @@
+; sub_303C0  @0x303C0-0x304CA
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+cmp     byte_69D71, 0
+jz      short loc_303DE
+cmp     byte_69D70, 0
+jnz     short loc_303EA
+mov     [ebp+var_4], 0FFFFFFFFh
+jmp     loc_304C0
+mov     [ebp+var_8], 0
+cmp     [ebp+var_8], 8
+jl      short loc_30401
+jmp     short loc_3041E
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_303F1
+mov     eax, [ebp+var_8]
+lea     eax, ds:0[eax*4]
+push    dword_69D30[eax]
+call    sub_3F26E
+add     esp, 4
+cmp     eax, 4
+jz      short loc_303F9
+cmp     [ebp+var_8], 8
+jnz     short loc_30430
+mov     [ebp+var_4], 0FFFFFFFFh
+jmp     loc_304C0
+mov     eax, [ebp+var_8]
+lea     eax, ds:0[eax*4]
+push    dword_69D30[eax]
+call    sub_3EC6B
+add     esp, 4
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+mov     eax, [ebp+var_8]
+lea     eax, ds:0[eax*4]
+push    dword_69D30[eax]
+call    sub_3EDDE
+add     esp, 0Ch
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+var_8]
+lea     eax, ds:0[eax*4]
+push    dword_69D30[eax]
+call    sub_3F1F8
+add     esp, 8
+push    dword_69D58
+mov     eax, [ebp+var_8]
+lea     eax, ds:0[eax*4]
+push    dword_69D30[eax]
+call    sub_3F096
+add     esp, 8
+mov     eax, [ebp+var_8]
+lea     eax, ds:0[eax*4]
+push    dword_69D30[eax]
+call    sub_3EEE2
+add     esp, 4
+mov     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

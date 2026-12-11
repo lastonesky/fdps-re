@@ -1,0 +1,3 @@
+; __set_doserrno  @0x4BB75-0x4BB7C
+call    sub_545FD
+jmp     short loc_4BB6E

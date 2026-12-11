@@ -1,0 +1,101 @@
+; parse_rule  @0x51E37-0x51F3D
+push    ebx
+push    esi
+sub     esp, 10h
+mov     edx, [esp+18h+arg_0]
+mov     ebx, [esp+18h+arg_4]
+mov     ah, [edx]
+mov     esi, 0FFFFFFFFh
+cmp     ah, 4Ah ; 'J'
+jnz     short loc_51E57
+mov     esi, 1
+add     edx, esi
+cmp     byte ptr [edx], 4Dh ; 'M'
+jnz     short loc_51E5F
+inc     edx
+xor     esi, esi
+lea     eax, [esp+18h+var_C]
+push    eax
+push    edx
+mov     [ebx+20h], esi
+call    parse_time
+mov     ecx, eax
+add     esp, 8
+mov     edx, eax
+test    esi, esi
+jz      short loc_51E81
+mov     eax, [esp+18h+var_C]
+mov     [ebx+1Ch], eax
+jmp     short loc_51ECC
+mov     eax, [esp+18h+var_C]
+dec     eax
+mov     [ebx+10h], eax
+cmp     byte ptr [ecx], 2Eh ; '.'
+jnz     short loc_51EC5
+lea     eax, [esp+18h+var_C]
+push    eax
+inc     ecx
+push    ecx
+call    parse_time
+mov     ecx, eax
+add     esp, 8
+mov     edx, eax
+mov     eax, [esp+18h+var_C]
+mov     [ebx+0Ch], eax
+cmp     byte ptr [ecx], 2Eh ; '.'
+jnz     short loc_51EC5
+lea     eax, [esp+18h+var_C]
+push    eax
+inc     ecx
+push    ecx
+call    parse_time
+add     esp, 8
+mov     edx, eax
+mov     eax, [esp+18h+var_C]
+mov     [ebx+18h], eax
+mov     dword ptr [ebx+1Ch], 0
+mov     ecx, 2
+xor     esi, esi
+mov     [esp+18h+var_10], ecx
+mov     [esp+18h+var_18], esi
+mov     [esp+18h+var_14], esi
+cmp     byte ptr [edx], 2Fh ; '/'
+jnz     short loc_51F22
+lea     eax, [esp+18h+var_10]
+push    eax
+inc     edx
+push    edx
+call    parse_time
+add     esp, 8
+mov     ch, [eax]
+mov     edx, eax
+cmp     ch, 3Ah ; ':'
+jnz     short loc_51F22
+lea     edx, [esp+18h+var_14]
+push    edx
+inc     eax
+push    eax
+call    parse_time
+add     esp, 8
+mov     cl, [eax]
+mov     edx, eax
+cmp     cl, 3Ah ; ':'
+jnz     short loc_51F22
+mov     edx, esp
+push    edx
+inc     eax
+push    eax
+call    parse_time
+add     esp, 8
+mov     edx, eax
+mov     eax, [esp+18h+var_18]
+mov     [ebx], eax
+mov     eax, [esp+18h+var_14]
+mov     [ebx+4], eax
+mov     eax, [esp+18h+var_10]
+mov     [ebx+8], eax
+mov     eax, edx
+add     esp, 10h
+pop     esi
+pop     ebx
+retn

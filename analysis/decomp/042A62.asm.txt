@@ -1,0 +1,3 @@
+; initrandnext  @0x42A62-0x42A68
+mov     eax, offset unk_6039C
+retn

@@ -1,0 +1,13 @@
+; sub_3AF80  @0x3AF80-0x3AF96
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+call    sub_3A050
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

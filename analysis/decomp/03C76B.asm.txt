@@ -1,0 +1,17 @@
+; sub_3C76B  @0x3C76B-0x3C792
+push    esi
+mov     edx, [esp+4+arg_0]
+push    edx
+call    off_60380
+add     esp, 4
+mov     esi, eax
+test    eax, eax
+jz      short loc_3C78E
+mov     ebx, [esp+4+arg_0]
+push    ebx
+push    eax
+call    sub_3C903
+add     esp, 8
+mov     eax, esi
+pop     esi
+retn

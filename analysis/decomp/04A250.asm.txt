@@ -1,0 +1,64 @@
+; sub_4A250  @0x4A250-0x4A311
+push    esi
+push    edi
+push    ebp
+sub     esp, 4
+mov     edi, [esp+10h+arg_0]
+test    edi, edi
+jz      loc_4A30A
+cmp     dword ptr [edi+4], 4
+jnz     loc_4A30A
+push    edi
+mov     esi, edi
+mov     dword ptr [edi+4], 8
+add     edi, 40h ; '@'
+call    sub_48860
+add     esp, 4
+mov     ebp, [edi-40h]
+mov     [esp+10h+var_10], edi
+lea     eax, [eax+0]
+lea     edx, [edx+0]
+mov     ecx, [esi+410h]
+mov     edi, [esi+90h]
+cmp     ecx, 40h ; '@'
+jl      short loc_4A2B3
+push    0
+mov     eax, edi
+push    40h ; '@'
+or      al, 0B0h
+push    eax
+push    ebp
+call    sub_47D50
+add     esp, 10h
+cmp     dword ptr [esi+1D0h], 40h ; '@'
+jl      short loc_4A2C4
+mov     dword ptr [ebp+edi*4+20h], 0
+cmp     dword ptr [esi+210h], 40h ; '@'
+jl      short loc_4A2DF
+push    0
+mov     eax, edi
+push    70h ; 'p'
+or      al, 0B0h
+push    eax
+push    ebp
+call    sub_47D50
+add     esp, 10h
+cmp     dword ptr [esi+190h], 40h ; '@'
+jl      short loc_4A300
+inc     edi
+push    edi
+push    ebp
+call    sub_41D0A
+add     esp, 8
+lea     eax, [eax+0]
+lea     edx, [edx+0]
+nop
+mov     ebx, [esp+10h+var_10]
+add     esi, 4
+cmp     esi, ebx
+jnz     short loc_4A290
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+retn

@@ -1,0 +1,20 @@
+; sub_4A670  @0x4A670-0x4A6AE
+sub     esp, 0Ch
+mov     eax, [esp+0Ch+arg_4]
+mov     edx, [esp+0Ch+arg_8]
+shl     eax, 8
+push    0
+or      edx, eax
+lea     eax, [esp+10h+var_C]
+mov     [esp+10h+var_8], dx
+mov     edx, 1
+push    eax
+mov     eax, [esp+14h+arg_0]
+mov     [esp+14h+var_6], dx
+push    505h
+mov     edx, [eax]
+push    edx
+call    sub_3DA33
+add     esp, 10h
+add     esp, 0Ch
+retn

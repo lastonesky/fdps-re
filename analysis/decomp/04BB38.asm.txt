@@ -1,0 +1,8 @@
+; tolower  @0x4BB38-0x4BB4A
+mov     eax, [esp+arg_0]
+cmp     eax, 41h ; 'A'
+jl      short locret_4BB49
+cmp     eax, 5Ah ; 'Z'
+jg      short locret_4BB49
+add     eax, 20h ; ' '
+retn

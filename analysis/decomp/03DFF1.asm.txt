@@ -1,0 +1,72 @@
+; sub_3DFF1  @0x3DFF1-0x3E0E4
+push    esi
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3E031
+cmp     edx, 1
+jz      short loc_3E018
+cmp     dword_69E84, 0
+jz      short loc_3E031
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3E031
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3E031
+mov     eax, 1
+jmp     short loc_3E033
+xor     eax, eax
+test    eax, eax
+jz      short loc_3E054
+mov     edi, [esp+0Ch+arg_4]
+push    edi
+mov     ebp, [esp+10h+arg_0]
+push    ebp
+push    offset aAilSetTimerUse; "AIL_set_timer_user(%u,%u)\n"
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 10h
+mov     edx, [esp+0Ch+arg_4]
+push    edx
+mov     ebx, [esp+10h+arg_0]
+push    ebx
+call    sub_44D05
+mov     esi, eax
+add     esp, 8
+cmp     dword_69E80, 0
+jz      loc_3E8B4
+cmp     dword_69E6C, 1
+jz      short loc_3E08B
+cmp     dword_69E84, 0
+jz      loc_3E8B4
+call    sub_44CB2
+test    eax, eax
+jnz     loc_3E8B4
+xor     ebx, ebx
+jmp     short loc_3E0B0
+push    offset asc_62277; " "
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_3E09C
+mov     ebx, 1
+jmp     short loc_3E0D1
+push    offset unk_62279
+mov     ecx, dword_69E7C
+push    ecx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_3E0BC
+push    esi
+push    offset aResultU; "Result = %u\n"
+jmp     loc_3D7A8

@@ -1,0 +1,42 @@
+; sub_3AEC0  @0x3AEC0-0x3AF33
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+cmp     dword_69CE8, 11h
+jg      short loc_3AF29
+push    0
+mov     eax, dword_69CE8
+add     eax, 0Ch
+push    eax
+mov     eax, dword_69CE8
+add     eax, 0Ch
+push    eax
+call    sub_368D0
+add     esp, 0Ch
+push    0
+mov     eax, dword_69CE8
+add     eax, 1Dh
+push    eax
+mov     eax, dword_69CE8
+add     eax, 1Dh
+push    eax
+call    sub_368D0
+add     esp, 0Ch
+push    0
+mov     eax, dword_69CE8
+add     eax, 2Eh ; '.'
+push    eax
+mov     eax, dword_69CE8
+add     eax, 2Eh ; '.'
+push    eax
+call    sub_368D0
+add     esp, 0Ch
+call    sub_3A050
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

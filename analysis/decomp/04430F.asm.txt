@@ -1,0 +1,10 @@
+; sub_4430F  @0x4430F-0x4432C
+lea     ecx, __int7
+mov     dx, cs
+shl     edx, 10h
+mov     dx, cx
+mov     cx, cs
+and     cl, 3
+shl     cx, 0Dh
+or      ch, 8Eh
+retn

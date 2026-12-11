@@ -1,0 +1,48 @@
+; __set_binary  @0x43766-0x437D2
+push    ebx
+push    esi
+sub     esp, 4
+mov     esi, [esp+0Ch+arg_0]
+push    esi
+call    __IOMode
+add     esp, 4
+or      al, 40h
+push    eax
+push    esi
+mov     ebx, eax
+call    __SetIOMode
+add     esp, 8
+test    bh, 20h
+jz      short loc_437CA
+mov     ebx, esi
+mov     al, 0
+mov     ah, 44h ; 'D'
+int     21h; DOS - 2+ - IOCTL - GET DEVICE INFORMATION
+rcl     edx, 1
+ror     edx, 1
+mov     [esp+0Ch+var_C], edx
+test    edx, edx
+jge     short loc_437AF
+xor     eax, eax
+mov     ax, word ptr [esp+0Ch+var_C]
+push    eax
+call    __set_errno_dos
+add     esp, 4
+jmp     short loc_437CC
+mov     dl, byte ptr [esp+0Ch+var_C]
+mov     ebx, esi
+or      dl, 20h
+mov     dh, 0
+mov     al, 1
+mov     ah, 44h ; 'D'
+int     21h; DOS - 2+ - IOCTL - SET DEVICE INFORMATION
+rcl     edx, 1
+ror     edx, 1
+mov     [esp+0Ch+var_C], edx
+test    edx, edx
+jl      short loc_4379E
+xor     eax, eax
+add     esp, 4
+pop     esi
+pop     ebx
+retn

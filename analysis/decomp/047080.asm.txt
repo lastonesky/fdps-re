@@ -1,0 +1,7 @@
+; sub_47080  @0x47080-0x47090
+mov     eax, [esp+arg_0]
+test    eax, eax
+jz      short locret_4708F
+mov     edx, [esp+arg_4]
+mov     [eax+3Ch], edx
+retn

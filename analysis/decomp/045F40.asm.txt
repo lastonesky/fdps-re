@@ -1,0 +1,127 @@
+; sub_45F40  @0x45F40-0x46104
+push    esi
+push    edi
+push    ebp
+mov     esi, dword_6A0BC
+cmp     dword_61098, 0
+jnz     loc_460FA
+mov     ebx, 1
+mov     eax, [esp+0Ch+arg_0]
+mov     dword_61098, ebx
+mov     dword_6A0C0, eax
+call    sub_3DA20
+mov     edi, eax
+mov     dword_6A0C8, eax
+mov     eax, dword_6A0C0
+cmp     dword ptr [eax+54h], 0
+jnz     short loc_45F97
+push    edi
+call    sub_3DA25
+xor     ecx, ecx
+add     esp, 4
+mov     dword_61098, ecx
+jmp     loc_460FA
+mov     edi, [eax+34h]
+movsx   edi, word ptr [edi]
+mov     dword_6A0C4, edi
+cmp     edi, 0FFFFFFFFh
+jz      short loc_45FAD
+cmp     edi, [eax+38h]
+jnz     short loc_45FCE
+mov     edx, dword_6A0C8
+push    edx
+call    sub_3DA25
+xor     ebx, ebx
+add     esp, 4
+mov     dword_61098, ebx
+mov     esi, dword_6A0BC
+pop     ebp
+pop     edi
+pop     esi
+retn
+push    eax
+mov     [eax+38h], edi
+call    sub_54567
+xor     eax, eax
+mov     dword_6A0CC, eax
+mov     eax, dword_6A0C0
+add     esp, 4
+mov     esi, [eax+60h]
+mov     eax, [eax+5Ch]
+mov     dword_6A0BC, esi
+mov     dword_6A0B8, eax
+test    esi, esi
+jz      short loc_46038
+mov     eax, dword_6A0B8
+cmp     dword ptr [eax+4], 4
+jnz     short loc_46015
+push    eax
+inc     dword_6A0CC
+call    sub_542D4
+add     esp, 4
+mov     esi, dword_6A0BC
+mov     edi, dword_6A0B8
+dec     esi
+add     edi, 894h
+mov     dword_6A0BC, esi
+mov     dword_6A0B8, edi
+test    esi, esi
+jnz     short loc_45FFB
+mov     eax, dword_6A0C0
+mov     edi, dword_6A0CC
+mov     [eax+64h], edi
+mov     edi, dword_6A0C4
+xor     di, 1
+push    edi
+push    eax
+call    sub_544D5
+mov     eax, dword_6A0C0
+mov     dl, [eax+1Ch]
+add     esp, 8
+test    dl, 10h
+jz      short loc_46098
+push    0
+push    offset unk_6A0AC
+mov     di, word ptr dword_6A0C4
+mov     ebp, [eax]
+push    405h
+xor     edx, edx
+xor     edi, 1
+push    ebp
+mov     word_6A0B0, dx
+mov     word_6A0B2, di
+call    sub_3DA33
+add     esp, 10h
+mov     edi, dword_6A0C0
+mov     eax, [edi+64h]
+mov     esi, dword_6A0BC
+test    eax, eax
+jz      short loc_460B4
+mov     dword ptr [edi+58h], 0
+jmp     short loc_460E3
+mov     eax, [edi+58h]
+lea     edx, [eax+1]
+mov     [edi+58h], edx
+cmp     eax, 2
+jnz     short loc_460E3
+cmp     dword ptr [edi+54h], 0
+jz      short loc_460E3
+push    0
+push    0
+push    402h
+mov     ebx, [edi]
+push    ebx
+call    sub_3DA33
+add     esp, 10h
+mov     dword ptr [edi+54h], 0
+mov     ecx, dword_6A0C8
+push    ecx
+xor     edi, edi
+call    sub_3DA25
+add     esp, 4
+mov     dword_61098, edi
+mov     esi, dword_6A0BC
+pop     ebp
+pop     edi
+pop     esi
+retn

@@ -1,0 +1,49 @@
+; sub_50734  @0x50734-0x507B4
+push    ecx
+mov     ecx, edx
+shld    edx, eax, 0Bh
+shl     eax, 0Bh
+sar     ecx, 14h
+and     cx, 7FFh
+jz      short loc_5077F
+cmp     cx, 7FFh
+jz      short loc_50756
+add     cx, 3C00h
+jmp     short loc_50777
+mov     cx, 7FFFh
+test    edx, 7FFFFFFFh
+jnz     short loc_50764
+or      eax, eax
+jz      short loc_50777
+push    eax
+mov     al, 1
+mov     ah, 81h
+call    sub_4EBBC
+pop     eax
+or      edx, 40000000h
+or      edx, 80000000h
+jmp     short loc_507A4
+or      edx, edx
+jnz     short loc_5078B
+or      eax, eax
+jnz     short loc_5078B
+sub     ecx, ecx
+jmp     short loc_507A4
+mov     cx, 3C01h
+or      edx, edx
+jnz     short loc_50798
+xchg    eax, edx
+sub     cx, 20h ; ' '
+or      edx, edx
+js      short loc_507A4
+add     eax, eax
+adc     edx, edx
+dec     cx
+jmp     short loc_50798
+mov     [ebx], eax
+mov     [ebx+4], edx
+add     ecx, ecx
+rcr     cx, 1
+mov     [ebx+8], cx
+pop     ecx
+retn

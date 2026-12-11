@@ -1,0 +1,17 @@
+; sub_45869  @0x45869-0x45896
+push    esi
+mov     esi, 0Fh
+jmp     short loc_45886
+mov     eax, dword_69EB0[esi*4]
+test    eax, eax
+jz      short loc_45885
+push    eax
+call    sub_3E768
+add     esp, 4
+dec     esi
+test    esi, esi
+jge     short loc_45871
+call    sub_3E52E
+call    sub_447F2
+pop     esi
+retn

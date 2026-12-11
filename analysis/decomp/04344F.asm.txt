@@ -1,0 +1,109 @@
+; read  @0x4344F-0x43568
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 14h
+mov     ebp, [esp+24h+arg_4]
+mov     esi, [esp+24h+arg_8]
+mov     edx, [esp+24h+arg_0]
+push    edx
+call    __IOMode
+add     esp, 4
+mov     [esp+24h+var_24], eax
+test    eax, eax
+jnz     short loc_43480
+push    4
+call    __set_errno
+mov     eax, 0FFFFFFFFh
+jmp     short loc_434B5
+test    al, 1
+jnz     short loc_43488
+push    6
+jmp     short loc_43474
+test    al, 40h
+jz      short loc_434BD
+mov     ebx, [esp+24h+arg_0]
+mov     edx, ebp
+mov     ecx, esi
+mov     ah, 3Fh ; '?'
+int     21h; DOS - 2+ - READ FROM FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+mov     esi, eax
+mov     [esp+24h+var_20], eax
+test    eax, eax
+jge     loc_4355C
+xor     eax, eax
+mov     ax, si
+push    eax
+call    __set_errno_dos
+add     esp, 4
+jmp     loc_43560
+xor     ebx, ebx
+mov     [esp+24h+var_14], esi
+mov     [esp+24h+var_20], ebx
+mov     ebx, [esp+24h+arg_0]
+mov     ecx, [esp+24h+var_14]
+mov     edx, ebp
+mov     ah, 3Fh ; '?'
+int     21h; DOS - 2+ - READ FROM FILE WITH HANDLE
+rcl     eax, 1
+ror     eax, 1
+mov     ebx, eax
+mov     esi, eax
+mov     [esp+24h+var_1C], eax
+test    eax, eax
+jge     short loc_434EC
+xor     eax, eax
+mov     ax, bx
+jmp     short loc_434AF
+jz      loc_4355C
+mov     esi, [esp+24h+var_20]
+mov     eax, ebp
+xor     edi, edi
+lea     ecx, [ebx+ebp]
+xor     edx, edx
+mov     [esp+24h+var_18], ecx
+jmp     short loc_43535
+mov     bl, [eax]
+cmp     bl, 1Ah
+jnz     short loc_43525
+sub     edi, [esp+24h+var_1C]
+push    1
+inc     edi
+push    edi
+mov     eax, [esp+2Ch+arg_0]
+push    eax
+call    lseek
+add     esp, 0Ch
+mov     eax, esi
+jmp     short loc_43560
+cmp     bl, 0Dh
+jz      short loc_43533
+mov     ebx, edx
+inc     esi
+mov     cl, [eax]
+inc     edx
+mov     [ebx+ebp], cl
+inc     eax
+inc     edi
+cmp     eax, [esp+24h+var_18]
+jb      short loc_43505
+mov     [esp+24h+var_20], esi
+mov     esi, [esp+24h+var_14]
+mov     ah, byte ptr [esp+24h+var_24+1]
+sub     esi, edx
+add     ebp, edx
+mov     [esp+24h+var_14], esi
+test    ah, 20h
+jnz     short loc_4355C
+test    esi, esi
+jnz     loc_434C7
+mov     eax, [esp+24h+var_20]
+add     esp, 14h
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,68 @@
+{
+  "framework": "tools/fdps_golden.py",
+  "golden_dir": "analysis/golden",
+  "actual_dir": "reconstruct/shots",
+  "recorder": "tools/fdps_golden_record.py",
+  "record_method": "DOSBox-X 640x417 client = 17px menu + lossless 2x 320x200 frame; XTEST long-press (>=1s) keys",
+  "note": "Golden snapshots are captured from the original FDPS.EXE in DOSBox-X. All recorded scenes were checked twice and are pixel-identical. Remaining scenes need a deterministic navigation sequence.",
+  "defaults": {"warmup": 14},
+  "scenarios": [
+    {
+      "name": "title",
+      "description": "标题菜单",
+      "warmup": 14,
+      "keys": "",
+      "status": "recorded",
+      "verified_pixel_stable": true
+    },
+    {
+      "name": "intro_line0",
+      "description": "开场对白首行（进入游戏的第一个稳定帧）",
+      "warmup": 14,
+      "keys": "Return@4.0",
+      "status": "recorded",
+      "verified_pixel_stable": true
+    },
+    {
+      "name": "field_spawn",
+      "description": "地图出生点（跳过开场对白后）",
+      "warmup": 14,
+      "keys": "Return*12@0.3,@3.0",
+      "status": "recorded",
+      "verified_pixel_stable": true
+    },
+    {
+      "name": "field_move",
+      "description": "地图移动后（右移触发剧情对白）",
+      "warmup": 14,
+      "keys": "Return*12@0.3,Right*3@0.4,@1.5",
+      "status": "recorded",
+      "verified_pixel_stable": true
+    },
+    {
+      "name": "battle_turn0",
+      "description": "战斗开局",
+      "warmup": 14,
+      "keys": "",
+      "status": "needs_recording",
+      "verified_pixel_stable": false
+    },
+    {
+      "name": "battle_move",
+      "description": "战斗移动后",
+      "warmup": 14,
+      "keys": "",
+      "status": "needs_recording",
+      "verified_pixel_stable": false
+    },
+    {
+      "name": "save_roundtrip",
+      "description": "存档写回读回",
+      "warmup": 14,
+      "keys": "",
+      "status": "needs_recording",
+      "verified_pixel_stable": false,
+      "artifact": "FDE.SAV"
+    }
+  ]
+}

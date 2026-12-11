@@ -1,0 +1,45 @@
+; __ccmdline  @0x55EDE-0x55F4B
+push    ebx
+enter   4, 0
+mov     ebx, [ebp+arg_4]
+cmp     [ebp+arg_C], 0
+jz      short loc_55EF1
+mov     eax, [ebp+arg_8]
+jmp     short loc_55EF5
+mov     eax, [ebp+arg_8]
+inc     eax
+mov     [ebp+var_4], eax
+cmp     dword ptr [ebx], 0
+jz      short loc_55F26
+add     ebx, 4
+cmp     dword ptr [ebx], 0
+jz      short loc_55F26
+push    dword ptr [ebx]
+push    [ebp+var_4]
+call    stpcpy
+add     ebx, 4
+add     esp, 8
+mov     [ebp+var_4], eax
+cmp     dword ptr [ebx], 0
+jz      short loc_55F26
+mov     byte ptr [eax], 20h ; ' '
+inc     eax
+mov     [ebp+var_4], eax
+jmp     short loc_55F05
+cmp     [ebp+arg_C], 0
+jz      short loc_55F35
+mov     eax, [ebp+var_4]
+mov     byte ptr [eax], 0
+leave
+pop     ebx
+retn
+mov     eax, [ebp+var_4]
+mov     byte ptr [eax], 0Dh
+mov     al, byte ptr [ebp+var_4]
+sub     al, byte ptr [ebp+arg_8]
+mov     ebx, [ebp+arg_8]
+dec     al
+mov     [ebx], al
+leave
+pop     ebx
+retn

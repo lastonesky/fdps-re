@@ -1,0 +1,72 @@
+; sub_3E675  @0x3E675-0x3E768
+push    esi
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3E6B5
+cmp     edx, 1
+jz      short loc_3E69C
+cmp     dword_69E84, 0
+jz      short loc_3E6B5
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3E6B5
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3E6B5
+mov     eax, 1
+jmp     short loc_3E6B7
+xor     eax, eax
+test    eax, eax
+jz      short loc_3E6D8
+mov     edi, [esp+0Ch+arg_4]
+push    edi
+mov     ebp, [esp+10h+arg_0]
+push    ebp
+push    offset aAilInstallDriv; "AIL_install_driver(0x%X,%u)\n"
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 10h
+mov     edx, [esp+0Ch+arg_4]
+push    edx
+mov     ebx, [esp+10h+arg_0]
+push    ebx
+call    sub_4540A
+mov     esi, eax
+add     esp, 8
+cmp     dword_69E80, 0
+jz      loc_3E8B4
+cmp     dword_69E6C, 1
+jz      short loc_3E70F
+cmp     dword_69E84, 0
+jz      loc_3E8B4
+call    sub_44CB2
+test    eax, eax
+jnz     loc_3E8B4
+xor     ebx, ebx
+jmp     short loc_3E734
+push    offset asc_62277; " "
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, 0Eh
+jb      short loc_3E720
+mov     ebx, 1
+jmp     short loc_3E755
+push    offset unk_62279
+mov     ecx, dword_69E7C
+push    ecx
+call    fprintf
+add     esp, 8
+inc     ebx
+cmp     ebx, dword_69E6C
+jb      short loc_3E740
+push    esi
+push    offset aResult0xX; "Result = 0x%X\n"
+jmp     loc_3D7A8

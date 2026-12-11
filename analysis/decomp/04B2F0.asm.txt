@@ -1,0 +1,39 @@
+; sub_4B2F0  @0x4B2F0-0x4B360
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     esi, [esp+10h+arg_4]
+shl     esi, 2
+mov     edx, [esp+10h+arg_0]
+add     esi, edx
+mov     edi, [esi+4D8h]
+shl     edi, 2
+add     edi, edx
+mov     edx, [edi+294h]
+imul    edx, [edi+314h]
+mov     ebx, 7Fh
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+mov     edx, [esi+5D8h]
+imul    edx, eax
+mov     eax, edx
+sar     edx, 1Fh
+idiv    ebx
+push    eax
+mov     ebp, [esi+494h]
+push    ebp
+call    sub_3F10C
+add     esp, 8
+mov     eax, [edi+2D4h]
+push    eax
+mov     edx, [esi+494h]
+push    edx
+call    sub_3F182
+add     esp, 8
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

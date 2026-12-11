@@ -1,0 +1,65 @@
+; sub_274B0  @0x274B0-0x27565
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+mov     [ebp+var_C], 0
+mov     [ebp+var_10], 0
+mov     eax, [ebp+var_10]
+cmp     eax, dword_60150
+jl      short loc_274E2
+jmp     loc_27555
+mov     eax, [ebp+var_10]
+inc     [ebp+var_10]
+jmp     short loc_274CA
+mov     eax, [ebp+var_10]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+mov     al, [eax+5]
+and     al, 1
+and     eax, 0FFh
+test    eax, eax
+jnz     short loc_2750C
+mov     eax, [ebp+var_8]
+cmp     word ptr [eax+40h], 0
+jle     short loc_2750E
+jmp     short loc_2751E
+mov     eax, [ebp+var_8]
+mov     al, [eax+31h]
+and     eax, 0FFh
+cmp     eax, 2
+jge     short loc_27520
+jmp     short loc_27530
+mov     eax, [ebp+var_8]
+mov     al, [eax+31h]
+and     eax, 0FFh
+cmp     eax, 5
+jle     short loc_27532
+jmp     short loc_27553
+push    3
+mov     eax, [ebp+var_8]
+add     eax, 31h ; '1'
+push    eax
+mov     eax, [ebp+var_C]
+lea     eax, [eax+eax*2]
+add     eax, [ebp+arg_0]
+push    eax
+call    memmove
+add     esp, 0Ch
+mov     eax, [ebp+var_C]
+inc     [ebp+var_C]
+jmp     short loc_274DA
+mov     eax, [ebp+var_C]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

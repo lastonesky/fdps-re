@@ -1,0 +1,274 @@
+; sub_227B0  @0x227B0-0x22BAD
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 38h
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+cmp     eax, dword_69CDC
+jl      short loc_227D8
+jmp     short loc_22822
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_227C3
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+push    dword_69CB0[eax]
+call    free
+add     esp, 4
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+push    dword_69C20[eax]
+call    free
+add     esp, 4
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+push    dword_69C98[eax]
+call    free
+add     esp, 4
+jmp     short loc_227D0
+cmp     dword_60124, 0
+jz      short loc_22839
+push    dword_60124
+call    free
+add     esp, 4
+mov     eax, dword_69CF4
+inc     eax
+push    eax
+mov     eax, offset aFdetxt02dTxt; "fdetxt%02d.txt"
+push    eax
+lea     eax, [ebp+var_38]
+push    eax
+call    sprintf
+add     esp, 0Ch
+lea     eax, [ebp+var_38]
+push    eax
+mov     eax, offset aFieldVfs; "Field.vfs"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     dword_60124, eax
+cmp     dword_6013C, 0
+jz      short loc_22880
+push    dword_6013C
+call    free
+add     esp, 4
+push    dword_69CF4
+mov     eax, (offset aQmap02dDat+1); "map%02d.dat"
+push    eax
+lea     eax, [ebp+var_38]
+push    eax
+call    sprintf
+add     esp, 0Ch
+lea     eax, [ebp+var_38]
+push    eax
+mov     eax, offset aFieldVfs; "Field.vfs"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     dword_6013C, eax
+mov     eax, dword_6013C
+mov     al, [eax+1]
+and     eax, 0FFh
+mov     dword_64118, eax
+mov     eax, dword_6013C
+mov     al, [eax+2]
+and     eax, 0FFh
+mov     dword_6410C, eax
+cmp     dword_60148, 0
+jz      short loc_228EA
+push    dword_60148
+call    free
+add     esp, 4
+push    dword_69CF4
+mov     eax, offset aM02dDtl; "M%02d.dtl"
+push    eax
+lea     eax, [ebp+var_38]
+push    eax
+call    sprintf
+add     esp, 0Ch
+lea     eax, [ebp+var_38]
+push    eax
+mov     eax, offset aField1Vfs; "Field1.vfs"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     dword_60148, eax
+push    dword_69CF4
+mov     eax, offset aDsc02dDat; "dsc%02d.dat"
+push    eax
+lea     eax, [ebp+var_38]
+push    eax
+call    sprintf
+add     esp, 0Ch
+lea     eax, [ebp+var_38]
+push    eax
+mov     eax, offset aField2Vfs; "Field2.vfs"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+mov     eax, [eax]
+mov     dword_69CDC, eax
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+cmp     eax, dword_69CDC
+jl      short loc_2296F
+jmp     loc_22B2D
+mov     eax, [ebp+var_4]
+inc     [ebp+var_4]
+jmp     short loc_22957
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*8]
+inc     eax
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_C]
+lea     eax, ds:0[eax*4]
+add     eax, [ebp+var_8]
+mov     edx, [ebp+var_4]
+lea     edx, ds:0[edx*4]
+mov     eax, [eax]
+mov     dword_69BF0[edx], eax
+mov     edx, [ebp+var_C]
+lea     edx, ds:0[edx*4]
+add     edx, [ebp+var_8]
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+mov     edx, [edx+4]
+mov     dword_69C08[eax], edx
+mov     eax, [ebp+var_C]
+lea     eax, ds:0[eax*4]
+add     eax, [ebp+var_8]
+mov     edx, [ebp+var_4]
+lea     edx, ds:0[edx*4]
+mov     eax, [eax+8]
+mov     dword_69C80[edx], eax
+mov     eax, [ebp+var_C]
+lea     eax, ds:0[eax*4]
+add     eax, [ebp+var_8]
+mov     edx, [ebp+var_4]
+lea     edx, ds:0[edx*4]
+mov     eax, [eax+0Ch]
+mov     dword_69C68[edx], eax
+mov     edx, [ebp+var_C]
+lea     edx, ds:0[edx*4]
+add     edx, [ebp+var_8]
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+mov     edx, [edx+10h]
+mov     dword_69C50[eax], edx
+mov     edx, [ebp+var_C]
+lea     edx, ds:0[edx*4]
+add     edx, [ebp+var_8]
+mov     eax, [ebp+var_4]
+lea     eax, ds:0[eax*4]
+mov     edx, [edx+14h]
+mov     dword_69C38[eax], edx
+mov     eax, [ebp+var_C]
+lea     eax, ds:0[eax*4]
+add     eax, [ebp+var_8]
+mov     dl, [eax+18h]
+mov     eax, [ebp+var_4]
+mov     byte_69CFE[eax], dl
+mov     eax, [ebp+var_C]
+lea     eax, ds:0[eax*4]
+add     eax, [ebp+var_8]
+mov     al, [eax+1Ch]
+mov     edx, [ebp+var_4]
+mov     byte_69CF8[edx], al
+mov     eax, [ebp+var_4]
+push    eax
+push    dword_69CF4
+mov     eax, offset aM02dDMpl; "m%02d%d.mpl"
+push    eax
+lea     eax, [ebp+var_38]
+push    eax
+call    sprintf
+add     esp, 10h
+lea     eax, [ebp+var_38]
+push    eax
+mov     eax, offset aField1Vfs; "Field1.vfs"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     edx, [ebp+var_4]
+lea     edx, ds:0[edx*4]
+mov     dword_69CB0[edx], eax
+mov     eax, [ebp+var_4]
+push    eax
+push    dword_69CF4
+mov     eax, offset aM02dDCel; "m%02d%d.cel"
+push    eax
+lea     eax, [ebp+var_38]
+push    eax
+call    sprintf
+add     esp, 10h
+lea     eax, [ebp+var_38]
+push    eax
+mov     eax, offset aField1Vfs; "Field1.vfs"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     edx, [ebp+var_4]
+lea     edx, ds:0[edx*4]
+mov     dword_69C20[edx], eax
+mov     eax, [ebp+var_4]
+push    eax
+push    dword_69CF4
+mov     eax, offset aAttr02dDDat; "attr%02d%d.dat"
+push    eax
+lea     eax, [ebp+var_38]
+push    eax
+call    sprintf
+add     esp, 10h
+lea     eax, [ebp+var_38]
+push    eax
+mov     eax, offset aField2Vfs; "Field2.vfs"
+push    eax
+call    sub_2A110
+add     esp, 8
+mov     edx, [ebp+var_4]
+lea     edx, ds:0[edx*4]
+mov     dword_69C98[edx], eax
+jmp     loc_22967
+mov     eax, [ebp+var_8]
+push    eax
+call    free
+add     esp, 4
+cmp     dword_60144, 0
+jz      short loc_22B50
+push    dword_60144
+call    free
+add     esp, 4
+mov     eax, dword_69CB0
+movsx   eax, word ptr [eax+7]
+mov     [ebp+var_10], eax
+mov     eax, dword_69CB0
+movsx   eax, word ptr [eax+9]
+mov     [ebp+var_18], eax
+mov     eax, [ebp+var_10]
+imul    eax, [ebp+var_18]
+add     eax, eax
+add     eax, 4
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_14]
+push    eax
+call    malloc
+add     esp, 4
+mov     dword_60144, eax
+mov     edx, dword_60144
+mov     eax, [ebp+var_10]
+mov     [edx], ax
+mov     edx, dword_60144
+mov     eax, [ebp+var_18]
+mov     [edx+2], ax
+call    sub_10B20
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

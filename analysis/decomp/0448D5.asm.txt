@@ -1,0 +1,156 @@
+; sub_448D5  @0x448D5-0x44AEB
+push    ebp
+mov     ebp, esp
+add     esp, 0FFFFFFE4h
+push    ebx
+push    esi
+push    edi
+push    es
+cmp     dword_605FC, 0FFFFFFFFh
+jnz     loc_44AE5
+mov     edx, [ebp+arg_4]
+mov     eax, edx
+and     edx, 0FFFFh
+shr     eax, 10h
+shl     eax, 4
+add     eax, edx
+mov     [ebp+var_4], eax
+mov     eax, 0
+mov     ecx, 1
+int     31h; DPMI Services   ax=func xxxxh
+and     eax, 0FFFFh
+mov     [ebp+var_8], eax
+mov     eax, 7
+mov     ebx, [ebp+var_8]
+mov     cx, word ptr [ebp+var_4+2]
+mov     dx, word ptr [ebp+var_4]
+int     31h; DPMI Services   ax=func xxxxh
+mov     eax, 8
+mov     ebx, [ebp+var_8]
+mov     ecx, 0
+mov     edx, 0FFFFh
+int     31h; DPMI Services   ax=func xxxxh
+mov     eax, 9
+mov     ebx, [ebp+var_8]
+mov     edx, ds
+lar     ecx, edx
+shr     ecx, 8
+or      cl, 8
+mov     ch, 0
+int     31h; DPMI Services   ax=func xxxxh
+mov     eax, 0
+mov     ecx, 1
+int     31h; DPMI Services   ax=func xxxxh
+and     eax, 0FFFFh
+mov     [ebp+var_C], eax
+mov     eax, 7
+mov     ebx, [ebp+var_C]
+mov     cx, word ptr [ebp+var_4+2]
+mov     dx, word ptr [ebp+var_4]
+int     31h; DPMI Services   ax=func xxxxh
+mov     eax, 8
+mov     ebx, [ebp+var_C]
+mov     ecx, 0
+mov     edx, 0FFFFh
+int     31h; DPMI Services   ax=func xxxxh
+mov     eax, 9
+mov     ebx, [ebp+var_C]
+mov     edx, ds
+lar     ecx, edx
+shr     ecx, 8
+mov     ch, 0
+int     31h; DPMI Services   ax=func xxxxh
+mov     eax, 0
+mov     ecx, 1
+int     31h; DPMI Services   ax=func xxxxh
+and     eax, 0FFFFh
+mov     [ebp+var_10], eax
+mov     ecx, offset unk_60608
+and     ecx, 0FFFFFFF0h
+mov     eax, offset unk_60608
+sub     eax, ecx
+mov     [ebp+var_14], eax
+mov     eax, 7
+mov     ebx, [ebp+var_10]
+mov     edx, ecx
+and     edx, 0FFFFh
+shr     ecx, 10h
+int     31h; DPMI Services   ax=func xxxxh
+mov     eax, 8
+mov     ebx, [ebp+var_10]
+mov     ecx, 0
+mov     edx, 0FFFFh
+int     31h; DPMI Services   ax=func xxxxh
+mov     eax, 9
+mov     ebx, [ebp+var_10]
+mov     edx, ds
+lar     ecx, edx
+shr     ecx, 8
+mov     ch, 0
+int     31h; DPMI Services   ax=func xxxxh
+mov     eax, 0
+mov     ecx, 1
+int     31h; DPMI Services   ax=func xxxxh
+and     eax, 0FFFFh
+mov     [ebp+var_18], eax
+mov     ecx, offset dword_44880
+and     ecx, 0FFFFFFF0h
+mov     eax, offset dword_44880
+sub     eax, ecx
+mov     [ebp+var_1C], eax
+mov     eax, 7
+mov     ebx, [ebp+var_18]
+mov     edx, ecx
+and     edx, 0FFFFh
+shr     ecx, 10h
+int     31h; DPMI Services   ax=func xxxxh
+mov     eax, 8
+mov     ebx, [ebp+var_18]
+mov     ecx, 0FFFFh
+mov     edx, 0FFFFh
+int     31h; DPMI Services   ax=func xxxxh
+mov     eax, 9
+mov     ebx, [ebp+var_18]
+mov     edx, ds
+lar     ecx, edx
+shr     ecx, 8
+or      cl, 8
+mov     ch, 0C0h
+int     31h; DPMI Services   ax=func xxxxh
+mov     eax, [ebp+var_14]
+add     eax, 200h
+mov     ds:dword_4489C, eax
+mov     eax, [ebp+var_10]
+mov     ds:word_44896, ax
+mov     eax, [ebp+var_C]
+mov     ds:word_44887, ax
+mov     eax, [ebp+var_8]
+mov     ds:word_448BC, ax
+mov     eax, [ebp+arg_8]
+mov     ds:word_448C3, ax
+mov     eax, 4Ah ; 'J'
+add     eax, [ebp+var_1C]
+mov     ds:word_448B2, ax
+mov     ebx, [ebp+arg_0]
+mov     dword_605FC, ebx
+cmp     ebx, 8
+jb      short loc_44ABA
+add     ebx, 60h ; '`'
+add     ebx, 8
+push    ebx
+mov     eax, 204h
+int     31h; DPMI Services   ax=func xxxxh
+and     ecx, 0FFFFh
+mov     dword_60600, ecx
+mov     dword_60604, edx
+pop     ebx
+mov     eax, 205h
+mov     ecx, [ebp+var_18]
+mov     edx, [ebp+var_1C]
+int     31h; DPMI Services   ax=func xxxxh
+pop     es
+pop     edi
+pop     esi
+pop     ebx
+leave
+retn

@@ -1,0 +1,10 @@
+; sub_52AD0  @0x52AD0-0x52AE6
+mov     eax, [esi]
+add     esi, 4
+xor     eax, 8000h
+xchg    al, ah
+mov     [edi], ax
+add     edi, 2
+dec     ecx
+jnz     short sub_52AD0
+retn

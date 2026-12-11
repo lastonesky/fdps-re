@@ -1,0 +1,18 @@
+; sub_396D0  @0x396D0-0x396F1
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+xor     eax, eax
+mov     edx, [ebp+arg_0]
+mov     al, [edx+7]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

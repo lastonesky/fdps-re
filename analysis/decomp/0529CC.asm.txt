@@ -1,0 +1,9 @@
+; sub_529CC  @0x529CC-0x529DD
+mov     eax, [esi]
+add     esi, 4
+xor     eax, 8000h
+mov     [edi], ah
+inc     edi
+dec     ecx
+jnz     short sub_529CC
+retn

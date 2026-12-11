@@ -1,0 +1,76 @@
+; __CreateNewNHeap  @0x43F71-0x44040
+push    ebx
+push    esi
+push    edi
+push    ebp
+cmp     dword_613C0, 0
+jnz     short loc_43F85
+xor     eax, eax
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn
+cmp     dword_60420, 0FFFFFFFEh
+jz      short loc_43F7E
+lea     eax, [esp+10h+arg_0]
+push    eax
+call    __AdjustAmount
+add     esp, 4
+test    eax, eax
+jz      loc_4403B
+cmp     byte_6044E, 1
+jnz     short loc_43FC7
+mov     esi, [esp+10h+arg_0]
+push    esi
+call    RationalAlloc
+add     esp, 4
+mov     ebx, eax
+test    eax, eax
+jz      short loc_43FE5
+mov     eax, [eax]
+mov     [esp+10h+arg_0], eax
+jmp     short loc_43FE5
+mov     ebx, [esp+10h+arg_0]
+mov     eax, 80004800h
+int     21h; DOS - 2+ - ALLOCATE MEMORY
+sbb     ebx, ebx
+not     ebx
+and     eax, ebx
+mov     ecx, [esp+10h+arg_0]
+sub     ecx, 4
+mov     ebx, eax
+mov     [esp+10h+arg_0], ecx
+test    ebx, ebx
+jz      short loc_43F7E
+mov     eax, [esp+10h+arg_0]
+mov     edi, [esp+10h+arg_0]
+sub     eax, 4
+cmp     eax, edi
+ja      short loc_43F7E
+mov     [esp+10h+arg_0], eax
+cmp     eax, 38h ; '8'
+jb      loc_43F7E
+push    ebx
+mov     [ebx], eax
+call    __LinkUpNewMHeap
+mov     edx, eax
+add     esp, 4
+mov     eax, [eax]
+mov     [esp+10h+arg_0], eax
+or      al, 1
+mov     [edx], eax
+add     edx, 4
+mov     ebp, [ebx+18h]
+mov     dword ptr [ebx+14h], 0FFFFFFFFh
+inc     ebp
+push    edx
+mov     [ebx+18h], ebp
+call    _nfree
+mov     eax, 1
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

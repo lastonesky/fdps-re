@@ -1,0 +1,17 @@
+; sub_54230  @0x54230-0x5426A
+cmp     esi, dword_61500
+jnb     short locret_54269
+mov     al, [esi+1]
+mov     bl, [esi+3]
+xor     ebp, ebp
+add     ecx, dword ptr qword_6150C
+adc     ebp, ebp
+add     esi, dword ptr (qword_6150C+4)[ebp*4]
+mov     ebp, [edx+eax*4]
+add     [edi], ebp
+mov     ebp, [edx+ebx*4+400h]
+add     [edi+4], ebp
+add     edi, 8
+cmp     edi, dword_61508
+jb      short sub_54230
+retn

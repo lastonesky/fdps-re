@@ -1,0 +1,52 @@
+; sub_16120  @0x16120-0x1619C
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+mov     eax, offset aOpwinWav; "OpWin.wav"
+push    eax
+call    sub_2A1C0
+add     esp, 4
+mov     [ebp+var_4], 1
+cmp     [ebp+var_4], 18h
+jl      short loc_1614F
+jmp     short loc_16169
+add     [ebp+var_4], 4
+jmp     short loc_16141
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+var_4]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_15850
+add     esp, 10h
+jmp     short loc_16149
+mov     eax, [ebp+arg_8]
+push    eax
+push    18h
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_15850
+add     esp, 10h
+mov     eax, [ebp+arg_8]
+push    eax
+push    19h
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_15850
+add     esp, 10h
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

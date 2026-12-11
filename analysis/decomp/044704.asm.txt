@@ -1,0 +1,74 @@
+; sub_44704  @0x44704-0x447F2
+push    ebx
+push    esi
+push    edi
+push    es
+pushf
+cli
+push    ds
+pop     es
+cld
+mov     word_605FA, ds
+mov     es, word_605FA
+call    sub_44ECE
+mov     dword_605F2, 0
+mov     dword_605F6, 0
+mov     dword_605EE, 0FFFFFFFFh
+mov     dword_605FC, 0FFFFFFFFh
+mov     eax, 0
+mov     edi, offset dword_604A0
+mov     ecx, 10h
+rep stosd
+mov     edi, offset dword_604E0
+mov     ecx, 10h
+rep stosd
+mov     edi, offset dword_60520
+mov     ecx, 10h
+rep stosd
+mov     edi, offset dword_60560
+mov     ecx, 10h
+rep stosd
+mov     eax, 8
+push    eax
+mov     ebx, eax
+mov     eax, 200h
+int     31h; DPMI Services   ax=func xxxxh
+shl     ecx, 10h
+mov     cx, dx
+pop     eax
+push    ecx
+mov     ah, 35h ; '5'
+push    es
+int     21h; DOS - 2+ - GET INTERRUPT VECTOR
+mov     dx, es
+pop     es
+pop     ecx
+mov     dword_605E0, ebx
+mov     word_605E4, dx
+mov     dword_605E6, ecx
+mov     eax, 8
+mov     edx, offset sub_44516
+mov     bx, cs
+mov     ah, 25h ; '%'
+push    ds
+mov     ds, bx
+int     21h; DOS - SET INTERRUPT VECTOR
+pop     ds
+mov     dword_604DC, 2
+push    0D68Dh
+push    3Ch ; '<'
+call    sub_3E0E4
+add     esp, 8
+push    ebp
+mov     ebp, esp
+test    byte ptr [ebp+5], 2
+cli
+jz      short loc_447EB
+sti
+pop     ebp
+popf
+pop     es
+pop     edi
+pop     esi
+pop     ebx
+retn

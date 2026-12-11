@@ -1,0 +1,98 @@
+; sub_1F7A0  @0x1F7A0-0x1F8D8
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 14h
+mov     eax, ds:dword_1C2A6
+mov     [ebp+var_4], eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_14], eax
+xor     eax, eax
+mov     ebx, [ebp+var_14]
+mov     al, [ebx]
+mov     [ebp+var_10], eax
+xor     eax, eax
+mov     ebx, [ebp+var_14]
+mov     al, [ebx+1]
+mov     [ebp+var_C], eax
+mov     ebx, 18h
+mov     eax, dword_69CE4
+mov     edx, dword_69CE4
+sar     edx, 1Fh
+idiv    ebx
+dec     eax
+cmp     eax, [ebp+var_10]
+jge     short loc_1F810
+mov     ebx, 18h
+mov     eax, dword_69CE4
+mov     edx, dword_69CE4
+sar     edx, 1Fh
+idiv    ebx
+add     eax, 0Dh
+cmp     eax, [ebp+var_10]
+jg      short loc_1F812
+jmp     short loc_1F82D
+mov     ebx, 18h
+mov     eax, dword_69CE0
+mov     edx, dword_69CE0
+sar     edx, 1Fh
+idiv    ebx
+dec     eax
+cmp     eax, [ebp+var_C]
+jle     short loc_1F82F
+jmp     short loc_1F84C
+mov     ebx, 18h
+mov     eax, dword_69CE0
+mov     edx, dword_69CE0
+sar     edx, 1Fh
+idiv    ebx
+add     eax, 8
+cmp     eax, [ebp+var_C]
+jge     short loc_1F851
+jmp     loc_1F8D1
+mov     [ebp+var_8], 0
+cmp     [ebp+var_8], 4
+jl      short loc_1F868
+jmp     short loc_1F8CA
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_1F858
+cmp     [ebp+var_8], 1
+jnz     short loc_1F888
+mov     al, byte ptr [ebp+var_8]
+mov     ah, 6
+mul     ah
+add     al, 2
+mov     edx, dword_64378
+add     edx, [ebp+var_8]
+mov     byte_64120[edx], al
+jmp     short loc_1F8A0
+mov     al, byte ptr [ebp+var_8]
+mov     ah, 6
+mul     ah
+inc     al
+mov     edx, dword_64378
+add     edx, [ebp+var_8]
+mov     byte_64120[edx], al
+mov     edx, dword_64378
+add     edx, [ebp+var_8]
+mov     al, byte ptr [ebp+arg_0]
+mov     byte_641E8[edx], al
+mov     edx, dword_64378
+add     edx, [ebp+var_8]
+mov     eax, [ebp+var_8]
+mov     al, [eax+ebp-4]
+mov     byte_642B0[edx], al
+jmp     short loc_1F860
+add     dword_64378, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

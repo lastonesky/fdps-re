@@ -1,0 +1,28 @@
+; sub_3C573  @0x3C573-0x3C5CB
+push    0Ch
+call    __CHK
+push    ebx
+mov     eax, dword_69E01
+mov     dword_69DEC, eax
+mov     ax, word_69DFF
+movsx   ebx, ax
+movzx   edx, byte_69E07
+lea     ecx, [ebx+1]
+cmp     ecx, edx
+jle     short loc_3C5AB
+mov     eax, dword_69E0B
+mov     dword_69DE4, eax
+pop     ebx
+retn
+inc     eax
+cwde
+push    eax
+call    sub_3BE38
+add     esp, 4
+mov     eax, dword_69E01
+mov     dword_69DE4, eax
+push    ebx
+call    sub_3BE38
+add     esp, 4
+pop     ebx
+retn

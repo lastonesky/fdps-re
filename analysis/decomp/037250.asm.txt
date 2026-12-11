@@ -1,0 +1,87 @@
+; sub_37250  @0x37250-0x37367
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 44h
+mov     [ebp+arg_0], 0
+cmp     byte_640E8, 0
+jnz     loc_37360
+mov     byte_640E8, 1
+mov     eax, offset aIcon73Dat; "Icon7-3.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+push    13h
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     byte ptr [eax+35h], 15h
+mov     eax, [ebp+var_4]
+mov     byte ptr [eax+36h], 4
+mov     [ebp+var_1C], 0Fh
+mov     [ebp+var_18], 12h
+mov     [ebp+var_14], 4
+mov     eax, [ebp+var_1C]
+mov     [ebp+var_24], eax
+mov     eax, [ebp+var_18]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_14]
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_24]
+mov     [ebp+var_20], eax
+mov     eax, [ebp+var_20]
+cmp     eax, [ebp+var_C]
+jle     short loc_372DC
+jmp     short loc_37300
+inc     [ebp+var_20]
+jmp     short loc_372CD
+push    [ebp+var_20]
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+mov     dl, [eax+34h]
+and     dl, 0F0h
+mov     eax, [ebp+var_8]
+mov     dh, byte ptr [ebp+var_10]
+or      dh, dl
+mov     [eax+34h], dh
+jmp     short loc_372D7
+mov     [ebp+var_28], 13h
+mov     [ebp+var_2C], 13h
+mov     [ebp+var_30], 0
+mov     eax, [ebp+var_28]
+mov     [ebp+var_34], eax
+mov     eax, [ebp+var_2C]
+mov     [ebp+var_38], eax
+mov     eax, [ebp+var_30]
+mov     [ebp+var_3C], eax
+mov     eax, [ebp+var_34]
+mov     [ebp+var_40], eax
+mov     eax, [ebp+var_40]
+cmp     eax, [ebp+var_38]
+jle     short loc_3733C
+jmp     short loc_37360
+inc     [ebp+var_40]
+jmp     short loc_3732D
+push    [ebp+var_40]
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_44], eax
+mov     eax, [ebp+var_44]
+mov     dl, [eax+34h]
+and     dl, 0F0h
+mov     eax, [ebp+var_44]
+mov     dh, byte ptr [ebp+var_3C]
+or      dh, dl
+mov     [eax+34h], dh
+jmp     short loc_37337
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

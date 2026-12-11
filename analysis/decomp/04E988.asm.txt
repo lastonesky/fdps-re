@@ -1,0 +1,22 @@
+; __int7  @0x4E988-0x4E9AB
+sti
+sub     esp, 0Ch
+push    eax
+mov     eax, esp
+add     eax, 1Ch
+push    ecx
+push    edx
+push    ebx
+push    eax
+push    ebp
+push    esi
+push    edi
+push    es
+push    ds
+mov     [esp+34h+var_32], ss
+call    sub_4E9AC
+pop     ds
+pop     es
+popa
+add     esp, 0Ch
+iret

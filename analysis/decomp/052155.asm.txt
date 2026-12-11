@@ -1,0 +1,25 @@
+; __leapyear  @0x52155-0x5218E
+push    ebx
+mov     ebx, [esp+4+arg_0]
+test    bl, 3
+jnz     short loc_5218A
+mov     ecx, 64h ; 'd'
+mov     edx, ebx
+mov     eax, ebx
+sar     edx, 1Fh
+idiv    ecx
+test    edx, edx
+jz      short loc_52178
+mov     eax, 1
+pop     ebx
+retn
+mov     ecx, 190h
+mov     edx, ebx
+mov     eax, ebx
+sar     edx, 1Fh
+idiv    ecx
+test    edx, edx
+jz      short loc_52171
+xor     eax, eax
+pop     ebx
+retn

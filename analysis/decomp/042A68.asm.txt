@@ -1,0 +1,11 @@
+; rand  @0x42A68-0x42A8A
+call    initrandnext
+test    eax, eax
+jz      short locret_42A89
+imul    edx, [eax], 41C64E6Dh
+add     edx, 3039h
+mov     [eax], edx
+mov     eax, edx
+shr     eax, 10h
+and     eax, 7FFFh
+retn

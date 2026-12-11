@@ -1,0 +1,3 @@
+; sub_51444  @0x51444-0x5144A
+adc     eax, 67CC487Bh
+retn

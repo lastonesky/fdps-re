@@ -1,0 +1,41 @@
+; sub_46ED0  @0x46ED0-0x46F3C
+push    esi
+push    edi
+mov     esi, [esp+8+arg_0]
+call    sub_3D7B4
+mov     edx, [esi+60h]
+xor     eax, eax
+test    edx, edx
+jle     short loc_46EFB
+mov     edx, [esi+5Ch]
+cmp     dword ptr [edx+4], 1
+jz      short loc_46EFB
+inc     eax
+mov     ebx, [esi+60h]
+add     edx, 894h
+cmp     eax, ebx
+jl      short loc_46EE7
+cmp     eax, [esi+60h]
+jnz     short loc_46F1E
+mov     ecx, 5
+mov     edi, offset byte_69EF0
+mov     esi, (offset aMaOutOfSampleH+3); "Out of sample handles\n"
+rep movsd; "Out of sample handles\n"
+movsw
+movsb
+call    sub_3D7B9
+xor     eax, eax
+pop     edi
+pop     esi
+retn
+imul    eax, 894h
+mov     esi, [esi+5Ch]
+add     esi, eax
+push    esi
+call    sub_3EC6B
+add     esp, 4
+call    sub_3D7B9
+mov     eax, esi
+pop     edi
+pop     esi
+retn

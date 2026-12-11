@@ -1,0 +1,39 @@
+; __unhook387  @0x51897-0x518ED
+push    ebx
+push    es
+mov     es, edx
+mov     dl, byte_61445
+test    dl, dl
+jz      short loc_518C4
+mov     eax, cs
+mov     edx, eax
+xor     ecx, ecx
+xor     ebx, ebx
+mov     al, 21h ; '!'
+mov     ah, 0FAh
+int     2Fh
+mov     al, 1Fh
+xor     edx, edx
+xor     ecx, ecx
+xor     ebx, ebx
+mov     ah, 0FAh
+int     2Fh
+mov     al, 1
+pop     es
+pop     ebx
+retn
+cmp     byte_61444, 0
+jz      short loc_518E8
+mov     bl, es:[eax+40h]
+mov     es:[eax+3Eh], dl
+and     bl, 0FBh
+mov     es:[eax+40h], bl
+mov     eax, cr0
+and     al, 0FBh
+mov     cr0, eax
+mov     ah, 30h ; '0'
+int     21h; DOS - GET DOS VERSION
+xor     al, al
+pop     es
+pop     ebx
+retn

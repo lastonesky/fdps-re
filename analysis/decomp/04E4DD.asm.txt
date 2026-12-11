@@ -1,0 +1,72 @@
+; __brk  @0x4E4DD-0x4E59F
+push    ebx
+push    esi
+push    edi
+push    es
+push    ebp
+mov     eax, [esp+14h+arg_0]
+cmp     eax, dword_60434
+jb      short loc_4E546
+cmp     byte_6044E, 0
+jnz     short loc_4E558
+mov     ebp, [esp+14h+arg_0]
+add     ebp, 0Fh
+shr     ebp, 4
+test    ebp, ebp
+jnz     short loc_4E50A
+mov     ebp, 0FFFFFFFh
+xor     ebx, ebx
+mov     eax, ds
+mov     bx, ax
+mov     ah, 0EDh
+int     21h; DOS - Novell NetWare - CLEAR FILE
+shl     eax, 1Fh
+and     edi, 0FFFFh
+or      edi, eax
+test    edi, edi
+jge     short loc_4E534
+mov     es, edi
+mov     ebx, ebp
+mov     ah, 4Ah ; 'J'
+int     21h; DOS - 2+ - ADJUST MEMORY BLOCK SIZE (SETBLOCK)
+rcl     eax, 1
+ror     eax, 1
+test    eax, eax
+jl      short loc_4E546
+mov     eax, ds
+mov     es, eax
+mov     ebx, ebp
+mov     ah, 4Ah ; 'J'
+int     21h; DOS - 2+ - ADJUST MEMORY BLOCK SIZE (SETBLOCK)
+rcl     eax, 1
+ror     eax, 1
+test    eax, eax
+jge     short loc_4E58A
+call    sub_545F7
+mov     dword ptr [eax], 5
+mov     eax, 0FFFFFFFFh
+jmp     short loc_4E599
+mov     ebx, [esp+14h+arg_0]
+add     ebx, 0FFFh
+shr     ebx, 0Ch
+test    ebx, ebx
+jnz     short loc_4E56E
+mov     ebx, 0FFFFFh
+mov     dl, byte_6044E
+cmp     dl, 1
+jnz     short loc_4E584
+cmp     dl, byte_6044F
+jnz     short loc_4E584
+shl     ebx, 8
+mov     eax, ds
+mov     es, eax
+jmp     short loc_4E53A
+mov     ebx, [esp+14h+arg_0]
+mov     eax, dword_60420
+mov     dword_60420, ebx
+pop     ebp
+pop     es
+pop     edi
+pop     esi
+pop     ebx
+retn

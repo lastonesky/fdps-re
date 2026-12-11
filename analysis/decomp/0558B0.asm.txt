@@ -1,0 +1,76 @@
+; _Scale10V  @0x558B0-0x559A3
+push    ebx
+push    esi
+sub     esp, 10h
+mov     ecx, [esp+18h+arg_8]
+fld     [esp+18h+arg_0]
+fcomp   dbl_63878
+fnstsw  ax
+sahf
+jnz     short loc_558D8
+mov     eax, dword_63888
+mov     dword ptr [esp+18h+arg_0], eax
+mov     eax, dword_6388C
+jmp     short loc_558F5
+fld     [esp+18h+arg_0]
+fcomp   dbl_63880
+fnstsw  ax
+sahf
+jnz     short loc_558F9
+mov     eax, dword_63890
+mov     dword ptr [esp+18h+arg_0], eax
+mov     eax, dword_63894
+mov     dword ptr [esp+18h+arg_0+4], eax
+mov     eax, offset unk_638A0
+test    ecx, ecx
+jge     short loc_55920
+mov     edx, ecx
+neg     edx
+cmp     edx, 134h
+jle     short loc_5593E
+fld     [esp+18h+arg_0]
+fdiv    dbl_638A2
+sub     edx, 0D8h
+jmp     short loc_5593A
+mov     edx, ecx
+cmp     ecx, 134h
+jle     short loc_5593E
+fld     [esp+18h+arg_0]
+fmul    dbl_638A2
+lea     edx, [ecx-0D8h]
+fstp    [esp+18h+arg_0]
+xor     ebx, ebx
+mov     esi, 3FF00000h
+mov     dword ptr [esp+18h+var_18], ebx
+mov     dword ptr [esp+18h+var_18+4], esi
+movsx   ebx, word ptr [eax]
+cmp     edx, ebx
+jl      short loc_5595E
+fld     [esp+18h+var_18]
+fmul    qword ptr [eax+2]
+sub     edx, ebx
+fstp    [esp+18h+var_18]
+test    edx, edx
+jz      short loc_5596D
+cmp     word ptr [eax], 1
+jz      short loc_5594C
+add     eax, 0Ah
+jmp     short loc_5594C
+test    ecx, ecx
+jge     short loc_5597A
+fld     [esp+18h+arg_0]
+fdiv    [esp+18h+var_18]
+jmp     short loc_55981
+fld     [esp+18h+arg_0]
+fmul    [esp+18h+var_18]
+fstp    [esp+18h+arg_0]
+mov     eax, dword ptr [esp+18h+arg_0]
+mov     dword ptr [esp+18h+var_10], eax
+mov     eax, dword ptr [esp+18h+arg_0+4]
+mov     dword ptr [esp+18h+var_10+4], eax
+mov     eax, dword ptr [esp+18h+var_10]
+mov     edx, dword ptr [esp+18h+var_10+4]
+add     esp, 10h
+pop     esi
+pop     ebx
+retn

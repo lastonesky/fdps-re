@@ -1,0 +1,4 @@
+; sub_56523  @0x56523-0x5652E
+mov     eax, ds:dword_70019
+mov     ds:dword_7001D, eax
+retn

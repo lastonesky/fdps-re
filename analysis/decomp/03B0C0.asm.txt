@@ -1,0 +1,42 @@
+; sub_3B0C0  @0x3B0C0-0x3B13E
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+call    sub_39B80
+mov     [ebp+var_8], 0Bh
+mov     eax, [ebp+var_8]
+cmp     eax, dword_60150
+jl      short loc_3B0ED
+jmp     short loc_3B115
+mov     eax, [ebp+var_8]
+inc     [ebp+var_8]
+jmp     short loc_3B0D8
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     al, [eax+6]
+and     eax, 0FFh
+cmp     eax, 1
+jnz     short loc_3B113
+mov     eax, [ebp+var_4]
+mov     byte ptr [eax+5], 1
+jmp     short loc_3B0E5
+call    sub_23950
+mov     eax, (offset aDawin22Dat+2); "Win22.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+call    sub_39BE0
+mov     dword_69CF4, 17h
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

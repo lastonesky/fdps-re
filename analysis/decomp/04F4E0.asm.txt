@@ -1,0 +1,2 @@
+; sub_4F4E0  @0x4F4E0-0x4F4E5
+jmp     sub_4E9AC; jumptable 0004F624 cases 2,3,6,7

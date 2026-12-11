@@ -1,0 +1,15 @@
+; open  @0x43568-0x4358A
+push    ebx
+lea     eax, [esp+4+arg_8]
+add     eax, 4
+mov     eax, [eax-4]
+push    eax
+push    0
+mov     edx, [esp+0Ch+arg_4]
+push    edx
+mov     ebx, [esp+10h+arg_0]
+push    ebx
+call    sopen
+add     esp, 10h
+pop     ebx
+retn

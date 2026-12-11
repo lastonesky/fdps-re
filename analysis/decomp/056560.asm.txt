@@ -1,0 +1,17 @@
+; sub_56560  @0x56560-0x56588
+push    ds
+push    es
+mov     eax, 3509h
+int     21h; DOS - 2+ - GET INTERRUPT VECTOR
+mov     ds:dword_70002, ebx
+mov     ax, es
+mov     ds:word_70000, ax
+push    cs
+pop     ds
+mov     edx, offset sub_565A7
+mov     al, 9
+mov     ah, 25h ; '%'
+int     21h; DOS - SET INTERRUPT VECTOR
+pop     es
+pop     ds
+retn

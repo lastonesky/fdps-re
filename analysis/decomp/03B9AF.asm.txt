@@ -1,0 +1,17 @@
+; sub_3B9AF  @0x3B9AF-0x3B9E8
+push    4
+call    __CHK
+mov     al, byte ptr [esp+arg_0]
+mov     edx, [esp+arg_C]
+mov     [edx], al
+mov     eax, [esp+arg_0]
+and     eax, 0FF00h
+shr     eax, 8
+mov     edx, [esp+arg_8]
+mov     [edx], al
+mov     eax, [esp+arg_0]
+and     eax, 0FF0000h
+shr     eax, 10h
+mov     edx, [esp+arg_4]
+mov     [edx], al
+retn

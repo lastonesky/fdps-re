@@ -1,0 +1,47 @@
+; sub_178E0  @0x178E0-0x1797D
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 8
+call    sub_56509
+mov     edx, eax
+xor     eax, eax
+mov     al, [edx]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+cmp     eax, dword_63FC4
+jz      short loc_17919
+mov     dword_60018, 0
+mov     eax, [ebp+var_8]
+mov     dword_63FC4, eax
+jmp     short loc_17968
+mov     eax, dword_63FC8
+cmp     eax, dword_69D64
+jnz     short loc_1792F
+mov     [ebp+var_8], 0FFh
+jmp     short loc_17968
+inc     dword_60018
+cmp     dword_60018, 5
+jl      short loc_17957
+mov     ebx, 3
+mov     eax, dword_60018
+mov     edx, dword_60018
+sar     edx, 1Fh
+idiv    ebx
+test    edx, edx
+jz      short loc_1795E
+mov     [ebp+var_8], 0FFh
+mov     eax, dword_69D64
+mov     dword_63FC8, eax
+call    sub_56523
+mov     eax, [ebp+var_8]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

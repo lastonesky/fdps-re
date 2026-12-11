@@ -1,0 +1,118 @@
+; sub_25990  @0x25990-0x25AE7
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 20h
+mov     eax, offset aOpwin1Wav_0; "OpWin1.wav"
+push    eax
+call    sub_2A1C0
+add     esp, 4
+call    sub_16830
+mov     [ebp+var_14], eax
+push    0FA00h
+call    malloc
+add     esp, 4
+mov     [ebp+var_8], eax
+push    0FA00h
+push    0A0000h
+mov     eax, [ebp+var_8]
+push    eax
+call    memmove
+add     esp, 0Ch
+push    57E3h
+call    malloc
+add     esp, 4
+mov     [ebp+var_10], eax
+push    95h
+push    97h
+push    97h
+mov     eax, [ebp+var_10]
+push    eax
+push    140h
+mov     eax, [ebp+var_14]
+add     eax, 3B58h
+push    eax
+call    sub_2F080
+add     esp, 18h
+mov     eax, [ebp+var_14]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_162F0
+add     esp, 8
+push    140h
+mov     eax, [ebp+var_14]
+add     eax, 3B58h
+push    eax
+push    0
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_24E70
+add     esp, 10h
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_C], eax
+xor     eax, eax
+mov     edx, [ebp+var_C]
+mov     al, [edx+2]
+mov     [ebp+var_18], eax
+mov     [ebp+var_20], 0
+cmp     [ebp+var_20], 9
+jl      short loc_25A6E
+jmp     short loc_25A84
+mov     eax, [ebp+var_20]
+inc     [ebp+var_20]
+jmp     short loc_25A5E
+mov     eax, [ebp+var_20]
+push    eax
+mov     eax, [ebp+var_14]
+push    eax
+mov     eax, [ebp+var_8]
+push    eax
+call    sub_16E70
+add     esp, 0Ch
+jmp     short loc_25A66
+mov     eax, [ebp+arg_8]
+push    eax
+mov     eax, [ebp+var_10]
+push    eax
+mov     eax, [ebp+var_14]
+push    eax
+mov     eax, [ebp+arg_4]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_25AF0
+add     esp, 14h
+mov     [ebp+var_1C], eax
+mov     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+var_14]
+push    eax
+call    sub_168D0
+add     esp, 8
+mov     eax, [ebp+var_14]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_10]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_8]
+push    eax
+call    free
+add     esp, 4
+mov     eax, [ebp+var_1C]
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

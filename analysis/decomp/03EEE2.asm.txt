@@ -1,0 +1,34 @@
+; sub_3EEE2  @0x3EEE2-0x3EF4F
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3EF21
+cmp     edx, 1
+jz      short loc_3EF08
+cmp     dword_69E84, 0
+jz      short loc_3EF21
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3EF21
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3EF21
+mov     eax, 1
+jmp     short loc_3EF23
+xor     eax, eax
+test    eax, eax
+jz      short loc_3EF40
+mov     edi, [esp+8+arg_0]
+push    edi
+push    offset aAilStartSample; "AIL_start_sample(0x%X)\n"
+mov     ebp, dword_69E7C
+push    ebp
+call    fprintf
+add     esp, 0Ch
+mov     eax, [esp+8+arg_0]
+push    eax
+call    sub_47160
+jmp     loc_3DA14

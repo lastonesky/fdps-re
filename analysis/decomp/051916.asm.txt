@@ -1,0 +1,45 @@
+; strnicmp  @0x51916-0x51979
+push    ebx
+sub     esp, 4
+mov     edx, [esp+8+arg_0]
+mov     eax, [esp+8+arg_4]
+mov     ebx, [esp+8+arg_8]
+test    ebx, ebx
+jnz     short loc_51931
+xor     eax, eax
+add     esp, 4
+pop     ebx
+retn
+mov     ch, [eax]
+mov     cl, [edx]
+mov     [esp+8+var_8], ch
+cmp     cl, 41h ; 'A'
+jb      short loc_51945
+cmp     cl, 5Ah ; 'Z'
+ja      short loc_51945
+add     cl, 20h ; ' '
+mov     ch, [esp+8+var_8]
+cmp     ch, 41h ; 'A'
+jb      short loc_51958
+cmp     ch, 5Ah ; 'Z'
+ja      short loc_51958
+add     ch, 20h ; ' '
+mov     [esp+8+var_8], ch
+mov     ch, [esp+8+var_8]
+cmp     cl, ch
+jz      short loc_51970
+xor     edx, edx
+xor     eax, eax
+mov     dl, cl
+mov     al, ch
+sub     edx, eax
+mov     eax, edx
+add     esp, 4
+pop     ebx
+retn
+test    ch, ch
+jz      short loc_5192A
+inc     edx
+inc     eax
+dec     ebx
+jmp     short loc_51926

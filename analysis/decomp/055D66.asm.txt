@@ -1,0 +1,16 @@
+; stpcpy  @0x55D66-0x55D7F
+push    ebx
+push    ebp
+mov     ebp, esp
+mov     eax, dword ptr [ebp+arg_0]
+mov     edx, dword ptr [ebp+arg_0+4]
+mov     bl, [edx]
+mov     [eax], bl
+test    bl, bl
+jz      short loc_55D7C
+inc     eax
+inc     edx
+jmp     short loc_55D70
+pop     ebp
+pop     ebx
+retn

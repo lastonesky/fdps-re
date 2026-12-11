@@ -1,0 +1,2 @@
+; sub_4FD74  @0x4FD74-0x4FD7C
+jmp     cs:funcs_4FD74[ebx*4]

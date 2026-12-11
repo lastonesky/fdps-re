@@ -1,0 +1,12 @@
+; sub_53904  @0x53904-0x53926
+cmp     esi, dword_61500
+jnb     short locret_53925
+mov     ax, [esi]
+add     esi, 2
+movsx   ebp, ax
+add     [edi], ebp
+add     [edi+4], ebp
+add     edi, 8
+cmp     edi, dword_61508
+jb      short sub_53904
+retn

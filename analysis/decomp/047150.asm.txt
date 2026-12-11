@@ -1,0 +1,7 @@
+; sub_47150  @0x47150-0x47160
+mov     eax, [esp+arg_0]
+test    eax, eax
+jz      short locret_4715F
+mov     edx, [esp+arg_4]
+mov     [eax+30h], edx
+retn

@@ -1,0 +1,39 @@
+; sub_18A10  @0x18A10-0x18A9F
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+push    dword_63FD8
+call    free
+add     esp, 4
+push    dword_63FEC
+call    free
+add     esp, 4
+push    dword_63FD4
+call    free
+add     esp, 4
+push    dword_63FD0
+call    free
+add     esp, 4
+push    dword_63FE0
+call    free
+add     esp, 4
+push    dword_63FE4
+call    free
+add     esp, 4
+push    dword_63FF0
+call    free
+add     esp, 4
+push    dword_63FE8
+call    free
+add     esp, 4
+push    dword_63FDC
+call    free
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

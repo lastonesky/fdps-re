@@ -1,0 +1,38 @@
+; sub_3E15A  @0x3E15A-0x3E1D0
+push    edi
+push    ebp
+mov     edx, dword_69E6C
+inc     edx
+mov     dword_69E6C, edx
+cmp     dword_69E80, 0
+jz      short loc_3E199
+cmp     edx, 1
+jz      short loc_3E180
+cmp     dword_69E84, 0
+jz      short loc_3E199
+call    sub_44CB2
+test    eax, eax
+jnz     short loc_3E199
+call    sub_3D3E6
+test    eax, eax
+jz      short loc_3E199
+mov     eax, 1
+jmp     short loc_3E19B
+xor     eax, eax
+test    eax, eax
+jz      short loc_3E1BC
+mov     edi, [esp+8+arg_4]
+push    edi
+mov     ebp, [esp+0Ch+arg_0]
+push    ebp
+push    offset aAilSetTimerFre; "AIL_set_timer_frequency(%u,%u)\n"
+mov     eax, dword_69E7C
+push    eax
+call    fprintf
+add     esp, 10h
+mov     edx, [esp+8+arg_4]
+push    edx
+mov     ebx, [esp+0Ch+arg_0]
+push    ebx
+call    sub_44E50
+jmp     loc_3D91A

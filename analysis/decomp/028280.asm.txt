@@ -1,0 +1,40 @@
+; sub_28280  @0x28280-0x282E3
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 14h
+lea     edi, [ebp+var_14]
+mov     esi, offset dword_27630
+movsd
+movsd
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_C], eax
+mov     eax, [ebp+arg_4]
+mov     edx, [ebp+arg_4]
+sar     edx, 1Fh
+shl     edx, 3
+sbb     eax, edx
+sar     eax, 3
+mov     [ebp+var_8], eax
+mov     ebx, 8
+mov     eax, [ebp+arg_4]
+mov     edx, [ebp+arg_4]
+sar     edx, 1Fh
+idiv    ebx
+mov     [ebp+var_4], edx
+mov     eax, [ebp+var_C]
+add     eax, [ebp+var_8]
+mov     edx, [ebp+var_4]
+mov     dl, [edx+ebp-14h]
+or      [eax+1Ah], dl
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

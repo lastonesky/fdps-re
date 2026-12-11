@@ -1,0 +1,93 @@
+; sub_4F6A5  @0x4F6A5-0x4F8C0
+jmp     cs:jpt_4F6A5[ebx*4]; switch 8 cases
+dd offset loc_4F6CD; jump table for switch statement
+dd offset loc_4F710
+dd offset loc_4F755
+dd offset loc_4F79A
+dd offset loc_4F7DF
+dd offset loc_4F824
+dd offset loc_4F869
+dd offset sub_4F4E0
+movzx   edi, word ptr cs:(dword_4E5A8+4)[edi]; jumptable 0004F6A5 case 0
+mov     bx, word ptr cs:(dword_4E5A8+6)[edi]
+and     word ptr ds:[ebp+4], 0C7FFh
+or      ds:[ebp+4], bx
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+lea     esi, [edi+ebp+1Ch]
+sub     eax, eax
+mov     [esi], eax
+mov     dword ptr [esi+4], 80000000h
+mov     word ptr [esi+8], 3FFFh
+jmp     sub_4E9AC
+movzx   edi, word ptr cs:(dword_4E5A8+4)[edi]; jumptable 0004F6A5 case 1
+mov     bx, word ptr cs:(dword_4E5A8+6)[edi]
+and     word ptr ds:[ebp+4], 0C7FFh
+or      ds:[ebp+4], bx
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+lea     esi, [edi+ebp+1Ch]
+mov     dword ptr [esi], 0CD1B8AFEh
+mov     dword ptr [esi+4], 0D49A784Bh
+mov     word ptr [esi+8], 4000h
+jmp     sub_4E9AC
+movzx   edi, word ptr cs:(dword_4E5A8+4)[edi]; jumptable 0004F6A5 case 2
+mov     bx, word ptr cs:(dword_4E5A8+6)[edi]
+and     word ptr ds:[ebp+4], 0C7FFh
+or      ds:[ebp+4], bx
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+lea     esi, [edi+ebp+1Ch]
+mov     dword ptr [esi], 5C17F0BCh
+mov     dword ptr [esi+4], 0B8AA3B29h
+mov     word ptr [esi+8], 3FFFh
+jmp     sub_4E9AC
+movzx   edi, word ptr cs:(dword_4E5A8+4)[edi]; jumptable 0004F6A5 case 3
+mov     bx, word ptr cs:(dword_4E5A8+6)[edi]
+and     word ptr ds:[ebp+4], 0C7FFh
+or      ds:[ebp+4], bx
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+lea     esi, [edi+ebp+1Ch]
+mov     dword ptr [esi], 2168C235h
+mov     dword ptr [esi+4], 0C900DAA2h
+mov     word ptr [esi+8], 4000h
+jmp     sub_4E9AC
+movzx   edi, word ptr cs:(dword_4E5A8+4)[edi]; jumptable 0004F6A5 case 4
+mov     bx, word ptr cs:(dword_4E5A8+6)[edi]
+and     word ptr ds:[ebp+4], 0C7FFh
+or      ds:[ebp+4], bx
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+lea     esi, [edi+ebp+1Ch]
+mov     dword ptr [esi], 0FBCFF799h
+mov     dword ptr [esi+4], 9A209A84h
+mov     word ptr [esi+8], 3FFDh
+jmp     sub_4E9AC
+movzx   edi, word ptr cs:(dword_4E5A8+4)[edi]; jumptable 0004F6A5 case 5
+mov     bx, word ptr cs:(dword_4E5A8+6)[edi]
+and     word ptr ds:[ebp+4], 0C7FFh
+or      ds:[ebp+4], bx
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+lea     esi, [edi+ebp+1Ch]
+mov     dword ptr [esi], 0D1CF79ACh
+mov     dword ptr [esi+4], 0B17217F7h
+mov     word ptr [esi+8], 3FFEh
+jmp     sub_4E9AC
+movzx   edi, word ptr cs:(dword_4E5A8+4)[edi]; jumptable 0004F6A5 case 6
+mov     bx, word ptr cs:(dword_4E5A8+6)[edi]
+and     word ptr ds:[ebp+4], 0C7FFh
+or      ds:[ebp+4], bx
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+lea     esi, [edi+ebp+1Ch]
+sub     eax, eax
+mov     [esi], eax
+mov     [esi+4], eax
+mov     [esi+8], ax
+mov     bx, word ptr cs:(dword_4E5B4+46h)[edi]
+and     ds:[ebp+8], bx
+mov     bx, word ptr cs:(dword_4E5B4+48h)[edi]
+or      ds:[ebp+8], bx
+jmp     sub_4E9AC

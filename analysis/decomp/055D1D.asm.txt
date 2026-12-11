@@ -1,0 +1,3 @@
+; unknown_libname_5  @0x55D1D-0x55D20
+xor     eax, eax
+retn

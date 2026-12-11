@@ -1,0 +1,2 @@
+; sub_4FAE2  @0x4FAE2-0x4FAEA
+jmp     cs:funcs_4FAE2[ebx*4]

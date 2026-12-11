@@ -1,0 +1,55 @@
+; _nexpand  @0x4CF1E-0x4CFA8
+push    ebx
+push    esi
+push    edi
+sub     esp, 4
+mov     esi, [esp+10h+arg_0]
+mov     edi, [esp+10h+arg_4]
+and     bl, 0FEh
+mov     eax, esp
+push    eax
+push    edi
+push    esi
+mov     edx, ds
+mov     eax, offset dword_60388
+xor     eax, eax
+mov     ax, dx
+push    eax
+call    __HeapManager_expand
+add     esp, 10h
+mov     edx, eax
+test    eax, eax
+jnz     short loc_4CF53
+mov     eax, esi
+jmp     short loc_4CFA1
+cmp     eax, 1
+jz      short loc_4CF9F
+cmp     byte_6044E, 1
+jnz     short loc_4CF6A
+cmp     byte_6044F, 0
+jz      short loc_4CF73
+cmp     byte_6044E, 9
+jnz     short loc_4CF77
+xor     eax, eax
+jmp     short loc_4CF7C
+mov     eax, 1
+test    eax, eax
+jz      short loc_4CF9F
+cmp     edx, 2
+jnz     short loc_4CF2F
+test    bl, 1
+jnz     short loc_4CF9F
+mov     edx, [esp+10h+var_10]
+push    edx
+call    __ExpandDGROUP
+add     esp, 4
+test    eax, eax
+jz      short loc_4CF9F
+or      bl, 1
+jmp     short loc_4CF2F
+xor     eax, eax
+add     esp, 4
+pop     edi
+pop     esi
+pop     ebx
+retn

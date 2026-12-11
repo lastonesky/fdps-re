@@ -1,0 +1,49 @@
+; sub_29050  @0x29050-0x290CF
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 10h
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_10], eax
+xor     eax, eax
+mov     edx, [ebp+var_10]
+mov     al, [edx+20h]
+mov     [ebp+var_C], eax
+xor     eax, eax
+mov     edx, [ebp+var_10]
+mov     al, [edx+7]
+mov     [ebp+var_8], eax
+cmp     [ebp+var_C], 19h
+jz      short loc_29095
+cmp     [ebp+var_C], 21h ; '!'
+jl      short loc_29093
+cmp     [ebp+var_C], 22h ; '"'
+jle     short loc_29095
+jmp     short loc_29097
+jmp     short loc_290A5
+cmp     [ebp+var_C], 24h ; '$'
+jl      short loc_290A3
+cmp     [ebp+var_C], 26h ; '&'
+jle     short loc_290A5
+jmp     short loc_290A7
+jmp     short loc_290B5
+cmp     [ebp+var_8], 3Ch ; '<'
+jl      short loc_290B3
+cmp     [ebp+var_8], 44h ; 'D'
+jle     short loc_290B5
+jmp     short loc_290BE
+mov     [ebp+var_4], 1
+jmp     short loc_290C5
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

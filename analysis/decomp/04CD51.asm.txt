@@ -1,0 +1,6 @@
+; _nmsize  @0x4CD51-0x4CD5E
+mov     eax, [esp+arg_0]
+mov     eax, [eax-4]
+and     al, 0FEh
+sub     eax, 4
+retn

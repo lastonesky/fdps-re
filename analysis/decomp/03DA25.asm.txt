@@ -1,0 +1,6 @@
+; sub_3DA25  @0x3DA25-0x3DA33
+mov     edx, [esp+arg_0]
+push    edx
+call    sub_44B34
+add     esp, 4
+retn

@@ -1,0 +1,21 @@
+; _fsopen  @0x4239F-0x423CE
+push    ebx
+push    0
+call    __allocfp
+add     esp, 4
+mov     edx, eax
+test    eax, eax
+jz      short loc_423CA
+push    eax
+mov     edx, [esp+8+arg_8]
+push    edx
+mov     ebx, [esp+0Ch+arg_4]
+push    ebx
+mov     ecx, [esp+10h+arg_0]
+push    ecx
+call    __doopen
+add     esp, 10h
+mov     edx, eax
+mov     eax, edx
+pop     ebx
+retn

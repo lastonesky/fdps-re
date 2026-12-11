@@ -1,0 +1,27 @@
+; strncpy  @0x51A0E-0x51A3F
+push    ebx
+push    esi
+mov     eax, [esp+8+arg_0]
+mov     edx, [esp+8+arg_4]
+mov     ebx, [esp+8+arg_8]
+mov     esi, eax
+jmp     short loc_51A2B
+mov     cl, [edx]
+test    cl, cl
+jz      short loc_51A2F
+inc     edx
+dec     ebx
+mov     [eax], cl
+inc     eax
+test    ebx, ebx
+jnz     short loc_51A20
+test    ebx, ebx
+jz      short loc_51A3A
+dec     ebx
+mov     byte ptr [eax], 0
+inc     eax
+jmp     short loc_51A2F
+mov     eax, esi
+pop     esi
+pop     ebx
+retn

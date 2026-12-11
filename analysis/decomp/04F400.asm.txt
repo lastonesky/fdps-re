@@ -1,0 +1,22 @@
+; sub_4F400  @0x4F400-0x4F448
+lea     ebx, [edi+ebp+1Ch]
+push    dword ptr [ebx]
+push    dword ptr [ebx+4]
+push    dword ptr [ebx+6]
+lea     eax, [edi+ebp+1Ch]
+mov     dx, ds:[ebp+0]
+and     dx, 0C00h
+call    sub_509BF
+lea     eax, [edi+ebp+1Ch]
+call    sub_5067F
+mov     edx, eax
+cwde
+cmp     eax, edx
+jz      short loc_4F433
+mov     ax, 8000h
+mov     es:[esi], ax
+lea     ebx, [edi+ebp+1Ch]
+pop     dword ptr [ebx+6]
+pop     dword ptr [ebx+4]
+pop     dword ptr [ebx]
+jmp     sub_4E9AC

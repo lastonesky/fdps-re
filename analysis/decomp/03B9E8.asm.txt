@@ -1,0 +1,39 @@
+; sub_3B9E8  @0x3B9E8-0x3BA52
+push    24h
+call    __CHK
+push    ebx
+sub     esp, 0Ch
+mov     edx, [esp+10h+arg_0]
+lea     eax, [esp+10h+var_C]
+push    eax
+lea     eax, [esp+14h+var_8]
+push    eax
+lea     eax, [esp+18h+var_10]
+push    eax
+push    edx
+call    sub_3B9AF
+add     esp, 10h
+movzx   edx, [esp+10h+var_10]
+mov     eax, edx
+shl     eax, 5
+sub     eax, edx
+shl     eax, 2
+add     eax, edx
+shl     eax, 2
+mov     edx, eax
+shl     eax, 3
+add     edx, eax
+movzx   ebx, [esp+10h+var_8]
+mov     eax, ebx
+shl     eax, 2
+add     eax, ebx
+mov     ebx, eax
+shl     eax, 4
+sub     eax, ebx
+add     edx, eax
+movzx   eax, [esp+10h+var_C]
+add     eax, edx
+sub     eax, 96h
+add     esp, 0Ch
+pop     ebx
+retn

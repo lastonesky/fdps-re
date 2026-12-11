@@ -1,0 +1,29 @@
+; sub_46F50  @0x46F50-0x46FFD
+mov     eax, [esp+arg_0]
+test    eax, eax
+jz      locret_46FFC
+mov     dword ptr [eax+4], 2
+mov     dword ptr [eax+8], 0
+mov     dword ptr [eax+10h], 0
+mov     dword ptr [eax+18h], 0
+mov     dword ptr [eax+20h], 0
+mov     dword ptr [eax+0Ch], 0
+mov     dword ptr [eax+14h], 0
+mov     dword ptr [eax+1Ch], 0
+mov     dword ptr [eax+24h], 1
+mov     dword ptr [eax+28h], 0
+mov     dword ptr [eax+2Ch], 0FFFFFFFEh
+mov     dword ptr [eax+30h], 1
+mov     dword ptr [eax+34h], 0
+mov     dword ptr [eax+38h], 0
+mov     dword ptr [eax+3Ch], 2B11h
+mov     dword ptr [eax+44h], 40h ; '@'
+mov     dword ptr [eax+848h], 0
+mov     dword ptr [eax+84Ch], 0
+mov     edx, dword_6A004
+mov     dword ptr [eax+850h], 0
+push    eax
+mov     [eax+40h], edx
+call    sub_45CC0
+add     esp, 4
+retn

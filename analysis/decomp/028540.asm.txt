@@ -1,0 +1,29 @@
+; sub_28540  @0x28540-0x28581
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+mov     eax, [ebp+arg_4]
+push    eax
+call    sub_18BC0
+add     esp, 4
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_C]
+movsx   eax, word ptr [eax]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+push    eax
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_27040
+add     esp, 8
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

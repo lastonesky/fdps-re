@@ -1,0 +1,52 @@
+; sub_49C10  @0x49C10-0x49C88
+push    esi
+push    edi
+mov     edi, [esp+8+arg_0]
+push    0
+push    edi
+call    sub_3CF42
+mov     esi, eax
+add     esp, 8
+test    eax, eax
+jnz     short loc_49C3E
+mov     ecx, 5
+mov     edi, offset byte_69EF0
+mov     esi, (offset aModriverFileNo+2); "Driver file not found\n"
+rep movsd; "Driver file not found\n"
+movsw
+movsb
+pop     edi
+pop     esi
+retn
+push    edi
+call    sub_3CEED
+add     esp, 4
+push    eax
+push    esi
+call    sub_3E675
+add     esp, 8
+push    esi
+mov     edi, eax
+call    off_60384
+add     esp, 4
+test    edi, edi
+jnz     short loc_49C66
+xor     eax, eax
+pop     edi
+pop     esi
+retn
+mov     edx, [esp+8+arg_4]
+push    edx
+push    edi
+call    sub_49560
+add     esp, 8
+mov     esi, eax
+test    eax, eax
+jnz     short loc_49C83
+push    edi
+call    sub_3E768
+add     esp, 4
+mov     eax, esi
+pop     edi
+pop     esi
+retn

@@ -1,0 +1,20 @@
+; sub_54593  @0x54593-0x545C2
+push    ebx
+push    esi
+push    edi
+push    ds
+push    es
+push    offset off_61518
+push    offset dword_614F8
+call    sub_3C871
+add     esp, 8
+push    offset sub_54593
+push    offset off_525CC
+call    sub_3C871
+add     esp, 8
+pop     es
+pop     ds
+pop     edi
+pop     esi
+pop     ebx
+retn

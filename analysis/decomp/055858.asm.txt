@@ -1,0 +1,39 @@
+; _Scale  @0x55858-0x558B0
+push    ebp
+mov     ebp, esp
+push    ebx
+push    esi
+push    edi
+sub     esp, 8
+mov     esi, [ebp+arg_C]
+mov     ebx, [ebp+arg_10]
+mov     edx, [ebp+arg_0]
+cmp     esi, edx
+jz      short loc_55895
+mov     eax, esi
+sub     eax, edx
+push    eax; int
+mov     edi, dword ptr [ebp+arg_4+4]
+push    edi
+mov     eax, dword ptr [ebp+arg_4]
+push    eax; double
+call    _Scale10V
+mov     [ebp+var_14], eax
+mov     [ebp+var_10], edx
+add     esp, 0Ch
+mov     eax, [ebp+var_14]
+mov     dword ptr [ebp+arg_4], eax
+mov     eax, [ebp+var_10]
+mov     dword ptr [ebp+arg_4+4], eax
+lea     eax, [ebp+arg_4]
+mov     edx, ebx
+call    __Rnd2Int; Watcom v9-*1.5  32bit DOS runtime
+mov     eax, esi
+mov     edx, ebx
+call    __CmpBigInt; Watcom v9-*1.5  32bit DOS runtime
+lea     esp, [ebp-0Ch]
+pop     edi
+pop     esi
+pop     ebx
+pop     ebp
+retn

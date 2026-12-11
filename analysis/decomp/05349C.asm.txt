@@ -1,0 +1,31 @@
+; sub_5349C  @0x5349C-0x534FD
+mov     eax, [esi]
+mov     edx, [esi+4]
+add     esi, 8
+cmp     eax, 7FFFh
+jg      short loc_534E1
+cmp     eax, 0FFFF8000h
+jl      short loc_534E8
+cmp     edx, 7FFFh
+jg      short loc_534EF
+cmp     edx, 0FFFF8000h
+jl      short loc_534F6
+xor     eax, 8000h
+xor     edx, 8000h
+xchg    al, ah
+xchg    dl, dh
+mov     [edi], ax
+mov     [ebx], dx
+add     edi, 2
+add     ebx, 2
+dec     ecx
+jnz     short sub_5349C
+retn
+mov     eax, 7FFFh
+jmp     short loc_534B2
+mov     eax, 0FFFF8000h
+jmp     short loc_534B2
+mov     edx, 7FFFh
+jmp     short loc_534C2
+mov     edx, 0FFFF8000h
+jmp     short loc_534C2

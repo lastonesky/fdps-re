@@ -1,0 +1,29 @@
+; lseek  @0x43404-0x4344F
+push    ebx
+push    edi
+sub     esp, 4
+mov     ebx, [esp+0Ch+arg_0]
+mov     edx, [esp+0Ch+arg_4]
+mov     al, [esp+0Ch+arg_8]
+mov     edi, esp
+mov     ah, 42h ; 'B'
+mov     ecx, edx
+shr     ecx, 10h
+int     21h; DOS - 2+ - MOVE FILE READ/WRITE POINTER (LSEEK)
+mov     ss:[edi], ax
+mov     ss:[edi+2], dx
+rcl     eax, 1
+ror     eax, 1
+test    eax, eax
+jge     short loc_43446
+and     eax, 0FFFFh
+push    eax
+call    __set_errno_dos
+mov     eax, 0FFFFFFFFh
+add     esp, 4
+jmp     short loc_43449
+mov     eax, [esp+0Ch+var_C]
+add     esp, 4
+pop     edi
+pop     ebx
+retn

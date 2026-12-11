@@ -1,0 +1,120 @@
+; __ExpandDGROUP  @0x44040-0x4419B
+push    ebx
+push    esi
+push    edi
+push    ebp
+cmp     byte_6044E, 1
+jnz     short loc_44056
+cmp     byte_6044F, 0
+jz      short loc_4405F
+cmp     byte_6044E, 9
+jnz     short loc_4406E
+mov     ebp, [esp+10h+arg_0]
+push    ebp
+call    __CreateNewNHeap
+jmp     loc_44193
+cmp     dword_613C0, 0
+jnz     short loc_4407E
+xor     eax, eax
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn
+cmp     dword_60420, 0FFFFFFFEh
+jz      short loc_44077
+lea     eax, [esp+10h+arg_0]
+push    eax
+call    __AdjustAmount
+add     esp, 4
+test    eax, eax
+jz      loc_44196
+mov     bl, byte_6044E
+cmp     bl, 2
+jb      short loc_440C2
+cmp     bl, 8
+ja      short loc_440C2
+cmp     byte_60450, 0
+jnz     short loc_440C2
+xor     eax, eax
+mov     eax, ds
+lsl     eax, eax
+inc     eax
+mov     dword_60420, eax
+mov     ebx, [esp+10h+arg_0]
+mov     ecx, dword_60420
+add     ebx, ecx
+cmp     ebx, ecx
+jnb     short loc_440D7
+mov     ebx, 0FFFFFFFEh
+push    ebx
+call    __brk
+add     esp, 4
+cmp     eax, 0FFFFFFFFh
+jz      short loc_44077
+mov     edx, eax
+cmp     eax, 0FFFFFFF8h
+ja      short loc_44077
+cmp     ebx, eax
+jbe     short loc_44077
+sub     ebx, eax
+lea     eax, [ebx-4]
+mov     [esp+10h+arg_0], ebx
+cmp     eax, ebx
+ja      loc_44077
+mov     ebx, dword_60388
+mov     [esp+10h+arg_0], eax
+jmp     short loc_4411F
+mov     eax, [ebx+8]
+test    eax, eax
+jz      short loc_44123
+cmp     ebx, edx
+ja      short loc_4411C
+cmp     edx, eax
+jb      short loc_44123
+mov     ebx, [ebx+8]
+test    ebx, ebx
+jnz     short loc_4410D
+test    ebx, ebx
+jz      short loc_4414D
+mov     eax, [ebx]
+lea     ecx, [edx-4]
+add     eax, ebx
+cmp     ecx, eax
+jnz     short loc_4414D
+mov     edi, [esp+10h+arg_0]
+add     edi, 4
+mov     [esp+10h+arg_0], edi
+add     [ebx], edi
+mov     edx, eax
+add     ecx, [esp+10h+arg_0]
+mov     dword ptr [ecx], 0FFFFFFFFh
+jmp     short loc_4416F
+mov     esi, [esp+10h+arg_0]
+cmp     esi, 38h ; '8'
+jb      loc_44077
+push    edx
+mov     ebx, edx
+mov     [edx], esi
+call    __LinkUpNewMHeap
+add     esp, 4
+mov     edx, eax
+mov     eax, [eax]
+mov     [esp+10h+arg_0], eax
+mov     eax, [esp+10h+arg_0]
+or      al, 1
+mov     [edx], eax
+add     edx, 4
+mov     ecx, [ebx+18h]
+mov     dword ptr [ebx+14h], 0FFFFFFFFh
+inc     ecx
+push    edx
+mov     [ebx+18h], ecx
+call    _nfree
+mov     eax, 1
+add     esp, 4
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

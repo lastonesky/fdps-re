@@ -1,0 +1,75 @@
+; sub_37D90  @0x37D90-0x37E75
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 40h
+mov     [ebp+arg_0], 0
+cmp     dword_69CE8, 5
+jnz     short loc_37E0E
+mov     [ebp+var_20], 19h
+mov     [ebp+var_1C], 22h ; '"'
+mov     [ebp+var_18], 0
+mov     eax, [ebp+var_20]
+mov     [ebp+var_C], eax
+mov     eax, [ebp+var_1C]
+mov     [ebp+var_10], eax
+mov     eax, [ebp+var_18]
+mov     [ebp+var_14], eax
+mov     eax, [ebp+var_C]
+mov     [ebp+var_8], eax
+mov     eax, [ebp+var_8]
+cmp     eax, [ebp+var_10]
+jle     short loc_37DE8
+jmp     short loc_37E0C
+inc     [ebp+var_8]
+jmp     short loc_37DD9
+push    [ebp+var_8]
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     dl, [eax+34h]
+and     dl, 0F0h
+mov     eax, [ebp+var_4]
+mov     dh, byte ptr [ebp+var_14]
+or      dh, dl
+mov     [eax+34h], dh
+jmp     short loc_37DE3
+jmp     short loc_37E6E
+mov     [ebp+var_24], 0Ah
+mov     [ebp+var_28], 19h
+mov     [ebp+var_2C], 0
+mov     eax, [ebp+var_24]
+mov     [ebp+var_30], eax
+mov     eax, [ebp+var_28]
+mov     [ebp+var_34], eax
+mov     eax, [ebp+var_2C]
+mov     [ebp+var_38], eax
+mov     eax, [ebp+var_30]
+mov     [ebp+var_3C], eax
+mov     eax, [ebp+var_3C]
+cmp     eax, [ebp+var_34]
+jle     short loc_37E4A
+jmp     short loc_37E6E
+inc     [ebp+var_3C]
+jmp     short loc_37E3B
+push    [ebp+var_3C]
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_40], eax
+mov     eax, [ebp+var_40]
+mov     dl, [eax+34h]
+and     dl, 0F0h
+mov     eax, [ebp+var_40]
+mov     dh, byte ptr [ebp+var_38]
+or      dh, dl
+mov     [eax+34h], dh
+jmp     short loc_37E45
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

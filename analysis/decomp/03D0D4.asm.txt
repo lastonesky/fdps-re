@@ -1,0 +1,6 @@
+; abs  @0x3D0D4-0x3D0DF
+mov     eax, [esp+arg_0]
+test    eax, eax
+jge     short locret_3D0DE
+neg     eax
+retn

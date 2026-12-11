@@ -1,0 +1,14 @@
+; sub_44B34  @0x44B34-0x44B49
+push    ebp
+mov     ebp, esp
+push    [ebp+arg_0]
+push    ebp
+mov     ebp, esp
+test    byte ptr [ebp+5], 2
+cli
+jz      short loc_44B45
+sti
+pop     ebp
+popf
+leave
+retn

@@ -1,0 +1,16 @@
+; sub_47040  @0x47040-0x4706A
+mov     eax, [esp+arg_0]
+mov     edx, [esp+arg_4]
+mov     ebx, [esp+arg_8]
+test    eax, eax
+jz      short locret_47069
+cmp     edx, [eax+34h]
+jnz     short loc_4705A
+cmp     ebx, [eax+38h]
+jz      short locret_47069
+mov     [eax+34h], edx
+push    eax
+mov     [eax+38h], ebx
+call    sub_45CC0
+add     esp, 4
+retn

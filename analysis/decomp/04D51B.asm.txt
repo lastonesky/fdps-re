@@ -1,0 +1,48 @@
+; report_scan  @0x4D51B-0x4D586
+push    ebx
+push    esi
+push    es
+mov     edx, [esp+0Ch+arg_0]
+mov     eax, [esp+0Ch+arg_4]
+mov     bl, [edx+10h]
+test    bl, 1
+jz      short loc_4D582
+test    bl, 4
+jz      short loc_4D53F
+mov     esi, [eax]
+add     esi, 8
+mov     [eax], esi
+les     eax, [esi-8]
+jmp     short loc_4D564
+test    bl, 8
+jz      short loc_4D554
+mov     ecx, [eax]
+add     ecx, 4
+mov     ebx, ds
+mov     [eax], ecx
+mov     es, ebx
+mov     eax, [ecx-4]
+jmp     short loc_4D564
+mov     ebx, [eax]
+add     ebx, 4
+mov     [eax], ebx
+mov     eax, ebx
+mov     ebx, ds
+mov     es, ebx
+mov     eax, [eax-4]
+mov     ch, [edx+10h]
+test    ch, 10h
+jz      short loc_4D578
+mov     edx, [esp+0Ch+arg_8]
+mov     es:[eax], dx
+pop     es
+pop     esi
+pop     ebx
+retn
+test    ch, 20h
+mov     edx, [esp+0Ch+arg_8]
+mov     es:[eax], edx
+pop     es
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,9 @@
+; sub_3C903  @0x3C903-0x3C91A
+mov     eax, [esp+arg_0]
+add     eax, [esp+arg_4]
+push    eax
+mov     ebx, [esp+4+arg_0]
+push    ebx
+call    sub_3C871
+add     esp, 8
+retn

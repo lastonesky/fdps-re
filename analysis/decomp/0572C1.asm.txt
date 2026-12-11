@@ -1,0 +1,74 @@
+; sub_572C1  @0x572C1-0x5735D
+xor     ebx, ebx
+xor     edx, edx
+mov     dx, ds:word_7002E
+mov     bx, ds:word_70024
+push    edi
+add     edi, ebx
+dec     edi
+lodsb
+mov     cl, al
+shl     cl, 1
+jb      short loc_5731D
+nop
+nop
+nop
+nop
+shl     cl, 1
+jb      short loc_57301
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+sub     bx, cx
+lodsb
+std
+rep stosb
+cld
+or      bx, bx
+jnz     short loc_572D7
+jmp     short loc_5734C
+db 3 dup(90h)
+shr     cl, 2
+inc     cl
+sub     bx, cx
+sub     bx, cx
+lodsb
+dec     edi
+mov     [edi], al
+dec     edi
+loop    loc_5730D
+or      bx, bx
+jnz     short loc_572D7
+jmp     short loc_5734C
+db 3 dup(90h)
+shl     cl, 1
+jb      short loc_5733D
+nop
+nop
+nop
+nop
+shr     cl, 2
+inc     cl
+sub     bx, cx
+lodsb
+mov     [edi], al
+dec     edi
+loop    loc_5732D
+or      bx, bx
+jnz     short loc_572D7
+jmp     short loc_5734C
+db 3 dup(90h)
+shr     cl, 2
+inc     cl
+sub     edi, ecx
+sub     bx, cx
+or      bx, bx
+jnz     short loc_572D7
+pop     edi
+add     edi, edx
+dec     ds:word_70022
+jnz     loc_572CC
+retn

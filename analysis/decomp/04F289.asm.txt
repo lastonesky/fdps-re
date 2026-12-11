@@ -1,0 +1,22 @@
+; sub_4F289  @0x4F289-0x4F2B4
+mov     ecx, 7
+mov     ebx, edi
+mov     edi, esi
+mov     esi, ebp
+rep movsd
+mov     ecx, 8
+lea     esi, [ebx+ebp+1Ch]
+movsd
+movsd
+movsw
+movzx   ebx, word ptr cs:(dword_4E5A8+2)[ebx]
+loop    loc_4F29B
+mov     edi, ebx
+jmp     loc_4FB9F; jumptable 0004FB6B case 3
+mov     word ptr ds:[ebp+0], 33Fh; jumptable 0004FB6B case 3
+mov     word ptr ds:[ebp+4], 0
+mov     word ptr ds:[ebp+8], 0FFFFh
+lea     edx, sub_4E9AC
+mov     ds:[ebp+76h], edx
+sub     edi, edi
+jmp     sub_4E9AC

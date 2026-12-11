@@ -1,0 +1,41 @@
+; unknown_libname_2  @0x55C34-0x55C7F
+push    ebp
+push    esi
+push    edi
+push    ecx
+push    ebx
+push    edx
+mov     esi, eax
+sub     edx, edx
+sub     ecx, ecx
+sub     eax, eax
+mov     al, [esi]
+cmp     al, 0
+jz      short loc_55C66
+mov     edi, edx
+mov     ebx, ecx
+add     ecx, ecx
+adc     edx, edx
+add     ecx, ecx
+adc     edx, edx
+add     ecx, ebx
+adc     edx, edi
+add     ecx, ecx
+adc     edx, edx
+and     al, 0Fh
+add     ecx, eax
+adc     edx, 0
+inc     esi
+jmp     short loc_55C42
+mov     eax, ecx
+mov     edi, 43300000h
+call    sub_55C7F
+pop     ebp
+mov     [ebp+4], edx
+mov     [ebp+0], eax
+pop     ebx
+pop     ecx
+pop     edi
+pop     esi
+pop     ebp
+retn

@@ -1,0 +1,39 @@
+; sub_12550  @0x12550-0x125B4
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0Ch
+mov     eax, [ebp+arg_0]
+push    eax
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_C], eax
+xor     eax, eax
+mov     edx, [ebp+var_C]
+mov     al, [edx+20h]
+mov     [ebp+var_8], eax
+cmp     [ebp+var_8], 16h
+jz      short loc_12582
+cmp     [ebp+var_8], 17h
+jnz     short loc_12584
+jmp     short loc_1258A
+cmp     [ebp+var_8], 18h
+jnz     short loc_1258C
+jmp     short loc_12592
+cmp     [ebp+var_8], 1Fh
+jnz     short loc_12594
+jmp     short loc_1259A
+cmp     [ebp+var_8], 25h ; '%'
+jnz     short loc_125A3
+mov     [ebp+var_4], 1
+jmp     short loc_125AA
+mov     [ebp+var_4], 0
+mov     eax, [ebp+var_4]
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

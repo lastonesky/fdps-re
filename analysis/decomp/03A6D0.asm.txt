@@ -1,0 +1,20 @@
+; sub_3A6D0  @0x3A6D0-0x3A708
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 0
+call    sub_39B80
+call    sub_23950
+mov     eax, offset aWin09Dat; "Win09.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+call    sub_39BE0
+mov     dword_69CF4, 0Ah
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

@@ -1,0 +1,105 @@
+; sub_47FB0  @0x47FB0-0x480C9
+push    esi
+push    edi
+push    ebp
+mov     ebx, [esp+0Ch+arg_0]
+mov     esi, [esp+0Ch+arg_4]
+xor     edi, edi
+mov     ebp, 4
+push    ebp
+push    offset aForm; "FORM"
+add     ebx, edi
+push    ebx
+call    strncmp
+add     esp, 0Ch
+test    eax, eax
+jz      short loc_47FEE
+push    ebp
+push    (offset aTurcat+3); "CAT "
+push    ebx
+call    strncmp
+add     esp, 0Ch
+test    eax, eax
+jnz     loc_480C3
+mov     eax, [ebx+4]
+mov     edi, eax
+mov     edx, eax
+and     edi, 0FFh
+and     edx, 0FF00h
+shl     edi, 18h
+shl     edx, 8
+add     edi, edx
+mov     edx, eax
+and     edx, 0FF0000h
+and     eax, 0FF000000h
+shr     edx, 8
+shr     eax, 18h
+add     edx, edi
+add     eax, edx
+push    ebp
+lea     edi, [eax+8]
+push    (offset aPutxmid+3); "XMID"
+lea     eax, [ebx+8]
+push    eax
+call    strncmp
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_47FC2
+push    4
+push    offset aForm; "FORM"
+push    ebx
+call    strncmp
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_4805B
+test    esi, esi
+jnz     loc_480C5
+mov     eax, ebx
+pop     ebp
+pop     edi
+pop     esi
+retn
+lea     ebp, [ebx+edi]
+add     ebx, 0Ch
+cmp     ebx, ebp
+jnb     short loc_480C3
+push    4
+push    (offset aPutxmid+3); "XMID"
+lea     eax, [ebx+8]
+push    eax
+call    strncmp
+add     esp, 0Ch
+test    eax, eax
+jnz     short loc_48088
+dec     esi
+cmp     esi, 0FFFFFFFFh
+jnz     short loc_48088
+mov     eax, ebx
+pop     ebp
+pop     edi
+pop     esi
+retn
+mov     eax, [ebx+4]
+mov     edx, eax
+mov     edi, eax
+and     edx, 0FFh
+and     edi, 0FF00h
+shl     edx, 18h
+shl     edi, 8
+add     edx, edi
+mov     edi, eax
+and     edi, 0FF0000h
+and     eax, 0FF000000h
+shr     edi, 8
+shr     eax, 18h
+add     edx, edi
+add     eax, edx
+add     eax, 8
+add     ebx, eax
+cmp     ebx, ebp
+jb      short loc_48065
+xor     eax, eax
+pop     ebp
+pop     edi
+pop     esi
+retn

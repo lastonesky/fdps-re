@@ -1,0 +1,29 @@
+; __int386x_  @0x4DFB8-0x4DFF0
+push    ebp
+push    es
+push    ebx
+push    ds
+push    edx
+call    sub_4DFF0
+push    ds
+push    edi
+mov     ebp, esp
+mov     edi, [ebp+8]
+mov     ds, word ptr [ebp+0Ch]
+mov     [edi], eax
+mov     [edi+4], ebx
+mov     [edi+8], ecx
+mov     [edi+0Ch], edx
+mov     [edi+10h], esi
+pop     dword ptr [edi+14h]
+sbb     eax, eax
+mov     [edi+18h], eax
+pop     eax
+pop     ebx
+pop     ebx
+pop     ebx
+mov     [ebx+6], ax
+mov     word ptr [ebx], es
+pop     es
+pop     ebp
+retn

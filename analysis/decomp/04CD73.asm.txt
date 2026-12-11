@@ -1,0 +1,147 @@
+; __HeapManager_expand  @0x4CD73-0x4CF1E
+push    ebx
+push    esi
+push    edi
+push    ebp
+sub     esp, 10h
+mov     esi, [esp+20h+arg_4]
+mov     ebp, [esp+20h+arg_C]
+mov     eax, [esp+20h+arg_8]
+add     eax, 7
+mov     edx, [esp+20h+arg_8]
+and     al, 0FCh
+cmp     eax, edx
+jnb     short loc_4CD98
+mov     eax, 0FFFFFFFFh
+cmp     eax, 0Ch
+jnb     short loc_4CDA2
+mov     eax, 0Ch
+lea     edx, [esi-4]
+mov     [esp+20h+var_20], edx
+mov     edx, [edx]
+and     dl, 0FEh
+cmp     eax, edx
+jbe     loc_4CEBC
+mov     edi, [esp+20h+var_20]
+sub     eax, edx
+add     edi, edx
+mov     [ebp+0], eax
+mov     eax, [edi]
+mov     [esp+20h+var_14], eax
+cmp     eax, 0FFFFFFFFh
+jnz     short loc_4CDD4
+mov     eax, 2
+jmp     loc_4CF16
+test    byte ptr [esp+20h+var_14], 1
+jnz     loc_4CEB5
+mov     eax, [edi+8]
+mov     [esp+20h+var_18], eax
+mov     eax, [edi+4]
+mov     edx, ds
+mov     [esp+20h+var_1C], eax
+mov     eax, offset dword_60388
+cmp     dx, [esp+20h+arg_0]
+jnz     short loc_4CE15
+mov     ebx, dword_60388
+jmp     short loc_4CE0E
+cmp     ebx, esi
+ja      short loc_4CE0B
+cmp     esi, ecx
+jb      short loc_4CE15
+mov     ebx, [ebx+8]
+mov     ecx, [ebx+8]
+test    ecx, ecx
+jnz     short loc_4CE03
+mov     edx, [ebx+0Ch]
+cmp     edi, edx
+jnz     short loc_4CE22
+mov     eax, [edx+4]
+mov     [ebx+0Ch], eax
+mov     eax, [esp+20h+var_14]
+mov     ecx, [ebp+0]
+cmp     eax, ecx
+jb      short loc_4CE34
+sub     eax, ecx
+cmp     eax, 0Ch
+jnb     short loc_4CE70
+mov     eax, [esp+20h+var_1C]
+mov     edx, [esp+20h+var_18]
+mov     [eax+8], edx
+mov     eax, edx
+mov     edx, [esp+20h+var_1C]
+mov     [eax+4], edx
+mov     edx, [esp+20h+var_20]
+mov     eax, [esp+20h+var_14]
+add     [edx], eax
+mov     eax, [ebx+1Ch]
+xor     dh, dh
+dec     eax
+mov     byte_69EAC, dh
+mov     [ebx+1Ch], eax
+mov     eax, [esp+20h+var_14]
+mov     edx, [ebp+0]
+cmp     eax, edx
+jb      short loc_4CEA7
+jmp     loc_4CF14
+add     edi, ecx
+mov     [edi], eax
+mov     eax, [esp+20h+var_1C]
+mov     [edi+4], eax
+mov     eax, [esp+20h+var_18]
+mov     [edi+8], eax
+mov     eax, [esp+20h+var_1C]
+mov     [eax+8], edi
+mov     eax, [esp+20h+var_18]
+mov     [eax+4], edi
+mov     edx, [esp+20h+var_20]
+mov     eax, [ebp+0]
+add     [edx], eax
+xor     dl, dl
+xor     eax, eax
+mov     byte_69EAC, dl
+jmp     loc_4CF16
+mov     ecx, edx
+sub     ecx, eax
+add     edi, eax
+mov     [ebp+0], ecx
+jmp     loc_4CDBF
+mov     eax, 1
+jmp     short loc_4CF16
+sub     edx, eax
+cmp     edx, 0Ch
+jb      short loc_4CF14
+mov     ebp, [esp+20h+var_20]
+mov     edi, eax
+or      dl, 1
+or      di, 1
+lea     ecx, [eax+ebp]
+mov     [ebp+0], edi
+mov     eax, offset dword_60388
+mov     [ecx], edx
+mov     edx, ds
+mov     [esp+20h+var_20], ecx
+cmp     dx, [esp+20h+arg_0]
+jnz     short loc_4CF02
+mov     ebx, dword_60388
+jmp     short loc_4CEFB
+cmp     ebx, esi
+ja      short loc_4CEF8
+cmp     esi, edi
+jb      short loc_4CF02
+mov     ebx, [ebx+8]
+mov     edi, [ebx+8]
+test    edi, edi
+jnz     short loc_4CEF0
+inc     dword ptr [ebx+18h]
+mov     eax, [esp+20h+var_20]
+add     eax, 4
+push    eax
+call    _nfree
+add     esp, 4
+xor     eax, eax
+add     esp, 10h
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn

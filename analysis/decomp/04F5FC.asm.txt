@@ -1,0 +1,13 @@
+; sub_4F5FC  @0x4F5FC-0x4F624
+lea     ebx, [edi+ebp+1Ch]
+lea     esi, [esi+ebp+1Ch]
+mov     eax, [esi]
+xchg    eax, [ebx]
+mov     [esi], eax
+mov     eax, [esi+4]
+xchg    eax, [ebx+4]
+mov     [esi+4], eax
+mov     ax, [esi+8]
+xchg    ax, [ebx+8]
+mov     [esi+8], ax
+jmp     sub_4E9AC

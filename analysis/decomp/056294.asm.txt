@@ -1,0 +1,16 @@
+; modf  @0x56294-0x562B4
+push    eax
+fld     [esp+4+arg_0]
+fld     st
+call    __CHP
+fsub    st(1), st
+mov     eax, [esp+4+arg_8]
+fstp    qword ptr [eax]
+pop     eax
+sub     esp, 8
+fstp    [esp+8+var_8]
+wait
+pop     eax
+pop     edx
+wait
+retn

@@ -1,0 +1,33 @@
+; sub_20E60  @0x20E60-0x20EBC
+push    ebx
+push    esi
+push    edi
+push    ebp
+mov     ebp, esp
+sub     esp, 4
+push    0
+call    sub_23B90
+add     esp, 4
+call    sub_22720
+mov     eax, offset aIcon00Dat; "Icon00.dat"
+push    eax
+call    sub_21620
+add     esp, 4
+call    sub_20C30
+push    2
+call    sub_2CFA0
+add     esp, 4
+mov     [ebp+var_4], eax
+mov     eax, [ebp+var_4]
+mov     byte ptr [eax+25h], 0Bh
+mov     eax, [ebp+var_4]
+mov     word ptr [eax+40h], 64h ; 'd'
+push    0
+call    sub_2D7E0
+add     esp, 4
+mov     esp, ebp
+pop     ebp
+pop     edi
+pop     esi
+pop     ebx
+retn
