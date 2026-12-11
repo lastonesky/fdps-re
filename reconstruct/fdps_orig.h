@@ -103,6 +103,10 @@ int  sub_23B90(int a1);
 
 int  sub_23280(int a1, intptr_t a2, char a3);
 int  sub_23800(int a1, int a2, char a3);
+int  sub_2FDA0(int a1, int a2, int a3, int a4, int a5, int a6,
+              int a7, int a8, int a9, int a10);
+int  sub_2FFC0(int a1, int a2, int a3, int a4, int a5, int a6,
+              int a7, int a8, int a9, int a10, int a11);
 
 /* Map tile visibility flags */
 u8  *sub_10C30(int a1, int a2);

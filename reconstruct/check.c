@@ -388,6 +388,39 @@ int main(int argc, char **argv, char **envp) {
         FDPS_AT(u32, 0x60144) = 0;
     }
 
+    /* --- Palette transform: sub_2FDA0 --- */
+    {
+        /* palette block at a7: 16*1024 ints, source/dest in emulated space */
+        u32 pal = 0x50000;
+        u8 *src = FDPS_PTR(u8, 0x52000);
+        u8 *dst = FDPS_PTR(u8, 0x53000);
+        memset(src, 0, 8);
+        memset(dst, 0xFF, 8);
+        src[0] = 1; src[1] = 2;
+        for (int k = 0; k < 4096; ++k)
+            *(u32 *)FDPS_PTR(void, pal + 4 * k) = (u32)k * 0x00010001u;
+        /* a10<=8 branch: v13=0, v14=2304, v17=(a10<<10)+a7 */
+        assert(sub_2FDA0(0x52000, 4, 0x53000, 4, 2, 1,
+                         (int)pal, 0x54000, 0, 8) == 1);
+        assert(dst[0] != 0xFF || dst[1] != 0xFF);  /* wrote something */
+    }
+
+    /* --- Two-source palette transform: sub_2FFC0 --- */
+    {
+        u32 pal = 0x55000;
+        u8 *s1 = FDPS_PTR(u8, 0x56000);
+        u8 *s2 = FDPS_PTR(u8, 0x57000);
+        u8 *dst = FDPS_PTR(u8, 0x58000);
+        memset(s1, 0, 8); memset(s2, 0, 8); memset(dst, 0xFF, 8);
+        s1[0] = 1; s2[0] = 2;
+        for (int k = 0; k < 4096; ++k)
+            *(u32 *)FDPS_PTR(void, pal + 4 * k) = (u32)k * 0x00010001u;
+        /* a11<=8: sources s1/s2, dest dst, 2 pixels x 1 row */
+        assert(sub_2FFC0(0x56000, 4, 0x57000, 4, 0x58000, 4,
+                         2, 1, (int)pal, 0x59000, 8) == 1);
+        assert(dst[0] != 0xFF || dst[1] != 0xFF);
+    }
+
     printf("FDPS reconstruction checks passed\n");
     return 0;
 }
