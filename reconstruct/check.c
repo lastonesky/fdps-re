@@ -220,6 +220,18 @@ int main(int argc, char **argv, char **envp) {
         assert(FDPS_AT(i16, 0x69DFF) == 3);  /* last 3BE38 call sets a1 */
     }
 
+    /* --- Map unit key selection: sub_2CA60 --- */
+    {
+        u8 *unit = FDPS_PTR(u8, 0x6D000);  /* scratch in the emulated address space */
+        FDPS_AT(u32, 0x69CD8) = 0x6D000;
+        memset(unit, 0, 80);
+        assert(sub_2CA60(0, 0) == -1);     /* no keys set */
+        unit['#'] = 1; unit['$'] = 1;      /* two selectable keys */
+        assert(sub_2CA60(0, 0) == 0);
+        assert(sub_2CA60(0, 1) == 2);
+        assert(sub_2CA60(0, 2) == 0);      /* wraps: 2 % 2 + 1 = 1 -> first */
+    }
+
     printf("FDPS reconstruction checks passed\n");
     return 0;
 }

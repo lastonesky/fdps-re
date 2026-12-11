@@ -97,6 +97,10 @@ int  sub_3BD15(void);
 int  sub_3B8ED(void);
 int  sub_3C217(void);
 
+/* Map unit rendering */
+int  sub_2CA60(int a1, int a2);
+int  sub_2CB30(int a1, int a2);
+
 /* Shutdown teardown */
 int  sub_56588(void);
 int  sub_29410(int a1);
@@ -137,7 +141,6 @@ intptr_t sub_293D0(intptr_t a1, const char *a2, int *a3);
 int  sub_28280(int a1, int a2);
 int  sub_2CFD0(int a1);
 int  sub_2D550(int a1, int a2);
-void sub_2CB30(int a1, int a2);
 int  sub_2F080(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6);
 int  sub_309C0(void);
 int  sub_30960(int a1);
