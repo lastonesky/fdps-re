@@ -86,6 +86,10 @@ int  sub_56523(int a1); /* callers pass an ignored arg (Watcom cdecl) */
 char sub_5652E(void);
 
 /* CD-audio device request (DOS int 31h via platform shim) */
+unsigned sub_3B9AF(int a1, u8 *a2, u8 *a3, u8 *a4);
+int  sub_3B9E8(int a1);
+int  sub_3B84E(void);
+int  sub_3BD15(void);
 int  sub_3B8ED(void);
 int  sub_3C217(void);
 

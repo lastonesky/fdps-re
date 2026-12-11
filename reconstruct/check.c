@@ -178,6 +178,24 @@ int main(int argc, char **argv, char **envp) {
     assert(FDPS_AT(u32, 0x69DDC) == 0x69E22);
     /* sub_3C217 copies the response back and extracts word_69E20 */
 
+    /* --- CD init chain: sub_3B9AF / sub_3B9E8 / sub_3B84E / sub_3C3A6 --- */
+    {
+        u8 a2 = 0, a3 = 0, a4 = 0;
+        assert(sub_3B9AF(0x123456, &a2, &a3, &a4) == 0x12);
+        assert(a2 == 0x12 && a3 == 0x34 && a4 == 0x56);
+        /* sub_3B9E8: sub_3B9AF(a1, v2, v4, v3) -> v2=0x12, v4=0x34, v3=0x56 */
+        assert(sub_3B9E8(0x123456) == 75 * 0x34 + 4500 * 0x12 + 0x56 - 150);
+        int r = sub_3B84E();
+        assert(r == 0 && FDPS_AT(i16, 0x69DC8) == 256 &&
+               FDPS_AT(i16, 0x69DCC) == 32 && FDPS_AT(i16, 0x69E54) == 0);
+        FDPS_AT(i16, 0x69DB0) = 0;
+        assert(sub_3C3A6(0) == 0);
+        FDPS_AT(i16, 0x69DB0) = 1;
+        FDPS_AT(i16, 0x69E54) = 1;
+        int rc = sub_3C3A6(0);  /* sub_3BD15 overwrites word_69E20 from request */
+        assert(rc == 1 || rc == 2);
+    }
+
     printf("FDPS reconstruction checks passed\n");
     return 0;
 }

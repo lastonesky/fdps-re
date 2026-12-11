@@ -15,7 +15,6 @@
 #define STUB2P(name, ea) int name(int a1, intptr_t *a2) { (void)a1; (void)a2; return fdps_stub(ea, #name); }
 #define STUBV3(name, ea) void name(int a1, int a2, int a3) { (void)a1; (void)a2; (void)a3; (void)fdps_stub(ea, #name); }
 
-STUB1(sub_3C3A6, 0x3C3A6)
 STUB1(sub_30270, 0x30270)
 STUBV1(sub_29630, 0x29630)
 STUB0(sub_2B870, 0x2B870)
