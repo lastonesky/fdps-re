@@ -1,6 +1,6 @@
 /* RECONSTRUCTED (exact) — self-contained leaf helpers
  * source: ../analysis/decomp/030330.c, 030520.c, 0305A0.c, 036A40.c,
- *         0396D0.c, 02F120.c, 030350.c, 0304D0.c, 030540.c
+ *         0396D0.c, 02F120.c, 030350.c, 0304D0.c, 030540.c, 044CB2.c
  */
 
 #include "fdps_orig.h"
@@ -25,6 +25,10 @@ int sub_305A0(int a1) {
 void sub_36A40(void) { FDPS_AT(i32, A_GAME_STATE) = 1; }
 
 int sub_396D0(intptr_t a1) { return *(u8 *)(a1 + 7); }
+
+/* 0x44CB2-0x44CBE: return dword_605F2 (battle outcome/state flag).
+ * ASM: mov eax, dword_605F2; retn (the pushes/pops are compiler stack noise). */
+int sub_44CB2(void) { return FDPS_AT(i32, 0x605F2); }
 
 int sub_2F120(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6) {
     int result, i, j;

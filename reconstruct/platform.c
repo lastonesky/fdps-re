@@ -71,12 +71,37 @@ void fdps_platform_outp(unsigned port, unsigned value) {
     }
 }
 
+/* PLATFORM-PATCH: VGA vertical-retrace emulation for port 0x3DA (986), bit 3.
+ * Two modes, both deterministic (no real-time dependency, golden-friendly):
+ *   READY (default): always return bit 3 set. A lone `while((inp&8)==0);`
+ *     wait exits on the first read. This is the legacy behaviour and keeps
+ *     existing reconstruction tests unchanged.
+ *   ALTERNATING: bit 3 flips on every read, starting set after reset. The
+ *     original's full-vblank idiom `while((inp&8)==0); while((inp&8)!=0);`
+ *     therefore consumes two reads and terminates. Paired loops are
+ *     phase-closed (a full vblank ends with bit 3 back in the start state).
+ * Callers that begin a new scene should fdps_platform_vsync_reset() so the
+ * first read is predictable. */
+static int fdps_vsync_alternating = 0;
+static int fdps_vsync_phase = 0;   /* 0 -> bit set; 1 -> bit clear */
+
+void fdps_platform_vsync_alternating(int enable) {
+    fdps_vsync_alternating = enable ? 1 : 0;
+    fdps_vsync_phase = 0;
+}
+
+void fdps_platform_vsync_reset(void) {
+    fdps_vsync_phase = 0;
+}
+
 unsigned fdps_platform_inp(unsigned port) {
-    /* PLATFORM-PATCH: original polls inp(986) (VGA status) to wait for
-     * vertical blank / keyboard. No hardware port on the host; return the
-     * "ready" bit so loops terminate deterministically. */
-    (void)port;
-    return 8;
+    if (port != 986)
+        return 0;
+    if (!fdps_vsync_alternating)
+        return 8;                       /* READY: retrace bit always set */
+    unsigned v = fdps_vsync_phase ? 0 : 8;
+    fdps_vsync_phase ^= 1;
+    return v;
 }
 
 /* PLATFORM-PATCH: Watcom j___delay(ms) -> _delay(ms).  Timing is not game

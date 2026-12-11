@@ -23,6 +23,15 @@ int   fdps_platform_int386(int ax, void *regs_in, void *regs_out);
 int   fdps_platform_int386x(int ax, void *a, void *b, void *c);
 void  fdps_platform_outp(unsigned port, unsigned value);
 unsigned fdps_platform_inp(unsigned port);
+/* PLATFORM-PATCH: VGA vertical-retrace (VGA status port 0x3DA=986, bit 3).
+ * Default mode returns the "retrace active" bit set so a single
+ * `while ((inp&8)==0);` wait exits immediately (legacy behaviour).
+ * Alternating mode flips bit 3 on each read, so the paired idiom
+ * `while ((inp&8)==0); while ((inp&8)!=0);` (wait for one full vblank)
+ * terminates deterministically on the host. Reset forces the first
+ * read to return bit set. */
+void  fdps_platform_vsync_alternating(int enable);
+void  fdps_platform_vsync_reset(void);
 int   fdps_stub(unsigned ea, const char *what); /* prints + aborts */
 
 #define FDPS_PTR(type, ea) ((type *)(void *)(fdps_orig_mem + (uintptr_t)(ea)))
@@ -187,6 +196,27 @@ int  sub_30520(int a1);
 int  sub_305A0(int a1);
 void sub_36A40(void);
 int  sub_396D0(intptr_t a1);
+int  sub_44CB2(void);                    /* 0x44CB2 return dword_605F2 */
+/* batch-1 leaf/mid functions (game_batch1.c) */
+int  sub_25210(int a1);
+int  sub_27810(int a1, intptr_t a2);
+void sub_3A050(void);
+int  sub_23950(void);
+int  sub_15B80(int a1, int a2, int a3);
+int  sub_25110(int a1, int a2);
+int  sub_34290(int a1, int a2);
+unsigned int sub_17520(int a1, int a2, int a3, int a4, char a5);
+int  sub_15BD0(void);
+unsigned int sub_320E0(int a1, int a2);
+int  sub_2DDC0(int a1, int a2, int a3);
+int  sub_11E50(int a1, int a2, int a3, int a4, signed int a5, int a6);
+intptr_t sub_545F7(void);
+int  sub_12550(int a1);
+int  sub_11DA0(intptr_t a1);
+int  sub_137E0(int a1, int a2);
+int  sub_13670(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+int  sub_1F4E0(int a1, char a2, int a3);
+int  sub_322E0(int a1, char a2);  /* 0x322E0 reconstructed in game_batch1.c */
 int  sub_2F120(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6);
 int  sub_3D622(void);
 intptr_t sub_10DA0(int a1, int a2);
@@ -223,7 +253,7 @@ int  sub_3C217(void);
 int  sub_2CFA0(int a1);
 int  sub_20580(int a1);
 int  sub_203A0(int a1, int a2);
-void sub_207F0(int a1);
+int  sub_207F0(int a1);   /* 0x207F0 reconstructed in game_batch1.c */
 int j___delay(int a1);
 int  sub_17980(int a1);
 int  sub_25CF0(int a1, char a2);

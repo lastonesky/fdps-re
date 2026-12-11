@@ -76,7 +76,8 @@ int sub_1FF30(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7) 
                     if (v19 != 0) { (void)sub_203A0(1, 100); sub_207F0(0); }
                     v15 = v24[1];
                     v18 = sub_2D9B0(v15, &v21_out);
-                    v21 = (u8 *)v21_out;
+                    /* PLATFORM-PATCH: sub_2D9B0 outputs a linear record address. */
+                    v21 = v21_out ? FDPS_PTR(u8, v21_out) : NULL;
                     if (v21 != NULL) v15 = v21[7];
                     if (v18 == -1) sub_20A40(-1, 0, v15);
                     else sub_20A40(*v21, v21[1], v15);
@@ -86,7 +87,7 @@ int sub_1FF30(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7) 
                 case -18:
                     if (v19 != 0) { (void)sub_203A0(1, 100); sub_207F0(0); }
                     v18 = v24[1];
-                    v21 = (u8 *)(intptr_t)sub_2CFA0(v18);
+                    v21 = FDPS_PTR(u8, sub_2CFA0(v18));
                     v15 = v21[7];
                     sub_20A40(*v21, v21[1], v15);
                     v13 = 0; a3 = 697418; v20 = 697418;

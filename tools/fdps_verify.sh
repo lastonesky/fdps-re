@@ -3,15 +3,22 @@
 set -e
 cd "$(dirname "$0")/.."
 
-python3 tools/fdps_golden.py selftest > /dev/null
-python3 tools/fdps_golden.py record-check > /dev/null
+# Prefer the project venv (install numpy there); fall back to system python3.
+if [ -x .venv/bin/python ]; then
+    PY=.venv/bin/python
+else
+    PY=python3
+fi
+
+$PY tools/fdps_golden.py selftest > /dev/null
+$PY tools/fdps_golden.py record-check > /dev/null
 make -C reconstruct clean > /dev/null
 make -C reconstruct > /dev/null
 make -C reconstruct check > /dev/null
 make -C reconstruct rle-verify > /dev/null
 make -C reconstruct container-verify > /dev/null
 make -C reconstruct title-golden > /dev/null
-python3 - <<'PY'
+$PY - <<'PY'
 import json
 from pathlib import Path
 d = json.load(open('analysis/decomp/index.json'))

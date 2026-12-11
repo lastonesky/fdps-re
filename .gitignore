@@ -79,7 +79,8 @@ fdps_demo
 reconstruct/shots/
 shots/
 
-# Python 缓存
+# Python 虚拟环境 / 缓存
+.venv/
 __pycache__/
 *.pyc
 *.pyo
@@ -90,3 +91,4 @@ __pycache__/
 *~
 .DS_Store
 Thumbs.db
+.workbuddy/

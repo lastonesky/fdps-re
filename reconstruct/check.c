@@ -475,11 +475,192 @@ int main(int argc, char **argv, char **envp) {
     /* --- Platform shims --- */
     {
         assert(j___delay(12345) == 0);
+        /* default READY mode: lone `while((inp&8)==0);` exits at once */
         assert((fdps_platform_inp(986) & 8) != 0);
+        /* ALTERNATING mode: paired full-vblank idiom terminates.
+         * Sequence after reset: 8 (==0 wait exits), 0 (!=0 wait exits), 8... */
+        fdps_platform_vsync_alternating(1);
+        fdps_platform_vsync_reset();
+        assert((fdps_platform_inp(986) & 8) != 0); /* ==0 loop would exit */
+        assert((fdps_platform_inp(986) & 8) == 0); /* !=0 loop would exit */
+        assert((fdps_platform_inp(986) & 8) != 0); /* phase closed */
+        /* mimic sub_322E0's 9 inner + 1 outer paired vblanks: 10 pairs.
+         * Alternating phase is closed per pair, so all 20 reads terminate. */
+        fdps_platform_vsync_reset();
+        for (int k = 0; k < 10; ++k) {
+            while ((fdps_platform_inp(986) & 8) == 0) ;
+            while ((fdps_platform_inp(986) & 8) != 0) ;
+        }
+        assert((fdps_platform_inp(986) & 8) != 0); /* still in phase after 10 pairs */
+        fdps_platform_vsync_alternating(0);        /* restore READY for later tests */
         /* sub_20C30 is an integration path: it loads CHAPTER.SAF via a 32-bit
          * near pointer into the 9-word effect context, which a 64-bit host
          * cannot exercise without the real DOS loader.  Its vsync/delay
          * dependencies are validated above. */
+    }
+
+    /* --- sub_44CB2: return dword_605F2 (battle state flag) --- */
+    {
+        i32 saved = FDPS_AT(i32, 0x605F2);
+        FDPS_AT(i32, 0x605F2) = 0;
+        assert(sub_44CB2() == 0);
+        FDPS_AT(i32, 0x605F2) = -1;
+        assert(sub_44CB2() == -1);
+        FDPS_AT(i32, 0x605F2) = 0x12345678;
+        assert(sub_44CB2() == 0x12345678);
+        FDPS_AT(i32, 0x605F2) = saved;
+    }
+
+    /* --- batch-1 leaf/mid functions (game_batch1.c) --- */
+    {
+        u32 saved_man = FDPS_AT(u32, A_MAN_DATA);
+        i32 saved_cnt = FDPS_AT(i32, A_MAN_COUNT);
+        i32 saved_state = FDPS_AT(i32, A_GAME_STATE);
+        i32 saved_scene = FDPS_AT(i32, A_SCENE_ID);
+        u8 *rec = FDPS_PTR(u8, 0x61000);
+        FDPS_AT(u32, A_MAN_DATA) = 0x61000;
+
+        /* sub_25210: 8 slots at +10,+12,+14,...,+24; count 0x80-bit-clear */
+        memset(rec, 0, 80);
+        rec[10] = 0x80; rec[12] = 0x80;  /* slots 0,1 occupied; 2..7 free */
+        assert(sub_25210(0) == 6);
+
+        /* sub_27810: expand 5-byte bitmask at +26..+30 into slot indices */
+        memset(rec, 0, 80);
+        u8 out[64];
+        memset(out, 0xCC, sizeof out);
+        rec[26] = 0x05;  /* bits 0 and 2 -> indices 0,2 */
+        rec[27] = 0x01;  /* bit 0 -> index 8 */
+        assert(sub_27810(0, (intptr_t)out) == 3);
+        assert(out[0] == 0 && out[1] == 2 && out[2] == 8);
+
+        /* sub_3A050: battle state decision; no units -> stays 2 (idle scene) */
+        memset(rec, 0, 80);
+        FDPS_AT(i32, A_MAN_COUNT) = 0;
+        FDPS_AT(i32, A_GAME_STATE) = 0;
+        FDPS_AT(i32, A_SCENE_ID) = 0;
+        sub_3A050();
+        assert(FDPS_AT(i32, A_GAME_STATE) == 2);
+
+        /* sub_23950: empty unit table -> returns A_MAN_COUNT (0) */
+        FDPS_AT(i32, A_MAN_COUNT) = 0;
+        assert(sub_23950() == 0);
+
+        /* sub_25110: no 0x40 adjacency bits -> -1 (safe leaf path) */
+        memset(rec, 0, 80);
+        assert(sub_25110(0, 0) == -1);
+
+        /* sub_34290: scan free slots (0x80 clear at +10,+12,...) for a2 value.
+         * sub_251D0(i) reads rec[2*i+11]; free slot 0 has value 7. */
+        memset(rec, 0, 80);
+        rec[11] = 7;   /* slot 0 value; slot 0 at +10 has 0x80 clear -> free */
+        rec[12] = 0x80; /* slot 1 occupied */
+        assert(sub_34290(0, 7) == 0);   /* first free slot matches 7 */
+        assert(sub_34290(0, 99) == -1); /* no free slot has value 99 */
+
+        /* sub_2DDC0 is link-verified only: it starts with sub_2B790() pathfinding
+         * which resets byte_69D08/word_69D06, so its output is driven entirely
+         * by a fully initialised battle grid (too fragile to fake here). */
+
+        /* sub_15BD0: DAC ramp; force animation tick (63FBC != 69D64).
+         * dword_60014=1 -> v2/v1/v3[1+i] written to DAC index 8+i. */
+        {
+            i32 saved_tick = FDPS_AT(i32, 0x63FBC);
+            i32 saved_phase = FDPS_AT(i32, 0x60014);
+            FDPS_AT(i32, 0x63FBC) = -1;
+            FDPS_AT(i32, 0x69D64) = 5;
+            FDPS_AT(i32, 0x60014) = 1;
+            assert(sub_15BD0() == 7);           /* last loop index */
+            /* DAC index 8 -> fdps_dac[24..26] = v2[1],v1[1],v3[1] */
+            assert(fdps_dac[24] == 0x0b && fdps_dac[25] == 0x25 && fdps_dac[26] == 0x15);
+            assert(FDPS_AT(i32, 0x60014) == 0); /* 1-1 = 0 (not -1) */
+            FDPS_AT(i32, 0x63FBC) = saved_tick;
+            FDPS_AT(i32, 0x60014) = saved_phase;
+        }
+
+        /* sub_545F7: returns address of static BSS buffer */
+        assert(sub_545F7() == 0x6A3B0);
+
+        /* sub_12550: unit class in {22,23,24,31,37} */
+        FDPS_PTR(u8, sub_2CFA0(0))[32] = 22;
+        assert(sub_12550(0) == 1);
+        FDPS_PTR(u8, sub_2CFA0(0))[32] = 5;
+        assert(sub_12550(0) == 0);
+
+        /* sub_11DA0: collect passable cells (2x2 grid, cells at +5 stride 2) */
+        {
+            i32 saved_gridp = FDPS_AT(i32, A_GRID);
+            u8 *g = FDPS_PTR(u8, 0x6F000); /* scratch in BSS area */
+            memset(g, 0, 40);
+            *(i16 *)g = 2; *(i16 *)(g + 2) = 2;
+            g[5] = 0; g[7] = 255;   /* row0: cell(0,0) passable, (1,0) blocked */
+            g[9] = 0; g[11] = 0;    /* row1: both passable */
+            FDPS_AT(u32, A_GRID) = 0x6F000;
+            u8 pairs[16];
+            int n = sub_11DA0((intptr_t)pairs);
+            assert(n == 3);
+            assert(pairs[0] == 0 && pairs[1] == 0);  /* (x=0,y=0) */
+            assert(pairs[2] == 0 && pairs[3] == 1);  /* (x=0,y=1) */
+            assert(pairs[4] == 1 && pairs[5] == 1);  /* (x=1,y=1) */
+            FDPS_AT(u32, A_GRID) = saved_gridp;
+        }
+
+        /* sub_1F4E0: status-entry render; put unit (5,5) inside camera window */
+        {
+            i32 saved_cx = FDPS_AT(i32, 0x69CE4);
+            i32 saved_cy = FDPS_AT(i32, 0x69CE0);
+            i32 saved_idx = FDPS_AT(i32, 0x64378);
+            memset(rec, 0, 80);
+            rec[0] = 5; rec[1] = 5;       /* unit a3 x,y */
+            FDPS_AT(i32, 0x69CE4) = 120;  /* camera x tile*24 */
+            FDPS_AT(i32, 0x69CE0) = 120;  /* camera y tile*24 */
+            FDPS_AT(i32, 0x64378) = 0;
+            assert(sub_1F4E0(123, 48, 0) == 3);  /* last loop index */
+            assert(FDPS_AT(u8, 0x641E8) == 0);   /* unit index 0 */
+            assert(FDPS_AT(u8, 0x64120) == 2 && FDPS_AT(u8, 0x64121) == 8);
+            assert(FDPS_AT(i32, 0x64378) == 4);
+            FDPS_AT(i32, 0x69CE4) = saved_cx;
+            FDPS_AT(i32, 0x69CE0) = saved_cy;
+            FDPS_AT(i32, 0x64378) = saved_idx;
+        }
+
+        /* sub_13670: a6=0 steps -> 0 matches, camera globals restored */
+        {
+            i32 saved_cx = FDPS_AT(i32, 0x69CD4);
+            i32 saved_cy = FDPS_AT(i32, 0x69CCC);
+            FDPS_AT(i32, 0x69CD4) = 120;
+            FDPS_AT(i32, 0x69CCC) = 120;
+            assert(sub_13670(0, 0, 0, 0, 0, 0, 0) == 0);
+            assert(FDPS_AT(i32, 0x69CD4) == 120 && FDPS_AT(i32, 0x69CCC) == 120);
+            FDPS_AT(i32, 0x69CD4) = saved_cx;
+            FDPS_AT(i32, 0x69CCC) = saved_cy;
+        }
+
+        /* sub_137E0: target unit with byte[38]!=0 -> -1 (early return) */
+        memset(rec, 0, 80);
+        FDPS_PTR(u8, sub_2CFA0(1))[38] = 1;
+        assert(sub_137E0(0, 1) == -1);
+
+        /* sub_11E50: AoE filter with a4>=16 clears grid flags; no units -> 0. */
+        {
+            i32 saved_gridp = FDPS_AT(i32, A_GRID);
+            i32 saved_cnt2 = FDPS_AT(i32, A_MAN_COUNT);
+            u8 *g = FDPS_PTR(u8, 0x6F000);
+            memset(g, 0, 80);
+            *(i16 *)g = 4;    /* width  */
+            *(i16 *)(g + 2) = 4; /* height */
+            FDPS_AT(u32, A_GRID) = 0x6F000;
+            FDPS_AT(i32, A_MAN_COUNT) = 0;
+            /* a4=16 -> v19=0, clears flags in row/column 0; no units to collect */
+            assert(sub_11E50(0, 0, 0, 16, 0, 0) == 0);
+            FDPS_AT(i32, A_GRID) = saved_gridp;
+            FDPS_AT(i32, A_MAN_COUNT) = saved_cnt2;
+        }
+
+        FDPS_AT(u32, A_MAN_DATA) = saved_man;
+        FDPS_AT(i32, A_MAN_COUNT) = saved_cnt;
+        FDPS_AT(i32, A_GAME_STATE) = saved_state;
+        FDPS_AT(i32, A_SCENE_ID) = saved_scene;
     }
 
     printf("FDPS reconstruction checks passed\n");

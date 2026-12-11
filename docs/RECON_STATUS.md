@@ -11,11 +11,14 @@
 
 ## 还原进度（`reconstruct/`）
 
-### 已逐字还原（RECONSTRUCTED，148 个）
+### 已逐字还原（RECONSTRUCTED，169 个）
 
 | 模块 | 函数 | 对照 |
 |---|---|---|
 | 存档 | `sub_56627` `sub_56608` | `056627.c` `056608.c` |
+| 战斗状态标志 | `sub_44CB2`（返回 `dword_605F2`，汇编 `mov eax,dword_605F2; retn`） | `044CB2.c` `044CB2.asm.txt` |
+| 批次1 单位/战斗叶子 | `sub_25210`（8 向可达位计数）`sub_27810`（5 字节位图展开）`sub_3A050`（战斗结果状态）`sub_23950`（重复表单位合并）`sub_15B80`（头像精灵绘制）`sub_25110`（邻接类别槽位查找）`sub_34290`（空闲槽查找）`sub_17520`（数字→字形绘制）`sub_15BD0`（DAC 调色板动画）`sub_320E0`（头像+数字组合）`sub_2DDC0`（地形结果查询）`sub_11E50`（范围筛选）`sub_545F7`（静态缓冲地址）`sub_12550`（单位类别判断）`sub_11DA0`（可通行格收集）`sub_137E0`（相邻判断）`sub_13670`（相机步进收集）`sub_1F4E0`（状态菜单条目渲染）——均在 `reconstruct/game_batch1.c`，线性地址统一经 `FDPS_PTR` 映射、VGA I/O 走平台 shim（PLATFORM-PATCH） | `025210.c` 等 18 个 `<EA>.c` |
+| vsync 解锁批次 | `sub_207F0`（对白头像+滑入，原 STUB）`sub_322E0`（9 步滑入）——成对 vsync 循环走交替模式 shim；链接验证（需真实 VFS 资源）；stubs.c 移除 sub_207F0 | `0207F0.c` `0322E0.c` |
 | 战场寻路 | `sub_2B790` `sub_2CFA0` `sub_109B0` `sub_10DE0` | `02B790.c` `02CFA0.c` `0109B0.c` `010DE0.c` |
 | 道具/单位 | `sub_25CF0` `sub_251D0` `sub_25C90` `sub_26150` `sub_2D7E0` `sub_29050` `sub_28280` `sub_2CFD0` `sub_2D8E0` | `025CF0.c` 等 |
 | 小工具 | `sub_2AC20` `sub_2AC50` `sub_2AC80` `sub_2ACB0` `sub_23920` `sub_18AA0` `sub_18AD0` `sub_18B00` `sub_18B30` `sub_18B60` `sub_18B90` `sub_18BC0` `sub_18BF0` `sub_18C20` `sub_56509` `sub_56510` `sub_56523` `sub_5652E` | `02AC20.c` 等 |
@@ -77,6 +80,31 @@
 - `int 10h` 视频模式设置 → 空操作
 - DAC 端口 `0x3C8/0x3C9` → `fdps_dac[256*3]`
 - DOS `strupr` → 平台实现
+- **VGA vsync（端口 0x3DA=986，bit 3）** → `fdps_platform_inp()` 双模式：
+  - 默认 READY：恒返回 bit 置位，单个 `while((inp&8)==0);` 立即退出（旧行为，零回归）。
+  - 交替模式（`fdps_platform_vsync_alternating(1)` + `_reset()`）：每次读翻转 bit 3，
+    原版完整 vblank 惯用法 `while((inp&8)==0); while((inp&8)!=0);` 两次读取确定退出。
+    **契约**：含成对 vsync 循环的函数须在交替模式下运行；场景层负责开启。
+    check.c 实测 10 对完整 vblank（模拟 sub_322E0 的 9+1 次）在超时内全部终止。
+
+### 线性地址 vs 真实指针（2026-12-11 修正）
+
+本 64 位 host 的约定：`A_MAN_DATA`/`dword_64108` 等全局存的是**线性地址**
+（`fdps_orig_mem + ea` 才是真实指针），`sub_2CFA0() = 80*a1 + A_MAN_DATA` 也返回线性地址。
+任何对单位记录的访问都必须经 `FDPS_PTR()` 映射，不能直接把返回值 cast 成 `u8*`——
+否则会解引用 `0x61000` 这种非法地址而段错误。原版是 32 位、`A_MAN_DATA = malloc()`
+直接就是可用指针，因此这是纯平台差异，逐字照搬反编译的 cast 在 host 上会出错。
+
+已在 `game_units.c`（`sub_251D0/25C90/26150/2D7E0/29050/28280/2D9B0`）与
+`game_dialogue.c`（ speaker 查表两处）统一修正；`game_batch1.c` 从一开始就遵循此约定。
+这些函数此前因无测试覆盖而未暴露。`game_title.c:121` 的 `FDPS_AT(u32,0x643CC)`
+是 malloc 的真实调色板指针，**不能**再 FDPS_PTR，保持原样。
+
+用 gdb（沙箱关闭后）实测确认该约定：在 `sub_34290` 断点处
+`fdps_orig_mem = 0x7ffff7ed1010`、`sub_2CFA0(0) = 0x61000`（直接读 `0x69cd8`
+报 `Cannot access memory`），映射后 `fdps_orig_mem + 0x61000 = 0x7ffff7f32010`
+可正常读取，`sub_251D0(0,0) = 7`（测试构造值）。`sub_2D9B0(7,&out)` 返回 idx=0、
+`out = 0x61000`，映射后 `rec[8] = 7` 命中。这证明修复前直接 cast `0x61000` 必然段错误。
 
 ## 与旧原型的关键差异（已用反编译证实）
 
