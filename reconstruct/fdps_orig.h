@@ -107,6 +107,11 @@ int  sub_2FDA0(int a1, int a2, int a3, int a4, int a5, int a6,
               int a7, int a8, int a9, int a10);
 int  sub_2FFC0(int a1, int a2, int a3, int a4, int a5, int a6,
               int a7, int a8, int a9, int a10, int a11);
+int  sub_2BFB0(int a1);
+int  sub_2BCF0(int a1);
+int  sub_2C0C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+int  sub_2C9B0(int a1, int a2, int a3, int a4);
+int  sub_2C430(int a1);
 
 /* Map tile visibility flags */
 u8  *sub_10C30(int a1, int a2);

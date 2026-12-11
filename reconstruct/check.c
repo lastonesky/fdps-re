@@ -421,6 +421,57 @@ int main(int argc, char **argv, char **envp) {
         assert(dst[0] != 0xFF || dst[1] != 0xFF);
     }
 
+    /* --- Sprite draw sort: sub_2BFB0 --- */
+    {
+        u32 *order = (u32 *)FDPS_PTR(void, 0x6A000);
+        FDPS_AT(i32, 0x69CDC) = 4;
+        FDPS_AT(u8, 0x69CFE + 0) = 5;
+        FDPS_AT(u8, 0x69CFE + 1) = 1;
+        FDPS_AT(u8, 0x69CFE + 2) = 9;
+        FDPS_AT(u8, 0x69CFE + 3) = 3;
+        sub_2BFB0(0x6A000);
+        assert(order[0] == 1 && order[1] == 3 && order[2] == 0 && order[3] == 2);
+        FDPS_AT(i32, 0x69CDC) = 0;
+    }
+
+    /* --- Cursor viewport blit: sub_2C9B0 / sub_2C430 --- */
+    {
+        FDPS_AT(i32, 0x69CE4) = 24;
+        FDPS_AT(i32, 0x69CE0) = 24;
+        /* x=0 < 24 -> early return with a1; no blit */
+        assert(sub_2C9B0(0, 0, 0, 0) == 0);
+        /* y=0 < 24 -> no blit */
+        assert(sub_2C9B0(48, 0, 0, 0) == 0);
+
+        u8 *grid = FDPS_PTR(u8, 0x6B800);
+        memset(grid, 0, 64);
+        *(i16 *)grid = 8;
+        FDPS_AT(u32, 0x60144) = 0x6B800;
+        FDPS_AT(i32, 0x69CD4) = 48;
+        FDPS_AT(i32, 0x69CCC) = 48;
+        FDPS_AT(i32, 0x69CD0) = 6;   /* case 6: clear a tile flag */
+        grid[2 * (8 * 2 + 2) + 5] = 0xFF;   /* base + 36 + 5 */
+        sub_2C430(0);
+        assert(FDPS_AT(u8, 0x6B800 + 2 * (8 * 2 + 2) + 5) == 0);
+        FDPS_AT(i32, 0x69CD0) = 0;
+        FDPS_AT(u32, 0x60144) = 0;
+    }
+
+    /* --- Map draw dispatcher: sub_2BCF0 (empty sprite list) --- */
+    {
+        FDPS_AT(i32, 0x69CDC) = 0;
+        FDPS_AT(i32, 0x60150) = 0;      /* no units -> sub_2CFD0 is a no-op */
+        FDPS_AT(i32, 0x69D14) = FDPS_AT(i32, 0x69D64);
+        FDPS_AT(i32, 0x69CD0) = 0;      /* cursor switch: default */
+        FDPS_AT(u8, 0x6014C) = 0;
+        assert(sub_2BCF0(0) == 0);
+        /* tick-change path with no units still advances the tick marker */
+        FDPS_AT(i32, 0x69D14) = FDPS_AT(i32, 0x69D64) + 1;
+        assert(sub_2BCF0(0) == 0);
+        assert(FDPS_AT(i32, 0x69D14) == FDPS_AT(i32, 0x69D64));
+        FDPS_AT(i32, 0x69CDC) = 0;
+    }
+
     printf("FDPS reconstruction checks passed\n");
     return 0;
 }
