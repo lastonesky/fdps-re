@@ -97,7 +97,15 @@ sh tools/fdps_verify.sh  # 一条命令全量回归
 python3 tools/fdps_golden.py record --scene title  # 从原版录制 golden
 python3 tools/fdps_golden.py report               # 还原版比对报告
 make -C reconstruct title-golden                   # 首次运行时 golden：title 0/64000
+make -C demo install    # 生成 sokol 可执行文件并复制进 <GAME_DIR>
 ```
+
+- **可运行演示**：`demo/fdps_demo` 用 sokol（复用 FD2 port3 已验证的 320x200
+  BGRA 后端与 vendor 头）呈现**忠实还原**的标题菜单。画面来自反编译逐字
+  还原的 `sub_2A110 → sub_22F10 → sub_2D930 → sub_5664B → sub_5677D`，
+  与 DOSBox 原版 golden **0/64000 像素一致**。方向键切换菜单、Esc 退出。
+  放进 `<GAME_DIR>` 直接运行（默认从 cwd 找游戏资源、`./fdps-re` 找分析镜像；
+  可用 `FDPS_GAME_DIR` / `FDPS_REPO` 覆盖）。这不是完整游戏：战斗/地图逻辑仍是桩。
 
 ## 状态
 

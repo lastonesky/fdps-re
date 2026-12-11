@@ -92,6 +92,10 @@
   `reconstruct/title_probe.c` 是测试工具（非游戏逻辑）；为在 64 位宿主上正确传递
   host 指针，`sub_2D930`/`sub_5664B` 的指针参数改为 `intptr_t`，并修正
   CEL 宽/高读取（原用 `FDPS_AT()` 把 malloc 指针当线性地址），均标注 PLATFORM-PATCH。
+- **可运行可执行文件**：`make -C demo install` 生成 `fdps_demo`（sokol GLCore，
+  复用 FD2 port3 的 `render_sokol.c` + vendor），放进 `<GAME_DIR>` 即可运行。
+  显示的标题菜单由忠实还原函数绘制，像素与 golden 一致；方向键切换菜单、
+  Esc 退出。这是渲染链路的可玩验证，不是完整游戏（32 个逻辑桩仍在）。
 - `sh tools/fdps_verify.sh`：一条命令跑完上述全部，含 title golden。
 - 其余场景尚无还原版输出，golden 比对仍是预期红；“RECONSTRUCTED”仅表示与
   反编译逐字一致。title 的通过证明这条绘制链路在运行时与原版等价。

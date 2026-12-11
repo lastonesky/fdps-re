@@ -69,6 +69,8 @@ reconstruct/fdps_recon_check
 reconstruct/fdps_rle_check
 reconstruct/container_check
 reconstruct/title_probe
+demo/fdps_demo
+fdps_demo
 
 # golden 快照是验证基准，必须入库（覆盖上面的 *.png 规则）
 !analysis/golden/*.png
