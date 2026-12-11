@@ -28,7 +28,6 @@ int sub_2F080(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6) {
 }
 
 int sub_3C458(void);
-int sub_3C5CB(int a1);
 
 int sub_309C0(void) {
     int result = FDPS_AT(i32, 0x69D74);

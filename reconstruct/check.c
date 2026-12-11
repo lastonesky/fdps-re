@@ -196,6 +196,30 @@ int main(int argc, char **argv, char **envp) {
         assert(rc == 1 || rc == 2);
     }
 
+    /* --- CD status chain: sub_3BE38 / 3C1C2 / 3C573 / 3C5CB --- */
+    {
+        FDPS_AT(u8, 0x69E07) = 0;      /* force the else branch of sub_3C573 */
+        FDPS_AT(i32, 0x69E0B) = 4242;
+        FDPS_AT(i32, 0x69E01) = 1111;
+        assert(sub_3C573() == 4242);
+        assert(FDPS_AT(i32, 0x69DEC) == 1111 && FDPS_AT(i32, 0x69DE4) == 4242);
+
+        /* sub_3BE38's return depends on the DOS request result block, so only
+         * its deterministically assigned globals are asserted here. */
+        FDPS_AT(u8, 0x69E07) = 20;
+        FDPS_AT(i16, 0x69DFF) = 2;     /* 2+1 <= 20 -> both 3BE38 calls */
+        (void)sub_3C573();
+        assert(FDPS_AT(i16, 0x69DFF) == 2);  /* restored by the 2nd 3BE38 call */
+
+        /* sub_3C1C2 writes the extracted status word to word_69E20. */
+        (void)sub_3C1C2(100, 150);
+        assert(FDPS_AT(u32, 0x69DE8) != 0);  /* request block was populated */
+
+        /* sub_3C5CB calls sub_3C217 first; no crash with a valid index. */
+        (void)sub_3C5CB(3);
+        assert(FDPS_AT(i16, 0x69DFF) == 3);  /* last 3BE38 call sets a1 */
+    }
+
     printf("FDPS reconstruction checks passed\n");
     return 0;
 }
