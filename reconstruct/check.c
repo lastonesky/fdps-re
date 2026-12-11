@@ -314,6 +314,24 @@ int main(int argc, char **argv, char **envp) {
         FDPS_AT(u32, 0x60144) = 0;
     }
 
+    /* --- SAF effect dispatch: sub_14140 / sub_13FD0 / sub_13ED0 --- */
+    {
+        u8 *saf = FDPS_PTR(u8, 0x6F000); /* emulated address space */
+        memset(saf, 0, 256);
+        memcpy(saf, "SAF\x06", 4);
+        *(u16 *)(saf + 12) = 1;      /* one frame */
+        *(u32 *)(saf + 14) = 64;     /* frame table at +64 */
+        *(u32 *)(saf + 64) = 80;     /* frame 0 at +80 */
+        *(i32 *)(saf + 80 + 16) = 1; /* v15[4]: one sub-frame */
+        FDPS_EffectCtx fx = {0};
+        fx[0] = 0x6D000; fx[1] = 368; fx[2] = 248;
+        fx[3] = 24; fx[4] = 24; fx[5] = 0x6F000; fx[6] = 0;
+        /* a2=0 avoids the audio stub; return value is v15[4] */
+        assert(sub_14140(fx, 0) == 1);
+        fx[6] = 1;                   /* frame index out of range */
+        assert(sub_14140(fx, 0) == 0);
+    }
+
     printf("FDPS reconstruction checks passed\n");
     return 0;
 }

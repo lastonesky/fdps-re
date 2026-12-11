@@ -188,7 +188,12 @@ int  sub_20C30(void);
 int  sub_3C3A6(int a1);
 int  sub_30270(int a1);
 int  sub_2A280(void);
-void sub_14140(int a1, int a2);
+/* SAF effect dispatch: 9-word render context (36 bytes) */
+typedef u32 FDPS_EffectCtx[9];
+u32  sub_13ED0(FDPS_EffectCtx a1);
+u32  sub_13FD0(FDPS_EffectCtx a1);
+int  sub_14140(FDPS_EffectCtx a1, char a2);
+void sub_142D0(int a1, int a2);
 void sub_30CB0(const char *a1);
 int  sub_24460(int a1);
 void sub_23DF0(void);

@@ -46,8 +46,16 @@ int sub_2A280(void) {
         sub_22F10((u8 *)pal, 0, 255, 0, 0, 0);
         free((void *)pal);
 
+        /* Original sub_21620 passes a 9-word effect context (see sub_20C30):
+         * [0] buffer, [1/2] size, [3/4] tile, [5] SAF base, [6] frame. */
+        FDPS_EffectCtx fx = {0};
+        fx[0] = (u32)v3_gfx[0];
+        fx[1] = 368; fx[2] = 248; fx[3] = 24; fx[4] = 24;
+        fx[5] = (u32)logo;
+        fx[6] = 0; fx[7] = 0; fx[8] = 0;
         while (v13 == 0) {
-            sub_14140(v3_gfx[0], 1);
+            sub_14140(fx, 1);
+            fx[6] = (u32)v8[0];   /* advance to the frame SAF state selected */
             v13 = sub_14540(v8, 0);
             if ((u8)sub_5652E() < 0x80u) v13 = 1;
             while ((fdps_platform_inp(986) & 8) == 0) ;
