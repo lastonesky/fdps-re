@@ -101,6 +101,17 @@ int  sub_3C217(void);
 int  sub_23A90(int a1);
 int  sub_23B90(int a1);
 
+/* Map scrolling / redraw */
+int  sub_2BC40(void);
+int  sub_2D550(int a1, int a2);
+
+/* Field/map loading */
+int  sub_10B20(void);
+int  sub_23020(int a1, intptr_t fp);
+int  sub_24D40(int a1);
+void sub_227B0(void);
+int  sub_22720(void);
+
 /* Map unit rendering */
 int  sub_2CA60(int a1, int a2);
 int  sub_2CB30(int a1, int a2);
@@ -150,7 +161,6 @@ int  sub_29050(int a1);
 intptr_t sub_293D0(intptr_t a1, const char *a2, int *a3);
 int  sub_28280(int a1, int a2);
 int  sub_2CFD0(int a1);
-int  sub_2D550(int a1, int a2);
 int  sub_2F080(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6);
 int  sub_309C0(void);
 int  sub_30960(int a1);
@@ -162,7 +172,6 @@ void sub_36A40(void);
 int  sub_396D0(intptr_t a1);
 int  sub_2F120(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6);
 int  sub_3D622(void);
-int  sub_10B20(void);
 intptr_t sub_10DA0(int a1, int a2);
 intptr_t sub_119B0(int a1);
 intptr_t sub_140E0(intptr_t a1, int a2);
@@ -172,7 +181,6 @@ int  sub_2E370(int a1, int a2, int a3, int a4);
 int  sub_2EFD0(char a1, intptr_t a2, intptr_t a3, intptr_t a4, int a5);
 int  sub_178E0(void);
 int  sub_18A10(void);
-int  sub_22720(void);
 int  sub_21620(const char *a1);
 int  sub_20C30(void);
 

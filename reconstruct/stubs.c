@@ -33,12 +33,13 @@ void sub_30CB0(const char *a1) { stub_30CB0(a1); }
 STUB1(sub_24460, 0x24460)
 STUBV0(sub_23DF0, 0x23DF0)
 STUBV0(funcs_2A82E, 0x2A82E)
-STUB2(sub_2D550, 0x2D550)
 STUBV3(sub_20A40, 0x20A40)
-STUB0(sub_22720, 0x22720)
 static int stub_21620(const char *a1) { (void)a1; return fdps_stub(0x21620, "sub_21620"); }
 int sub_21620(const char *a1) { return stub_21620(a1); }
 STUB0(sub_20C30, 0x20C30)
+
+/* VGA vsync redraw called by sub_2D550; needs platform video shim. */
+STUB0(sub_2BC40, 0x2BC40)
 
 /* RLE variants: original __usercall register ABI, cannot be called from C. */
 STUB4(sub_56B9A, 0x56B9A)

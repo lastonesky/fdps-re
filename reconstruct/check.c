@@ -265,6 +265,55 @@ int main(int argc, char **argv, char **envp) {
         assert(sub_2AF40(0, 100, 0, pal) == 1);
     }
 
+    /* --- Field map loading: sub_10B20 / sub_24D40 --- */
+    {
+        u8 *tile = FDPS_PTR(u8, 0x6C000);
+        memset(tile, 0, 32);
+        *(i16 *)tile = 2;
+        *(i16 *)(tile + 2) = 2;
+        for (int i = 0; i < 4; ++i) {
+            tile[4 + 2 * i] = 0xFF;
+            tile[5 + 2 * i] = 0xFF;
+        }
+        FDPS_AT(u32, 0x60144) = 0x6C000;
+        sub_10B20();
+        for (int i = 0; i < 4; ++i) {
+            assert((tile[4 + 2 * i] & 0xC0) == 0);
+            assert(tile[5 + 2 * i] == (u8)-1);
+        }
+        FDPS_AT(u32, 0x60144) = 0;
+
+        u8 *unit = FDPS_PTR(u8, 0x6D000);
+        memset(unit, 0, 80);
+        *(i16 *)(unit + 55) = 10;
+        *(i16 *)(unit + 57) = 20;
+        *(i16 *)(unit + 62) = 30;
+        unit[34] = 0; unit[35] = 0; unit[36] = 0;
+        FDPS_AT(u32, 0x653F0) = 0x6D000;  /* unit array base */
+        assert(sub_24D40(0) == 30);
+        assert(*(i16 *)(unit + 78) == 30);
+    }
+
+    /* --- Map scrolling: sub_2D550 camera stepper --- */
+    {
+        u8 *dims = FDPS_PTR(u8, 0x6C100);
+        *(i16 *)dims = 20;          /* map width in tiles */
+        *(i16 *)(dims + 2) = 15;    /* map height in tiles */
+        FDPS_AT(u32, 0x60144) = 0x6C100;
+        FDPS_AT(i32, 0x69CD4) = 120;   /* camera x = 5 tiles */
+        FDPS_AT(i32, 0x69CCC) = 120;   /* camera y = 5 tiles */
+        FDPS_AT(i32, 0x69CE0) = 0;
+        FDPS_AT(i32, 0x69CE4) = 0;
+        FDPS_AT(i32, 0x69CD0) = 0;     /* no forced redraw */
+        assert(sub_2D550(120, 144) == 1);
+        assert(FDPS_AT(i32, 0x69CD4) == 120);
+        assert(FDPS_AT(i32, 0x69CCC) == 144);
+        assert(sub_2D550(144, 144) == 1);
+        assert(FDPS_AT(i32, 0x69CD4) == 144);
+        assert(FDPS_AT(i32, 0x69CCC) == 144);  /* y unchanged */
+        FDPS_AT(u32, 0x60144) = 0;
+    }
+
     printf("FDPS reconstruction checks passed\n");
     return 0;
 }
