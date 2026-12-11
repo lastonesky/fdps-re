@@ -7,8 +7,6 @@
  *   dbl_61B1C / dbl_61B24 = 1.15.
  *
  * PLATFORM-PATCH: original flat pointers are intptr_t on the 64-bit host.
- * sub_23800 (COD event dispatch) remains an explicit stub; sub_22720 stops
- * there if that path is reached (no guessed values).
  */
 
 #include "fdps_orig.h"
@@ -32,30 +30,30 @@ int sub_23020(int a1, intptr_t fp_arg) {
     int v4 = (int)(v3[12] - v3[0]);
     free(buf);
 
+    /* PLATFORM-PATCH: the sprite pool pointer (dword_60138) is a 32-bit DOS
+     * near pointer.  Stage the pool at a fixed emulated slot on the 64-bit
+     * host; the slot is large enough for the ICON.CEL sheets. */
+#define SPRITE_POOL_SLOT 0x30000u
     int count = FDPS_AT(i32, 0x69CF0);
     if (count != 0) {
         for (int i = 0; i < count; ++i)
             if (a1 == (int)FDPS_AT(u32, 0x64060 + 4 * i)) return i;
         FDPS_AT(u32, 0x64060 + 4 * count) = (u32)a1;
-        u32 old = FDPS_AT(u32, 0x60138);
         u32 off = FDPS_AT(u32, 0x6411C);
-        u32 np = (u32)(uintptr_t)realloc((void *)(uintptr_t)old, (size_t)(v4 + off));
-        FDPS_AT(u32, 0x60138) = np;
         fseek(fp, (long)v3[0], SEEK_SET);
-        fread((void *)(uintptr_t)(FDPS_AT(u32, 0x60138) + FDPS_AT(u32, 0x6411C)), 1, (size_t)v4, fp);
+        fread(FDPS_PTR(void, SPRITE_POOL_SLOT + off), 1, (size_t)v4, fp);
         for (int i = 0; i < 12; ++i)
-            *(u32 *)(uintptr_t)(FDPS_AT(u32, 0x60138) + 4 * (i + 12 * count)) =
-                (u32)(v3[i] - v3[0] + FDPS_AT(u32, 0x6411C));
+            *(u32 *)FDPS_PTR(void, SPRITE_POOL_SLOT + 4 * (i + 12 * count)) =
+                (u32)(v3[i] - v3[0] + off);
         FDPS_AT(u32, 0x6411C) += (u32)v4;
         return FDPS_AT(i32, 0x69CF0)++;
     }
     FDPS_AT(u32, 0x64060) = (u32)a1;
-    u32 p = (u32)(uintptr_t)malloc((size_t)(v4 + v5));
-    FDPS_AT(u32, 0x60138) = p;
+    FDPS_AT(u32, 0x60138) = SPRITE_POOL_SLOT;
     fseek(fp, (long)v3[0], SEEK_SET);
-    fread((void *)(uintptr_t)(p + v5), 1, (size_t)v4, fp);
+    fread(FDPS_PTR(void, SPRITE_POOL_SLOT + v5), 1, (size_t)v4, fp);
     for (int i = 0; i < 12; ++i)
-        *(u32 *)(uintptr_t)(p + 4 * i) = v3[i] - v3[0] + v5;
+        *(u32 *)FDPS_PTR(void, SPRITE_POOL_SLOT + 4 * i) = v3[i] - v3[0] + v5;
     ++FDPS_AT(i32, 0x69CF0);
     FDPS_AT(u32, 0x6411C) = v5 + v4;
     return 0;

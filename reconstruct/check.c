@@ -332,6 +332,62 @@ int main(int argc, char **argv, char **envp) {
         assert(sub_14140(fx, 0) == 0);
     }
 
+    /* --- Tile visibility flags: sub_10C30 / sub_10B90 --- */
+    {
+        u8 *grid = FDPS_PTR(u8, 0x6B000);
+        memset(grid, 0, 256);
+        FDPS_AT(u32, 0x60144) = 0x6B000;  /* grid base */
+        *(i16 *)grid = 4;                 /* width in tiles */
+        *(i16 *)(grid + 2) = 4;           /* height in tiles */
+        u8 *c = sub_10C30(1, 1);          /* centre of tile (1,1) */
+        assert(c != NULL && *c == 0x40);
+        /* left (0,1), right (2,1), up (1,0), down (1,2) all flagged 0x80 */
+        assert((grid[4 + 2 * (0 + 4 * 1)] & 0x80) != 0);
+        assert((grid[4 + 2 * (2 + 4 * 1)] & 0x80) != 0);
+        assert((grid[4 + 2 * (1 + 4 * 0)] & 0x80) != 0);
+        assert((grid[4 + 2 * (1 + 4 * 2)] & 0x80) != 0);
+        FDPS_AT(u32, 0x60144) = 0;
+    }
+
+    /* --- COD event executor: sub_23280 (a3!=0 skips tile search) --- */
+    {
+        /* COD map data at 0x60140: enough for one 6-word event record */
+        u8 *cod = FDPS_PTR(u8, 0x6C800);
+        memset(cod, 0, 64);
+        FDPS_AT(u32, 0x60140) = 0x6C800;
+        FDPS_AT(i16, 0x6C800 + 11) = 3;   /* target x */
+        FDPS_AT(i16, 0x6C800 + 13) = 4;   /* target y */
+
+        u8 *map = FDPS_PTR(u8, 0x6C600);
+        memset(map, 0, 64);
+        FDPS_AT(u32, 0x6013C) = 0x6C600;
+        FDPS_AT(u8, 0x6C600 + 2) = 1;     /* one map entry */
+        u8 *e = map + 131;
+        e[1] = 0;                         /* v9 < 60 -> sub_18AA0/18AD0 branch */
+        e[4] = 2;                         /* v15 */
+        e[0] = 7;                         /* v18 */
+        FDPS_AT(u32, 0x63FD8) = 0x6CB00; /* sub_18AA0 base */
+        FDPS_AT(u32, 0x63FEC) = 0x6CC00; /* sub_18AD0 base */
+        memset(FDPS_PTR(u8, 0x6CB00), 0, 32);
+        memset(FDPS_PTR(u8, 0x6CC00), 0, 32);
+
+        u8 *grid = FDPS_PTR(u8, 0x6C400);
+        memset(grid, 0, 64);
+        FDPS_AT(u32, 0x60144) = 0x6C400;
+        *(i16 *)grid = 4; *(i16 *)(grid + 2) = 4;
+
+        FILE *icon = fopen("ICON.CEL", "rb");
+        assert(icon != NULL);
+        FDPS_AT(i32, 0x60150) = 0;
+        sub_23280(0, (intptr_t)icon, 1);  /* a3!=0: v10/v11 from COD */
+        fclose(icon);
+        u8 *unit = FDPS_PTR(u8, FDPS_AT(u32, 0x69CD8));
+        assert(unit[0] == 3 && unit[1] == 4);   /* spawn x/y */
+        assert(unit[6] == 7);                   /* v18 */
+        assert(FDPS_AT(i32, 0x60150) == 1);
+        FDPS_AT(u32, 0x60144) = 0;
+    }
+
     printf("FDPS reconstruction checks passed\n");
     return 0;
 }

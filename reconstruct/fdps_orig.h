@@ -101,6 +101,13 @@ int  sub_3C217(void);
 int  sub_23A90(int a1);
 int  sub_23B90(int a1);
 
+int  sub_23280(int a1, intptr_t a2, char a3);
+int  sub_23800(int a1, int a2, char a3);
+
+/* Map tile visibility flags */
+u8  *sub_10C30(int a1, int a2);
+int  sub_10B90(int a1);
+
 /* Map scrolling / redraw */
 int  sub_2BC40(void);
 int  sub_2D550(int a1, int a2);
