@@ -11,7 +11,7 @@
 
 ## 还原进度（`reconstruct/`）
 
-### 已逐字还原（RECONSTRUCTED，110 个）
+### 已逐字还原（RECONSTRUCTED，112 个）
 
 | 模块 | 函数 | 对照 |
 |---|---|---|
@@ -21,6 +21,7 @@
 | 小工具 | `sub_2AC20` `sub_2AC50` `sub_2AC80` `sub_2ACB0` `sub_23920` `sub_18AA0` `sub_18AD0` `sub_18B00` `sub_18B30` `sub_18B60` `sub_18B90` `sub_18BC0` `sub_18BF0` `sub_18C20` `sub_56509` `sub_56510` `sub_56523` `sub_5652E` | `02AC20.c` 等 |
 | 资源层 | `sub_39700` `sub_39820` `sub_39940` `sub_2A110` `sub_293D0`（VFS）；`sub_14540`（SAF 播放推进） | `039700.c` 等、`014540.c` |
 | CD 音频 | `sub_3B8ED` `sub_3C217`（MSCDEX 设备请求；`int386x` 经平台 shim） | `03B8ED.c` `03C217.c` |
+| 关闭清理 | `sub_56588` `sub_29410`（资源释放 + DOS 中断向量恢复，平台 shim） | `056588.c` `029410.c` |
 | 容器解码 | `game_container.c`：CEL/SAF/FON 布局解析（`sub_2D930`/`sub_140E0`/`sub_144D0`/`sub_14140`/`sub_1FEA0` 的地址与字段），并由 `tools/fdps_container_verify.py` 与 Python 工具逐字节对照 | `02D930.c` `0140E0.c` `0144D0.c` `014140.c` `01FEA0.c` |
 | 调色板 | `sub_22F10` | `022F10.c` |
 | 精灵入口 | `sub_2D930` `sub_5664B`（13 路分派） | `02D930.c` `05664B.c` |

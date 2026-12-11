@@ -89,6 +89,10 @@ char sub_5652E(void);
 int  sub_3B8ED(void);
 int  sub_3C217(void);
 
+/* Shutdown teardown */
+int  sub_56588(void);
+int  sub_29410(int a1);
+
 /* Stage 2 resource layer */
 int  sub_14540(intptr_t *a1, char a2);  /* 0x14540 SAF playback advance */
 int  sub_39700(intptr_t a1, u8 *a2);
@@ -165,7 +169,7 @@ void funcs_2A82E(void);
 int  sub_2B870(void);
 int  sub_2A920(void);
 int  sub_30F80(int a1);
-int  sub_29410(int a1);
+
 int  sub_3C217(void);
 int  sub_2CFA0(int a1);
 int  sub_20580(int a1);
