@@ -10,7 +10,6 @@
 int sub_23B90(int a1);
 int sub_22720(void);
 int sub_21620(const char *a1);
-int sub_20C30(void);
 
 #define SCENE0(name, icon, arg) \
     int name(void) { \

@@ -108,6 +108,7 @@ int  sub_2FDA0(int a1, int a2, int a3, int a4, int a5, int a6,
 int  sub_2FFC0(int a1, int a2, int a3, int a4, int a5, int a6,
               int a7, int a8, int a9, int a10, int a11);
 int  sub_2BFB0(int a1);
+int  sub_20C30(void);
 int  sub_2BCF0(int a1);
 int  sub_2C0C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
 int  sub_2C9B0(int a1, int a2, int a3, int a4);
@@ -223,7 +224,7 @@ int  sub_2CFA0(int a1);
 int  sub_20580(int a1);
 int  sub_203A0(int a1, int a2);
 void sub_207F0(int a1);
-void j___delay(int a1);
+int j___delay(int a1);
 int  sub_17980(int a1);
 int  sub_25CF0(int a1, char a2);
 int  sub_25990(int a1, int a2, int *a3);

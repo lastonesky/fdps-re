@@ -13,8 +13,10 @@ static unsigned fdps_dac_component = 0;
 
 void fdps_platform_init(const char *analysis_dir) {
     if (fdps_orig_mem) return;
-    /* Original program addresses run from 0x10000 to 0x702A5. */
-    fdps_orig_mem = (u8 *)calloc(0x80000, 1);
+    /* Original program addresses run from 0x10000 to 0x702A5; the VGA
+     * framebuffer at 0xA0000 is mapped as a platform shim so screen writes
+     * from reconstructed drawing code stay inside the emulated space. */
+    fdps_orig_mem = (u8 *)calloc(0xB0000, 1);
     if (!fdps_orig_mem) { perror("calloc"); exit(1); }
 
     static const struct { unsigned base; const char *name; size_t max; } segs[] = {
@@ -75,6 +77,14 @@ unsigned fdps_platform_inp(unsigned port) {
      * "ready" bit so loops terminate deterministically. */
     (void)port;
     return 8;
+}
+
+/* PLATFORM-PATCH: Watcom j___delay(ms) -> _delay(ms).  Timing is not game
+ * logic and the host has no DOS delay interrupt; captured golden frames are
+ * taken at deterministic points, so a no-op keeps reconstruction testable. */
+int j___delay(int a1) {
+    (void)a1;
+    return 0;
 }
 
 /* PLATFORM-PATCH: DOS/Watcom strupr is not in glibc; supply the same

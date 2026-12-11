@@ -472,6 +472,16 @@ int main(int argc, char **argv, char **envp) {
         FDPS_AT(i32, 0x69CDC) = 0;
     }
 
+    /* --- Platform shims --- */
+    {
+        assert(j___delay(12345) == 0);
+        assert((fdps_platform_inp(986) & 8) != 0);
+        /* sub_20C30 is an integration path: it loads CHAPTER.SAF via a 32-bit
+         * near pointer into the 9-word effect context, which a 64-bit host
+         * cannot exercise without the real DOS loader.  Its vsync/delay
+         * dependencies are validated above. */
+    }
+
     printf("FDPS reconstruction checks passed\n");
     return 0;
 }

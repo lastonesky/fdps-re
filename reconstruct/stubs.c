@@ -22,7 +22,6 @@ STUB1(sub_30F80, 0x30F80)
 STUB1(sub_20580, 0x20580)
 STUB2(sub_203A0, 0x203A0)
 STUBV1(sub_207F0, 0x207F0)
-STUBV1(j___delay, 0x3D0E0)
 STUB1(sub_17980, 0x17980)
 STUB3P(sub_25990, 0x25990)
 STUB0(sub_3D622, 0x3D622)
@@ -36,7 +35,6 @@ STUBV0(funcs_2A82E, 0x2A82E)
 STUBV3(sub_20A40, 0x20A40)
 static int stub_21620(const char *a1) { (void)a1; return fdps_stub(0x21620, "sub_21620"); }
 int sub_21620(const char *a1) { return stub_21620(a1); }
-STUB0(sub_20C30, 0x20C30)
 
 /* VGA vsync redraw called by sub_2D550; needs platform video shim. */
 STUB0(sub_2BC40, 0x2BC40)
