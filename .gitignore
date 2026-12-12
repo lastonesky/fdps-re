@@ -69,6 +69,7 @@ reconstruct/fdps_recon_check
 reconstruct/fdps_rle_check
 reconstruct/container_check
 reconstruct/title_probe
+reconstruct/scene_harness
 demo/fdps_demo
 fdps_demo
 

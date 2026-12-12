@@ -30,7 +30,9 @@ int sub_20C30(void) {
     v1[5] = v2;
     sub_22F10(FDPS_PTR(u8, FDPS_AT(u32, 0x643CC)), 0, 255, -64, -64, -64);
     sub_14140(v1, 0);
-    sub_2F080(v1[0] + 8856, 368, 0xA0000, 320, 320, 200);
+    /* FIX: third arg is a destination POINTER; naked 0xA0000 is wrong on 64-bit.
+     * Compute base via the checked VGA seam (no arithmetic folded into uint32). */
+    sub_2F080(v1[0] + 8856, 368, (intptr_t)VGA_P(FDPS_VGA_BASE), 320, 320, 200);
     for (i = 16; i >= 0; --i) {
         while ((fdps_platform_inp(986) & 8) == 0) ;
         sub_22F10((u8 *)(uintptr_t)v4, 0, 255, -4 * i, -4 * i, -4 * i);

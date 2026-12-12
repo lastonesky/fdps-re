@@ -8,6 +8,13 @@
 
 #include "fdps_orig.h"
 
+/* Sprite-table globals come in two flavours: malloc32 resource pointers at
+ * runtime, guest linear addresses in unit tests. Accept both. */
+static intptr_t res_p(u32 v) {
+    if (v == 0) return 0;
+    return v < FDPS_MEM_SIZE ? (intptr_t)FDPS_PTR(void, v) : (intptr_t)v;
+}
+
 /* RECONSTRUCTED (exact) — sub_2CA60 @0x2CA60 */
 int sub_2CA60(int a1, int a2) {
     static const u8 keys[5] = { '#', '"', '$', '%', '\'' };
@@ -24,10 +31,13 @@ int sub_2CA60(int a1, int a2) {
 }
 
 /* RECONSTRUCTED (exact) — sub_2CB30 @0x2CB30 */
-int sub_2CB30(int a1, int a2) {
-    intptr_t v3 = FDPS_AT(u32, 0x653F0); /* gfx struct */
-    intptr_t v5 = FDPS_AT(u32, 0x643F0);
-    (void)v3; (void)v5;
+int sub_2CB30(int a1, intptr_t a2) {
+    /* PLATFORM-PATCH: the original passes &v3 where v3..v6 are adjacent stack
+     * cells forming a 4-word gfx struct for RLE case 9/11.  sub_2CB30's asm
+     * stores `offset dword_653F0` and `offset byte_643F0` - GUEST LINEAR
+     * addresses, not values.  Build the same struct explicitly. */
+    static intptr_t gfx[4] = { 0, 0, 0, 0 };
+    gfx[0] = 0x653F0; gfx[2] = 0x643F0; gfx[3] = 0;
     if (FDPS_AT(i32, 0x69D64) != FDPS_AT(i32, 0x69D18)) {
         FDPS_AT(i32, 0x69D18) = FDPS_AT(i32, 0x69D64);
         FDPS_AT(i32, 0x69CC8) = (FDPS_AT(i32, 0x69CC8) + 1) % 16;
@@ -63,7 +73,7 @@ int sub_2CB30(int a1, int a2) {
         if (result < v18) {
             result = FDPS_AT(i32, 0x69CE4) + 312;
             if (result > v18) {
-                int v9 = v18 + a2 + 360 * (v10 - FDPS_AT(i32, 0x69CE0) + 24)
+                intptr_t v9 = v18 + a2 + 360 * (v10 - FDPS_AT(i32, 0x69CE0) + 24)
                          - FDPS_AT(i32, 0x69CE4) + 24;
                 if (FDPS_AT(u8, 0x6014C) != 0) {
                     result = FDPS_AT(i32, 0x69CE0) - 26;
@@ -71,14 +81,14 @@ int sub_2CB30(int a1, int a2) {
                         result = FDPS_AT(i32, 0x69CE0) + 190;
                         if (result > v10 && v14 != 142 && v14 != 105 && v14 != 106 &&
                             (v14 < 36 || v14 > 39) && (v14 < 60 || v14 > 62)) {
-                            intptr_t spr = FDPS_AT(u32, 0x643E0) +
-                                *(u32 *)FDPS_PTR(u8, FDPS_AT(u32, 0x643E0) + 4 * v12 + 15);
+                            intptr_t spr = res_p(FDPS_AT(u32, 0x643E0)) +
+                                *(u32 *)(res_p(FDPS_AT(u32, 0x643E0)) + 4 * v12 + 15);
                             if ((v17 & 0x80) != 0)
-                                return sub_5664B(FDPS_AT(u32, 0x643E0) +
-                                    *(u32 *)FDPS_PTR(u8, FDPS_AT(u32, 0x643E0) + 19),
-                                    v9 + 720, 24, 24, 360, (intptr_t)(void *)&v3, 9);
+                                return sub_5664B(res_p(FDPS_AT(u32, 0x643E0)) +
+                                *(u32 *)(res_p(FDPS_AT(u32, 0x643E0)) + 19),
+                                    v9 + 720, 24, 24, 360, (intptr_t)(gfx[1] = 10, gfx), 9);
                             return sub_5664B(spr, v9 + 720, 24, 24, 360,
-                                             (intptr_t)(void *)&v3, 9);
+                                             (intptr_t)(gfx[1] = 10, gfx), 9);
                         }
                     }
                 } else {
@@ -87,24 +97,24 @@ int sub_2CB30(int a1, int a2) {
                         result = FDPS_AT(i32, 0x69CE0) + 192;
                         if (result > v10) {
                             v11 = 3 * v16 + 12 * v11;
-                            intptr_t spr = FDPS_AT(u32, 0x60138) +
-                                *(u32 *)FDPS_PTR(u8, FDPS_AT(u32, 0x60138) + 4 * (v12 + v11));
+                            intptr_t spr = res_p(FDPS_AT(u32, 0x60138)) +
+                                *(u32 *)(res_p(FDPS_AT(u32, 0x60138)) + 4 * (v12 + v11));
                             if ((v17 & 0x80) != 0) {
-                                spr = FDPS_AT(u32, 0x60138) +
-                                    *(u32 *)FDPS_PTR(u8, FDPS_AT(u32, 0x60138) + 4 * v11 + 4);
+                                spr = res_p(FDPS_AT(u32, 0x60138)) +
+                                *(u32 *)(res_p(FDPS_AT(u32, 0x60138)) + 4 * v11 + 4);
                                 sub_5664B(spr, v9, 24, 24, 360,
-                                          (intptr_t)(void *)&v3, 11);
+                                          (intptr_t)(gfx[1] = 8, gfx), 11);
                             } else if (v14 == 105 || v14 == 106 ||
                                        (v14 >= 36 && v14 <= 39)) {
                                 sub_5664B(spr, v9, 24, 24, 360,
-                                          (intptr_t)(void *)&v3, 9);
+                                          (intptr_t)(gfx[1] = 7, gfx), 9);
                             } else {
                                 sub_5664B(spr, v9, 24, 24, 360, 0, 0);
                             }
                             int idx = sub_2CA60(a1, FDPS_AT(i32, 0x60168));
                             if (idx != -1)
-                                return sub_5664B(FDPS_AT(u32, 0x643D8) +
-                                    *(u32 *)FDPS_PTR(u8, FDPS_AT(u32, 0x643D8) + 4 * idx + 15),
+                                return sub_5664B(res_p(FDPS_AT(u32, 0x643D8)) +
+                                *(u32 *)(res_p(FDPS_AT(u32, 0x643D8)) + 4 * idx + 15),
                                     v9 + 4680, 24, 11, 360, 0, 0);
                         }
                     }

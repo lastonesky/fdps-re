@@ -9,7 +9,10 @@
 
 int sub_1FEA0(intptr_t a1, int a2, u8 *a3, char a4) {
     int result = 0;
-    intptr_t dst = a1;
+    /* a1 is a real destination pointer here (callers in the game convert the
+     * guest linear address once via fdps_lin_p; direct tests pass a host
+     * buffer). Row arithmetic stays in host pointer space. */
+    uintptr_t dst = (uintptr_t)a1;
     for (int i = 0; (unsigned char)FDPS_AT(u8, 0x6403D) > i; ++i) {
         for (int j = 0; (unsigned char)FDPS_AT(u8, 0x6403C) > j; ++j) {
             char v8;
@@ -31,8 +34,13 @@ int sub_1FEA0(intptr_t a1, int a2, u8 *a3, char a4) {
 int sub_1FD50(int a1, int a2, int a3, int a4, int a5, int a6, int a7) {
     int result = FDPS_AT(i32, 0x64046) * a4;
     int v11 = FDPS_AT(i32, 0x64046) * a4 + a3;
+    /* PLATFORM-PATCH: a1 is a guest LINEAR address (0x70000 in tests, 0xAA2CA
+     * in the VGA window). Convert ONCE via the checked seam; do all offsets in
+     * host pointer space so a1-a2 cannot wrap in uint32 (FD2 0x9FD84 bug). */
+    uintptr_t dst = (uintptr_t)fdps_lin_p((u32)a1, "sub_1FD50");
+    if (!dst) return result;
     if (a6 != 0) {
-        intptr_t v10 = a1;
+        uintptr_t v10 = dst;
         for (int i = 0; ; ++i) {
             result = FDPS_AT(u8, 0x6403D);
             if ((unsigned char)FDPS_AT(u8, 0x6403D) <= i) break;
@@ -42,15 +50,15 @@ int sub_1FD50(int a1, int a2, int a3, int a4, int a5, int a6, int a7) {
         }
     }
     if (FDPS_AT(u8, 0x6404A) != 0) {
-        sub_1FEA0((intptr_t)a1 + a2, a2, (u8 *)(intptr_t)v11, (char)a7);
-        sub_1FEA0((intptr_t)a1 - 1, a2, (u8 *)(intptr_t)v11, (char)a7);
-        sub_1FEA0((intptr_t)a1 - a2, a2, (u8 *)(intptr_t)v11, (char)a7);
-        result = sub_1FEA0((intptr_t)a1 + 1, a2, (u8 *)(intptr_t)v11, (char)a7);
+        sub_1FEA0((intptr_t)(dst + a2), a2, (u8 *)(intptr_t)v11, (char)a7);
+        sub_1FEA0((intptr_t)(dst - 1), a2, (u8 *)(intptr_t)v11, (char)a7);
+        sub_1FEA0((intptr_t)(dst - a2), a2, (u8 *)(intptr_t)v11, (char)a7);
+        result = sub_1FEA0((intptr_t)(dst + 1), a2, (u8 *)(intptr_t)v11, (char)a7);
     } else if (a7 != 0) {
-        result = sub_1FEA0((intptr_t)(a1 + a2 * FDPS_AT(i32, 0x64042) + FDPS_AT(i32, 0x6403E)),
+        result = sub_1FEA0((intptr_t)(dst + a2 * FDPS_AT(i32, 0x64042) + FDPS_AT(i32, 0x6403E)),
                            a2, (u8 *)(intptr_t)v11, (char)a7);
     }
     if (a5 != 0)
-        return sub_1FEA0(a1, a2, (u8 *)(intptr_t)v11, (char)a5);
+        return sub_1FEA0((intptr_t)dst, a2, (u8 *)(intptr_t)v11, (char)a5);
     return result;
 }

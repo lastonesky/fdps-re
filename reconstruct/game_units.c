@@ -93,7 +93,7 @@ int sub_2D9B0(int a1, intptr_t *a2) {
     return -1;
 }
 
-int sub_2CFD0(int a1) {
+int sub_2CFD0(intptr_t a1) {
     int result = 0, j;
     FDPS_AT(u8, 0x6014C) = 1;
     for (int i = 0; i < FDPS_AT(i32, A_MAN_COUNT); ++i)

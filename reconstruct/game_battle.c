@@ -12,10 +12,12 @@
 #include "fdps_orig.h"
 
 i16 sub_2B790(int a1, int a2) {
-    u8 *mpl   = FDPS_PTR(u8, FDPS_AT(u32, A_MPL_PTR));
-    u8 *attr  = FDPS_PTR(u8, FDPS_AT(u32, A_ATTR_PTR));
+    /* mpl/attr/grid2 hold real resource pointers (sub_2A110 -> malloc32);
+     * grid (0x60144) holds a LINEAR slot into the emulated image. */
+    u8 *mpl   = (u8 *)(intptr_t)FDPS_AT(u32, A_MPL_PTR);
+    u8 *attr  = (u8 *)(intptr_t)FDPS_AT(u32, A_ATTR_PTR);
     u8 *grid  = FDPS_PTR(u8, FDPS_AT(u32, A_GRID));
-    u8 *grid2 = FDPS_PTR(u8, FDPS_AT(u32, A_GRID2));
+    u8 *grid2 = (u8 *)(intptr_t)FDPS_AT(u32, A_GRID2);
     int v3 = *(i16 *)(mpl + 7);
 
     FDPS_AT(u16, A_TILE) = *(u16 *)(mpl + 2 * (a1 + v3 * a2) + 11);

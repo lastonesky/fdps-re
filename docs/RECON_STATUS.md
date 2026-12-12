@@ -11,7 +11,7 @@
 
 ## 还原进度（`reconstruct/`）
 
-### 已逐字还原（RECONSTRUCTED，169 个）
+### 已逐字还原（RECONSTRUCTED，194 个）
 
 | 模块 | 函数 | 对照 |
 |---|---|---|
@@ -19,6 +19,39 @@
 | 战斗状态标志 | `sub_44CB2`（返回 `dword_605F2`，汇编 `mov eax,dword_605F2; retn`） | `044CB2.c` `044CB2.asm.txt` |
 | 批次1 单位/战斗叶子 | `sub_25210`（8 向可达位计数）`sub_27810`（5 字节位图展开）`sub_3A050`（战斗结果状态）`sub_23950`（重复表单位合并）`sub_15B80`（头像精灵绘制）`sub_25110`（邻接类别槽位查找）`sub_34290`（空闲槽查找）`sub_17520`（数字→字形绘制）`sub_15BD0`（DAC 调色板动画）`sub_320E0`（头像+数字组合）`sub_2DDC0`（地形结果查询）`sub_11E50`（范围筛选）`sub_545F7`（静态缓冲地址）`sub_12550`（单位类别判断）`sub_11DA0`（可通行格收集）`sub_137E0`（相邻判断）`sub_13670`（相机步进收集）`sub_1F4E0`（状态菜单条目渲染）——均在 `reconstruct/game_batch1.c`，线性地址统一经 `FDPS_PTR` 映射、VGA I/O 走平台 shim（PLATFORM-PATCH） | `025210.c` 等 18 个 `<EA>.c` |
 | vsync 解锁批次 | `sub_207F0`（对白头像+滑入，原 STUB）`sub_322E0`（9 步滑入）——成对 vsync 循环走交替模式 shim；链接验证（需真实 VFS 资源）；stubs.c 移除 sub_207F0 | `0207F0.c` `0322E0.c` |
+| 批次2 对白链断点 | `sub_177C0`（FACE.CEL 加载→`dword_60120` 真指针）`sub_20580`/`sub_20A40`（头像滑入/镜头移动）`sub_203A0`（对白头像循环）——清除 3 个链路断点；均在 `reconstruct/game_batch2.c`，线性地址经 `FDPS_PTR`、成对 vsync 走 shim；链接验证；stubs.c 移除三个 STUB | `0177C0.c` `020580.c` `020A40.c` `0203A0.c` |
+| 批次3 layer-0 骨架 | `sub_444FC`/`sub_44509`（递归计数 ++/--，`dword_605F6`）`sub_3D7B4`/`sub_3D7B9`（thunk）`sub_3D3E6`（扇入90 调试日志，fprintf）`sub_39A60`（大写名表查找，26字节条目）`sub_2DA80`（字段状态面板）`sub_39BE0`（战斗结算/掉落物品面板，扇入29）`sub_22BB0`（地图单位初始化，读 mapNN.cod）——均在 `reconstruct/game_batch3.c`；`sub_39A60` 指针参数用 `intptr_t` 避免64位截断；后三者链接验证 | `0444FC.c` 等 9 个 `<EA>.c` |
+| 批次3 地图链 | `sub_2E840`（扇入41 调色板动画，9 组静态颜色表，按场景ID分派）`sub_2BC40`（地图全屏重绘，扇入41）`sub_1D690`（单位死亡动画）`sub_39B80`（清HP+触发死亡动画）——`game_batch3.c`；gdb 实测 scene2/8 的 DAC 写入字节精确匹配静态表 | `02E840.c` `02BC40.c` `01D690.c` `039B80.c` |
+| 批次4 剩余 READY | `sub_17980`（菜单选择循环，扇入14 原STUB）`sub_2E6A0`（可达格计数）`sub_276C0`（8格物品行）`sub_24E70`（单位状态图标）`sub_16E70`（交错擦除滚动）`sub_1F310`（状态菜单22步滚动）`sub_16830`（STATUS.CEL 解码）`sub_26DD0`（特效SAF播放）——均在 `reconstruct/game_batch4.c`，线性地址经 FDPS_PTR、成对 vsync 走 shim；链接验证；stubs.c 移除 sub_17980 | `017980.c` 等 8 个 `<EA>.c` |
+
+### `sub_39BE0` 符号常量解析（汇编 + 段镜像字符串实证）
+
+反编译中的 IDA 符号名均已定位到段镜像真实地址：
+`aIconCel_1+1 = 0x61A04 "ICON.CEL"`、`aRb_1 = 0x6157C "rb"`、
+`aMiscVfs = 0x60128 "MISC.VFS"`、`aReliveCel = 0x620A4 "Relive.cel"`、
+`dword_39B10 = 0x39B10`（26 项 u32 价格表，从 `seg_010000.bin` 读出）。
+`sub_2A110` 收真实 `char*` 且原地 strupr，故传 `FDPS_PTR(char, ea)`（段镜像可写）。
+gdb 实测：单位类型=0、数量=2、初始金钱=1000 → `dword_643B8` 变为 900
+（=1000−2×0x32），证明价格表解析、线性地址映射、扣减控制流全部正确。
+
+### `sub_22BB0` 地图单位初始化（符号 + 线性地址 slot）
+
+符号常量：`aIconCel+1=0x61A04 "ICON.CEL"`、`aRb_2+1=0x61A00 "rb"`、
+`aFieldVfs=0x600F8 "Field.vfs"`、`map%02d.cod=0x61A10`（gdb 逐个读回验证）。
+关键适配：原版 `dword_69CD8 = malloc(80*n)`，但本 host 的 `sub_2CFA0()` 把该全局
+当**线性地址**（所有调用方 FDPS_PTR 映射），故照抄 malloc 会二次加基址出错；
+改为项目既有的静态线性 slot `0x78000`（与 `game_cod_events.c` 的 `UNIT_ARRAY_SLOT`
+一致），free 也随之改为空操作（同其 no-op realloc 处理）。gdb 已验证四个符号串。
+
+### `sub_2E840` 调色板动画（40+ 栈变量伪影的结构化还原）
+
+40+ 个相邻栈变量（`_BYTE`/`_WORD`/`_DWORD`/`__int64` 混合，由 `qmemcpy` 从 0x2Bxxx
+静态数据填充）建模为显式 u8 数组，字节布局按小端展开，`sub_2EFD0` 按字节指针读取。
+`(x - (__CFSHL__(x>>31,2)+4*(x>>31))) >> 2` 是编译器有符号除4展开，计数器非负故 = `x/4`。
+按场景 `dword_69CF4` 分派到 9 组表之一推进 `dword_69D24` 并写 DAC。
+gdb 实测：scene2 (mod60) DAC 首字节 = 24,0,2（P_v5/P_v2/P_v6[0]），
+scene8 (mod36, 含 u32/u64 混合表) DAC 9 字节 = 57,53,18,51,38,12,45,24,7，
+与静态表逐字节相符，证明数据解析、索引、分派全对。
 | 战场寻路 | `sub_2B790` `sub_2CFA0` `sub_109B0` `sub_10DE0` | `02B790.c` `02CFA0.c` `0109B0.c` `010DE0.c` |
 | 道具/单位 | `sub_25CF0` `sub_251D0` `sub_25C90` `sub_26150` `sub_2D7E0` `sub_29050` `sub_28280` `sub_2CFD0` `sub_2D8E0` | `025CF0.c` 等 |
 | 小工具 | `sub_2AC20` `sub_2AC50` `sub_2AC80` `sub_2ACB0` `sub_23920` `sub_18AA0` `sub_18AD0` `sub_18B00` `sub_18B30` `sub_18B60` `sub_18B90` `sub_18BC0` `sub_18BF0` `sub_18C20` `sub_56509` `sub_56510` `sub_56523` `sub_5652E` | `02AC20.c` 等 |
@@ -84,8 +117,13 @@
   - 默认 READY：恒返回 bit 置位，单个 `while((inp&8)==0);` 立即退出（旧行为，零回归）。
   - 交替模式（`fdps_platform_vsync_alternating(1)` + `_reset()`）：每次读翻转 bit 3，
     原版完整 vblank 惯用法 `while((inp&8)==0); while((inp&8)!=0);` 两次读取确定退出。
-    **契约**：含成对 vsync 循环的函数须在交替模式下运行；场景层负责开启。
-    check.c 实测 10 对完整 vblank（模拟 sub_322E0 的 9+1 次）在超时内全部终止。
+  - **防死锁保护（2026-12-12，相位边界修复）**：READY 模式不再恒返回 8——连续读到
+    同一值 4 次（VSYNC_GUARD）后自动翻转。这样单个 `while((inp&8)!=0);` 循环即使
+    在默认 READY 模式下也不会死等（旧版恒 8 会永久挂起）。根本消除了"场景层忘记
+    开启交替模式就死锁"的风险，不再依赖调用方契约。重置/切模式均清零计数器。
+    **结论**：交替模式对任意 `==0`/`!=0` 循环组合最多 2 次读取必退出；READY 模式
+    靠 guard 也能退出。check.c 实测 10 对完整 vblank、sub_2BC40 混合惯用法、
+    READY 模式 `!=0` 循环均在超时内终止。
 
 ### 线性地址 vs 真实指针（2026-12-11 修正）
 
@@ -106,6 +144,181 @@
 可正常读取，`sub_251D0(0,0) = 7`（测试构造值）。`sub_2D9B0(7,&out)` 返回 idx=0、
 `out = 0x61000`，映射后 `rec[8] = 7` 命中。这证明修复前直接 cast `0x61000` 必然段错误。
 
+## 64 位 host 指针约定统一（2026-12-12，field_spawn 初始化链修复）
+
+原版是 32 位 DOS 程序，C 代码里**指针与线性地址是同一个 u32**。还原到 64-bit host 后，
+所有"u32 存指针 / int 传指针 / FDPS_PTR 映射资源指针"的地方都会因高位截断或二次加基址而崩溃。
+本轮为跑通 field_spawn 初始化链，系统性区分了两类指针并统一处理：
+
+**证据判断规则**：
+- 来自 `sub_2A110`/`sub_39940`（VFS 资源加载）的指针 → **真指针**，直接解引用，
+  绝不能 FDPS_PTR 再映射。这些块改用 `fdps_malloc32()`（`MAP_32BIT` mmap）分配，
+  使其落在低 4 GiB，从而能安全存进 u32 全局（`FDPS_AT(u32, 0x643CC)` 等）。
+- `dword_64108`/`dword_60144`（单位表/网格）→ **线性地址**，消费方统一 FDPS_PTR，
+  故改为在 fdps_orig_mem 内预留线性 slot（0x79000 / 0x7A000），不再存 malloc 真指针。
+- 86400 绘图 scratch → **真指针**，相关函数签名 `int a1` 改 `intptr_t a1`
+  （sub_2BCF0/2C0C0/2C9B0/2C430/2CFD0/17520），内部地址算术变量也用 intptr_t，
+  避免每传一层就截断一次。
+- `sub_2BFB0` 的 `order` 栈数组通过线性地址写入 → 改用 `fdps_scratch_alloc()` 预留线性空间。
+
+**平台服务新增**（均在 `platform.c`，HARNESS-ONLY）：
+- `fdps_malloc32`/`fdps_free32`：低 4 GiB 分配 + 按类型路由释放；`free` 宏重定向到 fdps_free32。
+- `fdps_fopen_ci`：DOS 大小写不敏感 fopen（游戏目录存 FIELD.VFS，代码读 "Field.vfs"）。
+- `fdps_scratch_alloc`/`fdps_scratch_free`：emulated 地址空间内的线性 scratch。
+- fdps_orig_mem 从 0xB0000 扩到 0x100000，0xC0000+ 作 scratch 区。
+
+**具体 bug 修复举例**：`sub_17520` 曾把 `dword_643DC + *(dword_643DC+off)` 误写成
+`FDPS_AT(i32, 0x643DC+off)`——后者读的是全局旁边其它变量而非 FON 资源数据；
+`game_map_draw.c` 的 sub_2C0C0 把资源指针用 FDPS_AT 读、把线性网格用真指针读，均按上述规则纠正。
+
+**result/调色板结论修正**：调色板其实是**正确的**——golden 的 73 种颜色全部精确存在于
+FDE.PAL，DAC 也字节正确。此前的 59332/64000 差异根因是**渲染了错误的地图**（scene 0
+室外图）而非调色板。
+
+**场景/相机枚举（2026-12-12 第四轮）**：
+- 枚举 scene id 0..35 + camera 偏移，与 `analysis/golden/field_spawn.png` 逐像素比对：
+  **scene 32（室内木地板地图），camera X=48 / Y=120** 是 golden 对应的场景，
+  得到 **2690/64000 差异 = 95.8% 像素精确匹配**。
+- camera 必须在 `sub_22720()` **之后**设置（该函数会清零相机）。
+- 剩余 2690 像素集中在 x=150..169,y=40..63 的一个 **NPC/角色精灵**（golden 有、还原缺），
+  属单位表/事件脚本状态（sub_14AA0 事件 VM 链），非渲染/调色板问题。
+- harness 默认已是 scene 32 / camera (48,120)，可用 `FDPS_SCENE/FDPS_CAMX/FDPS_CAMY`
+  覆盖；`make -C reconstruct field-golden` 复现该对照。verify 仍只要求 title 0 差异。
+
+### 判据化与唯一转换缝（2026-12-12 第三轮，源自 FD2/port3 经验）
+
+上一节的 64 位修复是逐个崩点调出来的。本轮从同系列 `FD2/port3` 项目学到判据并系统化：
+
+- **de-guest 判据**（FD2 `src/include/fd2_native.h:16-18`）：凡被 malloc/res_load/*_ptr
+  赋值的 u32 cell 都是真指针；4 字节 cell 用指针视图读写 8 字节会踩邻居。
+  本轮扫描确认 **26 个指针全局**（写入点+访问次数），清单见
+  `.workbuddy/memory/MEMORY.md`。不照搬 FD2 的 `#undef+extern`（会改 130 处访问点、
+  风险大），改为**类型化访问 API**：`platform.c:fdps_ptr_cells[]` 维护名单，
+  `PTR_LOAD/PTR_STORE` 校验低 4GiB 指针并拒绝非法值。
+- **应用**：`game_map_load.c` 全部资源指针读写、`load_required()`（15 处调用）
+  改走 typed API；field_spawn 真实路径跑通无告警。
+- **唯一转换缝**（FD2 `src/game/vga.h`）：`VGA_P(addr)`/`FDPS_LIN_P(addr)` 带边界检查，
+  越界返回 NULL 且只报告一次。修复 FD2 `PROGRESS.md:4481` 同类 bug 的教训——
+  `0xA0504 - 6*320` 在 uint32 下溢成 +4GiB；正确做法是先转基址再在 host 指针上做偏移。
+  **发现并修复两个真实 bug**：`game_batch2.c:116`、`game_chapter.c:33` 把裸整数
+  `656644`/`0xA0000` 当目标指针传给 sub_2F080——在 64 位上会写向绝对地址崩溃，
+  此前这两个函数未端到端执行所以没暴露。
+- check.c 加负面测试：下溢地址返回 NULL、64 位指针拒绝、非指针 cell 拒绝。
+  一键 verify 全绿，title golden 仍 0/64000。
+
+### intro_line0 / field_move 场景定位（2026-12-12 第五轮）
+
+- 把 `render_field_spawn` 泛化为 `render_field_common(dir, base, scene, camx, camy)`，
+  三个 field 场景共用；场景/相机可用 `FDPS_SCENE/FDPS_CAMX/FDPS_CAMY` 覆盖。
+- **intro_line0 = scene 32 / camera (24,72)**：枚举得出，**95.6% 像素匹配**
+  （2833/64000 差异，集中在两个角色精灵位置）。与 field_spawn 同地图、不同相机。
+- **field_move = scene 32 / camera (48,120)**（同 field_spawn）：地图区 87.5% 匹配，
+  但 golden 底部有**对白框+角色头像+3行中文**，还原帧没有 → 整体 61.7%。
+- 修复对白绘制的真实 bug：`sub_1FD50` 把线性显存地址 a1（如 0xAA2CA）当真指针写，
+  导致 field_move 对白一画就崩。改为入口处 `fdps_lin_p()` 一次转换、之后在 host
+  指针上做偏移（同时避免 a1-a2 的 uint32 下溢）。`sub_1FEA0` 保持真指针语义，
+  check.c 直接单测不受影响；全套 verify 回归通过。
+- **枚举 TXT00 的 37 个非过场对白 token，底部区匹配一律 ~15%**——没有 token 能画出
+  golden 的对白框。根因：该框由 -17 speaker 控制码 + sub_20A40 头像 blit 触发，
+  而 TXT00（FDETXT00.TXT）里没有 -17/-18；它们来自事件 VM 运行时设置的说话者。
+  **剩余障碍 = 事件 VM 链 sub_14AA0 / sub_1D960 的说话者状态**，
+  即 5 个像素 TODO 的核心，不是参数/枚举可解，需逐字还原事件脚本执行。
+
+### 事件链探索（2026-12-12 第六轮，sub_14AA0 方向）
+
+沿 sub_14AA0 深挖，得到几个**确定的结构结论**（供后续接手）：
+
+- **场景 32 的 map32.dat 预设单位数 = 0**（header byte[1]=0，byte[2]=27）。
+  所以 golden 里的 NPC/角色**不是地图预设单位**，而是事件脚本/存档队伍动态注入的。
+  `sub_22BB0` 只在 `i < dword_64114` 时从队伍 slot(0x79000) 复制单位。
+- 单位绘制链已通：`sub_2BC40 → sub_2BCF0 → sub_2CFD0 → sub_2CB30`，
+  遍历 `A_MAN_COUNT`(0x60150) 个单位调 sub_2CB30。**单位表为空 → 一个都不画**，
+  这正是三场景缺精灵的直接原因。
+- 修复了这条链上的真实 bug：`game_map_units.c` 把资源指针
+  (0x643E0/0x60138/0x643D8) 用 FDPS_PTR 当线性地址映射 → 改 PTR_LOAD 真指针；
+  0x60138 加入 ptr cells 名单；`sub_2CB30` 的 a2 参数 `int` → `intptr_t`
+  （scratch 真指针被 int 截断）。
+- **RLE case 9/11**（sub_5738B/sub_57686，精灵颜色混合 blit）从 STUB 改为
+  基于反编译+汇编的还原（game_rle_mapped.c），含 RGB555 加法混合逻辑。
+  但其 `__usercall` register ABI 依赖 gfx 结构（原版靠栈上相邻变量 v3..v6 布局），
+  host 上用显式 intptr_t[4] 结构模拟；**合成单位测试未完全对齐**（gfx 方向值/表基址
+  仍需用真实游戏状态验证），标记为 WIP。正常游戏路径不触发，不影响现有验收。
+- **合成单位注入实验结论**：手工往单位表塞记录无法复现 golden——
+  角色来自存档队伍 + 事件链，位置/朝向/sprite id 都是完整游戏流程的结果。
+  绕开事件链画精灵这条路走不通。**下一步必须正面还原 sub_14AA0 事件执行**
+  （事件记录解析 sub_16120/161F0/15850 + funcs_12A33 回调表 + 说话者状态），
+  并在 harness 中重放从游戏开始到目标帧的按键/事件序列。
+- 全部实验性注入代码已从 harness 移除；verify 全绿，title golden 仍 0/64000。
+
+### 事件链闭合集推进（第七轮，单位加载链修复）
+
+从 sub_23B90 → 章节初始化表 funcs_2A82E[0]=sub_20E60 追踪到新游戏建队链：
+`main → sub_29630 → sub_2A280(新游戏) → dword_64114=0 → sub_20E60 → sub_23B90(0)`。
+harness 原先只调 sub_29630 + sub_22720，**跳过了建队**。
+
+**关键 bug 修复（10+ 处 de-guest，全部真实 bug）**：
+1. `sub_22720` 调错函数：原版调 `sub_22BB0(scene)`（含单位加载），还原却调 `sub_227B0`
+   （只加载地图资源）→ 单位表永远为空。修正后场景32正确加载出 **9 个 NPC**
+   （map32.cod 数据），证明之前"场景32无单位"的判断是错的——map32.dat header 的 0
+   只是**预设**数，cod 文件另有单位。
+2. `game_cod_events.c` / `game_unit_setup.c` / `game_map_units.c` / `game_batch3.c`
+   一批资源指针（0x6013C/0x60140/0x64108/0x643E0/0x60138、sub_18AA0/18AD0/18B00
+   返回值、sub_23B90 的 v3/v4）被当线性地址用 FDPS_AT 映射 → 改真指针/双语义 helper
+   (`fdps_res_ptr`/`res_p`，兼容 check 里的线性地址种子)。
+3. FILE* 截断：sub_22BB0 的 v8、sub_23800→sub_23280 的 a2 曾用 `int` 存真指针 → intptr_t。
+4. sub_23280 的 v13 变量改真指针后遗留 FDPS_AT 二次映射 + v13 未初始化 → 统一 p13 直接解引用。
+5. sub_23800 的 0x60140 二次 free（平台补丁跳过）。
+
+**结果**：0..8 场景全部稳定跑通（此前多数崩溃），65 场景枚举出 59 个。
+field_spawn 开启单位加载后差异 2690→3497——**这是正确还原路径**：之前 2690 是
+"单位表碰巧为空"的近似匹配，现在 9 个 NPC 被画出但 sprite/颜色不对，差异集中在 x120-179
+精灵区与 x5-59 UI 区。scene 32 仍是唯一接近 golden 的地图（94.5%，第二名的 19 仅 29.9%）。
+
+### RLE case 9/11 gfx ABI 攻克（第八轮）
+
+从汇编逐字节推导清楚 gfx ABI（推翻此前 WIP 猜测）：
+
+- sub_2CB30 汇编 `mov [ebp+var_40], offset dword_653F0` / `mov [ebp+var_38], offset byte_643F0`
+  ——gfx[0]/gfx[2] 是**GUEST LINEAR 地址**（0x653F0 blend 表数组、0x643F0 RGB cube），
+  不是数值、也不是真指针。此前 gfx[0]=0 靠硬编码 0x653F0 补偿，属误打误撞。
+- dword_653F0 是 **18×256 dword 数组**（sub_2ACF0 用 dword_2ABD0 的 18 系数生成），
+  byte_643F0 是 **16³=4096 字节 RGB cube**。
+- dir>8: d=16-dir, tabA=base+(d<<10), tabB=+0x2400；dir<=8 相反。
+  blend: `v=(tabA[sprite_byte]+tabB[dst])>>4 & 0x0F0F0F; out=cube[(v&0xFFFF)|(v>>12)]`。
+  此前 WIP 把 sprite_byte 固定传 0（透明色）→ blend 永远只输出背景色。
+- 重写 sub_5738B/sub_57686（game_rle_mapped.c），gfx 构造改线性地址
+  （game_map_units.c），并在 check.c 加 case9 单测固化 ABI 契约。verify 全绿。
+
+**但 field_spawn 差异仍 3497（第九轮追查，纠正上一轮误判）**：
+
+- 上一轮说"src 全是 0xD7 = 空帧"是**错的**。0xD7 属于 RLE 0xC0-0xFF 的 skip 分支，
+  n=(0xD7&0x3F)+1=24 = 跳过整行，是**正常的透明行编码**。ICON.CEL 的 12 帧表
+  （0x30000 slot，offset 0x5a0/0x71b/...）数据完全有效，含真实 RLE token。
+- 0x643E0 = **Shadow.cel**（阴影），case 9 的阴影遍全 skip 是合理的；
+  角色遍走 0x60138（ICON.CEL），unit0 idx=0、unit1 idx=12，都画出角色了。
+- **真正差异：角色不是同一个**。放大对比证实 golden 是"上方红蓝帽子角色"，
+  还原帧是"下方金发粉衣角色"——两个不同 sprite，且垂直位置差约 20px。
+  golden 的红蓝角色应是**玩家主角**（sub_23B90(0) 创建，sprite id 0），
+  而还原帧画的是 COD 事件加载的 NPC（sprid 126/139, unit[0..1]）。
+- 玩家主角未进单位表的原因：sub_22BB0 的队伍复制循环被 `if (dword_64118 != 0)`
+  包住，而场景32运行时 `dword_64118=0`（map.dat 预设单位数），整个循环跳过 →
+  sub_23B90(0) 建立的玩家记录永远复制不进来。当前 9 个单位全由 COD 事件
+  （sub_23800→sub_23280→sub_24D40）动态添加，不含玩家。
+- **队伍复制已修（第十轮）**：sub_22BB0 里把单位数上界从 `dword_64118`
+  （map 预设单位数，场景32=0）改为 `max(64118, 64114)`，使当预设为0但队伍非空时
+  队伍成员也进单位表（玩家由 sub_23B90(0) 创建，sprite id=0）。
+  同时修了这段分支里资源指针 0x60140 当线性地址的 de-guest bug 与越界读。
+  实测：带 chapter init 时单位表 9→10，u[0]=玩家(spr=0,type=2)，COD 单位从 u[1] 起。
+- **但玩家进表并未改善匹配**：枚举玩家格子位置 (6-9, 5-7)，最佳 diff=3528
+  > 原基线 3497；放大对比显示玩家精灵没画在 golden 角色位置。
+  这说明 **golden 的红蓝角色不是玩家主角(sprite 0)**，很可能是某个 COD 单位
+  （sprite 125/140/141/142 等尚未渲染的特殊单位）或需要事件链设置的状态。
+  玩家复制修复本身正确（默认路径 party=0 时行为不变，3497 基线保持），
+  但它不是 golden 差异的解。verify 全绿。
+- **下一步**：转向查 golden 红蓝角色的真实来源——候选是 COD 事件里 flag21=1..18
+  的特殊单位（evt 2-8/16-26，sprite 125/140/141/142），它们当前可能因
+  `sub_23800` 的 `flag21==a2(a2=0)` 过滤未被绘制。用 FDPS_PARTY_XY 可覆盖玩家位置调试。
+
 ## 与旧原型的关键差异（已用反编译证实）
 
 - 旧 `host/fdps_battle.c` 直接以 `attr[+2]` 为移动代价；原版是
@@ -113,6 +326,33 @@
 - 旧 `host/fdps_game.c` 的事件类型 0..5（含“金钱”事件）在原版 `sub_1D960`
   中不存在；原版按 0 / 1 / 2 / >=3 分派，4 写 `g_game_state=2`，5 写 1。
 - 旧原型大量伤害/AI 常量在反编译中找不到对应物，已不再作为事实来源。
+
+## 场景回放 harness（`reconstruct/scene_harness.c`，2026-12-12）
+
+目标：用还原代码驱动场景帧并导出 0xA0000 帧缓冲 + DAC 供 golden 像素对照。
+采用用户选定的"完整 main 循环"路线，实际落地为分层实现：
+
+**已完成**：
+- **DOS 运行时服务**（`platform.c`）：`fdps_platform_ticker_start/stop/frame_tick`
+  模拟原版 IRQ0 定时器递增 `dword_69D64`（帧计数器）——原版所有
+  `while(v == dword_69D64);` 帧等待循环在 host 上靠它推进，否则死锁。默认不启动，
+  测试用手动 tick；harness 启动 60Hz ticker 线程。
+- **场景脚本驱动**：`scene_harness <scene> [game_dir] [out_dir]`，键盘注入接口
+  `inject_key()` 写原版 0x7000F 环形缓冲（供后续 intro/move 场景）。
+- **title 场景**：由还原原语（sub_2A110/sub_22F10/sub_2D930）逐字复刻 sub_2A280
+  菜单帧，harness 导出后 `fdps_golden.py compare --scene title` = **0/64000 差异**。
+  已接入 `make -C reconstruct harness-golden` 与一键 `fdps_verify.sh`。
+
+**边界（诚实记录，未打通）**：
+- 完整 main 循环传递依赖约 261 个函数，剔除 CRT/音频/CD 后仍需还原
+  `sub_2B870`（地图交互主循环，STUB）+ 5 个像素 TODO
+  （`sub_16A90`/`sub_15460`/`sub_2DEF0`/`sub_14AA0`/`sub_2E7A0`）。
+- `field_spawn` 的初始化链已修复并跑通（2026-12-12 第二轮），见下节。
+  像素对照暂未通过（调色板阶段差异），但渲染管线端到端不再崩溃。
+- 非像素平台路径（视频播放 sub_30CB0→外部 fd.exe、CD 检查、存档 UI、
+  AIL 音频 0x3E/0x3F 段）不影响像素帧，harness 不驱动；完整可玩版需另做平台模拟。
+- 结论：title 已可端到端回放验收；其余 3 个 golden 场景的障碍已精确定位，
+  需先修资源初始化链 + 还原 6 个像素函数，非单纯"建 harness"可解决。
 
 ## 验证
 

@@ -13,6 +13,12 @@
  * all field offsets are verbatim from the Hex-Rays output.
  */
 #include "fdps_orig.h"
+
+/* Runtime resource globals hold real malloc32 pointers; unit tests seed a
+ * guest linear address inside the segment image. Accept both representations. */
+static intptr_t fdps_res_ptr(u32 v) {
+    return v < FDPS_MEM_SIZE ? (intptr_t)FDPS_PTR(void, v) : (intptr_t)v;
+}
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -23,7 +29,7 @@ int sub_23280(int a1, intptr_t a2, char a3) {
     u32 v7;
     unsigned int v9;
     char v10 = 0, v11 = 0;
-    int v12, v13;
+    int v12;
     int k, j, i;
     i16 v15, v16, v17;
     char v18;
@@ -46,9 +52,9 @@ int sub_23280(int a1, intptr_t a2, char a3) {
     }
 
     v12 = sub_2CFA0(FDPS_AT(i32, 0x60150));
-    int v3 = FDPS_AT(i32, 0x60140) + 6 * a1;
-    v23 = FDPS_AT(i16, v3 + 11);
-    v24 = FDPS_AT(i16, v3 + 13);
+    intptr_t v3 = fdps_res_ptr(FDPS_AT(u32, 0x60140)) + 6 * a1;
+    v23 = *(i16 *)(v3 + 11);
+    v24 = *(i16 *)(v3 + 13);
     sub_10B20();
     sub_10B90(0);
     sub_10B90(1);
@@ -78,34 +84,34 @@ int sub_23280(int a1, intptr_t a2, char a3) {
     }
 
     sub_10B20();
-    v13 = FDPS_AT(i32, 0x6013C) + 26 * a1 + 131;
-    v9 = FDPS_AT(u8, v13 + 1);
-    v15 = FDPS_AT(u8, v13 + 4);
-    v18 = FDPS_AT(u8, v13);
+    intptr_t p13 = fdps_res_ptr(FDPS_AT(u32, 0x6013C)) + 26 * a1 + 131;
+    v9 = *(u8 *)(p13 + 1);
+    v15 = *(u8 *)(p13 + 4);
+    v18 = *(u8 *)p13;
     if (v9 < 0x3C) {
-        v19 = sub_18AA0((int)v9);
-        v7 = (u32)sub_18AD0((int)v9);
-        v16 = (i16)((v15 - 1) * FDPS_AT(u8, v7 + 6) + FDPS_AT(i16, v19 + 3));
-        v17 = (i16)(FDPS_AT(u8, v7 + 8) * (v15 - 1) + FDPS_AT(i16, v19 + 5));
-        v26 = FDPS_AT(i16, v19 + 18);
-        v27 = FDPS_AT(i16, v19 + 20);
-        v20 = FDPS_AT(i16, v19 + 22);
-        FDPS_AT(u8, v12 + 31) = FDPS_AT(u8, v19);
-        FDPS_AT(u8, v12 + 32) = FDPS_AT(u8, v19 + 1);
-        FDPS_AT(i16, v12 + 55) = (i16)(v15 * FDPS_AT(u8, v7) + v26);
-        FDPS_AT(i16, v12 + 57) = (i16)(v15 * FDPS_AT(u8, v7 + 2) + v27);
-        FDPS_AT(u8, v12 + 59) = FDPS_AT(u8, v19 + 7);
-        FDPS_AT(i16, v12 + 62) = (i16)(v15 * FDPS_AT(u8, v7 + 4) + v20);
+        intptr_t p19 = fdps_res_ptr((u32)sub_18AA0((int)v9));
+        intptr_t p7 = fdps_res_ptr((u32)sub_18AD0((int)v9));
+        v16 = (i16)((v15 - 1) * *(u8 *)(p7 + 6) + *(i16 *)(p19 + 3));
+        v17 = (i16)(*(u8 *)(p7 + 8) * (v15 - 1) + *(i16 *)(p19 + 5));
+        v26 = *(i16 *)(p19 + 18);
+        v27 = *(i16 *)(p19 + 20);
+        v20 = *(i16 *)(p19 + 22);
+        FDPS_AT(u8, v12 + 31) = *(u8 *)(p19);
+        FDPS_AT(u8, v12 + 32) = *(u8 *)(p19 + 1);
+        FDPS_AT(i16, v12 + 55) = (i16)(v15 * *(u8 *)(p7) + v26);
+        FDPS_AT(i16, v12 + 57) = (i16)(v15 * *(u8 *)(p7 + 2) + v27);
+        FDPS_AT(u8, v12 + 59) = *(u8 *)(p19 + 7);
+        FDPS_AT(i16, v12 + 62) = (i16)(v15 * *(u8 *)(p7 + 4) + v20);
     } else {
-        v6 = sub_18B00((int)v9 - 60);
-        v16 = (i16)(FDPS_AT(i16, v6 + 2) * v15);
-        v17 = (i16)(FDPS_AT(u8, v6 + 4) * v15);
-        FDPS_AT(u8, v12 + 31) = FDPS_AT(u8, v6);
-        FDPS_AT(u8, v12 + 32) = FDPS_AT(u8, v6 + 1);
-        FDPS_AT(i16, v12 + 55) = (i16)(FDPS_AT(u8, v6 + 5) * v15);
-        FDPS_AT(i16, v12 + 57) = (i16)(FDPS_AT(u8, v6 + 6) * v15);
-        FDPS_AT(i16, v12 + 62) = (i16)(FDPS_AT(u8, v6 + 7) * v15);
-        FDPS_AT(u8, v12 + 59) = FDPS_AT(u8, v6 + 8);
+        intptr_t p6 = fdps_res_ptr((u32)sub_18B00((int)v9 - 60));
+        v16 = (i16)(*(i16 *)(p6 + 2) * v15);
+        v17 = (i16)(*(u8 *)(p6 + 4) * v15);
+        FDPS_AT(u8, v12 + 31) = *(u8 *)(p6);
+        FDPS_AT(u8, v12 + 32) = *(u8 *)(p6 + 1);
+        FDPS_AT(i16, v12 + 55) = (i16)(*(u8 *)(p6 + 5) * v15);
+        FDPS_AT(i16, v12 + 57) = (i16)(*(u8 *)(p6 + 6) * v15);
+        FDPS_AT(i16, v12 + 62) = (i16)(*(u8 *)(p6 + 7) * v15);
+        FDPS_AT(u8, v12 + 59) = *(u8 *)(p6 + 8);
     }
 
     FDPS_AT(u8, v12) = (u8)v10;
@@ -121,31 +127,31 @@ int sub_23280(int a1, intptr_t a2, char a3) {
     FDPS_AT(u8, v12 + 8) = (u8)v9;
     FDPS_AT(u8, v12 + 9) = 0;
 
-    if (FDPS_AT(u8, v13 + 5) == 255) {
+    if (*(u8 *)(p13 + 5) == 255) {
         FDPS_AT(u8, v12 + 10) = 64;
-        FDPS_AT(u8, v12 + 11) = FDPS_AT(u8, v13 + 6);
+        FDPS_AT(u8, v12 + 11) = *(u8 *)(p13 + 6);
         FDPS_AT(u8, v12 + 12) = 0x80;
     } else {
         FDPS_AT(u8, v12 + 10) = 64;
-        FDPS_AT(u8, v12 + 11) = FDPS_AT(u8, v13 + 5);
+        FDPS_AT(u8, v12 + 11) = *(u8 *)(p13 + 5);
         FDPS_AT(u8, v12 + 12) = 64;
-        FDPS_AT(u8, v12 + 13) = FDPS_AT(u8, v13 + 6);
+        FDPS_AT(u8, v12 + 13) = *(u8 *)(p13 + 6);
     }
 
     for (k = 0; k < 6; ++k) {
-        FDPS_AT(u8, v12 + 2 * k + 14) = FDPS_AT(u8, k + v13 + 7) == 255 ? 0x80 : 0;
-        FDPS_AT(u8, 2 * k + v12 + 15) = FDPS_AT(u8, k + v13 + 7);
+        FDPS_AT(u8, v12 + 2 * k + 14) = *(u8 *)(p13 + 7 + k) == 255 ? 0x80 : 0;
+        FDPS_AT(u8, 2 * k + v12 + 15) = *(u8 *)(p13 + 7 + k);
     }
     memset(FDPS_PTR(void, v12 + 34), 0, 6);
-    memmove(FDPS_PTR(void, v12 + 26), FDPS_PTR(void, v13 + 13), 4);
-    FDPS_AT(u8, v12 + 30) = FDPS_AT(u8, v13 + 25);
+    memmove(FDPS_PTR(void, v12 + 26), (void *)(p13 + 13), 4);
+    FDPS_AT(u8, v12 + 30) = *(u8 *)(p13 + 25);
     FDPS_AT(u8, v12 + 33) = (u8)v15;
-    FDPS_AT(u8, v12 + 49) = FDPS_AT(u8, v13 + 22);
-    FDPS_AT(i16, v12 + 50) = FDPS_AT(i16, v13 + 23);
-    FDPS_AT(u8, v12 + 52) = FDPS_AT(u8, v13 + 17);
-    FDPS_AT(u8, v12 + 53) = FDPS_AT(u8, v13 + 18);
-    FDPS_AT(u8, v12 + 54) = FDPS_AT(u8, v13 + 19);
-    FDPS_AT(u8, v12 + 61) = FDPS_AT(u8, v13 + 20);
+    FDPS_AT(u8, v12 + 49) = *(u8 *)(p13 + 22);
+    FDPS_AT(i16, v12 + 50) = *(i16 *)(p13 + 23);
+    FDPS_AT(u8, v12 + 52) = *(u8 *)(p13 + 17);
+    FDPS_AT(u8, v12 + 53) = *(u8 *)(p13 + 18);
+    FDPS_AT(u8, v12 + 54) = *(u8 *)(p13 + 19);
+    FDPS_AT(u8, v12 + 61) = *(u8 *)(p13 + 20);
     FDPS_AT(u8, v12 + 60) = FDPS_AT(u8, v12 + 6) == 2 ? 0 : (u8)-1;
     FDPS_AT(i16, v12 + 64) = v16;
     FDPS_AT(i16, v12 + 66) = v16;
@@ -169,13 +175,15 @@ int sub_23800(int a1, int a2, char a3) {
     }
     sprintf(v4, "map%02d.cod", a1);
     sub_293D0((intptr_t)v5, v4, FDPS_PTR(int, 0x60140));
-    for (int i = 0; FDPS_AT(u8, 0x6013C + 2) > i; ++i) {
-        int v8 = 0x6013C + 26 * i + 131;
-        if (FDPS_AT(u8, v8 + 21) == (u8)a2)
-            sub_23280(i, (int)(intptr_t)v6, a3);
+    for (int i = 0; *(u8 *)(fdps_res_ptr(FDPS_AT(u32, 0x6013C)) + 2) > i; ++i) {
+        intptr_t v8 = fdps_res_ptr(FDPS_AT(u32, 0x6013C)) + 26 * i + 131;
+        if (*(u8 *)(v8 + 21) == (u8)a2)
+            sub_23280(i, (intptr_t)v6, a3);
     }
     fclose(v6);
-    free(FDPS_PTR(void, FDPS_AT(u32, 0x60140)));
+    /* PLATFORM-PATCH: sub_22BB0 already freed dword_60140 before calling us;
+     * sub_293D0 above may hand back the same cached malloc32 block, so freeing
+     * here double-frees on the host. Keep the global but skip the second free. */
     FDPS_AT(u32, 0x60140) = 0;
     return (int)(uintptr_t)v5; /* original: return free(v5) */
 }

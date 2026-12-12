@@ -7,6 +7,9 @@
 #include <string.h>
 #include <unistd.h>
 
+/* case 9/11 reconstructed in game_rle_mapped.c (not in the common header) */
+char sub_5738B(int a1, intptr_t gfx, u8 *dst, u8 *src);
+
 int main(int argc, char **argv, char **envp) {
     (void)argc; (void)argv; (void)envp;
 
@@ -144,6 +147,28 @@ int main(int argc, char **argv, char **envp) {
         sub_56927(tok3, dst3, 0, (uintptr_t)gfx);
         u8 expect = (u8)(0x20 + (0x0F & (0x10 + 5)));
         assert(dst3[0] == expect && dst3[1] == expect && dst3[2] == expect);
+    }
+
+    /* --- RLE case 9 (sub_5738B): RGB555 additive blend via gfx ABI.
+     * gfx[0]=0x653F0 (blend-table linear base), [1]=dir=10, [2]=0x643F0
+     * (RGB cube), [3]=0.  dir>8 => d=6, tabA=base+6*1024, tabB=+0x2400.
+     * One solid pixel with sprite colour index 1 blends tabA[1]+tabB[dst]. */
+    {
+        intptr_t gfx[4] = { 0x653F0, 10, 0x643F0, 0 };
+        u32 *tab_a = FDPS_PTR(u32, 0x653F0 + (6 << 10));
+        u32 *tab_b = FDPS_PTR(u32, 0x653F0 + (6 << 10) + 0x2400);
+        u8 *cube = FDPS_PTR(u8, 0x643F0);
+        tab_a[0] = 0; tab_a[1] = 0x001010;
+        tab_b[0] = 0;
+        for (int i = 0; i < 4096; ++i) cube[i] = (u8)(i & 0xFF);
+        FDPS_AT(i16, 0x70024) = 1; FDPS_AT(i16, 0x70022) = 1;
+        FDPS_AT(i32, 0x70030) = 0;
+        u8 src9[4] = { 0x00, 0x01, 0, 0 };  /* solid n=1, colour index 1 */
+        u8 dst9[8] = { 0 };
+        sub_5738B(0, (intptr_t)gfx, dst9, src9);
+        u32 v = (tab_a[1] + tab_b[0]) >> 4;  /* 0x101 */
+        u8 expect9 = cube[(v & 0xFFFF) | (v >> 12)];
+        assert(dst9[0] == expect9 && dst9[0] != 0);
     }
 
     /* --- Stage 2 exact port: sub_14540 SAF playback advance --- */
@@ -474,9 +499,42 @@ int main(int argc, char **argv, char **envp) {
 
     /* --- Platform shims --- */
     {
+        /* Checked address-conversion seam (VGA_P / FDPS_LIN_P).
+         * Ported from FD2/port3: one seam, bounds-checked, and no uint32
+         * arithmetic folded into the address argument. */
+        assert(VGA_P(FDPS_VGA_BASE) == FDPS_PTR(u8, 0xA0000));
+        assert(VGA_P(0xA0504) == FDPS_PTR(u8, 0xA0504));
+        /* the FD2 0x9FD84 bug: 0xA0504 - 6*320 wraps below 0xA0000 in uint32;
+         * the seam must reject it instead of returning a wild +4GiB pointer. */
+        assert(VGA_P(0xA0504u - 6u * 320u) == NULL);
+        /* correct idiom: convert the base first, then offset in host math */
+        assert(VGA_P(0xA0504) - 6u * 320u == FDPS_PTR(u8, 0x9FD84));
+        assert(FDPS_LIN_P(0x60120) == FDPS_PTR(u8, 0x60120));
+        assert(FDPS_LIN_P(0x200000) == NULL);  /* beyond emulated image */
+        /* Typed pointer-cell access (de-guest rule): a real low-4GiB pointer
+         * round-trips; a 64-bit pointer is refused (would truncate). */
+        {
+            void *lowp = (void *)(uintptr_t)0x12345000u;
+            void *highp = (void *)(uintptr_t)0x555555555000ull;
+            u32 saved = FDPS_AT(u32, 0x643CC);
+            PTR_STORE(0x643CC, lowp);
+            assert(PTR_LOAD(0x643CC) == lowp);
+            PTR_STORE(0x643CC, highp);          /* refused, logged */
+            assert(PTR_LOAD(0x643CC) == lowp);  /* unchanged */
+            PTR_STORE(0x643CC, (void *)(uintptr_t)saved);
+            assert(PTR_LOAD(0x643CC) != NULL || saved == 0);
+            assert(PTR_LOAD(0x60150) == NULL);  /* 0x60150 is scalar, not ptr cell */
+        }
+
         assert(j___delay(12345) == 0);
         /* default READY mode: lone `while((inp&8)==0);` exits at once */
+        fdps_platform_vsync_reset();
         assert((fdps_platform_inp(986) & 8) != 0);
+        /* DEADLOCK GUARD: a `while((inp&8)!=0);` in READY mode would hang on
+         * a pure-constant shim; after VSYNC_GUARD repeats bit 3 auto-flips,
+         * so this loop terminates without any mode switch. */
+        fdps_platform_vsync_reset();
+        while ((fdps_platform_inp(986) & 8) != 0) ;
         /* ALTERNATING mode: paired full-vblank idiom terminates.
          * Sequence after reset: 8 (==0 wait exits), 0 (!=0 wait exits), 8... */
         fdps_platform_vsync_alternating(1);
@@ -492,6 +550,14 @@ int main(int argc, char **argv, char **envp) {
             while ((fdps_platform_inp(986) & 8) != 0) ;
         }
         assert((fdps_platform_inp(986) & 8) != 0); /* still in phase after 10 pairs */
+        /* sub_2BC40 mixed idiom: lone `==0` (outer), then sub_2E840's
+         * internal sub_2EFD0 `==0`, then `!=0` (outer end). In alternating
+         * mode each wait needs at most 2 reads to see its exit value, so
+         * this mixed sequence cannot deadlock regardless of phase. */
+        fdps_platform_vsync_reset();
+        while ((fdps_platform_inp(986) & 8) == 0) ;    /* sub_2BC40 outer */
+        while ((fdps_platform_inp(986) & 8) == 0) ;    /* sub_2EFD0 inside sub_2E840 */
+        while ((fdps_platform_inp(986) & 8) != 0) ;    /* sub_2BC40 outer end */
         fdps_platform_vsync_alternating(0);        /* restore READY for later tests */
         /* sub_20C30 is an integration path: it loads CHAPTER.SAF via a 32-bit
          * near pointer into the 9-word effect context, which a 64-bit host
@@ -661,6 +727,38 @@ int main(int argc, char **argv, char **envp) {
         FDPS_AT(i32, A_MAN_COUNT) = saved_cnt;
         FDPS_AT(i32, A_GAME_STATE) = saved_state;
         FDPS_AT(i32, A_SCENE_ID) = saved_scene;
+    }
+
+    /* --- batch-3 layer 0: recursion-depth counters + thunks --- */
+    {
+        i32 saved = FDPS_AT(i32, 0x605F6);
+        FDPS_AT(i32, 0x605F6) = 10;
+        assert(sub_444FC() == 11 && FDPS_AT(i32, 0x605F6) == 11);
+        assert(sub_44509() == 10 && FDPS_AT(i32, 0x605F6) == 10);
+        assert(sub_3D7B4() == 11);
+        assert(sub_3D7B9() == 10);
+        assert(FDPS_AT(i32, 0x605F6) == 10);
+        FDPS_AT(i32, 0x605F6) = saved;
+    }
+
+    /* --- batch-3: sub_39A60 uppercase-name table lookup --- */
+    {
+        /* header 11 bytes: name[0..4], u16 table_offset@5, u32 count@7 */
+        u8 table[11 + 2 * 26];
+        memset(table, 0, sizeof table);
+        memcpy(table, "KEYAB", 5);
+        u16 off = 11; memcpy(table + 5, &off, 2);
+        u32 cnt = 2;  memcpy(table + 7, &cnt, 4);
+        u8 *e0 = table + 11, *e1 = table + 11 + 26;
+        memcpy(e0, "ALPHA\0", 6);  u32 val0 = 100; memcpy(e0 + 13, &val0, 4); i32 ret0 = 7; memcpy(e0 + 22, &ret0, 4);
+        memcpy(e1, "BETA\0", 5);   u32 val1 = 200; memcpy(e1 + 13, &val1, 4); i32 ret1 = 9; memcpy(e1 + 22, &ret1, 4);
+        char key[8] = "alpha";
+        u32 out = 0;
+        int r = sub_39A60((intptr_t)table, (intptr_t)key, &out);
+        assert(r == (int)((intptr_t)table + 7) && out == 100);  /* hit entry 0 */
+        char miss[8] = "gamma";
+        out = 0;
+        assert(sub_39A60((intptr_t)table, (intptr_t)miss, &out) == 0);
     }
 
     printf("FDPS reconstruction checks passed\n");

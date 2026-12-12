@@ -137,7 +137,7 @@ int sub_34290(int a1, int a2) {
  * PLATFORM-PATCH: v7 is _WORD[10] in the original but used as a byte string
  * (sprintf/strlen/strcat); modelled as u8[20] and the one 16-bit write
  * (v7[0] = word_615AC) done explicitly via u16*. */
-unsigned int sub_17520(int a1, int a2, int a3, int a4, char a5) {
+unsigned int sub_17520(intptr_t a1, int a2, int a3, int a4, char a5) {
     unsigned int result;
     u8 v6[20], v7[20], v8[8];
     int v9, v10, i, v12;
@@ -178,8 +178,13 @@ unsigned int sub_17520(int a1, int a2, int a3, int a4, char a5) {
                 default:  v12 = 0; break;
             }
         }
-        v10 = FDPS_AT(i32, 0x643DC) +
-              FDPS_AT(i32, 0x643DC + 4 * (v12 + 13 * FDPS_AT(i32, 0x6000C)) + 15);
+        /* decomp: dword_643DC + *(_DWORD *)(dword_643DC + ...). dword_643DC
+         * holds a real FON resource pointer; read through it, not via FDPS_AT
+         * on the global's own address (which would read neighbouring globals). */
+        {
+            intptr_t fon = (intptr_t)FDPS_AT(u32, 0x643DC);
+            v10 = (int)(fon + *(u32 *)(fon + 4 * (v12 + 13 * FDPS_AT(i32, 0x6000C)) + 15));
+        }
         sub_5664B(v10, a1 + 6 * i, 6, 8, a2, 0, 0);
     }
     return result;

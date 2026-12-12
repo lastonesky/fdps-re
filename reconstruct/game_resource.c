@@ -30,7 +30,7 @@ int sub_39700(intptr_t a1, u8 *a2) {
 }
 
 u32 *sub_39820(intptr_t a1) {
-    FILE *v3 = fopen((const char *)a1, "rb");
+    FILE *v3 = fdps_fopen_ci((const char *)a1, "rb");  /* DOS case-insensitive */
     u32 *v5 = NULL;
     if (v3 != 0) {
         u32 v4;
@@ -62,10 +62,12 @@ intptr_t sub_39940(const char *a1, intptr_t a2) {
         printf("Can't find the string: %s\n", a1);
     } else {
         memcpy(v3, (const void *)(a2 + 4), 13);
-        FILE *v8 = fopen(v3, "rb");
+        FILE *v8 = fdps_fopen_ci(v3, "rb");  /* DOS case-insensitive */
         if (v8 != 0) {
             int v5 = (int)*(u32 *)(a2 + 26 * v4 + 30);
-            v7 = (intptr_t)malloc(v5);
+            /* resource pointers are stored in u32 globals by callers -> must
+             * live in the low 4 GiB on a 64-bit host */
+            v7 = (intptr_t)fdps_malloc32(v5);
             if (v7 != 0) {
                 int v6 = (int)*(u32 *)(a2 + 26 * v4 + 39);
                 fseek(v8, v6, 0);

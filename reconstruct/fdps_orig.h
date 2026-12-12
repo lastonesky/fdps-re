@@ -7,6 +7,21 @@
 
 #include <stdint.h>
 #include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+/* HARNESS-ONLY 64-bit fix: blocks allocated with fdps_malloc32() live in the
+ * low 4 GiB so they survive u32 storage. They must be released with munmap,
+ * not libc free(). Route all free() calls through fdps_free32(), which
+ * dispatches by allocation kind. platform.c defines FDPS_IMPL to opt out. */
+void *fdps_malloc32(size_t size);
+void  fdps_free32(void *p);
+FILE *fdps_fopen_ci(const char *name, const char *mode);
+intptr_t fdps_scratch_alloc(size_t size);  /* returns LINEAR address */
+void fdps_scratch_free(intptr_t linear);
+#ifndef FDPS_IMPL
+#define free(p) fdps_free32((void *)(p))
+#endif
 
 typedef uint8_t  u8;
 typedef uint16_t u16;
@@ -32,10 +47,50 @@ unsigned fdps_platform_inp(unsigned port);
  * read to return bit set. */
 void  fdps_platform_vsync_alternating(int enable);
 void  fdps_platform_vsync_reset(void);
+/* HARNESS-ONLY: DOS timer-interrupt emulation. The original increments
+ * dword_69D64 (frame counter) via a hardware timer; the reconstruction has
+ * no such interrupt, so the scene harness can start a ticker thread (or
+ * drive ticks manually) to keep `while(v == frame_counter);` waits moving. */
+void  fdps_platform_ticker_start(int microseconds_per_tick);
+void  fdps_platform_ticker_stop(void);
+void  fdps_platform_frame_tick(void);
 int   fdps_stub(unsigned ea, const char *what); /* prints + aborts */
 
+/* Size of the emulated guest address space (image 0x00000..0xAFA9F plus a
+ * high scratch region 0xC0000+). fdps_orig_mem is calloc'd to this. */
+#define FDPS_MEM_SIZE      0x100000u
+/* Mode-13h VGA window: 320*200 bytes at guest linear 0xA0000. */
+#define FDPS_VGA_BASE      0xA0000u
+#define FDPS_VGA_SIZE      0xFA00u
+
+/* Raw, unchecked fast path (used everywhere; addresses come from the segment
+ * images or checked seams). For untrusted/computed guest addresses use the
+ * checked seams below. */
 #define FDPS_PTR(type, ea) ((type *)(void *)(fdps_orig_mem + (uintptr_t)(ea)))
 #define FDPS_AT(type, ea)  (*FDPS_PTR(type, ea))
+
+/* HARNESS-ONLY: the ONE conversion seam from a guest linear address to a host
+ * pointer. Ported from FD2/port3 src/game/vga.h + tables.c. Returns NULL and
+ * reports once on an out-of-range address instead of silently wrapping:
+ *   - VGA_P: guest address inside the 0xA0000 mode-13h window.
+ *   - FDPS_LIN_P: any guest address inside the emulated image.
+ * IMPORTANT: never fold row/column arithmetic into the argument. Compute the
+ * base pointer first, THEN add offsets in host pointer math, so a value like
+ * 0xA0504 - 6*320 cannot wrap below 0xA0000 inside a uint32 and become a
+ * ~+4GiB wild pointer (the FD2 0x9FD84 bug). */
+u8 *fdps_vga_p(u32 addr, const char *ctx);
+u8 *fdps_lin_p(u32 addr, const char *ctx);
+#define VGA_P(addr)     fdps_vga_p((u32)(addr), __func__)
+#define FDPS_LIN_P(addr) fdps_lin_p((u32)(addr), __func__)
+
+/* Typed access for pointer-valued guest globals (de-guest rule). New code
+ * should use these instead of raw FDPS_AT(u32,...) on the cells listed in
+ * platform.c:fdps_ptr_cells. They validate that the stored u32 is a real
+ * low-4GiB pointer (or 0) and refuse 64-bit pointers on store. */
+void *fdps_ptr_load(u32 cell, const char *ctx);
+void  fdps_ptr_store(u32 cell, void *p, const char *ctx);
+#define PTR_LOAD(cell)  fdps_ptr_load((u32)(cell), __func__)
+#define PTR_STORE(cell, p) fdps_ptr_store((u32)(cell), (void *)(p), __func__)
 #define BYTE2(x)  (((x) >> 16) & 0xFF)
 #define HIBYTE(x) (((x) >> 8) & 0xFF)
 
@@ -118,10 +173,10 @@ int  sub_2FFC0(int a1, int a2, int a3, int a4, int a5, int a6,
               int a7, int a8, int a9, int a10, int a11);
 int  sub_2BFB0(int a1);
 int  sub_20C30(void);
-int  sub_2BCF0(int a1);
-int  sub_2C0C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
-int  sub_2C9B0(int a1, int a2, int a3, int a4);
-int  sub_2C430(int a1);
+int  sub_2BCF0(intptr_t a1);
+int  sub_2C0C0(intptr_t a1, intptr_t a2, intptr_t a3, intptr_t a4, int a5, int a6, intptr_t a7, int a8);
+int  sub_2C9B0(int a1, int a2, int a3, intptr_t a4);
+int  sub_2C430(intptr_t a1);
 
 /* Map tile visibility flags */
 u8  *sub_10C30(int a1, int a2);
@@ -140,7 +195,7 @@ int  sub_22720(void);
 
 /* Map unit rendering */
 int  sub_2CA60(int a1, int a2);
-int  sub_2CB30(int a1, int a2);
+int  sub_2CB30(int a1, intptr_t a2);
 
 /* Shutdown teardown */
 int  sub_56588(void);
@@ -174,7 +229,8 @@ int  sub_1FEA0(intptr_t a1, int a2, u8 *a3, char a4);
 int  sub_1FD50(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
 int  sub_1FF30(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7);
 int  sub_2D9B0(int a1, intptr_t *a2);
-void sub_20A40(int a1, int a2, int a3);
+int  sub_20A40(int a1, int a2, int a3);  /* 0x20A40 reconstructed in game_batch2.c */
+void sub_177C0(int a1, int a2, int a3);  /* 0x177C0 FACE.CEL loader */
 int  sub_2D930(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7, char a8);
 int  sub_5664B(intptr_t a1, intptr_t a2, int a3, i16 a4, int a5, intptr_t a6, char a7);
 
@@ -186,7 +242,7 @@ int  sub_2D7E0(int a1);
 int  sub_29050(int a1);
 intptr_t sub_293D0(intptr_t a1, const char *a2, int *a3);
 int  sub_28280(int a1, int a2);
-int  sub_2CFD0(int a1);
+int  sub_2CFD0(intptr_t a1);
 int  sub_2F080(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6);
 int  sub_309C0(void);
 int  sub_30960(int a1);
@@ -205,7 +261,7 @@ int  sub_23950(void);
 int  sub_15B80(int a1, int a2, int a3);
 int  sub_25110(int a1, int a2);
 int  sub_34290(int a1, int a2);
-unsigned int sub_17520(int a1, int a2, int a3, int a4, char a5);
+unsigned int sub_17520(intptr_t a1, int a2, int a3, int a4, char a5);
 int  sub_15BD0(void);
 unsigned int sub_320E0(int a1, int a2);
 int  sub_2DDC0(int a1, int a2, int a3);
@@ -217,6 +273,28 @@ int  sub_137E0(int a1, int a2);
 int  sub_13670(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
 int  sub_1F4E0(int a1, char a2, int a3);
 int  sub_322E0(int a1, char a2);  /* 0x322E0 reconstructed in game_batch1.c */
+/* batch-3 layer 0 (game_batch3.c) */
+int  sub_444FC(void);
+int  sub_44509(void);
+int  sub_3D7B4(void);
+int  sub_3D7B9(void);
+int  sub_3D3E6(void);
+int  sub_39A60(intptr_t a1, intptr_t a2, u32 *a3);
+unsigned int sub_2DA80(intptr_t a1);
+int  sub_39BE0(void);
+int  sub_22BB0(int a1);
+int  sub_2E840(void);
+int  sub_2BC40(void);
+int  sub_39B80(void);
+int  sub_1D690(void);
+/* batch-4 remaining READY TODO (game_batch4.c) */
+int  sub_2E6A0(void);
+int  sub_276C0(int a1, int a2, int a3, int a4, int a5);
+int  sub_24E70(int a1, u32 a2, int a3, int a4);
+int  sub_16E70(int a1, int a2, int a3);
+void sub_1F310(void);
+int  sub_16830(void);
+int  sub_26DD0(int a1, int a2, const char *a3);
 int  sub_2F120(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6);
 int  sub_3D622(void);
 intptr_t sub_10DA0(int a1, int a2);

@@ -56,11 +56,14 @@ int sub_18920(intptr_t a1) {
 #define S_MER2      0x61DE5 + 3
 #define S_RB        0x61DF1 + 3
 
-static int load_required(intptr_t idx, int addr, u32 *dst) {
+/* de-guest rule: dst is a pointer-valued guest CELL (u32 linear address),
+ * not a host u32*. The typed store validates it is a low-4GiB malloc32 pointer. */
+static int load_required(intptr_t idx, int addr, u32 cell) {
     char name[16];
     snprintf(name, sizeof name, "%s", FDPS_PTR(const char, addr));
-    *dst = (u32)sub_39940(name, idx);
-    if (*dst == 0) {
+    void *p = (void *)(intptr_t)sub_39940(name, idx);
+    PTR_STORE(cell, p);
+    if (p == NULL) {
         sub_56510();
         exit(1);
     }
@@ -81,7 +84,12 @@ void sub_29630(int a1) {
 
     /* PLATFORM-PATCH: original sub_56560 hooks DOS int 09h; no host equivalent. */
 
-    FDPS_AT(u32, 0x64108) = (u32)(uintptr_t)malloc(2560);
+    /* PLATFORM-PATCH: dword_64108 is consumed as a LINEAR address by all
+     * record helpers (sub_23920/FDPS_PTR(...)). A 64-bit malloc pointer
+     * truncated into this u32 becomes a bogus linear address, so reserve a
+     * linear slot inside the mapped image instead (same fix as 0x78000 slot
+     * for dword_69CD8 in game_batch3.c). */
+    FDPS_AT(u32, 0x64108) = 0x79000;
 
     char misc_name[16] = "MISC.VFS";
     intptr_t v4 = (intptr_t)sub_39820((intptr_t)misc_name);
@@ -91,49 +99,52 @@ void sub_29630(int a1) {
     }
     sub_18920(v4);
 
-    load_required(v4, S_FDEPAL,   (u32 *)FDPS_PTR(void, 0x643CC));
-    load_required(v4, S_FIGHTPAL, (u32 *)FDPS_PTR(void, 0x643E4));
-    load_required(v4, S_CURSOR,   (u32 *)FDPS_PTR(void, 0x643C8));
-    load_required(v4, S_COMMAND,  (u32 *)FDPS_PTR(void, 0x643C4));
-    load_required(v4, S_SHADOW,   (u32 *)FDPS_PTR(void, 0x643E0));
-    load_required(v4, S_ICONSTS,  (u32 *)FDPS_PTR(void, 0x643D8));
-    load_required(v4, S_MESSAGE,  (u32 *)FDPS_PTR(void, 0x643B4));
-    load_required(v4, S_NUMBER,   (u32 *)FDPS_PTR(void, 0x643DC));
-    load_required(v4, S_SELBAR,   (u32 *)FDPS_PTR(void, 0x643A8));
-    load_required(v4, S_LEVUP,    (u32 *)FDPS_PTR(void, 0x643A0));
-    load_required(v4, S_BASEWAV,  (u32 *)FDPS_PTR(void, 0x643AC));
-    load_required(v4, S_BASEANI,  (u32 *)FDPS_PTR(void, 0x643BC));
-    load_required(v4, S_ADWIN,    (u32 *)FDPS_PTR(void, 0x643C0));
+    load_required(v4, S_FDEPAL,   0x643CC);
+    load_required(v4, S_FIGHTPAL, 0x643E4);
+    load_required(v4, S_CURSOR,   0x643C8);
+    load_required(v4, S_COMMAND,  0x643C4);
+    load_required(v4, S_SHADOW,   0x643E0);
+    load_required(v4, S_ICONSTS,  0x643D8);
+    load_required(v4, S_MESSAGE,  0x643B4);
+    load_required(v4, S_NUMBER,   0x643DC);
+    load_required(v4, S_SELBAR,   0x643A8);
+    load_required(v4, S_LEVUP,    0x643A0);
+    load_required(v4, S_BASEWAV,  0x643AC);
+    load_required(v4, S_BASEANI,  0x643BC);
+    load_required(v4, S_ADWIN,    0x643C0);
 
     char n[16];
+    /* PLATFORM-PATCH: these buffers are real pointers used only inside this
+     * function (plus free in teardown). Keeping them in intptr_t avoids the
+     * 64->32 truncation that corrupted memset when stored in a u32 global. */
     snprintf(n, sizeof n, "%s", FDPS_PTR(const char, S_EASYBAR));
-    u32 v6 = (u32)sub_39940(n, v4);
+    intptr_t v6 = sub_39940(n, v4);
     if (v6 == 0) { sub_56510(); exit(1); }
-    FDPS_AT(u32, 0x643A4) = (u32)(uintptr_t)malloc(774);
-    memset((void *)(uintptr_t)FDPS_AT(u32, 0x643A4), 0, 774);
+    intptr_t buf_a4 = (intptr_t)malloc(774);
+    memset((void *)buf_a4, 0, 774);
+    FDPS_AT(u32, 0x643A4) = (u32)buf_a4;  /* kept for teardown bookkeeping only */
     for (int i = 0; i < 3; ++i)
-        sub_5664B((intptr_t)(*(u32 *)FDPS_PTR(u8, v6 + 15 + 4 * i) + v6),
-                  (intptr_t)(FDPS_AT(u32, 0x643A4) + 258 * i),
-                  43, 6, 43, 0, 0);
-    free((void *)(uintptr_t)v6);
+        sub_5664B(*(u32 *)(v6 + 15 + 4 * i) + v6,
+                  buf_a4 + 258 * i, 43, 6, 43, 0, 0);
+    free((void *)v6);
 
     snprintf(n, sizeof n, "%s", FDPS_PTR(const char, S_BAR));
-    u32 v7 = (u32)sub_39940(n, v4);
+    intptr_t v7 = sub_39940(n, v4);
     if (v7 == 0) { sub_56510(); exit(1); }
-    FDPS_AT(u32, 0x643B0) = (u32)(uintptr_t)malloc(2808);
-    memset((void *)(uintptr_t)FDPS_AT(u32, 0x643B0), 0, 2808);
+    intptr_t buf_b0 = (intptr_t)malloc(2808);
+    memset((void *)buf_b0, 0, 2808);
+    FDPS_AT(u32, 0x643B0) = (u32)buf_b0;
     for (int j = 0; j < 3; ++j)
-        sub_5664B((intptr_t)(*(u32 *)FDPS_PTR(u8, v7 + 15 + 4 * j) + v7),
-                  (intptr_t)(FDPS_AT(u32, 0x643B0) + 936 * j),
-                  117, 8, 117, 0, 0);
-    free((void *)(uintptr_t)v7);
+        sub_5664B(*(u32 *)(v7 + 15 + 4 * j) + v7,
+                  buf_b0 + 936 * j, 117, 8, 117, 0, 0);
+    free((void *)v7);
     free((void *)v4);
 
     char field_name[16] = "FIELD.VFS";
     intptr_t v5 = (intptr_t)sub_39820((intptr_t)field_name);
     if (v5 == 0) { printf("file not found: 'field.vfs'\n"); exit(1); }
-    load_required(v5, S_FON,   (u32 *)FDPS_PTR(void, 0x643D4));
-    load_required(v5, S_TXT00, (u32 *)FDPS_PTR(void, 0x643D0));
+    load_required(v5, S_FON,   0x643D4);
+    load_required(v5, S_TXT00, 0x643D0);
     free((void *)v5);
 
     /* Build the 16-colour ramp cache files if they don't exist. */

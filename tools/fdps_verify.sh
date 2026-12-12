@@ -18,6 +18,7 @@ make -C reconstruct check > /dev/null
 make -C reconstruct rle-verify > /dev/null
 make -C reconstruct container-verify > /dev/null
 make -C reconstruct title-golden > /dev/null
+make -C reconstruct harness-golden > /dev/null
 $PY - <<'PY'
 import json
 from pathlib import Path

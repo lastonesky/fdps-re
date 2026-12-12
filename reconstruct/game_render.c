@@ -12,9 +12,9 @@
 
 int sub_56B9A(int a1, int a2, int a3, int a4);
 int sub_56E84(int a1, int a2, int a3, int a4);
-int sub_5738B(int a1, int a2, int a3, int a4);
+char sub_5738B(int a1, intptr_t gfx, u8 *dst, u8 *src);
+char sub_57686(int a1, intptr_t gfx, u8 *dst, u8 *src);
 int sub_57503(int a1, int a2, int a3, int a4);
-int sub_57686(int a1, int a2, int a3, int a4);
 int sub_577E4(int a1, int a2, int a3, int a4);
 
 int sub_2D930(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7, char a8) {
@@ -52,9 +52,10 @@ int sub_5664B(intptr_t a1, intptr_t a2, int a3, i16 a4, int a5, intptr_t a6, cha
         case 6:  return sub_56E84(0, v7, v8, 0);
         case 7:  return sub_572C1((u8 *)(intptr_t)a2, (u8 *)(intptr_t)a1);
         case 8:  return sub_5735D((u8 *)(intptr_t)a1, (u8 *)(intptr_t)a2);
-        case 9:  return sub_5738B(0, v7, v8, 0);
+        /* case 9/11: EDX=pitch_delta(a5-a3), EBP=gfx(a6), EDI=dst(a2), ESI=src(a1) */
+        case 9:  return sub_5738B(v7, a6, (u8 *)(intptr_t)a2, (u8 *)(intptr_t)a1);
         case 10: return sub_57503(0, v7, v8, 0);
-        case 11: return sub_57686(0, v7, v8, 0);
+        case 11: return sub_57686(v7, a6, (u8 *)(intptr_t)a2, (u8 *)(intptr_t)a1);
         case 12: return sub_577E4(0, v7, v8, 0);
         default: return 0;
     }

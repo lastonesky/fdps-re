@@ -1,6 +1,6 @@
 /* Minimal platform layer for the faithful reconstruction.
  * Everything that differs from the DOS original lives here. */
-
+#define FDPS_IMPL  /* keep real free() here; fdps_free32() dispatches to it */
 #include "fdps_orig.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -16,7 +16,9 @@ void fdps_platform_init(const char *analysis_dir) {
     /* Original program addresses run from 0x10000 to 0x702A5; the VGA
      * framebuffer at 0xA0000 is mapped as a platform shim so screen writes
      * from reconstructed drawing code stay inside the emulated space. */
-    fdps_orig_mem = (u8 *)calloc(0xB0000, 1);
+    /* 0x100000: 0x00000-0xA0000 original image + VGA, 0xC0000+ reserved
+     * for harness scratch buffers used as linear addresses. */
+    fdps_orig_mem = (u8 *)calloc(0x100000, 1);
     if (!fdps_orig_mem) { perror("calloc"); exit(1); }
 
     static const struct { unsigned base; const char *name; size_t max; } segs[] = {
@@ -73,34 +75,55 @@ void fdps_platform_outp(unsigned port, unsigned value) {
 
 /* PLATFORM-PATCH: VGA vertical-retrace emulation for port 0x3DA (986), bit 3.
  * Two modes, both deterministic (no real-time dependency, golden-friendly):
- *   READY (default): always return bit 3 set. A lone `while((inp&8)==0);`
- *     wait exits on the first read. This is the legacy behaviour and keeps
- *     existing reconstruction tests unchanged.
+ *   READY (default): bit 3 initially set, so a lone `while((inp&8)==0);`
+ *     exits on the first read (legacy behaviour). DEADLOCK GUARD: if the
+ *     same value is read VSYNC_GUARD times in a row, bit 3 auto-flips. This
+ *     lets a `while((inp&8)!=0);` wait (which the pure-constant legacy shim
+ *     would hang on) escape without requiring the caller to switch modes.
  *   ALTERNATING: bit 3 flips on every read, starting set after reset. The
  *     original's full-vblank idiom `while((inp&8)==0); while((inp&8)!=0);`
- *     therefore consumes two reads and terminates. Paired loops are
- *     phase-closed (a full vblank ends with bit 3 back in the start state).
- * Callers that begin a new scene should fdps_platform_vsync_reset() so the
+ *     consumes two reads and terminates; paired loops stay phase-closed.
+ * Callers starting a new scene should fdps_platform_vsync_reset() so the
  * first read is predictable. */
+#define VSYNC_GUARD 4
 static int fdps_vsync_alternating = 0;
 static int fdps_vsync_phase = 0;   /* 0 -> bit set; 1 -> bit clear */
+static int fdps_vsync_last = 8;    /* last returned bit-3 value */
+static int fdps_vsync_streak = 0;  /* consecutive reads of the same value */
 
 void fdps_platform_vsync_alternating(int enable) {
     fdps_vsync_alternating = enable ? 1 : 0;
-    fdps_vsync_phase = 0;
+    fdps_platform_vsync_reset();
 }
 
 void fdps_platform_vsync_reset(void) {
     fdps_vsync_phase = 0;
+    fdps_vsync_last = 8;
+    fdps_vsync_streak = 0;
 }
 
 unsigned fdps_platform_inp(unsigned port) {
     if (port != 986)
         return 0;
-    if (!fdps_vsync_alternating)
-        return 8;                       /* READY: retrace bit always set */
-    unsigned v = fdps_vsync_phase ? 0 : 8;
-    fdps_vsync_phase ^= 1;
+    unsigned v;
+    if (fdps_vsync_alternating) {
+        v = fdps_vsync_phase ? 0 : 8;
+        fdps_vsync_phase ^= 1;
+    } else {
+        /* READY: hold the set bit, but auto-flip after VSYNC_GUARD repeats
+         * so any `while((inp&8)!=0);` loop cannot spin forever. */
+        if (fdps_vsync_streak >= VSYNC_GUARD) {
+            v = fdps_vsync_last ? 0 : 8;
+            fdps_vsync_streak = 0;
+        } else {
+            v = (unsigned)fdps_vsync_last;
+        }
+    }
+    if (v == (unsigned)fdps_vsync_last)
+        ++fdps_vsync_streak;
+    else
+        fdps_vsync_streak = 1;
+    fdps_vsync_last = (int)v;
     return v;
 }
 
@@ -123,4 +146,228 @@ char *strupr(char *s) {
 int fdps_stub(unsigned ea, const char *what) {
     fprintf(stderr, "FDPS: UNRECONSTRUCTED original function 0x%X (%s)\n", ea, what);
     abort();
+}
+
+/* --- HARNESS-ONLY: DOS timer-interrupt emulation -----------------------
+ * The original advances dword_69D64 (frame counter) from a hardware timer
+ * IRQ0. Reconstructed code has `while (v == dword_69D64);` waits that need
+ * this counter to move. The scene harness starts a ticker thread; single-run
+ * tests can call fdps_platform_frame_tick() directly instead. */
+#include <pthread.h>
+#include <unistd.h>
+static pthread_t fdps_ticker;
+static volatile int fdps_ticker_on = 0;
+static int fdps_tick_us = 16000;  /* ~60 Hz, matches original vblank */
+
+void fdps_platform_frame_tick(void) {
+    FDPS_AT(i32, 0x69D64) = FDPS_AT(i32, 0x69D64) + 1;
+}
+
+static void *fdps_ticker_thread(void *arg) {
+    (void)arg;
+    while (fdps_ticker_on) {
+        usleep(fdps_tick_us);
+        fdps_platform_frame_tick();
+    }
+    return NULL;
+}
+
+void fdps_platform_ticker_start(int microseconds_per_tick) {
+    if (fdps_ticker_on) return;
+    if (microseconds_per_tick > 0) fdps_tick_us = microseconds_per_tick;
+    fdps_ticker_on = 1;
+    pthread_create(&fdps_ticker, NULL, fdps_ticker_thread, NULL);
+}
+
+void fdps_platform_ticker_stop(void) {
+    if (!fdps_ticker_on) return;
+    fdps_ticker_on = 0;
+    pthread_join(fdps_ticker, NULL);
+}
+
+/* --- HARNESS-ONLY: 32-bit address space allocator ----------------------
+ * The original is a 32-bit DOS program: many globals store resource pointers
+ * in u32 slots (FDPS_AT(u32,...)) and read them back as pointers. On 64-bit
+ * hosts a normal malloc() pointer truncated to u32 becomes invalid. Allocating
+ * these blocks with MAP_32BIT keeps them representable in 32 bits, so every
+ * existing u32 store/load works unchanged. fdps_free32() routes pointer back
+ * to munmap for these blocks, to plain free() otherwise. */
+#include <sys/mman.h>
+#define FDPS_M32_MAX 4096
+static struct { void *ptr; size_t size; } fdps_m32_tab[FDPS_M32_MAX];
+static int fdps_m32_count = 0;
+
+void *fdps_malloc32(size_t size) {
+    if (size == 0) size = 1;
+    void *p = mmap(NULL, size, PROT_READ | PROT_WRITE,
+                   MAP_PRIVATE | MAP_ANONYMOUS | MAP_32BIT, -1, 0);
+    if (p == MAP_FAILED) return NULL;
+    if (fdps_m32_count < FDPS_M32_MAX) {
+        fdps_m32_tab[fdps_m32_count].ptr = p;
+        fdps_m32_tab[fdps_m32_count].size = size;
+        ++fdps_m32_count;
+    }
+    return p;
+}
+
+void fdps_free32(void *p) {
+    if (!p) return;
+    for (int i = 0; i < fdps_m32_count; ++i) {
+        if (fdps_m32_tab[i].ptr == p) {
+            munmap(p, fdps_m32_tab[i].size);
+            fdps_m32_tab[i].ptr = NULL;
+            return;
+        }
+    }
+    free(p);
+}
+
+/* --- HARNESS-ONLY: DOS case-insensitive fopen --------------------------
+ * The original VFS/CEL names are mixed case (e.g. "Field.vfs") but the
+ * extracted game directory stores them upper-case ("FIELD.VFS"). DOS was
+ * case-insensitive; Linux is not. Try the exact name, then scan cwd. */
+#include <dirent.h>
+#include <ctype.h>
+FILE *fdps_fopen_ci(const char *name, const char *mode) {
+    FILE *f = fopen(name, mode);
+    if (f) return f;
+    DIR *d = opendir(".");
+    if (!d) return NULL;
+    struct dirent *e;
+    char lower[512];
+    size_t n = strlen(name);
+    if (n >= sizeof lower) { closedir(d); return NULL; }
+    for (size_t i = 0; i < n; ++i) lower[i] = (char)tolower((unsigned char)name[i]);
+    lower[n] = 0;
+    while ((e = readdir(d)) != NULL) {
+        char el[512];
+        size_t k = strlen(e->d_name);
+        if (k >= sizeof el) continue;
+        for (size_t i = 0; i < k; ++i) el[i] = (char)tolower((unsigned char)e->d_name[i]);
+        el[k] = 0;
+        if (strcmp(el, lower) == 0) {
+            f = fopen(e->d_name, mode);
+            closedir(d);
+            return f;
+        }
+    }
+    closedir(d);
+    return NULL;
+}
+
+/* --- HARNESS-ONLY: linear scratch allocator ---------------------------
+ * Original code malloc()s 86400-byte scratch buffers and passes them to
+ * drawing helpers as LINEAR addresses (FDPS_PTR(base+...)). On a 64-bit host
+ * a real malloc pointer cannot serve as a linear offset into fdps_orig_mem.
+ * Allocate such scratch from a reserved high region of the emulated address
+ * space and return the linear offset. Bump-only; free is a no-op (harness
+ * renders one frame at a time, so a fresh slot each call is safe). */
+#define FDPS_SCRATCH_BASE 0xC0000u
+#define FDPS_SCRATCH_LIMIT 0x100000u
+static unsigned fdps_scratch_next = FDPS_SCRATCH_BASE;
+intptr_t fdps_scratch_alloc(size_t size) {
+    unsigned need = (unsigned)((size + 15) & ~15u);
+    if (fdps_scratch_next + need > FDPS_SCRATCH_LIMIT) {
+        fdps_scratch_next = FDPS_SCRATCH_BASE;  /* wrap: assume previous scratch retired */
+    }
+    intptr_t off = fdps_scratch_next;
+    fdps_scratch_next += need;
+    memset(fdps_orig_mem + off, 0, size);
+    return off;  /* LINEAR address, use with FDPS_PTR */
+}
+void fdps_scratch_free(intptr_t off) { (void)off; }
+
+/* --- HARNESS-ONLY: single conversion seam for guest addresses ----------
+ * Pattern from FD2/port3 src/game/vga.h: every naked 0xA0000/0xA0504/656644
+ * cast must go through one checked function. Two bug classes this prevents:
+ *   (1) uint32 wrap: VGA_P(0xA0504u - 6u*320u) -> 0x9FD84 < 0xA0000, the
+ *       subtraction inside the macro wraps to ~+4GiB and yields a wild pointer.
+ *       Do base conversion FIRST, then apply row offsets in host pointer math.
+ *   (2) naked integer passed where a pointer is expected (e.g. sub_2F080 dst),
+ *       which on a 64-bit host addresses absolute 0xA0000 and segfaults.
+ */
+#include <inttypes.h>
+static int fdps_vga_oob_reported = 0;
+u8 *fdps_vga_p(u32 addr, const char *ctx) {
+    if (addr < FDPS_VGA_BASE || addr >= FDPS_VGA_BASE + FDPS_VGA_SIZE) {
+        if (!fdps_vga_oob_reported) {
+            fprintf(stderr,
+                "FDPS: VGA address 0x%08" PRIx32 " out of [0xA0000,0xAFA00) at %s\n",
+                addr, ctx ? ctx : "?");
+            fdps_vga_oob_reported = 1;
+        }
+        return NULL;
+    }
+    return FDPS_PTR(u8, addr);
+}
+
+/* Guest linear (segment-image) address -> host pointer with bounds check.
+ * Covers 0x00000..0xBFFFF (image + VGA); NULL on anything outside. */
+u8 *fdps_lin_p(u32 addr, const char *ctx) {
+    if (addr >= FDPS_MEM_SIZE) {
+        if (!fdps_vga_oob_reported) {
+            fprintf(stderr,
+                "FDPS: linear address 0x%08" PRIx32 " >= 0x%" PRIx32 " at %s\n",
+                addr, (u32)FDPS_MEM_SIZE, ctx ? ctx : "?");
+            fdps_vga_oob_reported = 1;
+        }
+        return NULL;
+    }
+    return FDPS_PTR(u8, addr);
+}
+
+/* --- HARNESS-ONLY: typed access to pointer-valued guest globals ----------
+ * De-guest rule (from FD2/port3 src/include/fd2_native.h): a 4-byte guest cell
+ * that holds a POINTER must never be read/written as a plain i32/u32 on a
+ * 64-bit host. Here such cells are kept in the u32 image but the stored value
+ * is a low-4GiB fdps_malloc32 address (0 guaranteed = "not loaded"), so the
+ * value is representable. These helpers are the checked seam: use them in new
+ * restoration work instead of raw FDPS_AT(u32,...) for pointer globals.
+ * They also document which addresses are pointer-valued (the membership list).
+ */
+static const u32 fdps_ptr_cells[] = {
+    /* VFS resource pointers (loaded by sub_2A110 / sub_39940) */
+    0x643CC, 0x643E4, 0x643C8, 0x643C4, 0x643E0, 0x643D8, 0x643B4,
+    0x643DC, 0x643A8, 0x643A0, 0x643AC, 0x643BC, 0x643C0, 0x643D0,
+    0x643D4, 0x643A4, 0x643B0,
+    /* map/unit resource pointers */
+    0x60124, 0x6013C, 0x60148, 0x60140, 0x60120, 0x60138,
+    /* tile/palette arrays: one base + 4-byte stride */
+    0x69CB0, 0x69C20, 0x69C98,
+};
+static int fdps_is_ptr_cell(u32 ea) {
+    for (unsigned i = 0; i < sizeof fdps_ptr_cells / sizeof fdps_ptr_cells[0]; ++i) {
+        u32 c = fdps_ptr_cells[i];
+        /* arrays cover a stride range: 0x69CB0/0x69C20/0x69C98 hold up to 64 entries */
+        if (ea == c) return 1;
+        if ((c == 0x69CB0 || c == 0x69C20 || c == 0x69C98) && ea >= c && ea < c + 4 * 64) return 1;
+    }
+    return 0;
+}
+void *fdps_ptr_load(u32 cell, const char *ctx) {
+    if (!fdps_is_ptr_cell(cell)) {
+        fprintf(stderr, "FDPS: fdps_ptr_load(0x%" PRIx32 ") is not a pointer cell at %s\n", cell, ctx?ctx:"?");
+        return NULL;
+    }
+    u32 v = FDPS_AT(u32, cell);
+    if (v == 0) return NULL;
+    /* fdps_malloc32 addresses are < 4GiB; anything with the high bit set or
+     * inside the guest image range means a wrong (linear) value was stored. */
+    if ((v & 0x80000000u) || v < 0x10000u) {
+        fprintf(stderr, "FDPS: pointer cell 0x%" PRIx32 " holds non-pointer 0x%" PRIx32 " at %s\n", cell, v, ctx?ctx:"?");
+        return NULL;
+    }
+    return (void *)(uintptr_t)v;
+}
+void fdps_ptr_store(u32 cell, void *p, const char *ctx) {
+    if (!fdps_is_ptr_cell(cell)) {
+        fprintf(stderr, "FDPS: fdps_ptr_store(0x%" PRIx32 ") is not a pointer cell at %s\n", cell, ctx?ctx:"?");
+        return;
+    }
+    uintptr_t v = (uintptr_t)p;
+    if (v > 0xFFFFFFFFu) {
+        fprintf(stderr, "FDPS: refusing to store 64-bit pointer in cell 0x%" PRIx32 " at %s (use fdps_malloc32)\n", cell, ctx?ctx:"?");
+        return;
+    }
+    FDPS_AT(u32, cell) = (u32)v;
 }

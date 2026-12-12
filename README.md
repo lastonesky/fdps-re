@@ -111,7 +111,7 @@ make -C demo install    # 生成 sokol 可执行文件并复制进 <GAME_DIR>
 ## 状态
 
 - 静态分析：1357 个函数的反汇编 + 1355 个反编译已全量导出到 `analysis/decomp/`。
-- 忠实还原：见 `docs/RECON_STATUS.md`（当前 169 个函数逐字还原，2 个 PARTIAL，
+- 忠实还原：见 `docs/RECON_STATUS.md`（当前 194 个函数逐字还原，2 个 PARTIAL，
   其余为显式 STUB；未还原调用一律中止而非猜测）。CEL/SAF/FON 容器层已与
   Python 解码器对 690 个文件逐字节验证通过。
 - 旧原型：资源层、字形、对白、剧本浏览器、原生 host、CD 音乐等仍可运行/对照，

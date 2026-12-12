@@ -35,12 +35,13 @@ int sub_2BFB0(int a1) {
 }
 
 /* RECONSTRUCTED (exact) — sub_2C0C0 @0x2C0C0 */
-int sub_2C0C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
+int sub_2C0C0(intptr_t a1, intptr_t a2, intptr_t a3, intptr_t a4, int a5, int a6, intptr_t a7, int a8) {
     int result = 0;
-    int v10, j, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, i;
+    int v10, j, v16, v17, v18, v19, v20, v21, v22, v23, v24, v27, i;
+    intptr_t v25, v26, v32;  /* pointer arithmetic: keep 64-bit */
     char v29, v30, v31;
     u32 v13[3];
-    int v32 = a7 + 17;
+    v32 = a7 + 17;
     u32 v9 = FDPS_AT(u32, 0x653F0);   /* &v9 passed as a6 to sub_5664B */
     int v12 = FDPS_AT(i32, 0x60154);
     u8 v11 = 0;
@@ -55,8 +56,10 @@ int sub_2C0C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
         FDPS_AT(u8, 0x60160) = (u8)(FDPS_AT(u8, 0x60160) ^ 1);
         FDPS_AT(i32, 0x60164) = FDPS_AT(i32, 0x69D64);
     }
-    v20 = FDPS_AT(i16, a2 + 7);
-    v21 = FDPS_AT(i16, a2 + 9);
+    /* a2/a3/a4 are real resource pointers (malloc'd VFS data), NOT linear
+     * addresses into fdps_orig_mem - dereference directly like sub_2D930. */
+    v20 = *(i16 *)(intptr_t)(a2 + 7);
+    v21 = *(i16 *)(intptr_t)(a2 + 9);
     v16 = a5 / 24;
     v23 = a5 % 24;
     v17 = a6 / 24;
@@ -72,31 +75,31 @@ int sub_2C0C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
             if (v18 < 0 || v18 >= v20) { v18 %= v20; if (v18 < 0) v18 += v20; }
             if (v19 < 0 || v19 >= v21) { v19 %= v21; if (v19 < 0) v19 += v21; }
             v27 = 2 * (v18 + v20 * v19);
-            v22 = FDPS_AT(i16, v27 + a2 + 11);
+            v22 = *(i16 *)(intptr_t)(v27 + a2 + 11);
             if (a8 != 0) {
-                v30 = (char)FDPS_AT(u8, v32 + 4 * v22);
+                v30 = (char)*(u8 *)(intptr_t)(v32 + 4 * v22);
                 v31 = v30 & 7;
                 if (v31 == 1) {
                     v22 += FDPS_AT(i32, 0x60160);
                 } else if (v31 == 2) {
                     v22 += 96 * (((u32)FDPS_AT(i32, 0x69D64) >> 2) & 3);
                 }
-                v26 = FDPS_AT(i32, 4 * v22 + a3 + 15) + a3;
+                v26 = *(u32 *)(intptr_t)(4 * v22 + a3 + 15) + a3;
                 if (v30 < 0) {
-                    v10 = FDPS_AT(u8, 4 * v22 + v32 + 1);
+                    v10 = *(u8 *)(intptr_t)(4 * v22 + v32 + 1);
                     (void)v10;
                     sub_5664B(v26, v25 + 24 * j, 24, 24, 360,
                               (intptr_t)&v9, 9);
-                } else if (FDPS_AT(u8, v27 + a4 + 5) == 255) {
+                } else if (FDPS_AT(u8, v27 + a4 + 5) == 255) {  /* a4 = linear grid base */
                     sub_5664B(v26, v25 + 24 * j, 24, 24, 360, 0, 0);
                 } else {
-                    (void)FDPS_AT(u8, (uintptr_t)v13 + (FDPS_AT(i32, 0x6015C) >> 2));
+                    (void)*(u8 *)(intptr_t)((uintptr_t)v13 + (FDPS_AT(i32, 0x6015C) >> 2));
                     v29 = (char)(a8 == 1 ? 10 : 9);
                     sub_5664B(v26, v25 + 24 * j, 24, 24, 360,
                               (intptr_t)&v9, v29);
                 }
             } else {
-                v26 = FDPS_AT(i32, 4 * v22 + a3 + 15) + a3;
+                v26 = *(u32 *)(intptr_t)(4 * v22 + a3 + 15) + a3;
                 sub_5664B(v26, v25 + 24 * j, 24, 24, 360, 0, 0);
             }
         }
@@ -107,7 +110,7 @@ int sub_2C0C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
 }
 
 /* RECONSTRUCTED (exact) — sub_2C9B0 @0x2C9B0 */
-int sub_2C9B0(int a1, int a2, int a3, int a4) {
+int sub_2C9B0(int a1, int a2, int a3, intptr_t a4) {
     int result = a1;
     if (a1 >= FDPS_AT(i32, 0x69CE4)) {
         result = FDPS_AT(i32, 0x69CE4) + 312;
@@ -117,7 +120,7 @@ int sub_2C9B0(int a1, int a2, int a3, int a4) {
                 result = FDPS_AT(i32, 0x69CE0) + 192;
                 if (FDPS_AT(i32, 0x69CE0) + 192 > a2)
                     return sub_5664B(
-                        FDPS_AT(i32, 0x643C8) + FDPS_AT(i32, FDPS_AT(i32, 0x643C8) + 4 * a3 + 15),
+                        FDPS_AT(i32, 0x643C8) + *(u32 *)(intptr_t)(FDPS_AT(i32, 0x643C8) + 4 * a3 + 15),
                         a1 + 360 * (a2 - FDPS_AT(i32, 0x69CE0) + 24) - FDPS_AT(i32, 0x69CE4) + 24 + a4,
                         24, 24, 360, 0, 0);
             }
@@ -127,7 +130,7 @@ int sub_2C9B0(int a1, int a2, int a3, int a4) {
 }
 
 /* RECONSTRUCTED (exact) — sub_2C430 @0x2C430 */
-int sub_2C430(int a1) {
+int sub_2C430(intptr_t a1) {
     int result = 0;
     int cx = FDPS_AT(i32, 0x69CD4);
     int cy = FDPS_AT(i32, 0x69CCC);

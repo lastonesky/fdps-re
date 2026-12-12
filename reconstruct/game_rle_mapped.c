@@ -139,3 +139,113 @@ char sub_56927(u8 *src, u8 *dst, intptr_t pitch_delta, intptr_t gfx) {
     }
     return 0;
 }
+
+/* RECONSTRUCTED (from asm) — sub_5738B @0x5738B (case 9) and
+ * sub_57686 @0x57686 (case 11): RLE with RGB555 additive colour blend.
+ *
+ * Register ABI (.asm.txt): EDX=a1 pitch_delta -> dword_70030, EBP=gfx struct,
+ * EDI=dst, ESI=src.  The gfx struct is the four adjacent stack cells v3..v6
+ * built by sub_2CB30 (asm: `mov [ebp+var_40], offset dword_653F0`;
+ * `mov [ebp+var_38], offset byte_643F0`):
+ *   gfx[0] = 0x653F0  (linear base of an 18*256-dword blend table)
+ *   gfx[1] = direction (7/8/10)
+ *   gfx[2] = 0x643F0  (linear base of the 16^3 RGB cube LUT)
+ *   gfx[3] = extra row index (case 11)
+ * Both are GUEST LINEAR addresses -> convert once with FDPS_PTR.
+ *
+ * dir>8: d=16-dir, tabA=base+(d<<10)+0,      tabB=base+(d<<10)+0x2400
+ * dir<=8:d=dir,    tabA=base+(d<<10)+0x2400, tabB=base+(d<<10)+0
+ * Blend per pixel:
+ *   c = (tabA[sprite_byte] + tabB[dst_pixel]) >> 4 & 0x0F0F0F
+ *   out = cube[ (c & 0xFFFF) | (c >> 12) ]
+ */
+#include <stdio.h>
+#include <string.h>
+
+static inline u8 blend_pixel(u32 a, u8 dstpix, u32 *tab_b, u8 *cube) {
+    u32 v = (a + tab_b[dstpix]) >> 4;
+    v &= 0x0F0F0F;
+    u8 out = cube[(v & 0xFFFF) | (v >> 12)];
+    return out;
+}
+
+/* case 9: solid/odd/literal pixels each blend against the CURRENT dst value. */
+char sub_5738B(int a1, intptr_t gfx, u8 *dst, u8 *src) {
+    (void)a1;
+    intptr_t *G = (intptr_t *)gfx;
+    u8 *cube = FDPS_PTR(u8, G[2]);
+    u32 dir = (u32)G[1];
+    u32 d = dir > 8 ? (16 - dir) : dir;
+    u32 shift_a = dir > 8 ? 0 : 0x2400, shift_b = dir > 8 ? 0x2400 : 0;
+    u32 *tab_a = FDPS_PTR(u32, G[0] + (d << 10) + shift_a);
+    u32 *tab_b = FDPS_PTR(u32, G[0] + (d << 10) + shift_b);
+    int bx = (u16)FDPS_AT(i16, 0x70024);
+    int rows = (u16)FDPS_AT(i16, 0x70022);
+    u32 a = 0;
+    while (rows-- != 0) {
+        bx = (u16)FDPS_AT(i16, 0x70024);
+        while (bx != 0) {
+            u8 token = *src++;
+            u8 cl1 = (u8)(token << 1);
+            int n = (token & 0x3F) + 1;
+            if (token & 0x80) {
+                if (cl1 & 0x80) {            /* 0xC0-FF: skip */
+                    dst += n; bx -= n;
+                } else {                     /* 0x80-BF: literal */
+                    a = tab_a[*src++]; bx -= n;
+                    for (int i = 0; i < n; ++i) { *dst = blend_pixel(a, *dst, tab_b, cube); dst++; }
+                }
+            } else if (cl1 & 0x80) {         /* 0x40-7F: odd (blend every 2nd) */
+                a = tab_a[*src++]; bx -= 2 * n;
+                for (int i = 0; i < n; ++i) { dst++; *dst = blend_pixel(a, *dst, tab_b, cube); dst++; }
+            } else {                         /* 0x00-3F: solid */
+                a = tab_a[*src++]; bx -= n;
+                for (int i = 0; i < n; ++i) { *dst = blend_pixel(a, *dst, tab_b, cube); dst++; }
+            }
+        }
+        dst += (u16)FDPS_AT(i32, 0x70030);
+    }
+    return 0;
+}
+
+/* case 11: blend against dst once per token (fixed a=tab_a[extra] or sprite
+ * byte), then fill the span with that single colour (no per-pixel dst read). */
+char sub_57686(int a1, intptr_t gfx, u8 *dst, u8 *src) {
+    (void)a1;
+    intptr_t *G = (intptr_t *)gfx;
+    u8 *cube = FDPS_PTR(u8, G[2]);
+    u32 dir = (u32)G[1];
+    u32 d = dir > 8 ? (16 - dir) : dir;
+    u32 shift_a = dir > 8 ? 0 : 0x2400, shift_b = dir > 8 ? 0x2400 : 0;
+    u32 *tab_a = FDPS_PTR(u32, G[0] + (d << 10) + shift_a);
+    u32 *tab_b = FDPS_PTR(u32, G[0] + (d << 10) + shift_b);
+    u32 a = tab_a[(u32)G[3]];                /* preloaded fixed colour */
+    int bx = (u16)FDPS_AT(i16, 0x70024);
+    int rows = (u16)FDPS_AT(i16, 0x70022);
+    while (rows-- != 0) {
+        bx = (u16)FDPS_AT(i16, 0x70024);
+        while (bx != 0) {
+            u8 token = *src++;
+            u8 cl1 = (u8)(token << 1);
+            int n = (token & 0x3F) + 1;
+            if (token & 0x80) {
+                if (cl1 & 0x80) { dst += n; bx -= n; }
+                else {
+                    a = tab_a[*src++]; bx -= n;
+                    u8 c = blend_pixel(a, *dst, tab_b, cube);
+                    memset(dst, c, (size_t)n); dst += n;
+                }
+            } else if (cl1 & 0x80) {
+                a = tab_a[*src++]; bx -= 2 * n;
+                u8 c = blend_pixel(a, dst[1], tab_b, cube);
+                for (int i = 0; i < n; ++i) { dst++; *dst = c; dst++; }
+            } else {
+                a = tab_a[*src++]; bx -= n;
+                u8 c = blend_pixel(a, *dst, tab_b, cube);
+                memset(dst, c, (size_t)n); dst += n;
+            }
+        }
+        dst += (u16)FDPS_AT(i32, 0x70030);
+    }
+    return 0;
+}

@@ -9,10 +9,14 @@
  */
 #include "fdps_orig.h"
 
-int sub_2BCF0(int a1) {
+int sub_2BCF0(intptr_t a1) {
     int result = 0;
     int i, v3, v4, v6;
-    int order[6];
+    /* sub_2BFB0 writes `order` through a LINEAR address (FDPS_PTR), so the
+     * scratch array must live in the emulated address space, not on the
+     * 64-bit host stack (whose pointer truncates to a bogus linear address). */
+    int ord_lin = (int)fdps_scratch_alloc(64);
+#define ORD(k) FDPS_AT(i32, ord_lin + 4 * (k))
 
     if (FDPS_AT(i32, 0x69D14) != FDPS_AT(i32, 0x69D64)) {
         for (i = 0; i < FDPS_AT(i32, 0x69CDC); ++i) {
@@ -21,9 +25,9 @@ int sub_2BCF0(int a1) {
         }
         FDPS_AT(i32, 0x69D14) = FDPS_AT(i32, 0x69D64);
     }
-    sub_2BFB0((int)(uintptr_t)order);
+    sub_2BFB0(ord_lin);
     for (i = 0; i < FDPS_AT(i32, 0x69CDC); ++i) {
-        v6 = order[i];
+        v6 = ORD(i);
         if (FDPS_AT(u8, 0x69CFE + v6) < 0xAu) {
             v3 = (FDPS_AT(i32, 0x69BF0 + 4 * v6) + FDPS_AT(i32, 0x69C80 + 4 * v6) * FDPS_AT(i32, 0x69CE4)) >> 3;
             v4 = (FDPS_AT(i32, 0x69C08 + 4 * v6) + FDPS_AT(i32, 0x69C68 + 4 * v6) * FDPS_AT(i32, 0x69CE0)) >> 3;
@@ -37,8 +41,9 @@ int sub_2BCF0(int a1) {
     for (i = 0; ; ++i) {
         result = i;
         if (i >= FDPS_AT(i32, 0x69CDC)) break;
-        v6 = order[i];
+        v6 = ORD(i);
         if (FDPS_AT(u8, 0x69CFE + v6) > 0xAu) {
+#undef ORD
             v3 = (FDPS_AT(i32, 0x69BF0 + 4 * v6) + FDPS_AT(i32, 0x69C80 + 4 * v6) * FDPS_AT(i32, 0x69CE4)) >> 3;
             v4 = (FDPS_AT(i32, 0x69C08 + 4 * v6) + FDPS_AT(i32, 0x69C68 + 4 * v6) * FDPS_AT(i32, 0x69CE0)) >> 3;
             sub_2C0C0(a1, FDPS_AT(i32, 0x69CB0 + 4 * v6), FDPS_AT(i32, 0x69C20 + 4 * v6),

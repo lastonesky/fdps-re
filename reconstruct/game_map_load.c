@@ -90,33 +90,36 @@ int sub_24D40(int a1) {
 void sub_227B0(void) {
     int count = FDPS_AT(i32, 0x69CDC);
     for (int i = 0; i < count; ++i) {
-        free((void *)(intptr_t)FDPS_AT(u32, 0x69CB0 + 4 * i));
-        free((void *)(intptr_t)FDPS_AT(u32, 0x69C20 + 4 * i));
-        free((void *)(intptr_t)FDPS_AT(u32, 0x69C98 + 4 * i));
+        free(PTR_LOAD(0x69CB0 + 4 * i));
+        free(PTR_LOAD(0x69C20 + 4 * i));
+        free(PTR_LOAD(0x69C98 + 4 * i));
     }
-    if (FDPS_AT(u32, 0x60124) != 0)
-        free((void *)(intptr_t)FDPS_AT(u32, 0x60124));
+    if (PTR_LOAD(0x60124) != NULL)
+        free(PTR_LOAD(0x60124));
 
     char name[32];
     char vfs[16];
     snprintf(name, sizeof name, "fdetxt%02d.txt", FDPS_AT(i32, 0x69CF4) + 1);
     snprintf(vfs, sizeof vfs, "%s", FDPS_PTR(const char, 0x600F8));
-    FDPS_AT(u32, 0x60124) = (u32)sub_2A110(vfs, name);
+    /* de-guest rule: these u32 cells hold POINTERS -> use typed accessors */
+    PTR_STORE(0x60124, sub_2A110(vfs, name));
 
-    if (FDPS_AT(u32, 0x6013C) != 0)
-        free((void *)(intptr_t)FDPS_AT(u32, 0x6013C));
+    if (PTR_LOAD(0x6013C) != NULL)
+        free(PTR_LOAD(0x6013C));
     snprintf(name, sizeof name, "map%02d.dat", FDPS_AT(i32, 0x69CF4));
-    FDPS_AT(u32, 0x6013C) = (u32)sub_2A110(vfs, name);
-    u8 *hdr = FDPS_PTR(u8, FDPS_AT(u32, 0x6013C));
+    PTR_STORE(0x6013C, sub_2A110(vfs, name));
+    /* resource pointers from sub_2A110 are real pointers (low-4GiB mmap),
+     * not linear addresses into fdps_orig_mem - use them directly */
+    u8 *hdr = (u8 *)PTR_LOAD(0x6013C);
     FDPS_AT(i32, 0x64118) = hdr[1];
     FDPS_AT(i32, 0x6410C) = hdr[2];
 
-    if (FDPS_AT(u32, 0x60148) != 0)
-        free((void *)(intptr_t)FDPS_AT(u32, 0x60148));
+    if (PTR_LOAD(0x60148) != NULL)
+        free(PTR_LOAD(0x60148));
     snprintf(name, sizeof name, "M%02d.dtl", FDPS_AT(i32, 0x69CF4));
     char vfs1[16];
     snprintf(vfs1, sizeof vfs1, "%s", FDPS_PTR(const char, 0x60102));
-    FDPS_AT(u32, 0x60148) = (u32)sub_2A110(vfs1, name);
+    PTR_STORE(0x60148, sub_2A110(vfs1, name));
 
     snprintf(name, sizeof name, "dsc%02d.dat", FDPS_AT(i32, 0x69CF4));
     char vfs2[16];
@@ -134,22 +137,23 @@ void sub_227B0(void) {
         FDPS_AT(u8, 0x69CFE + i) = (u8)dsc[v8 + 6];
         FDPS_AT(u8, 0x69CF8 + i) = (u8)dsc[v8 + 7];
         snprintf(name, sizeof name, "m%02d%d.mpl", FDPS_AT(i32, 0x69CF4), i);
-        FDPS_AT(u32, 0x69CB0 + 4 * i) = (u32)sub_2A110(vfs1, name);
+        PTR_STORE(0x69CB0 + 4 * i, sub_2A110(vfs1, name));
         snprintf(name, sizeof name, "m%02d%d.cel", FDPS_AT(i32, 0x69CF4), i);
-        FDPS_AT(u32, 0x69C20 + 4 * i) = (u32)sub_2A110(vfs1, name);
+        PTR_STORE(0x69C20 + 4 * i, sub_2A110(vfs1, name));
         snprintf(name, sizeof name, "attr%02d%d.dat", FDPS_AT(i32, 0x69CF4), i);
-        FDPS_AT(u32, 0x69C98 + 4 * i) = (u32)sub_2A110(vfs2, name);
+        PTR_STORE(0x69C98 + 4 * i, sub_2A110(vfs2, name));
     }
     free(dsc);
-    if (FDPS_AT(u32, 0x60144) != 0)
-        free((void *)(intptr_t)FDPS_AT(u32, 0x60144));
-    u8 *mpl = FDPS_PTR(u8, FDPS_AT(u32, 0x69CB0));
+    /* PLATFORM-PATCH: dword_60144 is consumed as a LINEAR base (FDPS_PTR)
+     * by all grid helpers. Reserve a linear slot, not a truncated 64-bit
+     * malloc pointer (which would map to a bogus address). */
+    u8 *mpl = (u8 *)PTR_LOAD(0x69CB0);
     int v7 = *(i16 *)(mpl + 7);
     int v5 = *(i16 *)(mpl + 9);
-    int v6 = 2 * v5 * v7 + 4;
-    FDPS_AT(u32, 0x60144) = (u32)(uintptr_t)malloc((size_t)v6);
-    *(i16 *)FDPS_PTR(u8, FDPS_AT(u32, 0x60144)) = (i16)v7;
-    *(i16 *)FDPS_PTR(u8, FDPS_AT(u32, 0x60144) + 2) = (i16)v5;
+    (void)v5;
+    FDPS_AT(u32, 0x60144) = 0x7A000;
+    *(i16 *)FDPS_PTR(u8, 0x7A000) = (i16)v7;
+    *(i16 *)FDPS_PTR(u8, 0x7A000 + 2) = (i16)v5;
     sub_10B20();
 }
 
@@ -157,7 +161,11 @@ void sub_227B0(void) {
 int sub_22720(void) {
     FDPS_AT(i32, 0x69CD0) = 0;
     FDPS_AT(i32, 0x69DA0) = 0;
-    sub_227B0();
+    /* FIX: the original calls sub_22BB0(dword_69CF4) here, which loads map
+     * resources AND the unit table (sub_22BB0 internally calls sub_227B0).
+     * Calling sub_227B0 directly skipped unit loading entirely - this is why
+     * every field scene had an empty unit table and no sprites. */
+    sub_22BB0(FDPS_AT(i32, 0x69CF4));
     memset(FDPS_PTR(void, 0x640D8), 0, 32);
     FDPS_AT(i32, 0x69CE4) = 0;
     FDPS_AT(i32, 0x69CE0) = 0;
