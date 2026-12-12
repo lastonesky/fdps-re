@@ -115,6 +115,16 @@ static int render_field_common(const char *dir, const char *base,
     } else {
         (void)sub_22720();
     }
+    /* Opt-in smoke test of the reconstructed chapter event interpreter.
+     * Off by default: it drives vsync loops and SAF playback that the golden
+     * field scenes deliberately skip. */
+    if (getenv("FDPS_RUN_21620")) {
+        const char *icon = getenv("FDPS_21620_ICON");
+        if (!icon) icon = "ICON00.DAT";
+        fprintf(stderr, "RUN_21620: calling sub_21620(\"%s\")\n", icon);
+        int rc = sub_21620(icon);
+        fprintf(stderr, "RUN_21620: returned %d\n", rc);
+    }
     /* Camera must be set AFTER sub_22720 (which zeroes it). */
     { const char *cx = getenv("FDPS_CAMX"), *cy = getenv("FDPS_CAMY");
       FDPS_AT(i32, 0x69CE4) = cx ? atoi(cx) : def_cx;

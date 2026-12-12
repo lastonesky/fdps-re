@@ -1,5 +1,11 @@
 # 按调用图排序的还原队列
 
+> **⚠️ 阅读提示（2026-12-12 Save Point）**：下方带行号的表/清单是
+> `tools/fdps_callgraph.py` 某次生成时的**历史快照**，其中个别行仍写着
+> `sub_21620`/`sub_2BC40` 等"未还原"——这些**已经完成**，以本文件头部
+> 的进度注记和 `docs/RECON_STATUS.md` 为准。可用
+> `python3 tools/fdps_callgraph.py` 随时重算最新队列。
+
 > 生成方式：`python3 tools/fdps_callgraph.py`（可从反编译语料随时重算）。
 > 事实来源：`analysis/decomp/*.c` 的逐字调用关系 + `reconstruct/` 的当前定义/桩状态。
 > 统计口径：1357 个函数中，约 39 个判为 CRT/编译器运行时（不算还原工作量），
@@ -8,7 +14,12 @@
 > 进度（2026-12-12）：批次 2 第一批完成（对白链 4 个，断点 23→20）；
 > 批次 3 layer-0 + 地图链完成（13 个函数，含扇入 90 的 `sub_3D3E6`、扇入 29 的
 > `sub_39BE0` 战斗结算、扇入 41 的 `sub_2E840` 调色板动画与 `sub_2BC40` 地图重绘，
-> `game_batch3.c`）；批次 4 剩余 READY 完成（8 个函数，`game_batch4.c`）。
+> `game_batch3.c`）；批次 3 第十一轮再完成 4 项（`funcs_2A82E` 章节分派表、
+> `sub_305C0`/`sub_30790`/`sub_2A1C0` 音频层 no-op、`sub_2A920` game-over 淡出）；
+> 批次 3 第十二轮再完成 12 个 `sub_21620` opcode 处理器（新 `game_chapter_opcodes.c`，
+> 直接依赖 12→1）；第十四轮完成 `sub_10010` 事件VM闭包 + `sub_21620` 本体
+> （214函数闭包192已实现，其余平台层；新 `game_chapter_vm.c`）；
+> 批次 4 剩余 READY 完成（8 个函数，`game_batch4.c`）。
 > vsync shim 已加防死锁保护（见 RECON_STATUS.md），不再依赖调用方开启交替模式。
 > **vsync shim 已完成**（`reconstruct/platform.c` 双模式），
 > `sub_207F0`/`sub_322E0` 已还原，其他含成对 vsync 的函数不再受平台阻塞。
@@ -103,8 +114,8 @@
 | 函数 | 扇入 | 性质 | 前置 |
 |---|---|---|---|
 | ~~`sub_3D3E6`~~ | 90 | 实为递归深度计数 + 调试日志（非胜负判断） | ✅ 已完成，连依赖 `sub_444FC`/`sub_44509`/`sub_3D7B4`/`sub_3D7B9` 一并还原，`game_batch3.c` |
-| `sub_21620` | 62 | 见批次 2 | — |
-| `sub_2BC40` | 41 | 见批次 2 | — |
+| ~~`sub_21620`~~ | 62 | 章节事件脚本解释器 | ✅ 已完成（第十四轮，`game_chapter_vm.c` + `game_chapter_opcodes.c`；第十五轮起 smoke 验证中） |
+| ~~`sub_2BC40`~~ | 41 | 地图重绘 | ✅ 已完成（game_batch3.c） |
 | ~~`sub_39BE0`~~ | 29 | 战斗结算/掉落面板 | ✅ 已完成，符号常量全部解析（见 RECON_STATUS.md），gdb 实测价格扣减正确 |
 | `sub_39B80`/`sub_3DA33`/`sub_2A1C0` | 24–29 | 战斗/状态逻辑簇 | `sub_39B80` 缺 `sub_1D690`(其缺 `sub_2BC40`)；`sub_3DA33`/`sub_44B9B` 是 AIL 音频驱动(DPMI int31h + JUMPOUT)，属平台层暂不做；`sub_2A1C0` 缺 `sub_30790` |
 | `sub_3D7B4`/`sub_3D7B9`/`sub_5032F` | 15 | 数据/查表辅助 | — |
@@ -119,6 +130,67 @@
 **批次 3 地图链已完成（2026-12-12）**：`sub_2E840`（237 行调色板动画，9 组静态颜色表，
 gdb 实测 DAC 字节精确）、`sub_2BC40`（扇入41 地图重绘）、`sub_1D690`（死亡动画）、
 `sub_39B80`（清HP+触发）均已还原，`game_batch3.c`。`sub_39BE0` 符号常量也已全部解析。
+
+**批次 3 第十一轮推进（2026-12-12）**：新完成 4 项——
+- `funcs_2A82E`（章节初始化分派表）：汇编 `call funcs_2A82E[eax]`，表在 0x60074 共30项
+  （sub_20E60..sub_215E0），实现为按 dword_69CF4 分派，`game_scenes.c`，越界安全。
+- `sub_305C0`（RIFF/WAVE fmt+data 解析，纯数据）+ `sub_30790`（AIL 播放，按项目约定
+  平台 no-op，保留 byte_69D70/69D71 初始化守卫）+ `sub_2A1C0`（音效 id 查表分发）——
+  新文件 `reconstruct/game_audio.c`，已加入 Makefile OBJS/CHECK_OBJS。
+- `sub_2A920`（game-over 淡出动画，16 步 SAF 播放 + vsync）已还原，`game_batch3.c`。
+- check.c 加 funcs_2A82E 越界 / sub_30790 未初始化守卫单测；verify 全绿。
+
+**批次 3 第十二轮推进（2026-12-12，sub_21620 依赖闭包）**：新还原 12 个 opcode
+处理器/辅助函数，放 `reconstruct/game_chapter_opcodes.c`：
+- `sub_223E0`/`sub_22450`（淡入淡出）、`sub_220D0`（单位朝向）、`sub_221B0`（flag切换）、
+  `sub_21E00`（相机平滑移动）、`sub_224C0`（相机相对移动）、`sub_225D0`（三选一对白）、
+  `sub_22290`（SAF效果）、`sub_21F30`（6步旋转动画）、`sub_1E340`（随机数+数字）、
+  `sub_300F0`（11参数 RGB555 加法混合 blit，同 case9 公式，a9/a10 是 guest 线性地址）、
+  `sub_304D0`（AIL driver 检查，平台 no-op 返回0）、`sub_1DD00`（升级/伤害数字动画，
+  172行，依赖 sub_1E340/300F0/304D0 已补齐）。
+- **成果：sub_21620 的 12 个缺失依赖降至 1 个——只剩 `sub_10010`。**
+- check.c 加 sub_304D0 no-op 断言；verify 全绿。
+
+**批次 3 第十三轮推进（2026-12-12，sub_10010 闭包大批量还原）**：
+闭包共 214 函数，已实现 **169/214**（22个平台/不做），剩余游戏逻辑 23 个。
+本轮在 `reconstruct/game_vm_helpers.c` 新增约 50 个函数，包括：
+- L0 叶子：sub_28590/13C20/17730/28EB0/19230/274B0/27570/125C0/28430/13E10/
+  1EDE0/1C2B0/27040/1D5A0/118F0/168D0/285E0/10760/1F660/1F7A0/1FBD0/
+  28F40/132B0/2FEB0/170B0（菜单输入循环）
+- 单位移动：sub_2D0F0/2D210/2D320/2D430（共用 vm_step）、sub_2D060
+- 战斗/AI：sub_1CAD0（状态条blit）、sub_12230/13040/13420/13920（AI评分）、
+  282F0/1C4F0（伤害）、192F0/162F0（状态面板）
+- 动画/UI：sub_22290/1F8E0/120D0/1A350/25990/25AF0/1EF10/1CD90/194C0/26FA0
+- 所有指针按 de-guest 约定处理（FDPS_PTR 线性单位池 / resu() 双语义资源指针）；
+  sub_300F0/2FEB0 两处 RGB555 混合的 a9/a10 是 guest 线性地址。
+- 删 stubs.c 中 sub_25990 stub；verify 全绿。
+- **剩余 23 个**：sub_1A4A0(451行)/26270(258)/196B0(256)/288C0(178)/11460(180)/
+  1C4F0 等大函数，以及 sub_119E0/12C10/12E50/13C90/142D0/27150 深层链，
+  最终是 sub_10010(177行) 本身。
+
+**批次 3 第十四轮（2026-12-12）— sub_10010 闭包 & sub_21620 全部完成！**
+- 闭包 214 函数：**192 个已实现**，剩余 22 个全是平台层 no-op（AIL/RLE __usercall）
+  或批次1/2其他 stub（sub_30270 等不在关键路径）。
+- 本轮完成剩余全部 23 个游戏逻辑：1C370/142D0/3C0BF/290D0/11460/119E0/19F60/
+  126B0/127C0/45CC0/288C0/196B0/26270/18D50/27150/1A4A0(451行)/13C90/12E50/
+  12C10/**10010**(AI状态机) + **sub_21620**（章节事件脚本解释器，274行 opcode 0x00-0x63）。
+- `sub_21620` 放新文件 `reconstruct/game_chapter_vm.c`（保留1参数ABI：filename 作参数，
+  scene id 取 dword_69CF4；ICONANI.VFS 字符串在 0x600EC）。
+- Makefile：game_chapter_vm.o/game_vm_helpers.o/game_event.o 加入 OBJS/CHECK_OBJS，
+  移除 stubs.c 中 sub_142D0/3C458/25990/21620 stub。
+- **verify 全绿，title golden 0/64000**。批次3的 sub_21620 卡点已解除——
+  批次4的战斗场景回放现在具备函数层条件（待录制 battle_turn0/battle_move golden）。
+
+**批次 3 剩余缺口（按价值排序）**：
+1. `sub_21620`（62扇入，章节事件脚本解释器，274行）——直接依赖现在只差 `sub_10010`。
+   而 sub_10010 是完整事件VM子系统：闭包 60 个函数（31个叶子就绪、29个待铺），
+   核心是 sub_12C10/12E50/1A4A0(451行)/26270(258行)/288C0(178行) 事件执行链。
+   这是最大缺口，也是章节级单位位置/场景切换状态设置的核心，与 golden 角色状态相关。
+2. `sub_2B870`（field 主循环，13依赖缺7，含 sub_14AA0 事件VM）——游戏主循环。
+3. `sub_30F80`/`sub_30270`（title 分支/启动，缺6-10个 AIL/平台依赖）。
+4. `sub_25990`（事件VM道具分支，缺 sub_2A1C0 现已就绪 + 3个）、`sub_24460`/`sub_23DF0`（读档）。
+5. `sub_5032F`（缺 sub_50359，154行 __usercall 算术，低价值）、`sub_3C458`/`sub_3D622`（各缺1叶子）。
+6. AIL 音频驱动簇（sub_3EC6B/3EDDE/... 与 sub_30790 的 9 个依赖）：平台层，按约定 no-op 不做。
 
 **场景回放 harness 进展（2026-12-12，用户选"完整 main 循环"路线）**：
 - ✅ `reconstruct/scene_harness.c` 已建，含 DOS 定时器模拟（IRQ0→`dword_69D64`

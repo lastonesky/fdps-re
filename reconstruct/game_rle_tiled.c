@@ -62,59 +62,67 @@ char sub_572C1(u8 *dst, u8 *src) {
 }
 
 char sub_56B39(u8 **src) {
+    /* ASM 056B39.asm.txt, verified with capstone + Unicorn single-step.
+     * lodsb at 0x56B40 advances ESI by 1 for EVERY token. Then per class:
+     *   00-3F (0x56B58): sub bx,cx; INC ESI    -> ESI += 1(lodsb)+1 = +2
+     *   40-7F (0x56B67): INC ESI; sub bx,cx x2 -> ESI += 2, BX -= 2n
+     *   80-BF (0x56B81): sub bx,cx; ADD ESI,ECX -> ESI += 1+n
+     *   C0-FF (0x56B91): sub bx,cx              -> ESI += 1
+     * n = (token & 0x3F) + 1. BX is 16-bit; loop until exactly zero. */
     u8 *a2 = *src;
-    int v2 = FDPS_AT(i16, 0x70024);
-    int result = 0;
-    u8 token = 0, v4 = 0;
-    int n = 0;
+    i16 v2 = FDPS_AT(i16, 0x70024);
+    u8 token, b1;
+    int n;
 
-    do {
-        while (1) {
-            while (1) {
-                token = *a2++;
-                v4 = (u8)(token << 1);
-                result = token;
-                if (token & 0x80) break;
-                n = (token & 0x3F) + 1;
-                if (v4 & 0x80) {
-                    ++a2;
-                    v2 -= 2 * n;
-                    if (v2 == 0) { *src = a2; return (char)result; }
-                } else {
-                    v2 -= n;
-                    ++a2;
-                    if (v2 == 0) { *src = a2; return (char)result; }
-                }
+    for (;;) {
+        token = *a2++;                 /* lodsb: ESI +1 */
+        b1 = (u8)(token << 1);
+        n = (token & 0x3F) + 1;
+        if (token & 0x80) {
+            if (b1 & 0x80) {           /* C0-FF: sub bx,cx only */
+                v2 = (i16)(v2 - n);
+            } else {                   /* 80-BF: sub bx,cx; add esi,ecx */
+                v2 = (i16)(v2 - n);
+                a2 += n;
             }
-            /* token < 0 */
-            n = (token & 0x3F) + 1;
-            if (v4 & 0x80) break;
-            v2 -= n;
-            a2 += n;
-            if (v2 == 0) { *src = a2; return (char)result; }
+        } else {
+            if (b1 & 0x80) {           /* 40-7F: inc esi; sub bx,cx x2 */
+                ++a2;
+                v2 = (i16)(v2 - 2 * n);
+            } else {                   /* 00-3F: sub bx,cx; inc esi */
+                v2 = (i16)(v2 - n);
+                ++a2;
+            }
         }
-        v2 -= n;
-    } while (v2 != 0);
-    *src = a2;
-    return (char)result;
+        if (v2 == 0) { *src = a2; return (char)token; }
+    }
 }
 
 char sub_569CE(intptr_t gfx, u8 *dst, u8 *src) {
+    u8 *const src0 = src;  /* ASM: row-advance reloads ESI from entry value */
     u16 v3;
     i16 v4, v5;
     unsigned i;
     int result = 0;
 
-    FDPS_AT(i16, 0x70028) = *(i16 *)(gfx + 28);
-    FDPS_AT(i16, 0x7002A) = *(i16 *)(gfx + 30);
+    /* ASM: mov dx,[ebp+1Ch] / mov dx,[ebp+1Eh] -- Hex-Rays mis-rendered
+     * these stack-param offsets as "a1+28/a1+30" (28dec=0x1C, 30dec=0x1E).
+     * a6 is a PACKED pair: low16=tile-width(v10), high16=tile-height(v11).
+     * It is NOT a pointer; dereferencing 0x20004 gave bogus word_7002C=20480. */
+    FDPS_AT(i16, 0x70028) = (i16)(u16)(gfx & 0xFFFF);
+    FDPS_AT(i16, 0x7002A) = (i16)(u16)((gfx >> 16) & 0xFFFF);
     FDPS_AT(i16, 0x7002C) = FDPS_AT(i16, 0x7002A);
     FDPS_AT(i16, 0x70026) = FDPS_AT(i16, 0x7002A);
     FDPS_AT(i32, 0x70030) = (u16)(FDPS_AT(i16, 0x7002E) - FDPS_AT(i16, 0x70028));
     v3 = FDPS_AT(i16, 0x70024);
 
+    /* One outer row per word_7002C; LABEL_3 (loc_56A21) re-reads the next
+     * token without advancing the row. Row advance (loc_56AF4) happens only
+     * when a tile is completely filled (v4 reaches 0). */
     do {
         v4 = FDPS_AT(i16, 0x70028);
         v5 = FDPS_AT(i16, 0x70028);
+    NEXT_TOKEN:
         {
             u8 token = *src++;
             u8 v7 = (u8)(token << 1);
@@ -122,66 +130,69 @@ char sub_569CE(intptr_t gfx, u8 *dst, u8 *src) {
             if (token & 0x80) {
                 int n = (token & 0x3F) + 1;
                 if (v7 & 0x80) {
-                    /* 0xC0-FF: advance dst cells, skipping src bytes */
+                    /* 0xC0-FF: skip dst cells */
                     int v15 = n;
-                    do {
+                    for (;;) {
                         while (v5 < (i16)v3) {
                             v5 = (i16)(v5 + FDPS_AT(i16, 0x70028));
-                            if (--v15 == 0) goto ROW_ADVANCE;
+                            if (--v15 == 0) goto NEXT_TOKEN;
                         }
                         v5 = (i16)(v5 - v3);
                         ++dst;
-                        --v4;
-                    } while (v4 != 0);
+                        if (--v4 == 0) goto ROW_ADVANCE;
+                    }
                 } else {
-                    /* 0x80-BF: literal n bytes written to successive cells */
+                    /* 0x80-BF: literal bytes */
                     int v14 = n;
-                    do {
+                    for (;;) {
                         while (v5 < (i16)v3) {
                             v5 = (i16)(v5 + FDPS_AT(i16, 0x70028));
                             ++src;
-                            if (--v14 == 0) goto ROW_ADVANCE;
+                            if (--v14 == 0) goto NEXT_TOKEN;
                         }
                         v5 = (i16)(v5 - v3);
                         result = *src;
                         *dst++ = *src;
-                        --v4;
-                    } while (v4 != 0);
+                        if (--v4 == 0) goto ROW_ADVANCE;
+                    }
                 }
             } else {
                 u8 v9 = (u8)(token << 2);
                 int n = (v9 >> 2) + 1;
                 if (v7 & 0x80) {
+                    /* 0x40-7F: checkerboard colour */
                     int v11 = 2 * n;
                     u8 colour = *src++;
                     int v12 = 0;
-                    do {
+                    for (;;) {
                         while (v5 < (i16)v3) {
                             v5 = (i16)(v5 + FDPS_AT(i16, 0x70028));
                             v12 ^= 1;
-                            if (--v11 == 0) goto ROW_ADVANCE;
+                            if (--v11 == 0) goto NEXT_TOKEN;
                         }
                         v5 = (i16)(v5 - v3);
                         if (v12 != 0) *dst = colour;
                         ++dst;
-                        --v4;
-                    } while (v4 != 0);
+                        if (--v4 == 0) goto ROW_ADVANCE;
+                    }
                 } else {
+                    /* 0x00-3F: solid colour */
                     int v10 = n;
                     u8 colour = *src++;
-                    do {
+                    for (;;) {
                         while (v5 < (i16)v3) {
                             v5 = (i16)(v5 + FDPS_AT(i16, 0x70028));
-                            if (--v10 == 0) goto ROW_ADVANCE;
+                            if (--v10 == 0) goto NEXT_TOKEN;
                         }
                         v5 = (i16)(v5 - v3);
                         *dst++ = colour;
-                        --v4;
-                    } while (v4 != 0);
+                        if (--v4 == 0) goto ROW_ADVANCE;
+                    }
                 }
             }
         }
     ROW_ADVANCE:
+        src = src0;  /* ASM 0x56AF4: pop esi restores entry ESI before the for loop */
         for (i = FDPS_AT(i16, 0x70026);
              i <= (unsigned)FDPS_AT(i16, 0x70022);
              i += FDPS_AT(i16, 0x7002A))

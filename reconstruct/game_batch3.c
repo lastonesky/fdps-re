@@ -231,8 +231,11 @@ int sub_22BB0(int a1) {
     (void)v11;
 
     sub_227B0();
-    if (FDPS_AT(i32, 0x69CF0) != 0)
-        free((void *)(intptr_t)FDPS_AT(i32, 0x60138));
+    if (FDPS_AT(i32, 0x69CF0) != 0) {
+        /* PLATFORM-PATCH: dword_60138 is a static linear slot
+         * (SPRITE_POOL_SLOT=0x30000) inside fdps_orig_mem, not a malloc ptr.
+         * The original free() must not be applied to it on scene reload. */
+    }
     FDPS_AT(i32, 0x69CF0) = 0;
     v8 = fopen(FDPS_PTR(char, 0x61A04), FDPS_PTR(char, 0x61A00));
     sprintf(v3, "map%02d.cod", a1);
@@ -514,4 +517,50 @@ int sub_1D690(void) {
         return 0;  /* original: return free(v2[0]) */
     }
     return FDPS_AT(i32, 0x60150);  /* original: result = i on break = 60150 */
+}
+
+/* RECONSTRUCTED (exact call sequence) — sub_2A920 @0x2A920
+ * Game-over fade: wait for SAF playback to finish, then 16-step fade-out.
+ * The original's `v2 = malloc(&loc_16480)` is a Hex-Rays quirk: v2 is the
+ * EffectCtx[0] scratch buffer; v3..v10 are the adjacent ctx fields. */
+int sub_2A920(void) {
+    int v13 = 0, v14, v16 = 0;
+    FDPS_EffectCtx ctx = {0};
+    void *scratch = malloc(64000);
+    memmove(scratch, FDPS_PTR(void, 0xA0000), 64000);
+    ctx[0] = (u32)(uintptr_t)scratch;
+    ctx[1] = 368; ctx[2] = 248; ctx[3] = 24; ctx[4] = 24;
+    intptr_t v16res = sub_2A110("MISC.VFS", "GAMEOVER.SAF");
+    ctx[5] = (u32)v16res;
+    ctx[6] = 1; ctx[7] = 0; ctx[8] = (u32)v16res;
+    do {
+        sub_2F080((int)(intptr_t)scratch, 320,
+                  (int)(intptr_t)scratch + 8856, 368, 320, 200);
+        sub_14140(ctx, 1);
+        while ((fdps_platform_inp(986) & 8) == 0) ;
+        while ((fdps_platform_inp(986) & 8) != 0) ;
+        sub_2F080((int)(intptr_t)scratch + 8856, 368,
+                  (intptr_t)FDPS_PTR(void, 0xA0000), 320, 320, 200);
+        while (v13 == FDPS_AT(i32, 0x69D64)) ;
+        v13 = FDPS_AT(i32, 0x69D64);
+        v14 = sub_14540((intptr_t *)ctx, 0);
+    } while (v14 == 0);
+    for (int i = 0; i < 16; ++i) {
+        sub_2FDA0((int)(intptr_t)scratch, 320,
+                  (int)(intptr_t)scratch + 8856, 368, 320, 200,
+                  (int)(intptr_t)FDPS_PTR(void, 0x653F0),
+                  (int)(intptr_t)FDPS_PTR(void, 0x643F0), 111, i);
+        sub_14140(ctx, 1);
+        sub_14140(ctx, 31);
+        while ((fdps_platform_inp(986) & 8) == 0) ;
+        while ((fdps_platform_inp(986) & 8) != 0) ;
+        sub_2F080((int)(intptr_t)scratch + 8856, 368,
+                  (intptr_t)FDPS_PTR(void, 0xA0000), 320, 320, 200);
+        while (v13 == FDPS_AT(i32, 0x69D64)) ;
+        v13 = FDPS_AT(i32, 0x69D64);
+    }
+    free((void *)v16res);
+    free(scratch);
+    (void)sub_56523(0);
+    return sub_56510();
 }

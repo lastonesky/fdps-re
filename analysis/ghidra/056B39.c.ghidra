@@ -1,0 +1,53 @@
+// Ghidra 7.0.0 decompilation — FUN_00056b39 @ 0x56B39
+// Cross-check evidence for the IDA/Hex-Rays version in ../decomp/056B39.c
+// Program: /fdps-re/FDPS.EXE  Language: watcom:LE:32:default (variant default)
+// Note: __usercall(a1@ecx, a2@esi); Ghidra renders ESI as unaff_ESI and ECX
+// as in_ECX. Do NOT trust implicit pointer increments here: compare with asm.
+
+void FUN_00056b39(void)
+
+{
+  byte bVar1;
+  int in_ECX;
+  undefined3 uVar2;
+  short sVar3;
+  byte *unaff_ESI;
+
+  sVar3 = DAT_00070024;
+  do {
+    while( true ) {
+      while( true ) {
+        bVar1 = *unaff_ESI;
+        uVar2 = (undefined3)((uint)in_ECX >> 8);
+        if (-1 < (char)bVar1) break;
+        if ((char)(bVar1 << 1) < '\0') {
+          in_ECX = CONCAT31(uVar2,(bVar1 & 0x3f) + 1);
+          sVar3 = sVar3 - (short)in_ECX;
+          unaff_ESI = unaff_ESI + 1;
+          if (sVar3 == 0) {
+            return;
+          }
+        }
+        else {
+          in_ECX = CONCAT31(uVar2,(bVar1 & 0x3f) + 1);
+          sVar3 = sVar3 - (short)in_ECX;
+          unaff_ESI = unaff_ESI + 1 + in_ECX;
+          if (sVar3 == 0) {
+            return;
+          }
+        }
+      }
+      if (-1 < (char)(bVar1 << 1)) break;
+      in_ECX = CONCAT31(uVar2,(bVar1 & 0x3f) + 1);
+      sVar3 = sVar3 + (short)in_ECX * -2;
+      unaff_ESI = unaff_ESI + 2;
+      if (sVar3 == 0) {
+        return;
+      }
+    }
+    in_ECX = CONCAT31(uVar2,(bVar1 & 0x3f) + 1);
+    sVar3 = sVar3 - (short)in_ECX;
+    unaff_ESI = unaff_ESI + 2;
+  } while (sVar3 != 0);
+  return;
+}

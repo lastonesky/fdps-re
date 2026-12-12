@@ -6,11 +6,11 @@ LDFLAGS ?= -pthread
 PY      := $(if $(wildcard ../.venv/bin/python),../.venv/bin/python,python3)
 OBJS    := platform.o stubs.o game_save.o game_battle.o game_inventory.o \
            game_common.o game_resource.o game_units.o game_rle.o game_rle_mapped.o \
-           game_rle_tiled.o game_render.o game_font.o game_dialogue.o game_input.o game_title.o \
-           game_misc.o game_scenes.o game_event.o game_main.o game_container.o game_cdaudio.o game_teardown.o game_cdinit.o game_cdstatus.o game_map_units.o game_unit_setup.o game_resource_init.o game_palette_ramp.o game_map_load.o game_map_scroll.o game_effect.o game_tile_flags.o game_cod_events.o game_palette_transform.o game_map_draw.o game_map_dispatch.o game_chapter.o game_batch1.o game_batch2.o game_batch3.o game_batch4.o
+           game_rle_tiled.o game_render.o game_font.o game_dialogue.o game_audio.o game_chapter_opcodes.o game_vm_helpers.o game_input.o game_title.o \
+           game_misc.o game_scenes.o game_event.o game_main.o game_container.o game_cdaudio.o game_teardown.o game_cdinit.o game_cdstatus.o game_map_units.o game_unit_setup.o game_resource_init.o game_palette_ramp.o game_map_load.o game_map_scroll.o game_effect.o game_tile_flags.o game_cod_events.o game_palette_transform.o game_map_draw.o game_map_dispatch.o game_chapter.o game_batch1.o game_batch2.o game_batch3.o game_batch4.o game_chapter_vm.o
 CHECK_OBJS := platform.o stubs.o game_save.o game_battle.o game_inventory.o \
              game_common.o game_resource.o game_units.o game_rle.o game_rle_mapped.o \
-             game_rle_tiled.o game_render.o game_font.o game_dialogue.o game_input.o game_scenes.o game_container.o \
+             game_rle_tiled.o game_render.o game_font.o game_dialogue.o game_audio.o game_chapter_opcodes.o game_vm_helpers.o game_chapter_vm.o game_event.o game_input.o game_scenes.o game_container.o \
              game_cdaudio.o game_teardown.o game_cdinit.o game_cdstatus.o game_map_units.o game_unit_setup.o game_resource_init.o game_palette_ramp.o game_map_load.o game_map_scroll.o game_effect.o game_tile_flags.o game_cod_events.o game_palette_transform.o game_map_draw.o game_map_dispatch.o game_chapter.o game_misc.o game_batch1.o game_batch2.o game_batch3.o game_batch4.o check.o
 
 all: fdps_recon

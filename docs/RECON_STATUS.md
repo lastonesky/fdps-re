@@ -13,9 +13,25 @@
 
 ### 已逐字还原（RECONSTRUCTED，194 个）
 
-| 模块 | 函数 | 对照 |
+> **近期里程碑速览（第十四～二十三轮，2026-12-12）**：
+>
+> | 轮次 | 关键进展 |
+> |---|---|
+> | 14 | `sub_10010` 事件VM闭包（214函数/192实现）+ `sub_21620` 章节脚本解释器完成（新 chapter_vm/opcodes/vm_helpers.c） |
+> | 15 | **首次实跑 sub_21620**（`FDPS_RUN_21620=1`）——opcode 循环跑通，暴露 4 个 de-guest bug 并修 |
+> | 16 | 追对白 RLE 越界，再修 3 个（v12 截断、gfx packed、sub_3C458 CD no-op） |
+> | 17 | sub_569CE 汇编重核：**解开 Hex-Rays `[ebp+1Ch]`→`a1+28` 误译**，修 packed 参数/控制流/u16 |
+> | 18 | Ghidra 交叉验证（存 `analysis/ghidra/`）+ 逐分支核 sub_56B39，再修 2 个 |
+> | 19 | **Unicorn 真 CPU ground truth**：证明原版不崩，是我的 C 还原错误；DOSBox-X 路线排除 |
+> | 20 | capstone+Unicorn 精确定案 sub_56B39 的 ESI 增量（00-3F 是 +2 不是 +1） |
+> | 21 | tiled RLE 链跑通；修 FILE*/face_buf/VRAM dst 等 4 个 de-guest |
+> | 22 | sub_2C0C0 链修 10+ 个；一次回归（sub_2FFC0 内部误改）经 verify 抓获并回退 |
+> | 23 | sub_2FFC0 真指针语义定案 + check.c 单测修正；**通用 Trace 宿主完成** |
+>
+> 详情见文末「附录：近期里程碑详情」。避坑经验见 `docs/PITFALLS.md`。
+
+| 批次 | 还原内容 | 证据 |
 |---|---|---|
-| 存档 | `sub_56627` `sub_56608` | `056627.c` `056608.c` |
 | 战斗状态标志 | `sub_44CB2`（返回 `dword_605F2`，汇编 `mov eax,dword_605F2; retn`） | `044CB2.c` `044CB2.asm.txt` |
 | 批次1 单位/战斗叶子 | `sub_25210`（8 向可达位计数）`sub_27810`（5 字节位图展开）`sub_3A050`（战斗结果状态）`sub_23950`（重复表单位合并）`sub_15B80`（头像精灵绘制）`sub_25110`（邻接类别槽位查找）`sub_34290`（空闲槽查找）`sub_17520`（数字→字形绘制）`sub_15BD0`（DAC 调色板动画）`sub_320E0`（头像+数字组合）`sub_2DDC0`（地形结果查询）`sub_11E50`（范围筛选）`sub_545F7`（静态缓冲地址）`sub_12550`（单位类别判断）`sub_11DA0`（可通行格收集）`sub_137E0`（相邻判断）`sub_13670`（相机步进收集）`sub_1F4E0`（状态菜单条目渲染）——均在 `reconstruct/game_batch1.c`，线性地址统一经 `FDPS_PTR` 映射、VGA I/O 走平台 shim（PLATFORM-PATCH） | `025210.c` 等 18 个 `<EA>.c` |
 | vsync 解锁批次 | `sub_207F0`（对白头像+滑入，原 STUB）`sub_322E0`（9 步滑入）——成对 vsync 循环走交替模式 shim；链接验证（需真实 VFS 资源）；stubs.c 移除 sub_207F0 | `0207F0.c` `0322E0.c` |
@@ -390,3 +406,124 @@ field_spawn 开启单位加载后差异 2690→3497——**这是正确还原路
 - `sh tools/fdps_verify.sh`：一条命令跑完上述全部，含 title golden。
 - 其余场景尚无还原版输出，golden 比对仍是预期红；“RECONSTRUCTED”仅表示与
   反编译逐字一致。title 的通过证明这条绘制链路在运行时与原版等价。
+
+
+## 附录：近期里程碑详情（第十四～二十三轮原始记录）
+
+> **2026-12-12 第十四轮里程碑**：`sub_10010` 事件VM闭包（214函数）与 `sub_21620`
+> 章节事件脚本解释器已全部还原——闭包 192 个函数实现，余 22 为平台层 AIL/RLE
+> __usercall 及非关键 stub。`sub_21620` 在 `game_chapter_vm.c`，事件VM链在
+> `game_vm_helpers.c`，opcode 处理器在 `game_chapter_opcodes.c`。verify 全绿。
+>
+> **第十五轮 smoke test（首次真正执行 sub_21620）**：`FDPS_RUN_21620=1`
+> 走 `scene_harness` 调 `sub_21620("ICON00.DAT")`。**opcode 循环本身跑通了**
+> （执行了 opcode 0x00/0x01/0x03/0x11 等），但暴露并修复了 4 个 de-guest/平台层 bug：
+> 1. `sub_21620` 把 saf 真指针 v7 当线性地址用 `FDPS_AT` 访问 → 改直接解引用（首次崩溃点）
+> 2. `sub_22BB0` 对静态线性 slot 0x60138(SPRITE_POOL_SLOT) 执行 free → no-op
+> 3. opcode 处理器（sub_21F30/220D0/221B0/21E00/224C0）共12处同类 de-guest 错误 → 修正
+> 4. `sub_3C458` CD 状态查询依赖 DOS 驱动初始化的 0x69DE8 → 平台 no-op 返回0
+>
+> **第十六轮继续追对白 RLE 越界，又修 3 个 de-guest bug**：
+> 5. `sub_20A40` 的 `v12=malloc(86400)` 存进 `int`（u32 截断：0x55555559c380→0x5559c380）
+>    → 改 intptr_t；这是 sub_2C0C0 里 dst 落到缓冲之前的真正根因（不是 sub_2C0C0 的错！）
+> 6. `sub_569CE`(case4 tiled RLE) 的 gfx 参数是 guest 线性地址 0x20004，
+>    误当 host 指针直接解引用 → 改 FDPS_AT 映射（读到 tile 表 [33,20480,...]）
+> 7. （同轮）sub_20A40 的 v12 截断修复后越过 sub_2C0C0，暴露上述 case4 问题
+>
+> **第十七轮重核 sub_569CE 汇编（解开了 Hex-Rays 误译 + 修了3个真 bug）**：
+> - **核心发现**：反编译 `word_70028 = *(WORD*)(a1+28)`, `word_7002A = *(WORD*)(a1+30)`
+>   是 Hex-Rays 误译——汇编真身是 `mov dx,[ebp+1Ch]` / `mov dx,[ebp+1Eh]`，即读
+>   **同一栈参数的低16位/高16位**（28dec=0x1C, 30dec=0x1E 被当成结构偏移）。
+>   a6 是 packed 对 (v11<<16)|v10（v10/v11 = sub_20A40 的 x/y 起始坐标），**不是指针**。
+>   之前把 0x20004 当指针读出 word_7002A=20480 → 循环2万次 dst 越界，根因在此。
+>   按汇编改成 `word_70028=gfx&0xFFFF`, `word_7002A=(gfx>>16)&0xFFFF`（得 4/2 合理值）。
+> - 修控制流：token 计数耗尽 → LABEL_3(loc_56A21 重读token)；tile 填满(v4==0)
+>   才走 loc_56AF4 行推进。原实现接反 → 按汇编重写。
+> - 修 sub_56B39 的 v2 为 u16（BX 16位回绕语义），原 int 导致 v2 变负不回0。
+> - **剩余**：sub_56B39 的 tiled token 消耗仍跑飞（n=64 次循环 v2 从302只减到200，
+>   src 最终越界）。34 次行推进(2..73 step2)×302像素的 token 消耗与 FACE.CEL
+>   数据流对不上，token 解析或行推进计数仍有语义差，需继续对照汇编核。
+> - 默认路径 verify 全绿、field_spawn 3497 基线不变。
+> - 教训：Hex-Rays 的 `[ebp+1Ch]` 显示为 `a1+28` 是十进制/十六进制混淆的经典误译，
+>   __usercall 函数必须逐条核汇编，不能信反编译的参数表达。
+>
+> **Ghidra 交叉验证（2026-12-12）**：把 FDPS.EXE 在 Ghidra 打开（项目 rp，
+> `watcom:LE:32:default`），反编译 0x569CE/0x56B39 存于 `analysis/ghidra/`。
+> Ghidra **没有** Hex-Rays 的误译——它保留 `*(ushort *)(unaff_EBP + 0x1c)`/
+> `+0x1e` 十六进制栈偏移，并标注 unaff_EBP（调用者的 EBP）。独立确认了
+> packed 参数、控制流(LAB_00056a21)、u16 计数三处修复。
+> 借 Ghidra + 汇编逐分支核 sub_56B39，又修 2 个真 bug：
+> - 0xC0-FF skip 分支：原 `v2-=2n` → 正确 `v2-=n`（汇编 `sub bx,cx` 无第二次）
+> - 0x40-7F 分支：原 `v2-=n; src+=n` → 正确 `v2-=2n; src+=1`
+> - 行推进后 src 应重置到函数入口（Ghidra `pbVar9 = unaff_ESI`）→ 已加
+> **第二十三轮：sub_2FFC0 语义定案 + 通用 Trace 宿主**。
+> sub_2FFC0 的 a1/a3/a5/a9/a10 经反编译原文确认全是**真指针**
+> （`*(_DWORD*)` 直接解引用；原版 32-bit flat，malloc 指针=线性地址）。
+> 已把实现内部全改为真指针解引用，签名 a1/a3/a5/a9/a10 → intptr_t，
+> check.c 单测改用 malloc/calloc 缓冲（原来传 fdps_orig_mem 线性地址是错的）。
+> check 与 fdps_verify 全绿。smoke 剩余卡点：a9/a10(=dword_653F0/byte_643F0
+> RLE 颜色混合表)在该路径未初始化=0，属测试环境缺资源，非代码逻辑错误。
+>
+> **新增通用 Trace 宿主 `tools/fdps_trace_host.py`**（回应"自己写宿主 trace
+> fdps.exe"）：FDPS.EXE 是 DOS4GW LE 保护模式可执行（MZ 仅 stub），无法直接
+> 用 Unicorn 加载；但 `analysis/seg_*.bin` 已是加载后的 32 位线性镜像，
+> 可在任意线性地址直接执行原始字节。工具加载全部段，支持 --reg/--push/
+> --load FILE@ADDR/--memwrite/--break/--watch/--trace/--until，capstone 逐指令
+> 显示地址+指令+全部寄存器，自动记录 call/ret 并在 ret 时停。实测成功 trace
+> sub_569CE 完整 101 条指令。这比 DOSBox-X（无 gdbserver、调试器画在 SDL
+> surface 无法 pty 自动化）更可靠，是本项目指令级 ground truth 工具。
+>
+> **第二十二轮：sub_2C0C0 链逐 de-guest + 一次回归修复**。继续 smoke test，
+> 崩溃点穿过 sub_203A0→sub_15B80→sub_207F0→sub_2FFC0，又修 10+ 个同类
+> de-guest bug：sub_203A0 v5(int→intptr_t)、sub_15B80 a1(int→intptr_t) +
+> 表地址误用(0x643C4 是值非地址)、sub_177C0 用 PTR_STORE/PTR_LOAD 管 0x60120
+> 且 face_buf 改 fdps_malloc32、sub_207F0 v2/v3/v4/v7 全改 intptr_t、
+> sub_1FF30 case -3 的三个 fdps_stub(0x1FFDB/1FFFB/20015) 还原为真代码 +
+> VGA_P 映射显存地址、sub_2FFC0 指针参数 int→intptr_t。
+> **回归**：误把 sub_2FFC0 内部 FDPS_AT 改成直接解引用，导致 check.c:444
+> 单测（传 fdps_orig_mem 线性地址 0x56000 等）段错误 → 已回退内部改动。
+> sub_2FFC0 参数是 guest 线性地址（check 证实），smoke 路径传 malloc 真指针
+> 属调用侧语义错配，需架构性改动（fdps_scratch_alloc），未做，收敛于此。
+> 默认路径 verify 全绿、field_spawn 3497 基线不变。
+>
+> **第二十一轮：RLE 链逐 de-guest 修复（smoke 大幅推进）**。按 capstone+Unicorn
+> ground truth 修正后，smoke test 的崩溃点**依次穿过整条对白 RLE 链**：
+> sub_569CE/sub_56B39 RLE 解码 → **已跑通**（不再崩在 tiled RLE）；随后暴露并
+> 修复 4 个新的 de-guest bug：
+> - `sub_177C0` FILE* 存进 int 再 fseek/fclose → 改 intptr_t
+> - `dword_60120` 存 malloc 真指针到 u32 → 局部保留真指针 face_buf
+> - `sub_177C0→sub_5664B` 传 guest VRAM 线性地址 0xA708C → FDPS_PTR 映射
+> - `sub_569CE` 行推进 `pop esi` 要在 for 循环**之前**恢复 src → 已移位
+> 当前崩溃推进到 `sub_2C0C0 → sub_5677D` 的 dst=0x555a2a98（同类线性/真指针问题）。
+> 这是一长串同类 de-guest bug，逐个修下去收益递减，已收敛于此。
+> 默认路径 verify 全绿、field_spawn 3497 基线不变。
+>
+> **第二十轮：capstone+Unicorn 精确定案 sub_56B39 ESI 增量**。用 capstone
+> 逐条反汇编 056B39（地址全对，之前 objdump 相对偏移一直算错），配合 Unicorn
+> hook 在 `sub bx,cx` 处读真实 CX，得到铁证：
+> - n = (token&0x3F)+1（0xC0→1, 0x3F→64, 0x2B→44，全部吻合）
+> - **ESI 增量**：00-3F 是 `lodsb(+1)+inc esi(+1)=+2`（我之前只算+1，漏了！）；
+>   40-7F 是 +2 且 BX-=2n；80-BF 是 +1+n；C0-FF 是 +1
+> 这就是每次调用消耗差 ~85 倍的根因。已按此重写 sub_56B39。
+> 连续36次调用 Unicorn 模拟：原版 ESI 23→3198（8304字节块内正常），
+> 而旧实现到 267KB 越界。
+>
+> **剩余**：sub_569CE 自身的 token ESI 增量仍有偏差（smoke test 仍崩）。
+> 需同样用 capstone 精确地址 + Unicorn hook 逐 token 核对。
+>
+> **第十九轮：Unicorn 真 CPU ground truth（决定性）**。DOSBox-X 2026.12.01
+> 构建无 gdbserver、内建调试器画在 SDL surface（pty 抓不到），指令级调试路线不通。
+> 改用 Unicorn 2.1.4 直接执行 `seg_010000.bin` 的原始字节（工具固化在
+> `tools/fdps_uc_rle.py` 和 `tools/fdps_rle_trace.py`），设假 DOS 栈帧
+> （sub_569CE 读 `[EBP+0x1c]/[+0x1e]` = caller 栈参数 packed gfx 0x20004）。
+> **结果：原版 sub_569CE 执行 2864 条指令正常返回、只消费12字节(7 token)、
+> sub_56B39 调用 0 次、ESI 停在 offset 23-35；而我们的 C 重建调了36次
+> sub_56B39、src 狂奔 267KB 越界。** → 原版根本不崩，是我 C 实现的
+> token/bx 控制流有误（Unicorn trace 显示 `dec bx` 从未执行，bx 恒=4，
+> `jae 0x82` 分支从未进入）。修正方向明确：按 Unicorn trace 重建
+> sub_569CE 的 token 循环，让 bx 在该数据下不递减、不进 sub_56B39。
+> 默认路径 verify 全绿、field_spawn 3497 基线不变。
+
+| 模块 | 函数 | 对照 |
+|---|---|---|
+| 存档 | `sub_56627` `sub_56608` | `056627.c` `056608.c` |

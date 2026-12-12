@@ -22,24 +22,29 @@
 void sub_177C0(int a1, int a2, int a3) {
     u32 hdr[2];  /* original: int v3,v4 adjacent on stack, fread(&v3,1,8) fills both */
     int v3, v4, v5, v6;
-    if (FDPS_AT(u32, 0x60120) != 0)
-        free((void *)(intptr_t)FDPS_AT(u32, 0x60120));
-    FDPS_AT(u32, 0x60120) = 0;
+    if (PTR_LOAD(0x60120) != 0)
+        free(PTR_LOAD(0x60120));
+    PTR_STORE(0x60120, NULL);
     if (a3 != -1) {
-        v5 = (int)(intptr_t)fopen(FDPS_PTR(char, 0x615B0), FDPS_PTR(char, 0x6157C));
+        intptr_t fp = (intptr_t)fopen(FDPS_PTR(char, 0x615B0), FDPS_PTR(char, 0x6157C)); /* FILE* must stay pointer-width */
+        v5 = (int)fp;
         if (v5 == 0) {
             printf("File not found: 'FACE.CEL'\n");
             exit(1);
         }
-        fseek((FILE *)(intptr_t)v5, 4 * a3 + 15, 0);
-        fread(hdr, 1, 8, (FILE *)(intptr_t)v5);
+        FILE *fp_f = (FILE *)fp;
+        fseek(fp_f, 4 * a3 + 15, 0);
+        fread(hdr, 1, 8, fp_f);
         v3 = (int)hdr[0]; v4 = (int)hdr[1];
         v6 = v4 - v3;
-        FDPS_AT(u32, 0x60120) = (u32)(intptr_t)malloc(v6);
-        fseek((FILE *)(intptr_t)v5, v3, 0);
-        fread((void *)(intptr_t)FDPS_AT(u32, 0x60120), 1, v6, (FILE *)(intptr_t)v5);
-        fclose((FILE *)(intptr_t)v5);
-        sub_5664B(FDPS_AT(i32, 0x60120), a1, 125, 100, a2, 0, 0);
+        /* PLATFORM: original stores malloc ptr in u32 dword_60120 (valid in
+         * 32-bit DOS). Keep the real pointer in a local on 64-bit host. */
+        u8 *face_buf = (u8 *)fdps_malloc32(v6);  /* u32 cell 0x60120 requires low-4GiB ptr */
+        PTR_STORE(0x60120, face_buf);
+        fseek(fp_f, v3, 0);
+        fread(face_buf, 1, v6, fp_f);
+        fclose(fp_f);
+        sub_5664B((intptr_t)face_buf, (intptr_t)FDPS_PTR(void, (u32)a1), 125, 100, a2, 0, 0); /* a1 is guest VRAM linear dst */
     }
 }
 
@@ -89,7 +94,8 @@ int sub_20580(int a1) {
 
 /* --- 0x20A40-0x20C2A: move camera to a unit, slide in, draw face --- */
 int sub_20A40(int a1, int a2, int a3) {
-    int v4, v5, v6, v7, i, v8, v10, v11, v12;
+    int v4, v5, v6, v7, i, v8, v10, v11;
+    intptr_t v12;  /* malloc32 pointer: must stay 64-bit (de-guest) */
     v4 = 24 * a1;
     v6 = 24 * a2;
     if (a1 == -1) {
@@ -101,7 +107,7 @@ int sub_20A40(int a1, int a2, int a3) {
         v5 = v4 - FDPS_AT(i32, 0x69CE4);
         v7 = v6 - FDPS_AT(i32, 0x69CE0);
         for (i = 0; i <= 6; ++i) {
-            v12 = (int)(intptr_t)malloc(86400);
+            v12 = (intptr_t)malloc(86400);
             sub_2BCF0(v12);
             v10 = 302 * i / 6;
             if (v10 == 0) v10 = 4;
@@ -132,7 +138,7 @@ int sub_20A40(int a1, int a2, int a3) {
  * FDPS_PTR; paired vblank -> shim (alternating mode). */
 int sub_203A0(int a1, int a2) {
     u8 *v4;
-    int v5, v6 = 0;
+    intptr_t v5; int v6 = 0;  /* v5 = malloc ptr, must stay 64-bit */
     /* decomp's v2 loop-carrier is dropped: its only read was a bogus
      * sub_5652E(v2) argument (that fn takes no args); the writes are dead. */
     v4 = (u8 *)malloc(22046);
@@ -146,16 +152,18 @@ int sub_203A0(int a1, int a2) {
          * ring read); the arg is a Hex-Rays calling-convention artefact. */
         if ((u8)sub_5652E() <= 0x7F)
             break;
-        v5 = (int)(intptr_t)malloc(86400);
+        v5 = (intptr_t)malloc(86400);
         if (FDPS_AT(u8, 0x60070) != 0)
             sub_2F080((intptr_t)FDPS_PTR(void, 0xA0504), 320, v5 + 8664, 360, 312, 192);
         else
             sub_2BCF0(v5);
         sub_2F120((intptr_t)v4, 302, v5 + 50429, 360, 302, 73);
         if (a1 != 0)
-            sub_15B80((int)(intptr_t)FDPS_PTR(void, 0x106BC) + v5, 360, ((v6 / 3) & 3) + 72);
-        if (FDPS_AT(u32, 0x60120) != 0)
-            sub_5664B(FDPS_AT(i32, 0x60120), v5 + 39632, 125, 100, 360, 0, 0);
+            sub_15B80((intptr_t)((u8 *)v5 + 0x106BC), 360, ((v6 / 3) & 3) + 72); /* asm: v5 + offset loc_106BC (offset into malloc buf) */
+        {
+            void *face = PTR_LOAD(0x60120);
+            if (face) sub_5664B((intptr_t)face, v5 + 39632, 125, 100, 360, 0, 0);
+        }
         while ((fdps_platform_inp(986) & 8) == 0) ;
         while ((fdps_platform_inp(986) & 8) != 0) ;
         sub_2F080(v5 + 8664, 360, (intptr_t)FDPS_PTR(void, 0xA0504), 320, 312, 192);

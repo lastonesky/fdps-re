@@ -17,19 +17,12 @@
 
 STUB1(sub_30270, 0x30270)
 STUB0(sub_2B870, 0x2B870)
-STUB0(sub_2A920, 0x2A920)
 STUB1(sub_30F80, 0x30F80)
-STUB3P(sub_25990, 0x25990)
 STUB0(sub_3D622, 0x3D622)
-STUB0(sub_3C458, 0x3C458)
-STUBV2(sub_142D0, 0x142D0)
 static void stub_30CB0(const char *a1) { (void)a1; (void)fdps_stub(0x30CB0, "sub_30CB0"); }
 void sub_30CB0(const char *a1) { stub_30CB0(a1); }
 STUB1(sub_24460, 0x24460)
 STUBV0(sub_23DF0, 0x23DF0)
-STUBV0(funcs_2A82E, 0x2A82E)
-static int stub_21620(const char *a1) { (void)a1; return fdps_stub(0x21620, "sub_21620"); }
-int sub_21620(const char *a1) { return stub_21620(a1); }
 
 /* VGA vsync redraw called by sub_2D550; needs platform video shim. */
 

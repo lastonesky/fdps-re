@@ -90,9 +90,9 @@ int sub_23950(void) {
 }
 
 /* --- 0x15B80-0x15BCF: draw one unit face sprite --- */
-int sub_15B80(int a1, int a2, int a3) {
+int sub_15B80(intptr_t a1, int a2, int a3) {
     return sub_5664B(
-        FDPS_AT(i32, 0x643C4) + FDPS_AT(u32, 0x643C4 + 4 * a3 + 15),
+        FDPS_AT(i32, 0x643C4) + *(u32 *)(intptr_t)(FDPS_AT(u32, 0x643C4) + 4 * a3 + 15), /* dword_643C4 is a real ptr; table offset is relative to its VALUE */
         a1, 25, 22, a2, 0, 0);
 }
 
@@ -417,35 +417,35 @@ int sub_1F4E0(int a1, char a2, int a3) {
 int sub_207F0(int a1) {
     (void)a1;  /* original signature omits the arg; callers pass one but body ignores it */
     u32 v1[6];
-    int v2, v3, v4, i, v6, v7;
+    intptr_t v2, v3, v4, v7; int i, v6;  /* malloc ptrs stay pointer-width */
 
     memcpy(v1, FDPS_PTR(void, 0x1FD38), sizeof(v1));
-    v3 = (int)(intptr_t)malloc(86400);
+    v3 = (intptr_t)malloc(86400);
     sub_2BCF0(v3);
-    v2 = (int)(intptr_t)malloc(64000);
-    memset((void *)(intptr_t)v2, 0, 64000);
+    v2 = (intptr_t)malloc(64000);
+    memset((void *)v2, 0, 64000);
     sub_2F080(v3 + 8664, 360, v2 + 1284, 320, 312, 192);
-    v4 = (int)(intptr_t)malloc(64000);
-    free((void *)(intptr_t)v3);
-    v7 = (int)(intptr_t)malloc(22046);
-    memset((void *)(intptr_t)v7, 0, 22046);
+    v4 = (intptr_t)malloc(64000);
+    free((void *)v3);
+    v7 = (intptr_t)malloc(22046);
+    memset((void *)v7, 0, 22046);
     sub_2D930(FDPS_AT(i32, 0x643B4), 0, v7, 302, 0, 0, 0, 0);
     for (i = 5; i >= 0; --i) {
-        memmove((void *)(intptr_t)v4, (void *)(intptr_t)v2, 64000);
+        memmove((void *)v4, (void *)v2, 64000);
         v6 = 200 - (int)v1[i];
         if (v6 > 73) v6 = 73;
-        sub_2FFC0(v7, 302, v4 + 320 * v1[i] + 9, 320,
-                  v4 + 320 * v1[i] + 9, 320, 302, v6,
+        sub_2FFC0(v7, 302, (intptr_t)v4 + 320 * (intptr_t)v1[i] + 9, 320,
+                  (intptr_t)v4 + 320 * (intptr_t)v1[i] + 9, 320, 302, v6,
                   FDPS_AT(i32, 0x653F0), FDPS_AT(u8, 0x643F0), 2 * i + 5);
         while ((fdps_platform_inp(986) & 8) == 0) ;
         while ((fdps_platform_inp(986) & 8) != 0) ;
-        memmove(FDPS_PTR(void, 0xA0000), (void *)(intptr_t)v4, 64000);
+        memmove(FDPS_PTR(void, 0xA0000), (void *)v4, 64000);
     }
     while ((fdps_platform_inp(986) & 8) == 0) ;
     while ((fdps_platform_inp(986) & 8) != 0) ;
-    memmove(FDPS_PTR(void, 0xA0000), (void *)(intptr_t)v2, 64000);
-    free((void *)(intptr_t)v4);
-    free((void *)(intptr_t)v2);
+    memmove(FDPS_PTR(void, 0xA0000), (void *)v2, 64000);
+    free((void *)v4);
+    free((void *)v2);
     free((void *)(intptr_t)v7);
     return 0;  /* original: `return free(v7);` (free returns void) */
 }
@@ -474,6 +474,6 @@ int sub_322E0(int a1, char a2) {
         while ((fdps_platform_inp(986) & 8) != 0) ;
         memmove(FDPS_PTR(void, 0xA0000), (void *)(intptr_t)v3, 64000);
     }
-    free((void *)(intptr_t)v3);
+    free((void *)v3);
     return 0;  /* original: `return free(v3);` */
 }

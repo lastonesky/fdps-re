@@ -1,0 +1,141 @@
+// Ghidra 7.0.0 decompilation — FUN_000569ce @ 0x569CE
+// Cross-check evidence for the IDA/Hex-Rays version in ../decomp/0569CE.c
+// Program: /fdps-re/FDPS.EXE  Language: watcom:LE:32:default
+//
+// KEY FINDING (2026-12-12): Hex-Rays renders
+//     word_70028 = *(_WORD *)(a1 + 28);  word_7002A = *(_WORD *)(a1 + 30);
+// Ghidra correctly keeps the raw hex STACK offsets:
+//     DAT_00070028 = *(ushort *)(unaff_EBP + 0x1c);
+//     DAT_00070026 = *(ushort *)(unaff_EBP + 0x1e);
+// 0x1c = 28dec, 0x1e = 30dec — Hex-Rays misread the stack offsets as a
+// struct field access on a "pointer" a1. a6 is actually a PACKED pair
+// (v11<<16)|v10 (x/y start coords), NOT a pointer. Reading 0x20004 as a
+// pointer gave bogus word_7002C=20480 and a 20k-iteration dst overrun.
+//
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_000569ce(void)
+
+{
+  byte bVar1;
+  bool bVar2;
+  char cVar3;
+  ushort uVar4;
+  ushort extraout_DX;
+  ushort uVar5;
+  ushort uVar6;
+  ushort uVar7;
+  int unaff_EBP;
+  byte *unaff_ESI;
+  byte *pbVar8;
+  byte *unaff_EDI;
+  byte *pbVar9;
+  byte bVar10;
+
+  bVar10 = 0;
+  DAT_00070028 = *(ushort *)(unaff_EBP + 0x1c);
+  DAT_00070026 = *(ushort *)(unaff_EBP + 0x1e);
+  _DAT_00070030 = (uint)(ushort)(DAT_0007002e - DAT_00070028);
+  uVar5 = DAT_00070028;
+  pbVar9 = unaff_ESI;
+  uVar6 = DAT_00070028;
+  DAT_0007002a = DAT_00070026;
+  _DAT_0007002c = DAT_00070026;
+  uVar4 = DAT_00070024;
+LAB_00056a21:
+  do {
+    pbVar8 = pbVar9 + (uint)bVar10 * -2 + 1;
+    bVar1 = *pbVar9;
+    if ((char)bVar1 < '\0') {
+      if ((char)(bVar1 << 1) < '\0') {
+        cVar3 = (bVar1 & 0x3f) + 1;
+        do {
+          while (uVar6 < uVar4) {
+            uVar6 = uVar6 + DAT_00070028;
+            cVar3 = cVar3 + -1;
+            pbVar9 = pbVar8;
+            if (cVar3 == '\0') goto LAB_00056a21;
+          }
+          uVar6 = uVar6 - uVar4;
+          unaff_EDI = unaff_EDI + 1;
+          uVar5 = uVar5 - 1;
+          uVar7 = DAT_00070026;
+          pbVar9 = unaff_EDI;
+        } while (uVar5 != 0);
+      }
+      else {
+        cVar3 = (bVar1 & 0x3f) + 1;
+        do {
+          while (uVar6 < uVar4) {
+            uVar6 = uVar6 + DAT_00070028;
+            pbVar8 = pbVar8 + 1;
+            cVar3 = cVar3 + -1;
+            pbVar9 = pbVar8;
+            if (cVar3 == '\0') goto LAB_00056a21;
+          }
+          uVar6 = uVar6 - uVar4;
+          pbVar9 = unaff_EDI + (uint)bVar10 * -2 + 1;
+          *unaff_EDI = *pbVar8;
+          uVar5 = uVar5 - 1;
+          unaff_EDI = pbVar9;
+          uVar7 = DAT_00070026;
+        } while (uVar5 != 0);
+      }
+    }
+    else {
+      if (-1 < (char)(bVar1 << 1)) {
+        cVar3 = (bVar1 & 0x3f) + 1;
+        bVar1 = *pbVar8;
+        do {
+          while (uVar4 <= uVar6) {
+            uVar6 = uVar6 - uVar4;
+            pbVar9 = unaff_EDI + (uint)bVar10 * -2 + 1;
+            *unaff_EDI = bVar1;
+            uVar5 = uVar5 - 1;
+            unaff_EDI = pbVar9;
+            uVar7 = DAT_00070026;
+            if (uVar5 == 0) goto LAB_00056afc;
+          }
+          uVar6 = uVar6 + DAT_00070028;
+          cVar3 = cVar3 + -1;
+          pbVar9 = pbVar8 + (uint)bVar10 * -2 + 1;
+        } while (cVar3 != '\0');
+        goto LAB_00056a21;
+      }
+      cVar3 = ((bVar1 & 0x3f) + 1) * '\x02';
+      bVar1 = *pbVar8;
+      bVar2 = false;
+      do {
+        while (uVar6 < uVar4) {
+          uVar6 = uVar6 + DAT_00070028;
+          bVar2 = (bool)(bVar2 ^ 1);
+          cVar3 = cVar3 + -1;
+          pbVar9 = pbVar8 + (uint)bVar10 * -2 + 1;
+          if (cVar3 == '\0') goto LAB_00056a21;
+        }
+        uVar6 = uVar6 - uVar4;
+        if (bVar2) {
+          *unaff_EDI = bVar1;
+        }
+        unaff_EDI = unaff_EDI + 1;
+        uVar5 = uVar5 - 1;
+        uVar7 = DAT_00070026;
+        pbVar9 = unaff_EDI;
+      } while (uVar5 != 0);
+    }
+LAB_00056afc:
+    for (; uVar7 <= DAT_00070022; uVar7 = uVar7 + DAT_0007002a) {
+      FUN_00056b39();
+      uVar4 = extraout_DX;
+    }
+    DAT_00070026 = uVar7 - DAT_00070022;
+    unaff_EDI = pbVar9 + _DAT_00070030;
+    _DAT_0007002c = _DAT_0007002c - 1;
+    uVar5 = DAT_00070028;
+    pbVar9 = unaff_ESI;
+    uVar6 = DAT_00070028;
+    if (_DAT_0007002c == 0) {
+      return;
+    }
+  } while( true );
+}

@@ -432,18 +432,21 @@ int main(int argc, char **argv, char **envp) {
 
     /* --- Two-source palette transform: sub_2FFC0 --- */
     {
-        u32 pal = 0x55000;
-        u8 *s1 = FDPS_PTR(u8, 0x56000);
-        u8 *s2 = FDPS_PTR(u8, 0x57000);
-        u8 *dst = FDPS_PTR(u8, 0x58000);
-        memset(s1, 0, 8); memset(s2, 0, 8); memset(dst, 0xFF, 8);
+        /* Original is 32-bit flat: all pointer args are real pointer values
+         * (decomp derefs with *(_DWORD *) directly). Use malloc'd buffers. */
+        u32 *pal = (u32 *)calloc(1, 0x10000 + 9216 + 16);  /* a9 table base */
+        u8 *s1 = (u8 *)calloc(1, 16);
+        u8 *s2 = (u8 *)calloc(1, 16);
+        u8 *dst = (u8 *)malloc(16);
+        u8 *cube = (u8 *)calloc(1, 0x10000);  /* a10 cube base */
+        memset(dst, 0xFF, 16);
         s1[0] = 1; s2[0] = 2;
-        for (int k = 0; k < 4096; ++k)
-            *(u32 *)FDPS_PTR(void, pal + 4 * k) = (u32)k * 0x00010001u;
+        for (int k = 0; k < 4096; ++k) pal[k] = (u32)k * 0x00010001u;
         /* a11<=8: sources s1/s2, dest dst, 2 pixels x 1 row */
-        assert(sub_2FFC0(0x56000, 4, 0x57000, 4, 0x58000, 4,
-                         2, 1, (int)pal, 0x59000, 8) == 1);
+        assert(sub_2FFC0((intptr_t)s1, 4, (intptr_t)s2, 4, (intptr_t)dst, 4,
+                         2, 1, (intptr_t)pal, (intptr_t)cube, 8) == 1);
         assert(dst[0] != 0xFF || dst[1] != 0xFF);
+        free(cube); free(dst); free(s2); free(s1); free(pal);
     }
 
     /* --- Sprite draw sort: sub_2BFB0 --- */
@@ -760,6 +763,24 @@ int main(int argc, char **argv, char **envp) {
         out = 0;
         assert(sub_39A60((intptr_t)table, (intptr_t)miss, &out) == 0);
     }
+
+    /* --- batch-3: funcs_2A82E chapter dispatch (out-of-range is a no-op) --- */
+    {
+        FDPS_AT(i32, 0x69CF4) = 30;   /* == table length: must not dispatch */
+        funcs_2A82E();
+        FDPS_AT(i32, 0x69CF4) = -1;
+        funcs_2A82E();
+    }
+
+    /* --- batch-3: sub_30790 audio dispatch honours the init flags --- */
+    {
+        FDPS_AT(u8, 0x69D70) = 0;
+        FDPS_AT(u8, 0x69D71) = 0;
+        assert(sub_30790((u8 *)"", 1, -1, -1) == -1);  /* not initialised */
+    }
+
+    /* --- sub_21620 opcode handlers: audio no-op --- */
+    assert(sub_304D0(0) == 0);   /* AIL audio disabled on host -> not ready */
 
     printf("FDPS reconstruction checks passed\n");
     return 0;

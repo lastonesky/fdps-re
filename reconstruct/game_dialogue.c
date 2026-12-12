@@ -17,7 +17,7 @@ int sub_1FF30(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7) 
     int v20 = a3;
     u8 *v21 = NULL;
     intptr_t v21_out = 0;
-    int v22, v23;
+    intptr_t v22; int v23;
     i16 *v24 = (i16 *)((intptr_t)(unsigned short)*(i16 *)(a1 + 2 * a2) + a1);
 
     while (*v24 != -1) {
@@ -31,22 +31,24 @@ int sub_1FF30(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7) 
                 case -3:
                     (void)sub_56523(v7);
                     (void)sub_203A0(1, 100);
-                    v22 = (int)(intptr_t)malloc(86400);
+                    v22 = (intptr_t)malloc(86400);
                     if (FDPS_AT(u8, 0x60070) != 0) {
-                        /* Full-screen scroll path — sub_2F080/sub_2D930 stubbed
-                         * inside those calls; preserve original arguments. */
-                        fdps_stub(0x1FFDB, "dialogue cutscene blit A");
+                        sub_2F080((intptr_t)VGA_P(656644), 320, v22 + 8664, 360, 312, 192);
+                        sub_2D930((intptr_t)FDPS_AT(u32, 0x69D84), 0, v22, 360, 24, 141, 0, 0);
                     } else {
-                        fdps_stub(0x1FFFB, "dialogue cutscene blit B");
+                        sub_2BCF0(v22);
+                        sub_2D930((intptr_t)FDPS_AT(u32, 0x643B4), 0, v22, 360, 29, 140, 0, 0);
                     }
-                    if (FDPS_AT(i32, 0x60120) != 0)
-                        fdps_stub(0x20015, "dialogue portrait blit");
+                    {
+                        void *face = PTR_LOAD(0x60120);
+                        if (face) sub_5664B((intptr_t)face, v22 + 39632, 125, 100, 360, 0, 0);
+                    }
                     while ((fdps_platform_inp(986) & 8) == 0)
                         ;
                     while ((fdps_platform_inp(986) & 8) != 0)
                         ;
-                    fdps_stub(0x20055, "dialogue cutscene scroll-back");
-                    free((void *)(intptr_t)v22);
+                    sub_2F080(v22 + 8664, 360, (intptr_t)VGA_P(656644), 320, 312, 192);
+                    free((void *)v22);
                     v13 = 0;
                     a3 = FDPS_AT(u8, 0x60070) != 0 ? 697300 : 697418;
                     v20 = a3;

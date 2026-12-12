@@ -1,0 +1,52 @@
+/* RECONSTRUCTED — audio dispatch layer (platform no-op for AIL driver)
+ * source: ../analysis/decomp/0305C0.c (sub_305C0 @0x305C0, RIFF WAV parser)
+ *         ../analysis/decomp/030790.c (sub_30790 @0x30790, AIL playback)
+ *         ../analysis/decomp/02A1C0.c (sub_2A1C0 @0x2A1C0, sound dispatch)
+ *
+ * Per project convention audio/CD/CRT are platform-layer no-ops; the AIL
+ * DPMI driver calls (sub_3F26E/sub_3EC6B/...) are deliberately omitted.
+ * The WAV header parser and the audio-enabled flag checks are exact. */
+#include "fdps_orig.h"
+
+int sub_2A1C0(int a1);
+int sub_30790(u8 *a1, int a2, int a3, int a4);
+
+/* sub_305C0: parse RIFF/WAVE fmt+data chunks, no AIL dependency. */
+static int sub_305C0(u8 *a1, int a2) {
+    if (a1[0] != 'R' || a1[1] != 'I' || a1[2] != 'F' || a1[3] != 'F') return -1;
+    if (a1[8] != 'W' || a1[9] != 'A' || a1[10] != 'V' || a1[11] != 'E') return -1;
+    u8 *v6 = a1 + 12, *v3 = NULL, *v4 = NULL;
+    for (;;) {
+        if (v6[0]=='f' && v6[1]=='m' && v6[2]=='t' && v6[3]==' ') v3 = v6;
+        if (v6[0]=='d' && v6[1]=='a' && v6[2]=='t' && v6[3]=='a') v4 = v6;
+        if (v3 && v4) break;
+        v6 += *(u32 *)(v6 + 4) + 8;
+    }
+    *(u8 *)a2 = v3[10];                 /* bits/sample */
+    *(u8 *)(a2 + 1) = v3[22];           /* channels */
+    *(u32 *)(a2 + 2) = *(u32 *)(v3 + 12); /* sample rate */
+    *(u32 *)(a2 + 6) = *(u32 *)(v4 + 4);  /* data size */
+    *(u32 *)(a2 + 10) = (u32)(uintptr_t)(v4 + 8);
+    return 0;
+}
+
+/* sub_30790: play a registered WAV. AIL playback is a platform no-op;
+ * the original's "audio not initialised" path is preserved exactly. */
+int sub_30790(u8 *a1, int a2, int a3, int a4) {
+    (void)a2; (void)a3; (void)a4;
+    if (FDPS_AT(u8, 0x69D71) == 0 || FDPS_AT(u8, 0x69D70) == 0)
+        return -1;
+    char v5[16] = {0};
+    if (sub_305C0(a1, (int)(intptr_t)v5) != 0) return -1;
+    /* AIL driver selection + playback omitted (platform layer). */
+    return 0;
+}
+
+/* sub_2A1C0: look up sound id in dword_643AC table, then play it. */
+int sub_2A1C0(int a1) {
+    u8 v2[4] = {0};
+    int result = sub_39A60((intptr_t)FDPS_AT(u32, 0x643AC), a1, (u32 *)v2);
+    if (result != 0)
+        return sub_30790((u8 *)(intptr_t)result, 1, -1, -1);
+    return result;
+}

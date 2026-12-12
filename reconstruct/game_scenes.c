@@ -72,3 +72,26 @@ SCENE0(sub_21520, "Icon26.dat", 0)
 SCENE0(sub_21560, "Icon27.dat", 0)
 SCENE0(sub_215A0, "Icon28.dat", 0)
 SCENE0(sub_215E0, "Icon29.dat", 0)
+
+/* RECONSTRUCTED (table dispatch) — funcs_2A82E
+ * source: ../analysis/decomp/02A280.asm.txt:413-417
+ *   mov dword_69CF4, 0
+ *   mov eax, dword_69CF4
+ *   lea eax, ds:0[eax*4]
+ *   call funcs_2A82E[eax]
+ * The table at 0x60074 holds the 30 chapter-init functions below. Hex-Rays
+ * renders the indirect call as funcs_2A82E(); on the host we dispatch on the
+ * same dword_69CF4 global that the caller sets before invoking us. */
+void funcs_2A82E(void) {
+    static int (*const chapter_inits[30])(void) = {
+        sub_20E60, sub_20EC0, sub_20F00, sub_20F40, sub_20F80,
+        sub_20FC0, sub_21000, sub_21040, sub_21080, sub_210D0,
+        sub_21110, sub_21150, sub_21190, sub_211D0, sub_21210,
+        sub_21260, sub_212A0, sub_212E0, sub_21320, sub_21360,
+        sub_213A0, sub_213E0, sub_21420, sub_21460, sub_214A0,
+        sub_214E0, sub_21520, sub_21560, sub_215A0, sub_215E0
+    };
+    int scene = FDPS_AT(i32, 0x69CF4);
+    if (scene < 0 || scene >= 30) return;
+    (void)chapter_inits[scene]();
+}

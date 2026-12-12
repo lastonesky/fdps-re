@@ -40,8 +40,8 @@ int sub_2FDA0(int a1, int a2, int a3, int a4, int a5, int a6,
 }
 
 /* RECONSTRUCTED (exact) — sub_2FFC0 @0x2FFC0 */
-int sub_2FFC0(int a1, int a2, int a3, int a4, int a5, int a6,
-              int a7, int a8, int a9, int a10, int a11) {
+int sub_2FFC0(intptr_t a1, int a2, intptr_t a3, int a4, intptr_t a5, int a6,
+              int a7, int a8, intptr_t a9, intptr_t a10, int a11) {
     int result;
     int i, j, v14, v15, v16;
 
@@ -54,9 +54,11 @@ int sub_2FFC0(int a1, int a2, int a3, int a4, int a5, int a6,
         result = i;
         if (i >= a8) break;
         for (j = 0; j < a7; ++j) {
-            v15 = ((FDPS_AT(i32, (a11 << 10) + a9 + 4 * FDPS_AT(u8, j + a3) + 9216)
-                   + FDPS_AT(i32, (a11 << 10) + a9 + 4 * FDPS_AT(u8, j + a1))) >> 4) & 0xF0F0F;
-            FDPS_AT(u8, j + a5) = FDPS_AT(u8, ((v15 >> 12) | (u16)v15) + a10);
+            /* All params are 32-bit-flat real pointers (decomp: *(_DWORD*)).
+             * Direct host dereference: FDPS_AT would add fdps_orig_mem base. */
+            v15 = ((*(u32 *)(intptr_t)((a11 << 10) + a9 + 4 * *(u8 *)(intptr_t)(j + a3) + 9216)
+                   + *(u32 *)(intptr_t)((a11 << 10) + a9 + 4 * *(u8 *)(intptr_t)(j + a1))) >> 4) & 0xF0F0F;
+            *(u8 *)(intptr_t)(j + a5) = *(u8 *)(intptr_t)(((v15 >> 12) | (u16)v15) + a10);
         }
         a1 += a2;
         a3 += a4;
