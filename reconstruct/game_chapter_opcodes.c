@@ -135,7 +135,10 @@ int sub_225D0(void) {
 /* sub_22290: SAF effect playback (opcode 0x06) */
 int sub_22290(int a1) {
     u32 v2[9] = {0};
-    v2[0] = (u32)(uintptr_t)malloc(86400);
+    /* PLATFORM-PATCH (de-guest): the scratch buffer is dereferenced directly
+     * by sub_2BCF0/sub_2F080, so it must be a real low-4GiB pointer that fits
+     * in the u32 EffectCtx slot (plain malloc() would truncate on 64-bit). */
+    v2[0] = (u32)(uintptr_t)fdps_malloc32(86400);
     v2[1] = 360; v2[2] = 240; v2[3] = 24; v2[4] = 24;
     v2[5] = (u32)a1; v2[7] = 0; v2[8] = 0;
     int v5 = 0;
@@ -144,11 +147,14 @@ int sub_22290(int a1) {
         v2[6] = (u32)i;
         intptr_t v6 = sub_140E0((intptr_t)a1, i);
         for (int j = 0; *(i16 *)(v6 + 2) > j; ++j) {
-            sub_2BCF0((int)v2[0]);
+            sub_2BCF0((intptr_t)v2[0]);
             sub_14140(v2, 1);
             while ((fdps_platform_inp(986) & 8) == 0) ;
             while ((fdps_platform_inp(986) & 8) != 0) ;
-            sub_2F080((intptr_t)v2[0] + 8664, 360, 656644, 320, 312, 192);
+            /* PLATFORM-PATCH (de-guest): a3 is the guest VRAM linear dest
+             * (0xA0504); sub_2F080 dereferences it directly, so map it to a
+             * real pointer (same convention as sub_207F0/sub_20580). */
+            sub_2F080((intptr_t)v2[0] + 8664, 360, (intptr_t)FDPS_PTR(void, 656644), 320, 312, 192);
             while (v5 == FDPS_AT(i32, 0x69D64)) ;
             v5 = FDPS_AT(i32, 0x69D64);
         }

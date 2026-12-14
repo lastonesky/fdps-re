@@ -113,7 +113,8 @@ unsigned int sub_2DA80(intptr_t a1) {
             v3 = (FDPS_AT(u32, 0x69D64) >> 2) & 3;
             if (v3 == 3) v3 = 1;
             sub_5664B(
-                FDPS_AT(i32, 0x60138) + *(u32 *)(intptr_t)(FDPS_AT(i32, 0x60138) + 4 * (12 * *FDPS_PTR(u8, v2 + 2) + v3)),
+                res_p(FDPS_AT(u32, 0x60138)) +
+                    *(u32 *)(res_p(FDPS_AT(u32, 0x60138)) + 4 * (12 * *FDPS_PTR(u8, v2 + 2) + v3)),
                 (intptr_t)(a1 + FDPS_AT(i16, 0x6016C) + 63009), 24, 24, 360, 0, 0);
             v4 = *(i16 *)FDPS_PTR(void, v2 + 64);
             if (v4 != *(i16 *)FDPS_PTR(void, v2 + 66))
@@ -135,7 +136,8 @@ unsigned int sub_2DA80(intptr_t a1) {
  * shim; sub_5652E(j) decomp arg is a Hex-Rays artefact (fn takes no args).
  * Link-verified only (needs real VFS/CEL resources). */
 int sub_39BE0(void) {
-    int result, v4 = 0, i, v6, v7, v8, v9, v11, v12, v13, v14, v15, v16;
+    int result, v4 = 0, i, v6, v7, v8, v9, v11, v12, v16;
+    intptr_t v13, v14, v15;  /* resource/buffer/sprite pointers stay pointer-width */
     u32 v3[31], v2, v10;
     /* decomp's loop var j / j=free(v14) is a Hex-Rays void artefact:
      * sub_5652E takes no args and the loop exits on v2, so free(v14) is
@@ -158,8 +160,9 @@ int sub_39BE0(void) {
         }
     }
     if (v4 != 0) {
-        if (FDPS_AT(i32, 0x69CF0) != 0)
-            free((void *)(intptr_t)FDPS_AT(i32, 0x60138));
+        /* PLATFORM-PATCH: dword_60138 = SPRITE_POOL_SLOT is a static linear
+         * slot inside fdps_orig_mem, not malloc'd — the original free() is a
+         * no-op here (same treatment as sub_22BB0's scene-reload teardown). */
         FDPS_AT(i32, 0x69CF0) = 0;
         v9 = (int)(intptr_t)fopen(FDPS_PTR(char, 0x61A04), FDPS_PTR(char, 0x6157C));
         for (i = 0; i < FDPS_AT(i32, 0x64114); ++i)
@@ -173,7 +176,7 @@ int sub_39BE0(void) {
             v2 = (u8)sub_5652E();  /* decomp shows sub_5652E(j); fn takes no args */
             if (v2 <= 0x7F)
                 break;
-            v14 = (int)(intptr_t)malloc(64000);
+            v14 = (intptr_t)malloc(64000);
             memset((void *)(intptr_t)v14, 0, 64000);
             sub_2D930(v13, 0, v14, 320, 0, 0, 0, 0);
             for (i = 0; i < v4; ++i) {
@@ -193,8 +196,8 @@ int sub_39BE0(void) {
                     sub_17520(v14 + 199 + 320 * (v12 + 4), 320, v8, 2, 0);
                     sub_2D930(FDPS_AT(i32, 0x643C4), 41, v14, 320, 214, v12 + 3, 0, 0);
                     sub_17520(v14 + 227 + 320 * (v12 + 4), 320, v6, 6, 0);
-                    v15 = FDPS_AT(i32, 0x60138) +
-                          *(u32 *)(intptr_t)(FDPS_AT(i32, 0x60138) + 4 * (12 * *((u8 *)&v3[26] + i) + v10));
+                    v15 = res_p(FDPS_AT(u32, 0x60138)) +
+                          *(u32 *)(res_p(FDPS_AT(u32, 0x60138)) + 4 * (12 * *((u8 *)&v3[26] + i) + v10));
                     sub_5664B(v15, v14 + 64 + 320 * (v12 - 13), 24, 24, 320, 0, 0);
                 }
             }

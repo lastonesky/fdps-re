@@ -25,6 +25,8 @@ int sub_21620(const char *filename) {
         sub_56523(v7);
         FDPS_AT(i32, 0x69CD0) = 0;
         u8 op = *(u8 *)(v9 + v7);
+        if (getenv("FDPS_VM_DEBUG"))
+            fprintf(stderr, "VM: op=%02x v9=%d v18=%d\n", op, v9, v18);
         if (op < 0x0C) {
             if (op < 6) {
                 if (op < 3) {
@@ -128,7 +130,10 @@ int sub_21620(const char *filename) {
         }
     }
 LABEL_80:
-    free((void *)v7);
+    /* PLATFORM-PATCH: LABEL_80 frees the VFS handle (v8), per the decompile
+     * (free(v8) @LABEL_80). The !v18 exit path already freed v7, so freeing
+     * v7 here too was a double-free and leaked v8. */
+    free((void *)v8);
     for (int i = 0; i < v10; ++i) free((void *)v5[i]);
     FDPS_AT(i32, 0x69CD0) = 1;
     return FDPS_AT(i32, 0x69CF4);

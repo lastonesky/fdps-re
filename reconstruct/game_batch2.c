@@ -50,12 +50,13 @@ void sub_177C0(int a1, int a2, int a3) {
 
 /* --- 0x20580-0x207E7: slide-in the dialogue backdrop, then draw a face --- */
 int sub_20580(int a1) {
-    int result, v3, v4, i, v6, v7;
+    int result, i, v6;
+    intptr_t v3, v4, v7;  /* malloc ptrs stay pointer-width (de-guest) */
     u32 v2[6];
     memcpy(v2, FDPS_PTR(void, 0x1FD20), sizeof(v2));
-    v3 = (int)(intptr_t)malloc(64000);
-    v7 = (int)(intptr_t)malloc(64000);
-    v4 = (int)(intptr_t)malloc(22046);
+    v3 = (intptr_t)malloc(64000);
+    v7 = (intptr_t)malloc(64000);
+    v4 = (intptr_t)malloc(22046);
     memmove((void *)(intptr_t)v7, FDPS_PTR(void, 0xA0000), 64000);
     memset((void *)(intptr_t)v4, 0, 22046);
     sub_2D930(FDPS_AT(i32, 0x643B4), 0, v4, 302, 0, 0, 0, 0);
@@ -65,7 +66,7 @@ int sub_20580(int a1) {
         if (v6 > 73) v6 = 73;
         sub_2FFC0(v4, 302, v3 + 320 * v2[i] + 9, 320,
                   v3 + 320 * v2[i] + 9, 320, 302, v6,
-                  FDPS_AT(i32, 0x653F0), FDPS_AT(u8, 0x643F0), 2 * i + 5);
+                  (intptr_t)FDPS_PTR(void, 0x653F0), (intptr_t)FDPS_PTR(void, 0x643F0), 2 * i + 5);
         while ((fdps_platform_inp(986) & 8) == 0) ;
         while ((fdps_platform_inp(986) & 8) != 0) ;
         memmove(FDPS_PTR(void, 0xA0000), (void *)(intptr_t)v3, 64000);

@@ -71,9 +71,9 @@ int main(int argc, char **argv, char **envp) {
     /* --- Stage 2 VFS layer against original MISC.VFS ---
      * The original reads only 13 bytes of the VFS filename, so callers must
      * pass a short name from the game directory (as FDPS.EXE does). */
-    /* <GAME_DIR>: override with FDPS_GAME_DIR, default is the parent of <REPO>. */
+    /* <GAME_DIR>: override with FDPS_GAME_DIR; default is <REPO>/FDPS. */
     const char *game_dir = getenv("FDPS_GAME_DIR");
-    assert(chdir(game_dir != NULL ? game_dir : "../..") == 0);
+    assert(chdir(game_dir != NULL ? game_dir : "../FDPS") == 0);
     u32 *idx = sub_39820((intptr_t)"MISC.VFS");
     assert(idx != NULL);
     assert(idx[0] == 208); /* MISC.VFS u32 LE count at +7 */
@@ -341,7 +341,7 @@ int main(int argc, char **argv, char **envp) {
 
     /* --- SAF effect dispatch: sub_14140 / sub_13FD0 / sub_13ED0 --- */
     {
-        u8 *saf = FDPS_PTR(u8, 0x6F000); /* emulated address space */
+        u8 *saf = (u8 *)fdps_malloc32(256); /* de-guest: low-4GiB real ptr, fits u32 EffectCtx[5] */
         memset(saf, 0, 256);
         memcpy(saf, "SAF\x06", 4);
         *(u16 *)(saf + 12) = 1;      /* one frame */
@@ -350,11 +350,12 @@ int main(int argc, char **argv, char **envp) {
         *(i32 *)(saf + 80 + 16) = 1; /* v15[4]: one sub-frame */
         FDPS_EffectCtx fx = {0};
         fx[0] = 0x6D000; fx[1] = 368; fx[2] = 248;
-        fx[3] = 24; fx[4] = 24; fx[5] = 0x6F000; fx[6] = 0;
+        fx[3] = 24; fx[4] = 24; fx[5] = (u32)(uintptr_t)saf; fx[6] = 0;
         /* a2=0 avoids the audio stub; return value is v15[4] */
         assert(sub_14140(fx, 0) == 1);
         fx[6] = 1;                   /* frame index out of range */
         assert(sub_14140(fx, 0) == 0);
+        free(saf);
     }
 
     /* --- Tile visibility flags: sub_10C30 / sub_10B90 --- */

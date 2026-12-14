@@ -436,7 +436,7 @@ int sub_207F0(int a1) {
         if (v6 > 73) v6 = 73;
         sub_2FFC0(v7, 302, (intptr_t)v4 + 320 * (intptr_t)v1[i] + 9, 320,
                   (intptr_t)v4 + 320 * (intptr_t)v1[i] + 9, 320, 302, v6,
-                  FDPS_AT(i32, 0x653F0), FDPS_AT(u8, 0x643F0), 2 * i + 5);
+                  (intptr_t)FDPS_PTR(void, 0x653F0), (intptr_t)FDPS_PTR(void, 0x643F0), 2 * i + 5);
         while ((fdps_platform_inp(986) & 8) == 0) ;
         while ((fdps_platform_inp(986) & 8) != 0) ;
         memmove(FDPS_PTR(void, 0xA0000), (void *)v4, 64000);
@@ -455,11 +455,12 @@ int sub_207F0(int a1) {
  * PLATFORM-PATCH: 0xA0000 -> FDPS_PTR; paired vsync -> shim (alternating mode).
  * Link-verified only (needs real VFS sprite at dword_69D84). */
 int sub_322E0(int a1, char a2) {
-    int v3, i, v5, v6, v7;
+    int i, v5, v6, v7;
+    intptr_t v3;  /* malloc ptr stays pointer-width (de-guest) */
     if (FDPS_AT(u32, 0x60120) != 0)
         free((void *)(intptr_t)FDPS_AT(u32, 0x60120));
     FDPS_AT(u32, 0x60120) = 0;
-    v3 = (int)(intptr_t)malloc(64000);
+    v3 = (intptr_t)malloc(64000);
     for (i = 0; i <= 8; ++i) {
         v7 = a2 != 0 ? 8 - i : i;
         memmove((void *)(intptr_t)v3, (void *)(intptr_t)a1, 64000);

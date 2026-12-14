@@ -179,19 +179,24 @@ int main(int argc, char **argv, char **envp) {
 
     fdps_platform_init("../analysis");
     char out[1024];
-    const char *repo = env_or("FDPS_REPO_DIR", "..");
+    const char *repo = env_or("FDPS_REPO_DIR", ".");
     if (repo[0] == '/') snprintf(out, sizeof out, "%s/shots", repo);
     else {
         char cwd[512]; getcwd(cwd, sizeof cwd);
         snprintf(out, sizeof out, "%s/%s/shots", cwd, repo);
     }
     mkdir(out, 0755);
-    const char *gdir = (argc > 2) ? argv[2] : env_or("FDPS_GAME_DIR", "../..");
+    const char *gdir = (argc > 2) ? argv[2] : env_or("FDPS_GAME_DIR", "../FDPS");
     if (chdir(gdir) != 0) { perror(gdir); return 2; }
 
     /* DOS IRQ0 frame-counter emulation: starts at a deterministic value. */
     FDPS_AT(i32, 0x69D64) = 0;
-    if (!getenv("FDPS_NO_TICKER")) fdps_platform_ticker_start(16000);
+    /* IRQ0 simulation; period configurable via FDPS_TICKER_US for faster smoke runs. */
+    {
+        const char *te = getenv("FDPS_TICKER_US");
+        if (!getenv("FDPS_NO_TICKER"))
+            fdps_platform_ticker_start(te ? atoi(te) : 16000);
+    }
 
     int rc = 0;
     if (strcmp(scene, "title") == 0) {

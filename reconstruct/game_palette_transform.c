@@ -43,7 +43,8 @@ int sub_2FDA0(int a1, int a2, int a3, int a4, int a5, int a6,
 int sub_2FFC0(intptr_t a1, int a2, intptr_t a3, int a4, intptr_t a5, int a6,
               int a7, int a8, intptr_t a9, intptr_t a10, int a11) {
     int result;
-    int i, j, v14, v15, v16;
+    int i, j, v14, v15;
+    intptr_t v16;  /* swaps a1/a3 (intptr_t) - must stay pointer-width */
 
     if (a11 > 8) {
         v16 = a1; a1 = a3; a3 = v16;

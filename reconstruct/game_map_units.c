@@ -8,13 +8,7 @@
 
 #include "fdps_orig.h"
 
-/* Sprite-table globals come in two flavours: malloc32 resource pointers at
- * runtime, guest linear addresses in unit tests. Accept both. */
-static intptr_t res_p(u32 v) {
-    if (v == 0) return 0;
-    return v < FDPS_MEM_SIZE ? (intptr_t)FDPS_PTR(void, v) : (intptr_t)v;
-}
-
+/* res_p() (sprite-table dual-semantics mapper) now lives in fdps_orig.h. */
 /* RECONSTRUCTED (exact) — sub_2CA60 @0x2CA60 */
 int sub_2CA60(int a1, int a2) {
     static const u8 keys[5] = { '#', '"', '$', '%', '\'' };

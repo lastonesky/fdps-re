@@ -91,6 +91,14 @@ void *fdps_ptr_load(u32 cell, const char *ctx);
 void  fdps_ptr_store(u32 cell, void *p, const char *ctx);
 #define PTR_LOAD(cell)  fdps_ptr_load((u32)(cell), __func__)
 #define PTR_STORE(cell, p) fdps_ptr_store((u32)(cell), (void *)(p), __func__)
+
+/* Resource/sprite table cells hold either a guest linear address (e.g.
+ * SPRITE_POOL_SLOT) or a real malloc32 pointer depending on the code path.
+ * Map both to a real host pointer so the table can be dereferenced. */
+static inline intptr_t res_p(u32 v) {
+    if (v == 0) return 0;
+    return v < FDPS_MEM_SIZE ? (intptr_t)FDPS_PTR(void, v) : (intptr_t)v;
+}
 #define BYTE2(x)  (((x) >> 16) & 0xFF)
 #define HIBYTE(x) (((x) >> 8) & 0xFF)
 
