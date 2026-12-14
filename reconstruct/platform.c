@@ -5,11 +5,36 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <pthread.h>
 
 u8 *fdps_orig_mem = NULL;
 u8 fdps_dac[256 * 3];
 static unsigned fdps_dac_index = 0;
 static unsigned fdps_dac_component = 0;
+/* The original is single-threaded and writes the DAC with outp(). The C port
+ * renders from a second thread, so a fade seen half-written yields wrong
+ * colours. outp() still writes fdps_dac byte-by-byte (golden-compatible);
+ * callers bracket a whole palette update in begin/end, and the renderer takes
+ * a mutex-protected snapshot instead of reading the live array. */
+static pthread_mutex_t fdps_dac_lock = PTHREAD_MUTEX_INITIALIZER;
+
+static pthread_mutex_t fdps_vram_lock = PTHREAD_MUTEX_INITIALIZER;
+
+void fdps_dac_begin(void) { pthread_mutex_lock(&fdps_dac_lock); }
+void fdps_dac_end(void)   { pthread_mutex_unlock(&fdps_dac_lock); }
+void fdps_dac_snapshot(u8 out[256 * 3]) {
+    pthread_mutex_lock(&fdps_dac_lock);
+    memcpy(out, fdps_dac, 256 * 3);
+    pthread_mutex_unlock(&fdps_dac_lock);
+}
+
+void fdps_vram_begin(void) { pthread_mutex_lock(&fdps_vram_lock); }
+void fdps_vram_end(void)   { pthread_mutex_unlock(&fdps_vram_lock); }
+void fdps_vram_snapshot(u8 out[320 * 200]) {
+    pthread_mutex_lock(&fdps_vram_lock);
+    memcpy(out, fdps_orig_mem + 0xA0000, 320 * 200);
+    pthread_mutex_unlock(&fdps_vram_lock);
+}
 
 void fdps_platform_init(const char *analysis_dir) {
     if (fdps_orig_mem) return;
@@ -314,6 +339,15 @@ u8 *fdps_lin_p(u32 addr, const char *ctx) {
         return NULL;
     }
     return FDPS_PTR(u8, addr);
+}
+
+void fdps_platform_inject_key(int keycode) {
+    if (!fdps_orig_mem) return;
+    /* 0x70019 is the consumer index (sub_5652E), 0x7001D is the producer
+     * index (the DOS keyboard ISR). Write like the ISR, not like the reader. */
+    int tail = FDPS_AT(i32, 0x7001D);
+    FDPS_PTR(char, 0x7000F)[tail] = (char)keycode;
+    FDPS_AT(i32, 0x7001D) = (tail + 1) % 10;
 }
 
 /* --- HARNESS-ONLY: typed access to pointer-valued guest globals ----------

@@ -64,6 +64,7 @@ int sub_5664B(intptr_t a1, intptr_t a2, int a3, i16 a4, int a5, intptr_t a6, cha
 
 int sub_22F10(u8 *a1, int a2, int a3, int a4, int a5, int a6) {
     int result;
+    fdps_dac_begin();
     while (1) {
         result = a2;
         if (a2 > a3) break;
@@ -92,5 +93,6 @@ int sub_22F10(u8 *a1, int a2, int a3, int a4, int a5, int a6) {
         a1 += 3;
         ++a2;
     }
+    fdps_dac_end();
     return result;
 }

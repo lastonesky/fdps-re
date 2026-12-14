@@ -15,7 +15,7 @@ static intptr_t res_ptr_for_events(u32 v) {
 void sub_223E0(int a1) {
     for (int i = 0; i < 64; i += 4) {
         while ((fdps_platform_inp(986) & 8) == 0) ;
-        sub_22F10(FDPS_PTR(u8, 0x643CC), 0, 255, -i, -i, -i);
+        sub_22F10((u8 *)PTR_LOAD(0x643CC), 0, 255, -i, -i, -i);
         j___delay(a1);
     }
 }
@@ -24,7 +24,7 @@ void sub_223E0(int a1) {
 void sub_22450(int a1) {
     for (int i = 64; i >= 0; i -= 4) {
         while ((fdps_platform_inp(986) & 8) == 0) ;
-        sub_22F10(FDPS_PTR(u8, 0x643CC), 0, 255, -i, -i, -i);
+        sub_22F10((u8 *)PTR_LOAD(0x643CC), 0, 255, -i, -i, -i);
         j___delay(a1);
     }
 }

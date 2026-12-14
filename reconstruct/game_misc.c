@@ -113,6 +113,7 @@ int sub_2E370(int a1, int a2, int a3, int a4) {
 int sub_2EFD0(char a1, intptr_t a2, intptr_t a3, intptr_t a4, int a5) {
     int i;
     while ((fdps_platform_inp(986) & 8) == 0) ;
+    fdps_dac_begin();
     for (i = 0; ; ++i) {
         if (i >= a5) break;
         fdps_platform_outp(968, (unsigned char)(a1 + i));
@@ -120,6 +121,7 @@ int sub_2EFD0(char a1, intptr_t a2, intptr_t a3, intptr_t a4, int a5) {
         fdps_platform_outp(969, *(u8 *)(i + a3));
         fdps_platform_outp(969, *(u8 *)(i + a4));
     }
+    fdps_dac_end();
     return i;
 }
 

@@ -13,6 +13,39 @@ static intptr_t vmres(u32 v) {
     return v < FDPS_MEM_SIZE ? (intptr_t)FDPS_PTR(void, v) : (intptr_t)v;
 }
 
+/* Diagnostic: dump the live unit table (sprite id + hidden bit + talk id).
+ * Enabled by FDPS_VM_UNITS; used to trace which on-screen actor survives the
+ * black-hole cutscene. Purely observational, never affects gameplay. */
+static void vm_dump_units(int v9, const char *tag) {
+    if (!getenv("FDPS_VM_UNITS")) return;
+    int n = FDPS_AT(i32, 0x60150);
+    fprintf(stderr, "UNITS %s v9=%d n=%d:", tag, v9, n);
+    for (int i = 0; i < n && i < 40; ++i) {
+        intptr_t u = sub_2CFA0(i);
+        fprintf(stderr, " [%d]@%d,%d/sp=%d/%s/talk=%d", i, FDPS_AT(u8, u), FDPS_AT(u8, u+1), FDPS_AT(u8, u+7),
+                (FDPS_AT(u8, u+5) & 1) ? "HID" : "SHO", FDPS_AT(u8, u+49));
+    }
+    fprintf(stderr, "\n");
+}
+
+/* Capture the guest framebuffer at a named VM checkpoint into a raw pair
+ * (<base>.idx + <base>.pal), later rendered to PNG by the host tools. */
+static void vm_dump_frame(int v9, const char *tag) {
+    const char *dir = getenv("FDPS_VM_FRAME_DIR");
+    if (!dir) return;
+    char path[512];
+    snprintf(path, sizeof path, "%s/vm_%s_%04d.idx", dir, tag, v9);
+    FILE *f = fopen(path, "wb");
+    if (!f) return;
+    u8 idx[320 * 200], pal[256 * 3];
+    fdps_vram_snapshot(idx);
+    fdps_dac_snapshot(pal);
+    fwrite(idx, 1, sizeof idx, f);
+    fwrite(pal, 1, sizeof pal, f);
+    fclose(f);
+    fprintf(stderr, "VMFRAME %s v9=%d -> %s\n", tag, v9, path);
+}
+
 int sub_21620(const char *filename) {
     int v18 = 1, v9 = 0, v10 = 0, v15 = 0;
     void *v5[20] = {0};
@@ -25,8 +58,10 @@ int sub_21620(const char *filename) {
         sub_56523(v7);
         FDPS_AT(i32, 0x69CD0) = 0;
         u8 op = *(u8 *)(v9 + v7);
-        if (getenv("FDPS_VM_DEBUG"))
-            fprintf(stderr, "VM: op=%02x v9=%d v18=%d\n", op, v9, v18);
+        if (getenv("FDPS_VM_DEBUG") && ((op >= 0x0A && op <= 0x0C) || op == 6 || getenv("FDPS_VM_ALL")))
+            fprintf(stderr, "VM: op=%02x v9=%d n=%d args=%02x,%02x,%02x\n", op, v9,
+                    FDPS_AT(i32, 0x60150), *(u8 *)(v9 + v7 + 1),
+                    *(u8 *)(v9 + v7 + 2), *(u8 *)(v9 + v7 + 3));
         if (op < 0x0C) {
             if (op < 6) {
                 if (op < 3) {
@@ -48,6 +83,10 @@ int sub_21620(const char *filename) {
                 snprintf(nm, sizeof nm, "Icon%04d.saf", *(u8 *)(v9+v7+1));
                 u32 pv = 0; sub_293D0(v8, nm, (int *)&pv);
                 sub_22290(pv); free((void *)(intptr_t)pv);
+                if (*(u8 *)(v9+v7+1) == 7) {
+                    vm_dump_units(v9, "after SAF7");
+                    vm_dump_frame(v9, "saf7");
+                }
                 v9 += 2;
             } else if (op < 9) {
                 if (op <= 7) {
@@ -75,8 +114,21 @@ int sub_21620(const char *filename) {
                 v9 += 5;
             } else {
                 int idx = *(u8 *)(v9+v7+1);
-                if (idx < FDPS_AT(i32,0x60150))
+                if (idx < FDPS_AT(i32,0x60150)) {
                     FDPS_AT(u8, sub_2CFA0(idx)+5) |= 1;
+                    if (getenv("FDPS_VM_DEBUG") && idx == 0x0E)
+                        fprintf(stderr, "HIDE unit=%d sprite=%d v9=%d n=%d\n",
+                                idx, FDPS_AT(u8, sub_2CFA0(idx)+7), v9,
+                                FDPS_AT(i32,0x60150));
+                    if (v9 == 793) {
+                        vm_dump_units(v9, "after HIDE14@793");
+                        vm_dump_frame(v9, "hide793");
+                    }
+                    if (v9 == 904) {
+                        vm_dump_units(v9, "after HIDE13@904");
+                        vm_dump_frame(v9, "hide904");
+                    }
+                }
                 v9 += 2;
             }
         } else if (op <= 0x0C) {
@@ -84,6 +136,14 @@ int sub_21620(const char *filename) {
             if (idx < FDPS_AT(i32,0x60150)) {
                 FDPS_AT(u8, sub_2CFA0(idx)+5) &= ~1;
                 memset(FDPS_PTR(void, sub_2CFA0(idx)+34), 0, 6);
+                if (getenv("FDPS_VM_DEBUG") && idx == 0x0E)
+                    fprintf(stderr, "SHOW unit=%d sprite=%d v9=%d n=%d\n",
+                            idx, FDPS_AT(u8, sub_2CFA0(idx)+7), v9,
+                            FDPS_AT(i32,0x60150));
+                if (v9 == 803) {
+                    vm_dump_units(v9, "after SHOW14@803");
+                    vm_dump_frame(v9, "show803");
+                }
             }
             v9 += 2;
         } else if (op < 0x12) {
@@ -115,7 +175,7 @@ int sub_21620(const char *filename) {
                 v9 += 5;
             }
         } else if (op <= 0x15) {
-            sub_22F10(FDPS_PTR(u8,FDPS_AT(u32,0x643CC)), 0, 255,
+            sub_22F10((u8 *)PTR_LOAD(0x643CC), 0, 255,
                       *(u8 *)(v9+v7+1), *(u8 *)(v9+v7+2), *(u8 *)(v9+v7+3));
             v9 += 4;
         } else if (op < 0x62) {

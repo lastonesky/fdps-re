@@ -28,7 +28,7 @@ int sub_20C30(void) {
     v1[4] = 24;
     v1[6] = FDPS_AT(i32, 0x69CF4);
     v1[5] = v2;
-    sub_22F10(FDPS_PTR(u8, FDPS_AT(u32, 0x643CC)), 0, 255, -64, -64, -64);
+    sub_22F10((u8 *)PTR_LOAD(0x643CC), 0, 255, -64, -64, -64);
     sub_14140(v1, 0);
     /* FIX: third arg is a destination POINTER; naked 0xA0000 is wrong on 64-bit.
      * Compute base via the checked VGA seam (no arithmetic folded into uint32). */
@@ -45,7 +45,7 @@ int sub_20C30(void) {
         j___delay(80);
     }
     memset(FDPS_PTR(void, 0xA0000), 0, 64000);
-    sub_22F10(FDPS_PTR(u8, FDPS_AT(u32, 0x643CC)), 0, 255, 0, 0, 0);
+    sub_22F10((u8 *)PTR_LOAD(0x643CC), 0, 255, 0, 0, 0);
     free((void *)(uintptr_t)v2);
     free((void *)(uintptr_t)v4);
     free((void *)(uintptr_t)v1[0]);  /* original: return free(v1[0]) */

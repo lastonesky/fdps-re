@@ -22,7 +22,11 @@ int sub_39700(intptr_t a1, u8 *a2) {
     int v5 = *a2;
     for (int i = 0; i < v5; ++i) {
         memcpy(v4, &a2[26 * i + 17], 13);
-        char *v2 = strupr((char *)a1);
+        /* DE-GUEST: the original uppercases a writable data-segment string.
+         * Many host callers pass C literals; uppercase a local copy instead. */
+        char name[512];
+        snprintf(name, sizeof name, "%s", (const char *)a1);
+        char *v2 = strupr(name);
         if (strcmp((char *)v4, v2) == 0)
             return i;
     }

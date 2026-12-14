@@ -813,11 +813,11 @@ int sub_285E0(void) {
         v12 = FDPS_AT(i32, 0x69D64);
     }
     free((void *)v8); free((void *)v2[0]);
-    sub_22F10(FDPS_PTR(u8, FDPS_AT(u32, 0x643CC)), 0, 255, 63, 63, 63);
+    sub_22F10((u8 *)PTR_LOAD(0x643CC), 0, 255, 63, 63, 63);
     memset(FDPS_PTR(void, 0xA0000), 0, 64000);
     int result = 0;
     for (int i = 5; i >= 0; --i) {
-        sub_22F10(FDPS_PTR(u8, FDPS_AT(u32, 0x643CC)), 0, 255, 10*i, 10*i, 10*i);
+        sub_22F10((u8 *)PTR_LOAD(0x643CC), 0, 255, 10*i, 10*i, 10*i);
         sub_2BC40(); result = i;
     }
     return result;
@@ -850,7 +850,7 @@ int sub_10760(void) {
             FDPS_AT(u8, v14) = (u8)v10; FDPS_AT(u8, v14+1) = (u8)v11;
             sub_2D7E0(i);
             for (int m = 64; m >= 0; --m) {
-                sub_22F10(FDPS_PTR(u8, FDPS_AT(u32, 0x643CC)), 0, 255, m, m, m);
+                sub_22F10((u8 *)PTR_LOAD(0x643CC), 0, 255, m, m, m);
                 j___delay(4);
             }
             u8 v15[4] = {(u8)i,0,0,0};
@@ -1025,7 +1025,7 @@ int sub_1C4F0(int a1, int a2) {
         v13 += v13 * FDPS_AT(i32, 0x60058 + 4 * FDPS_AT(u8, 0x69D09)) / 100;
     }
     int v3 = *v27, v23 = v3, v14 = 0;
-    u8 *pal = FDPS_PTR(u8, FDPS_AT(u32, 0x643CC));
+    u8 *pal = (u8 *)PTR_LOAD(0x643CC);
     switch (v25) {
         case 3: v3 = v26; v23 += v26; break;
         case 4: case 1: {
@@ -1755,7 +1755,7 @@ int sub_18D50(int a1, int a2) {
         snprintf(name, sizeof name, "Back%02d.saf", (u8)FDPS_AT(u8, 0x69D0B));
         v8 = sub_2A110("BackGrnd.vfs", name);
     }
-    sub_22F10(FDPS_PTR(u8, FDPS_AT(u32, 0x643E4)), 0, 255, 0, 0, 0);
+    sub_22F10((u8 *)PTR_LOAD(0x643E4), 0, 255, 0, 0, 0);
     sub_194C0(a1, a2, v16, (int *)v4a, (int *)v6a, (int)v8);
     if (sub_196B0(a1, a2, v13, (int *)v4a, (int *)v6a, (int)v8, (int)v10) != 0 &&
         sub_137E0(a1, a2) == 1)
@@ -1765,7 +1765,7 @@ int sub_18D50(int a1, int a2) {
     if (v10) free((void *)v10);
     free((void *)FDPS_AT(u32, 0x64004)); free((void *)FDPS_AT(u32, 0x64000));
     memset(FDPS_PTR(void, 0xA0000), 0, 64000);
-    sub_22F10(FDPS_PTR(u8, FDPS_AT(u32, 0x643CC)), 0, 255, 0, 0, 0);
+    sub_22F10((u8 *)PTR_LOAD(0x643CC), 0, 255, 0, 0, 0);
     f = fopen("Mer1.tmp", "rb");
     if (f) { fread(FDPS_PTR(void, 0x653F0), 1, 18432, f); fclose(f); }
     f = fopen("Mer2.tmp", "rb");
@@ -1795,7 +1795,7 @@ int sub_27150(int a1, int a2) {
         sub_1C2B0(a1, v4[0]);
         j___delay(200);
         for (int i = 64; i >= 0; --i) {
-            sub_22F10(FDPS_PTR(u8, FDPS_AT(u32, 0x643CC)), 0, 255, i, i, i);
+            sub_22F10((u8 *)PTR_LOAD(0x643CC), 0, 255, i, i, i);
             j___delay(4);
         }
         v13 -= 16;
@@ -1875,7 +1875,7 @@ int sub_1A4A0(int a1, int a2, int a3, u8 *a4) {
     u32 v25 = v9[0];
     intptr_t v24a[3] = {0};
     sub_14540(v24a, 1);
-    sub_22F10(FDPS_PTR(u8,FDPS_AT(u32,0x643E4)), 0, 255, 0, 0, 0);
+    sub_22F10((u8 *)PTR_LOAD(0x643E4), 0, 255, 0, 0, 0);
     sub_194C0(a1, *a4, 0, (int *)v22a, (int *)v24a, (int)v52);
     int v51 = FDPS_AT(u8, sub_140E0(v55,0)+4);
     int v39 = FDPS_AT(u8, sub_140E0(v34,0)+4);
@@ -1989,7 +1989,7 @@ int sub_1A4A0(int a1, int a2, int a3, u8 *a4) {
     if (v59) free((void *)v59);
     for (int i=0;i<a3;++i) free((void *)v9[i]);
     memset(FDPS_PTR(void,0xA0000),0,64000);
-    sub_22F10(FDPS_PTR(u8,FDPS_AT(u32,0x643CC)),0,255,0,0,0);
+    sub_22F10((u8 *)PTR_LOAD(0x643CC),0,255,0,0,0);
     f=fopen("Mer1.tmp","rb"); if(f){fread(FDPS_PTR(void,0x653F0),1,18432,f);fclose(f);}
     f=fopen("Mer2.tmp","rb"); if(f){fread(FDPS_PTR(void,0x643F0),1,4096,f);fclose(f);return 0;}
     return -1;

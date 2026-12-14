@@ -18,7 +18,7 @@ DEMO := host_args.c sokol_impl.c render_sokol.c fdps_demo.c
 
 all: fdps_demo
 
-fdps_demo: $(DEMO)
+fdps_demo: $(DEMO) $(RECON_OBJS)
 	$(MAKE) -C $(RECON)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ $(DEMO) $(RECON_OBJS) $(LDLIBS)
 
@@ -29,7 +29,19 @@ run: fdps_demo
 install: fdps_demo
 	cp fdps_demo $(GAME_DIR)/fdps_demo
 
-clean:
-	rm -f fdps_demo
+# Real front end: runs the reconstructed main() loop, not a hand-arranged demo.
+PLAY_SRC := host_args.c sokol_impl.c render_sokol.c fdps_play.c
 
-.PHONY: all run clean
+play: fdps_play
+
+fdps_play: $(PLAY_SRC) $(RECON_OBJS) $(RECON)/game_main.o
+	$(MAKE) -C $(RECON)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ $(PLAY_SRC) $(RECON_OBJS) $(RECON)/game_main.o $(LDLIBS) -lpthread
+
+install-play: fdps_play
+	cp fdps_play $(GAME_DIR)/fdps_re
+
+clean:
+	rm -f fdps_demo fdps_play
+
+.PHONY: all run install play install-play clean

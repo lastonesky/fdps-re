@@ -42,6 +42,22 @@ int sub_30790(u8 *a1, int a2, int a3, int a4) {
     return 0;
 }
 
+/* sub_30270 @0x30270: AIL sound-driver startup.
+ * PLATFORM-PATCH: the original initialises the DOS AIL/WAV driver chain
+ * (sub_3D488/sub_401BC/sub_403ED/sub_3E7D5/sub_3EA1A/sub_30540). Audio
+ * playback is a documented platform no-op in this tree, so only the observable
+ * flags are preserved; sub_29630 ignores the returned register block. */
+int sub_30270(int a1) {
+    (void)a1;
+    FDPS_AT(u8, 0x69D72) = 0;  /* digital driver absent on host */
+    FDPS_AT(u8, 0x69D71) = 0;  /* CD-audio driver handled by platform */
+    FDPS_AT(u8, 0x69D70) = 1;  /* audio enabled flag */
+    FDPS_AT(u32, 0x69D6C) = 0;
+    FDPS_AT(u32, 0x69D68) = 0;
+    FDPS_AT(u32, 0x69D5C) = 0;
+    return 0;
+}
+
 /* sub_2A1C0: look up sound id in dword_643AC table, then play it. */
 int sub_2A1C0(int a1) {
     u8 v2[4] = {0};

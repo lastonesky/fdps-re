@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-int main(int argc, char **argv, char **envp) {
+int fdps_game_main(int argc, char **argv, char **envp) {
     (void)argc; (void)argv; (void)envp;
     int v3, v4, v5, v6, v12;
     u16 v10[14] = {0};
@@ -18,16 +18,36 @@ int main(int argc, char **argv, char **envp) {
     /* PLATFORM-PATCH: load the original data image so 0x60000.. addresses
      * used by the reconstructed functions keep their original meaning. */
     fdps_platform_init("../analysis");
+    /* PLATFORM-PATCH: the DOS IRQ0 frame counter and vsync bit are supplied
+     * by the host (scene_harness already does the same). */
+    fdps_platform_vsync_alternating(1);
+    fdps_platform_vsync_reset();
+    /* Faithful frame rate: main@0x291F0 calls sub_30270(25) -> sub_30540(25)
+     * -> AIL_set_timer_frequency(timer, 25) -> sub_44E50 uses period
+     * 1000000/25 = 40000us per tick. dword_69D64 (the frame counter every
+     * `while(v==dword_69D64)` wait reads) is incremented by sub_30520 on that
+     * AIL timer. The previous 16000us made animations ~2.5x too fast.
+     * FDPS_TICK_US overrides for headless regression runs only. */
+    {
+        const char *te = getenv("FDPS_TICK_US");
+        fdps_platform_ticker_start(te ? atoi(te) : 40000);
+    }
+    /* PLATFORM-PATCH: emulate an installed MSCDEX drive. The DOS int 2Fh
+     * installation check in sub_3C3A6 would otherwise report no CD and exit. */
+    FDPS_AT(i16, 0x69DB0) = 1;
 
     if (access(FDPS_PTR(const char, 0x61BE0), 0) != 0) {
         printf("\nCan't found file 'Disk.No' !!!\a\n");
         printf("Please use install function.\n");
         exit(1);
     }
-    FILE *fp = fopen(FDPS_PTR(const char, 0x61C30), FDPS_PTR(const char, 0x61C2C));
-    fscanf(fp, FDPS_PTR(const char, 0x61C37), &v11);
-    fscanf(fp, FDPS_PTR(const char, 0x61C37), &v11);
-    fscanf(fp, FDPS_PTR(const char, 0x61C37), FDPS_PTR(char, 0x643E8));
+    /* PLATFORM-PATCH: DOS filenames are case-insensitive, Linux is not.
+     * 0x61C38 is the actual "%s" literal (0x61C37 is its NUL terminator). */
+    FILE *fp = fdps_fopen_ci(FDPS_PTR(const char, 0x61C30), FDPS_PTR(const char, 0x61C2C));
+    if (!fp) { perror("Disk.no"); exit(1); }
+    fscanf(fp, FDPS_PTR(const char, 0x61C38), &v11);
+    fscanf(fp, FDPS_PTR(const char, 0x61C38), &v11);
+    fscanf(fp, FDPS_PTR(const char, 0x61C38), FDPS_PTR(char, 0x643E8));
     v3 = fclose(fp);
 
     FDPS_AT(i32, 0x69D54) = -1;
@@ -57,11 +77,9 @@ int main(int argc, char **argv, char **envp) {
                 sub_2A920();
                 v5 = sub_2A280();
             } else if (FDPS_AT(i32, A_GAME_STATE) == 2) {
-                /* STUB: original calls funcs_29371[g_scene_id](); the table
-                 * holds original machine code that is not reconstructed. */
-                fdps_stub(A_SCENE_FN_TABLE + 4 * (unsigned)FDPS_AT(i32, A_SCENE_ID),
-                          "funcs_29371");
-                v6 = 0; /* unreachable */
+                /* RECONSTRUCTED: same 30-entry scene-init table as
+                 * funcs_2A82E (game_scenes.c), dispatched by scene id. */
+                v6 = funcs_29371();
                 v5 = sub_30F80(v6);
             }
         }

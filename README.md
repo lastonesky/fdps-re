@@ -101,6 +101,13 @@ make -C reconstruct title-golden                   # 首次运行时 golden：ti
 make -C demo install    # 生成 sokol 可执行文件并复制进 <GAME_DIR>
 ```
 
+- **真实还原前端**：`demo/fdps_play.c` → `make -C demo install-play` 生成
+  `FDPS/fdps_re`。它运行的是还原的 DOS `main@0x291F0`（LOGO → 标题 →
+  新游戏/读档 → 场景调度 → 战场循环），前端只提供显存、ticker 与键盘事件。
+  实测已进入第一章开场对白并可连续推进 40 段（调色板错乱已修复，DAC 与
+  `FDE.PAL` 逐字节一致）。事件执行器已接通；设置界面/商店/战斗闭环仍是显式桩。
+  无头回归可用 `FDPS_KEYS=57,28 FDPS_KEY_INTERVAL=240 FDPS_DUMP_VRAM=/tmp/f FDPS_DUMP_FRAME=1200`。
+
 - **可运行演示**：`demo/fdps_demo` 用 sokol（复用 FD2 port3 已验证的 320x200
   BGRA 后端与 vendor 头）呈现**忠实还原**的标题菜单。画面来自反编译逐字
   还原的 `sub_2A110 → sub_22F10 → sub_2D930 → sub_5664B → sub_5677D`，
@@ -111,7 +118,7 @@ make -C demo install    # 生成 sokol 可执行文件并复制进 <GAME_DIR>
 ## 状态
 
 - 静态分析：1357 个函数的反汇编 + 1355 个反编译已全量导出到 `analysis/decomp/`。
-- 忠实还原：见 `docs/RECON_STATUS.md`（当前 194 个函数逐字还原，2 个 PARTIAL，
+- 忠实还原：见 `docs/RECON_STATUS.md`（当前 225 个函数逐字还原，2 个 PARTIAL，
   其余为显式 STUB；未还原调用一律中止而非猜测）。CEL/SAF/FON 容器层已与
   Python 解码器对 690 个文件逐字节验证通过。
 - 旧原型：资源层、字形、对白、剧本浏览器、原生 host、CD 音乐等仍可运行/对照，

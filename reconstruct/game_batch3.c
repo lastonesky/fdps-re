@@ -70,7 +70,9 @@ int sub_39A60(intptr_t a1, intptr_t a2, u32 *a3) {
     for (i = 0; i < v11; ++i) {
         memcpy(entry, (void *)(a1 + 26 * i + v10), 26);
         memcpy(name, entry, 13);
-        char *v3 = strupr((char *)a2);
+        char want[512];
+        snprintf(want, sizeof want, "%s", (const char *)a2);
+        char *v3 = strupr(want);  /* DE-GUEST: caller may pass a C literal */
         if (strcmp(name, v3) == 0) {
             memcpy(a3, entry + 13, 4);  /* original: *a3 = v6 (entry+13, u32) */
             memcpy(&v7, entry + 22, 4);

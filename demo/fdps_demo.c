@@ -27,6 +27,9 @@
 /* Original reconstructed functions from ../reconstruct/fdps_orig.h */
 extern uint8_t fdps_dac[256 * 3];
 void fdps_platform_init(const char *analysis_dir);
+/* Reconstructed resources use fdps_malloc32 (low-4GiB mmap); free them with
+ * the matching shim, not libc free(). */
+void fdps_free32(void *p);
 intptr_t sub_2A110(const char *a1, const char *a2);
 int sub_22F10(uint8_t *a1, int a2, int a3, int a4, int a5, int a6);
 int sub_2D930(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7, char a8);
@@ -41,7 +44,7 @@ static void render_title(void) {
     char n_sel[16] = "StSel.cel", n_board[16] = "StBoard.cel";
     intptr_t pal = sub_2A110(n_vfs, n_pal);
     sub_22F10((uint8_t *)pal, 0, 255, 0, 0, 0);
-    free((void *)pal);
+    fdps_free32((void *)pal);
 
     intptr_t sel = sub_2A110(n_vfs, n_sel);
     intptr_t board = sub_2A110(n_vfs, n_board);
@@ -51,8 +54,8 @@ static void render_title(void) {
         int v14 = (i == selected) ? 1 : 0;
         sub_2D930(sel, v14 + 3 * i, (intptr_t)fb, 320, 119, 17 * i + 72, 0, 0);
     }
-    free((void *)sel);
-    free((void *)board);
+    fdps_free32((void *)sel);
+    fdps_free32((void *)board);
     dirty = 0;
 }
 

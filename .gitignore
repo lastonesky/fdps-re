@@ -72,6 +72,7 @@ reconstruct/container_check
 reconstruct/title_probe
 reconstruct/scene_harness
 demo/fdps_demo
+demo/fdps_play
 fdps_demo
 
 # golden 快照是验证基准，必须入库（覆盖上面的 *.png 规则）

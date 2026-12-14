@@ -527,3 +527,120 @@ field_spawn 开启单位加载后差异 2690→3497——**这是正确还原路
 | 模块 | 函数 | 对照 |
 |---|---|---|
 | 存档 | `sub_56627` `sub_56608` | `056627.c` `056608.c` |
+
+### 第二十四轮（2026-12-14）：主循环与真实前端接通
+
+新增逐字还原 6 项：`sub_2E3D0`、`sub_2E4A0`、`sub_2DEF0`、`sub_2E7A0`、
+`sub_2B870`（战场逐帧输入/摄像机链）、`funcs_29371`（30 项场景分派表，
+与 `funcs_2A82E` 共用 `scene_inits[]`）。还原函数数 194 → **200**；随后又补入 `funcs_12A33` 的 18 个事件条件回调，
+累计 **218** 个逐字还原函数（后续轮次见文末）。
+
+平台补丁（不伪装成原版逻辑）：`sub_30270` AIL 启动改为 no-op 标志、
+`sub_30CB0` 外部 `fd.exe` 视频播放改为调色板淡入淡出、MSCDEX 安装位、
+DOS 键盘 ISR 注入（`fdps_platform_inject_key`，写 0x7001D 生产者索引）、
+ticker/vsync 交替模式、大小写不敏感 `Disk.no`。
+
+de-guest 修复：`strupr()` 改为拷贝后大写（字面量不再被写）、
+标题特效 scratch 改 `fdps_malloc32`、所有裸 `0xA0000` 指针改 `FDPS_PTR`、
+`sub_2F080` 接受 guest 线性地址。
+
+**真实前端**：`demo/fdps_play.c` → `FDPS/fdps_re`，跑的是还原的 DOS
+`main@0x291F0`，而非手工摆位的标题演示。已实测：LOGO → 标题菜单 →
+新游戏 → 第一章开场对白（头像 + 中文文本）全程不崩；golden title
+仍 0/64000，688 容器文件字节精确，单测全过。
+
+### 第二十五轮（2026-12-14）：调色板错乱修复 + 事件执行器
+
+**调色板错乱**（用户实测反馈：对话推进后场景整体发白）：
+`dword_643CC`/`dword_643E4` 由 `PTR_STORE` 保存为 `fdps_malloc32` 低 4GiB
+指针，但 12 处调用点又套 `FDPS_PTR(u8, FDPS_AT(u32, cell))` 当成 guest
+线性地址二次映射，把垃圾写进 DAC。`game_chapter.c`、
+`game_chapter_opcodes.c`、`game_chapter_vm.c`、`game_vm_helpers.c` 统一改为
+`(u8 *)PTR_LOAD(cell)`。gdb 追踪 `sub_22F10` 确认正确源 `0x400eb000`
+(FDE.PAL)、错误源 `0x7fffe8064c4c`。40 段对话连续推进后 DAC 与 `FDE.PAL`
+**0 字节差异**，画面颜色恢复。
+
+新增逐字还原 7 项：`sub_15850`（四方向命令光标，按 ASM 用
+`cos/sin(angle)*a3` 而非 Hex-Rays 的裸三角值）、`sub_16120`、`sub_161A0`、
+`sub_161F0`（事件菜单绘制/输入）、`sub_14E90`（报告/存档菜单）、
+`sub_183C0`（选项开关）、`sub_14AA0`（事件执行器）。累计 **225** 个
+逐字还原函数。`sub_17C90` 设置界面仍是显式 STUB。
+
+剩余：`sub_15460`/`sub_16A90` 角色交互、`sub_30F80` 商店分支和战斗闭环
+仍是显式 STUB。40 段对话连续推进无 UNRECON/崩溃；完整游戏流程尚未结束。
+
+### 第二十六轮（2026-12-14）：随机错色 / 角色时隐时现 = 线程竞态
+
+用户实测：初始颜色正常，对话几轮后**偶发**对话框/场景错色（概率高但非必然）；
+开场母亲被黑洞吸走后仍显示、后续时隐时现。上一轮的静态指针误用修复无法
+解释"最终 DAC 恒正确、画面却偶发错乱"。
+
+根因：原版 DOS 单线程直写 VGA；C 前端把渲染放 sokol 线程、游戏逻辑放独立
+线程。游戏线程经 `outp()` 逐字节写 `fdps_dac`（`sub_22F10` fade、
+`sub_2EFD0` 场景调色板循环）、经 `sub_2F080` blit 写显存；渲染线程无锁读
+同一缓冲，读到半更新状态即整帧错色或角色跳变。导出的最终 DAC 正常，因为
+写入早已完成。
+
+修复（平台层，不伪装成原版逻辑）：`platform.c` 新增
+`fdps_dac_begin/end/snapshot` 与 `fdps_vram_begin/end/snapshot`（pthread_mutex）；
+`sub_22F10`、`sub_2EFD0` 整段 palette 更新加事务锁，`sub_2F080` 整段 blit
+加锁；`demo/fdps_play.c` 的 `publish()` 与显存 dump 改读快照。单线程
+`check.c` 不受影响，golden 行为不变。
+
+验证：600/1300/2000/2800 四帧 DAC 与 `FDE.PAL` 全 0 差异，画面颜色正常
+（棕红场景/绿衣老人头像/蓝绿对白框）；同剧情点连拍 8 帧，帧间差异要么 0、
+要么是一次完整剧情切换（14709 px 新对白页），无半帧撕裂。
+
+角色显隐逐字节核对：ASM `02CB30` `unit[5]&1 → jnz 隐藏分支`，
+`op 0x0B`=`or [+5],1`（隐藏），`op 0x0C`=`and [+5],0FEh`（显示），还原
+无误。ICON00 黑洞段原始字节 `06 07`(SAF7) `0b 0e`(隐藏 unit14/sprite121)
+`04 13 01` `03 0c` `0d 02 00` `0c 0e`(显示 unit14) —— HIDE→SHOW→HIDE
+是 VFS 原始剧本数据，非还原错误；额外抖动归因于上述 VRAM 竞态，已修。
+
+### 第二十七轮（2026-12-14 深夜）：三大交互 STUB 闭包完成 + capstone/Unicorn 验收
+
+按用户要求，正面还原了此前阻塞 NPC 交互/事件收尾的三个大 STUB，并补齐其依赖闭包：
+
+- `sub_15460`：NPC 对话完整流程；`sub_16A90`：走近/接触 NPC；
+  `sub_1E3C0`：事件收尾与 ENY/PLY 阶段推进。
+- 一并还原 `sub_15CF0`、`sub_1FA00`、`sub_1EAD0`、`sub_1E810`、`sub_1ECC0`、
+  `sub_2A210`、`sub_2DD20`、`sub_2B280`、`sub_2DE50`、`sub_109F0`、
+  `sub_25FB0`/`sub_26040`、`sub_25D70`、`sub_28100`、`sub_27BF0`、
+  `sub_25280`、`sub_278B0`、`sub_184E0`、`sub_30A30`、`sub_2FBD0`，
+  以及 `funcs_12A48(int scene)` 的 30 项场景 tick 回调分派
+  （表基址 `0x6028C` 由机器码确认）。
+- 全部集中在新增的 `reconstruct/game_interaction.c`，`Makefile` 已加入
+  构建/检查对象；`stubs.c` 中对应的显式 abort 已移除。其余未还原路径仍保持
+  显式 `fdps_stub()`，不返回猜测值。
+
+**Hex-Rays 调用约定陷阱**：capstone 核实 `sub_2E6A0`、`sub_2D8E0`、
+`sub_1F310`、`sub_1D690` 的汇编调用实际无参；`sub_161F0` 在 `sub_15CF0`
+中只压 3 个参数（头文件签名多了 1 个），改用精确 3 参函数指针调用。
+
+**`sub_2FBD0` 二进制级定案**：`tools/capstone_check.py` 直接读
+`analysis/seg_010000.bin` 原始字节。关键映射：
+
+- `[ebp-0x10] = a1 + a2 * v17`，在外层循环入口计算一次
+  （`02FC65: imul eax,[ebp+0x18]; add edx,eax`）；
+- 填充源 = `*(u8 *)([ebp-0x10] + [ebp-0x20])`，`[ebp-0x20] = v16`，
+  且 `v16` 每个 `j` 迭代 `+= a7`；
+- `memset` 目标 = `v21 + v18`，`v18` 每个 `j` 迭代 `+= v14`。
+
+因此 C 表达式 `FDPS_AT(u8, a1 + v16 + a2 * v17)` 正确；上一轮已修正过的
+索引乘反不再成立。`tools/unicorn_verify.py` 执行原始机器码，最初不收敛的原因
+是**验证脚本自己的 Python 参考实现**把 `fill` 提到了 `j` 循环外、且漏掉目标
+偏移 `v18`；修正后 3 组含非整除边界的用例全部 `diff=0`
+（47696/22812/47693 字节）。
+
+**回归结果**：`make -C reconstruct`、`make -C reconstruct check`、
+`tools/fdps_golden.py selftest` 与一键 `sh tools/fdps_verify.sh` 通过
+（1357 函数中 1355 反编译成功；690 容器字节精确；title golden 0/64000；
+golden 框架自检 ok）。`make -C demo install-play` 已重建 `FDPS/fdps_re`。
+45 秒无头按键回归 exit=124（预期超时）无 `UNRECONSTRUCTED`/abort/`REDFRAME`；
+frame600 dump 为正常室内场景，不是全屏深红。
+
+**仍待人工实机复测**：父亲出门后是否消失、多年后是否在屋内、兰迪斯走位、
+黑洞后火堆中的玛茜是否消失、NPC 对话是否不再错乱。`golden report` 仍有
+`intro_line0`/`field_move` 缺 actual、`battle_*`/`save_roundtrip` 缺 golden，
+属于历史待录项，不是本轮构建回归。“不要暴露自己的身份”后深红仍需用户开启
+`FDPS_RED_DETECT=1` 交互复现抓现场。

@@ -14,15 +14,19 @@
 #define STUB4(name, ea) int name(int a1, int a2, int a3, int a4) { (void)a1; (void)a2; (void)a3; (void)a4; return fdps_stub(ea, #name); }
 #define STUB2P(name, ea) int name(int a1, intptr_t *a2) { (void)a1; (void)a2; return fdps_stub(ea, #name); }
 #define STUBV3(name, ea) void name(int a1, int a2, int a3) { (void)a1; (void)a2; (void)a3; (void)fdps_stub(ea, #name); }
+#define STUB8(name, ea) int name(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) { (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; return fdps_stub(ea, #name); }
 
-STUB1(sub_30270, 0x30270)
-STUB0(sub_2B870, 0x2B870)
 STUB1(sub_30F80, 0x30F80)
+/* sub_14AA0, its menu input/condition chain are reconstructed; only the
+ * settings screen sub_17C90 and the two unit-interaction paths remain STUB. */
+STUB8(sub_17C90, 0x17C90)
+/* sub_15460 / sub_16A90 / sub_1E3C0 (NPC interaction + phase wrap-up)
+ * are now reconstructed in game_interaction.c, together with their full
+ * dependency closure (27 functions incl. the funcs_12A48[30] callback table). */
 STUB0(sub_3D622, 0x3D622)
-static void stub_30CB0(const char *a1) { (void)a1; (void)fdps_stub(0x30CB0, "sub_30CB0"); }
-void sub_30CB0(const char *a1) { stub_30CB0(a1); }
 STUB1(sub_24460, 0x24460)
-STUBV0(sub_23DF0, 0x23DF0)
+STUB0(sub_23DF0, 0x23DF0)
+/* sub_30A30 reconstructed in game_interaction.c */
 
 /* VGA vsync redraw called by sub_2D550; needs platform video shim. */
 

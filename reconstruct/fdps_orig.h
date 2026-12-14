@@ -33,6 +33,20 @@ typedef int32_t  i32;
 /* Original linear address space, loaded from ../analysis/seg_*.bin. */
 extern u8 *fdps_orig_mem;
 extern u8 fdps_dac[256 * 3];
+/* DAC writes (sub_22F10/sub_2EFD0) run on the game thread while the sokol
+ * front-end renders on its own thread. A palette fade updates fdps_dac one
+ * byte at a time via outp(); reading it mid-update produced randomly wrong
+ * colours. These three helpers make each palette update a transaction and
+ * give the renderer a consistent snapshot. */
+void fdps_dac_begin(void);
+void fdps_dac_end(void);
+void fdps_dac_snapshot(u8 out[256 * 3]);
+/* Same story for the 320x200 framebuffer: sub_2F080 blits a whole frame from
+ * the game thread while the sokol front-end scans it out. Bracket the blit and
+ * give the renderer a coherent 64000-byte snapshot. */
+void fdps_vram_begin(void);
+void fdps_vram_end(void);
+void fdps_vram_snapshot(u8 out[320 * 200]);
 void  fdps_platform_init(const char *analysis_dir);
 int   fdps_platform_int386(int ax, void *regs_in, void *regs_out);
 int   fdps_platform_int386x(int ax, void *a, void *b, void *c);
@@ -54,6 +68,8 @@ void  fdps_platform_vsync_reset(void);
 void  fdps_platform_ticker_start(int microseconds_per_tick);
 void  fdps_platform_ticker_stop(void);
 void  fdps_platform_frame_tick(void);
+/* Feed a DOS scan code into the original keyboard ring buffer (0x7000F). */
+void  fdps_platform_inject_key(int keycode);
 int   fdps_stub(unsigned ea, const char *what); /* prints + aborts */
 
 /* Size of the emulated guest address space (image 0x00000..0xAFA9F plus a
@@ -140,7 +156,8 @@ i16     sub_2B790(int a1, int a2);              /* 0x2B790 terrain lookup */
 int     sub_10DE0(u8 *a1, int a2, int a3, int a4); /* 0x10DE0 Dijkstra */
 int     sub_109B0(int a1);                      /* 0x109B0 party flag */
 void    sub_1D960(int a1, int a2, u8 *a3);      /* 0x1D960 event VM */
-int     main(int argc, char **argv, char **envp); /* 0x291F0 */
+int     fdps_game_main(int argc, char **argv, char **envp); /* 0x291F0 */
+int     main(int argc, char **argv, char **envp); /* host entry shim */
 
 /* Stage 1 helpers */
 int  sub_2AC20(int a1);
@@ -440,9 +457,29 @@ int  sub_14140(FDPS_EffectCtx a1, char a2);
 void sub_142D0(int a1, int a2);
 void sub_30CB0(const char *a1);
 int  sub_24460(int a1);
-void sub_23DF0(void);
+int  sub_23DF0(void);                          /* 0x23DF0 save-data load */
+int  sub_30A30(int a1, int a2);                 /* 0x30A30 map reload */
 void funcs_2A82E(void);
+int  funcs_29371(void);                        /* 0x29371 scene init dispatch */
+int  funcs_12A33(int cond, int unit);          /* 0x6028C event condition table */
+u16 *sub_2E3D0(void);                          /* 0x2E3D0 world-map shape table */
+int  sub_2E4A0(intptr_t a1, int a2, int a3, int a4, u32 *a5);
+int  sub_2DEF0(void);                          /* 0x2DEF0 world-map overlay */
+int  sub_2E7A0(void);                          /* 0x2E7A0 win condition */
+int  sub_2B870(void);                          /* 0x2B870 field main loop */
+int  sub_14AA0(void);                          /* 0x14AA0 event executor */
+int  sub_15850(int a1, int a2, int a3, int a4); /* 0x15850 command cursor */
+int  sub_16120(int a1, int a2, int a3);         /* 0x16120 menu paint */
+int  sub_161A0(int a1, int a2, int a3);         /* 0x161A0 menu erase */
+int  sub_161F0(int a1, int a2, int *a3, int *a4); /* 0x161F0 menu input */
+int  sub_14E90(void);                          /* 0x14E90 report/save menu */
+int  sub_183C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+int  sub_17C90(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+int  sub_15460(int a1);                        /* 0x15460 unit interaction */
+int  sub_16A90(int a1);                        /* 0x16A90 status panel */
+int  sub_1E3C0(void);                          /* 0x1E3C0 field aftermath */
 int  sub_2A1C0(int a1);
+int  sub_30270(int a1);   /* AIL startup (platform no-op) */
 int  sub_30790(u8 *a1, int a2, int a3, int a4);
 int  sub_2B870(void);
 int  sub_2A920(void);

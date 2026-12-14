@@ -58,6 +58,10 @@ int sub_56523(int a1) {
 
 char sub_5652E(void) {
     char result = -1;
+    if (getenv("FDPS_KEY_DEBUG") && FDPS_AT(i32, 0x70019) != FDPS_AT(i32, 0x7001D))
+        fprintf(stderr, "sub_5652E: key=%d head=%d tail=%d\n",
+                (int)(u8)FDPS_PTR(char, 0x7000F)[FDPS_AT(i32, 0x70019)],
+                FDPS_AT(i32, 0x70019), FDPS_AT(i32, 0x7001D));
     if (FDPS_AT(i32, 0x70019) != FDPS_AT(i32, 0x7001D)) {
         result = FDPS_PTR(char, 0x7000F)[FDPS_AT(i32, 0x70019)++];
         if (FDPS_AT(i32, 0x70019) == 10)

@@ -7,9 +7,23 @@
 #include "fdps_orig.h"
 #include <string.h>
 
+/* DE-GUEST: callers pass either a real malloc pointer (low 4 GiB) or a
+ * guest linear address such as 0xA0000 (655360). Map the latter into the
+ * emulated image before dereferencing. */
+static intptr_t host_p(intptr_t v) {
+    if (v > 0 && v < (intptr_t)FDPS_MEM_SIZE)
+        return (intptr_t)FDPS_PTR(void, (u32)v);
+    return v;
+}
+
 int sub_2F080(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6) {
-    intptr_t v9 = a1;
+    intptr_t v9 = a2 ? host_p(a1) : a1;  /* a1 is a fill byte when a2 == 0 */
+    a3 = host_p(a3);
     int i;
+    /* The whole blit is one frame update. Hold the VRAM lock across it so the
+     * sokol render thread never scans out a half-copied frame (SAF effects and
+     * map redraws both land here). */
+    fdps_vram_begin();
     if (a2 != 0) {
         for (i = 0; ; ++i) {
             if (i >= a6) break;
@@ -24,6 +38,7 @@ int sub_2F080(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6) {
             a3 += a4;
         }
     }
+    fdps_vram_end();
     return i;
 }
 

@@ -33,9 +33,13 @@ void sub_1D960(int a1, int a2, u8 *a3) {
                     sub_207F0(v10);
                     FDPS_AT(i32, 0x643B8) += FDPS_AT(i32, 0x64038);
                 } else if (v13 == 2) {
-                    /* STUB: funcs_12A33[v12](a1); table @0x6028C */
-                    (void)v12;
-                    fdps_stub(0x6028C + 4 * (unsigned)v12, "funcs_12A33");
+                    /* Original: funcs_12A33[v12](a1) — event-condition callback
+                     * table @0x6028C.  These callbacks read unit hidden-bits via
+                     * sub_109B0 and set dword_69DA0 / draw the follow-up message.
+                     * Leaving this as fdps_stub aborted every such plot event
+                     * (parent leaves, prayer, walk-to/scene changes).  Wire it
+                     * to the already reconstructed table implementation. */
+                    funcs_12A33(v12, a1);
                 } else if ((u8)*v3 >= 3u) {
                     if (v12 != 255 && v12 != -1)
                         sub_1FF30((int)FDPS_AT(u32, 0x60124), v12, 655360, 320, 208, 0, 109);

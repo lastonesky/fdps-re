@@ -26,14 +26,13 @@ static const char *env_or(const char *n, const char *fb) {
     return v ? v : fb;
 }
 
-/* Inject a key into the original ring buffer at 0x7000F (head 0x70019,
- * tail 0x7001D). Matches sub_5652E's consumer exactly. Used by interactive
- * scenes (intro/move); title/field_spawn render without input. */
+/* Inject a key the way the DOS keyboard ISR did: 0x7001D is the producer
+ * index, 0x70019 is the consumer index read by sub_5652E. */
 static void inject_key(int keycode) __attribute__((unused));
 static void inject_key(int keycode) {
-    int head = FDPS_AT(i32, 0x70019);
-    FDPS_PTR(char, 0x7000F)[head] = (char)keycode;
-    FDPS_AT(i32, 0x70019) = (head + 1) % 10;
+    int tail = FDPS_AT(i32, 0x7001D);
+    FDPS_PTR(char, 0x7000F)[tail] = (char)keycode;
+    FDPS_AT(i32, 0x7001D) = (tail + 1) % 10;
 }
 
 static void export_frame(const char *dir, const char *name) {
