@@ -347,7 +347,7 @@ int main(int argc, char **argv, char **envp) {
         *(u16 *)(saf + 12) = 1;      /* one frame */
         *(u32 *)(saf + 14) = 64;     /* frame table at +64 */
         *(u32 *)(saf + 64) = 80;     /* frame 0 at +80 */
-        *(i32 *)(saf + 80 + 16) = 1; /* v15[4]: one sub-frame */
+        *(u16 *)(saf + 80 + 8) = 1;  /* v15[4]: sub-frame count, int16 at frame+8 */
         FDPS_EffectCtx fx = {0};
         fx[0] = 0x6D000; fx[1] = 368; fx[2] = 248;
         fx[3] = 24; fx[4] = 24; fx[5] = (u32)(uintptr_t)saf; fx[6] = 0;

@@ -95,7 +95,7 @@ int sub_14140(EffectCtx a1, char a2) {
         u8 *v14p = (u8 *)(intptr_t)v14;
         memcpy(v5, a1, 36);
         for (int i = 0; ; ++i) {
-            result = *(i32 *)(v3 + 16);   /* v15[4] */
+            result = *(i16 *)(v3 + 8);    /* v15[4]: signed word at frame+8 (movsx [eax+8]) */
             if (result <= i) break;
             if (a1[8] == 0) {
                 int v18 = v14p[6];
@@ -105,9 +105,11 @@ int sub_14140(EffectCtx a1, char a2) {
                     }
                 }
             }
-            (void)(*(i16 *)(v14) + a1[3]);
-            (void)(*(i16 *)(v14 + 2) + a1[4]);
-            (void)*(i16 *)(v14 + 4);
+            /* Dead stores in the original (never written into the memmove'd
+             * copy): v6=v14[1]+a1[3], v7=v14[2]+a1[4], v8=*v14 (u16). */
+            (void)(*(i16 *)(v14 + 2) + a1[3]);
+            (void)(*(i16 *)(v14 + 4) + a1[4]);
+            (void)*(u16 *)(v14);
             sub_13FD0(v5);
             v14 += 13;
             v14p += 13;
