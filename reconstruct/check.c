@@ -9,6 +9,7 @@
 
 /* case 9/11 reconstructed in game_rle_mapped.c (not in the common header) */
 char sub_5738B(int a1, intptr_t gfx, u8 *dst, u8 *src);
+char sub_57686(int a1, intptr_t gfx, u8 *dst, u8 *src);
 
 int main(int argc, char **argv, char **envp) {
     (void)argc; (void)argv; (void)envp;
@@ -356,6 +357,138 @@ int main(int argc, char **argv, char **envp) {
         fx[6] = 1;                   /* frame index out of range */
         assert(sub_14140(fx, 0) == 0);
         free(saf);
+    }
+
+    /* --- SAF grid playback: sub_13FD0 draws a cols x rows tile grid; each
+     * tile uses its own frame index and advances the destination (asm:
+     * copy[3] = a1[3] per row, += tile_w per column; copy[4] += tile_h per
+     * row; copy[6] = movsx [tile_ptr]). Plain blit (mode 0) so the output
+     * bytes identify which tile frame was drawn where. --- */
+    {
+        u8 *saf = (u8 *)fdps_malloc32(512);
+        memset(saf, 0, 512);
+        *(u16 *)(saf + 7) = 2;         /* tile w */
+        *(u16 *)(saf + 9) = 2;         /* tile h */
+        *(u16 *)(saf + 22) = 1;        /* grid frame count (sub_13FD0) */
+        *(u32 *)(saf + 24) = 28;       /* grid table */
+        *(u32 *)(saf + 28) = 104;      /* grid frame 0 at +104 */
+        *(u16 *)(saf + 32) = 2;        /* tile frame count (sub_13ED0) */
+        *(u32 *)(saf + 34) = 40;       /* tile frame table */
+        *(u32 *)(saf + 40) = 128;      /* tile frame 0 at +128 */
+        *(u32 *)(saf + 44) = 144;      /* tile frame 1 at +144 */
+        *(i16 *)(saf + 104) = 2;       /* cols */
+        *(i16 *)(saf + 106) = 2;       /* rows */
+        *(u16 *)(saf + 108) = 0; *(u16 *)(saf + 110) = 1;
+        *(u16 *)(saf + 112) = 0; *(u16 *)(saf + 114) = 1;  /* tile frame ids */
+        /* RLE: solid run of 2 px (token 0x01), two rows each */
+        saf[128] = 0x01; saf[129] = 0xAA; saf[130] = 0x01; saf[131] = 0xAA;
+        saf[144] = 0x01; saf[145] = 0xBB; saf[146] = 0x01; saf[147] = 0xBB;
+        u8 *dst = (u8 *)fdps_malloc32(360 * 240);
+        memset(dst, 0, 360 * 240);
+        FDPS_EffectCtx fx = {0};
+        fx[0] = (u32)(uintptr_t)dst; fx[1] = 360; fx[2] = 240;
+        fx[3] = 10; fx[4] = 20;
+        fx[5] = (u32)(uintptr_t)saf; fx[6] = 0;
+        sub_13FD0(fx);
+        assert(dst[20 * 360 + 10] == 0xAA && dst[20 * 360 + 11] == 0xAA &&
+               dst[21 * 360 + 10] == 0xAA && dst[21 * 360 + 11] == 0xAA);
+        assert(dst[20 * 360 + 12] == 0xBB && dst[21 * 360 + 13] == 0xBB);
+        assert(dst[22 * 360 + 10] == 0xAA && dst[23 * 360 + 11] == 0xAA);
+        assert(dst[22 * 360 + 12] == 0xBB && dst[23 * 360 + 13] == 0xBB);
+        assert(dst[20 * 360 + 14] == 0 && dst[24 * 360 + 10] == 0);  /* outside */
+        free(saf); free(dst);
+    }
+
+    /* --- Full effect chain: sub_14140 -> sub_13FD0 -> sub_13ED0 ->
+     * sub_5664B case 9 (sub_5738B RGB555 additive blend). The sub-frame
+     * entry with v18==1 must configure copy[7]=&gfx and copy[8]=9 so the
+     * tile blends instead of copying — a plain copy would write colour 5,
+     * the blend writes cube[(tab_a[5]+tab_b[0])>>4 ...] = 2. --- */
+    {
+        u8 *saf = (u8 *)fdps_malloc32(512);
+        memset(saf, 0, 512);
+        *(u16 *)(saf + 7) = 2; *(u16 *)(saf + 9) = 2;
+        *(u16 *)(saf + 12) = 1;        /* top frame count (sub_14140) */
+        *(u32 *)(saf + 14) = 18;       /* top frame table (field +14..+17) */
+        *(u32 *)(saf + 18) = 64;       /* table entry at +18: frame 0 at +64 */
+        *(i16 *)(saf + 64 + 8) = 1;    /* one sub-frame entry at +74 */
+        *(u16 *)(saf + 74) = 0;        /* grid frame 0 */
+        *(i16 *)(saf + 76) = 0; *(i16 *)(saf + 78) = 0;   /* no offsets */
+        *(u8 *)(saf + 80) = 1;         /* v18 = 1: blend mode 9 */
+        *(i16 *)(saf + 81) = 6;        /* dir = 16 - 6 = 10 */
+        *(u16 *)(saf + 22) = 1;        /* grid count */
+        *(u32 *)(saf + 24) = 28;
+        *(u32 *)(saf + 28) = 104;
+        *(i16 *)(saf + 104) = 1; *(i16 *)(saf + 106) = 1;  /* 1x1 grid */
+        *(u16 *)(saf + 108) = 0;       /* tile frame 0 */
+        *(u16 *)(saf + 32) = 1;        /* tile frame count */
+        *(u32 *)(saf + 34) = 38;       /* tile frame table at +38 */
+        *(u32 *)(saf + 38) = 128;
+        saf[128] = 0x01; saf[129] = 5; saf[130] = 0x01; saf[131] = 5;
+        /* blend tables for dir=10: d=6, tabA at +6*1024, tabB at +0x2400 */
+        u32 *tab_a = FDPS_PTR(u32, 0x653F0 + (6 << 10));
+        u32 *tab_b = FDPS_PTR(u32, 0x653F0 + (6 << 10) + 0x2400);
+        u8 *cube = FDPS_PTR(u8, 0x643F0);
+        tab_a[5] = 0x002020; tab_b[0] = 0;
+        for (int i = 0; i < 4096; ++i) cube[i] = (u8)(i & 0xFF);
+        u8 *dst = (u8 *)fdps_malloc32(360 * 240);
+        memset(dst, 0, 360 * 240);
+        FDPS_EffectCtx fx = {0};
+        fx[0] = (u32)(uintptr_t)dst; fx[1] = 360; fx[2] = 240;
+        fx[3] = 10; fx[4] = 20;
+        fx[5] = (u32)(uintptr_t)saf; fx[6] = 0;
+        assert(sub_14140(fx, 0) == 1);
+        u32 v = (0x002020u + 0) >> 4;               /* 0x202 */
+        v &= 0x0F0F0F;
+        u8 expect = cube[(v & 0xFFFF) | (v >> 12)];  /* = 2 */
+        assert(expect == 2 && expect != 5);
+        assert(dst[20 * 360 + 10] == expect && dst[20 * 360 + 11] == expect &&
+               dst[21 * 360 + 10] == expect && dst[21 * 360 + 11] == expect);
+        assert(dst[20 * 360 + 12] == 0);            /* outside the tile */
+        free(saf); free(dst);
+    }
+
+    /* --- RLE case 9 literal class (0x80-BF): n DISTINCT colour bytes, one
+     * blended store each (asm: `loop` target is the lodsb). One reused byte
+     * would desync the stream against real SAF data. --- */
+    {
+        intptr_t gfx[4] = { 0x653F0, 10, 0x643F0, 0 };
+        u32 *tab_a = FDPS_PTR(u32, 0x653F0 + (6 << 10));
+        u32 *tab_b = FDPS_PTR(u32, 0x653F0 + (6 << 10) + 0x2400);
+        u8 *cube = FDPS_PTR(u8, 0x643F0);
+        tab_a[1] = 0x001010; tab_a[5] = 0x002020; tab_b[0] = 0;
+        for (int i = 0; i < 4096; ++i) cube[i] = (u8)(i & 0xFF);
+        FDPS_AT(i16, 0x70024) = 2; FDPS_AT(i16, 0x70022) = 1;
+        FDPS_AT(i32, 0x70030) = 0;
+        u8 srcl[4] = { 0x81, 1, 5, 0 };   /* literal n=2: bytes 1 then 5 */
+        u8 dstl[4] = { 0 };
+        sub_5738B(0, (intptr_t)gfx, dstl, srcl);
+        u32 v1 = (tab_a[1] + tab_b[0]) >> 4; v1 &= 0x0F0F0F;
+        u8 e1 = cube[(v1 & 0xFFFF) | (v1 >> 12)];
+        u32 v5 = (tab_a[5] + tab_b[0]) >> 4; v5 &= 0x0F0F0F;
+        u8 e5 = cube[(v5 & 0xFFFF) | (v5 >> 12)];
+        assert(e1 != e5);
+        assert(dstl[0] == e1 && dstl[1] == e5);
+    }
+
+    /* --- RLE case 11 (sub_57686): blends against the FIXED index G[3],
+     * never against dst (asm: value = tabA[byte] + tabB[G3]). --- */
+    {
+        intptr_t gfx[4] = { 0x653F0, 10, 0x643F0, 3 };   /* G[3] = 3 */
+        u32 *tab_a = FDPS_PTR(u32, 0x653F0 + (6 << 10));
+        u32 *tab_b = FDPS_PTR(u32, 0x653F0 + (6 << 10) + 0x2400);
+        u8 *cube = FDPS_PTR(u8, 0x643F0);
+        tab_a[5] = 0x002020; tab_b[3] = 0x000404;
+        for (int i = 0; i < 4096; ++i) cube[i] = (u8)(i & 0xFF);
+        FDPS_AT(i16, 0x70024) = 2; FDPS_AT(i16, 0x70022) = 1;
+        FDPS_AT(i32, 0x70030) = 0;
+        u8 src11[2] = { 0x01, 5 };        /* solid n=2, byte 5 */
+        u8 dst11[2] = { 0x77, 0x77 };     /* dst must NOT affect the output */
+        sub_57686(0, (intptr_t)gfx, dst11, src11);
+        u32 v = (tab_a[5] + tab_b[3]) >> 4;
+        v &= 0x0F0F0F;                 /* asm: and eax, 0x0F0F0F per channel */
+        u8 e = cube[(v & 0xFFFF) | (v >> 12)];
+        assert(dst11[0] == e && dst11[1] == e);
     }
 
     /* --- Tile visibility flags: sub_10C30 / sub_10B90 --- */

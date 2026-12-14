@@ -150,7 +150,7 @@ char sub_56927(u8 *src, u8 *dst, intptr_t pitch_delta, intptr_t gfx) {
  *   gfx[0] = 0x653F0  (linear base of an 18*256-dword blend table)
  *   gfx[1] = direction (7/8/10)
  *   gfx[2] = 0x643F0  (linear base of the 16^3 RGB cube LUT)
- *   gfx[3] = extra row index (case 11)
+ *   gfx[3] = fixed colour index (case 11: the blend target)
  * Both are GUEST LINEAR addresses -> convert once with FDPS_PTR.
  *
  * dir>8: d=16-dir, tabA=base+(d<<10)+0,      tabB=base+(d<<10)+0x2400
@@ -158,6 +158,8 @@ char sub_56927(u8 *src, u8 *dst, intptr_t pitch_delta, intptr_t gfx) {
  * Blend per pixel:
  *   c = (tabA[sprite_byte] + tabB[dst_pixel]) >> 4 & 0x0F0F0F
  *   out = cube[ (c & 0xFFFF) | (c >> 12) ]
+ * Case 11 blends against the FIXED index instead of dst:
+ *   c = (tabA[sprite_byte] + tabB[gfx[3]]) >> 4 & 0x0F0F0F
  */
 #include <stdio.h>
 #include <string.h>
@@ -169,9 +171,16 @@ static inline u8 blend_pixel(u32 a, u8 dstpix, u32 *tab_b, u8 *cube) {
     return out;
 }
 
+/* case 11 blends against a pre-resolved fixed table entry (no dst read). */
+static inline u8 blend_fixed(u32 a, u32 fixed, u8 *cube) {
+    u32 v = (a + fixed) >> 4;
+    v &= 0x0F0F0F;
+    return cube[(v & 0xFFFF) | (v >> 12)];
+}
+
 /* case 9: solid/odd/literal pixels each blend against the CURRENT dst value. */
 char sub_5738B(int a1, intptr_t gfx, u8 *dst, u8 *src) {
-    (void)a1;
+    FDPS_AT(i32, 0x70030) = a1;   /* asm: mov ds:dword_70030, edx (pitch delta) */
     intptr_t *G = (intptr_t *)gfx;
     u8 *cube = FDPS_PTR(u8, G[2]);
     u32 dir = (u32)G[1];
@@ -191,9 +200,13 @@ char sub_5738B(int a1, intptr_t gfx, u8 *dst, u8 *src) {
             if (token & 0x80) {
                 if (cl1 & 0x80) {            /* 0xC0-FF: skip */
                     dst += n; bx -= n;
-                } else {                     /* 0x80-BF: literal */
-                    a = tab_a[*src++]; bx -= n;
-                    for (int i = 0; i < n; ++i) { *dst = blend_pixel(a, *dst, tab_b, cube); dst++; }
+                } else {                     /* 0x80-BF: literal — n DISTINCT
+                                              * bytes (asm loop re-lodsb's) */
+                    bx -= n;
+                    for (int i = 0; i < n; ++i) {
+                        a = tab_a[*src++];
+                        *dst = blend_pixel(a, *dst, tab_b, cube); dst++;
+                    }
                 }
             } else if (cl1 & 0x80) {         /* 0x40-7F: odd (blend every 2nd) */
                 a = tab_a[*src++]; bx -= 2 * n;
@@ -203,15 +216,17 @@ char sub_5738B(int a1, intptr_t gfx, u8 *dst, u8 *src) {
                 for (int i = 0; i < n; ++i) { *dst = blend_pixel(a, *dst, tab_b, cube); dst++; }
             }
         }
-        dst += (u16)FDPS_AT(i32, 0x70030);
+        dst += FDPS_AT(i32, 0x70030);   /* asm: add edi, ds:dword_70030 (32-bit) */
     }
     return 0;
 }
 
-/* case 11: blend against dst once per token (fixed a=tab_a[extra] or sprite
- * byte), then fill the span with that single colour (no per-pixel dst read). */
+/* case 11 (asm 0x57686): blend each sprite byte against the FIXED index
+ * G[3] — the body never reads dst. Classes: 0x00-3F solid (1 byte, rep
+ * stosb), 0x40-7F odd (1 byte, every other pixel), 0x80-BF literal (n
+ * distinct bytes, one blended store each), 0xC0-FF skip. */
 char sub_57686(int a1, intptr_t gfx, u8 *dst, u8 *src) {
-    (void)a1;
+    FDPS_AT(i32, 0x70030) = a1;   /* asm: mov ds:dword_70030, edx */
     intptr_t *G = (intptr_t *)gfx;
     u8 *cube = FDPS_PTR(u8, G[2]);
     u32 dir = (u32)G[1];
@@ -219,7 +234,7 @@ char sub_57686(int a1, intptr_t gfx, u8 *dst, u8 *src) {
     u32 shift_a = dir > 8 ? 0 : 0x2400, shift_b = dir > 8 ? 0x2400 : 0;
     u32 *tab_a = FDPS_PTR(u32, G[0] + (d << 10) + shift_a);
     u32 *tab_b = FDPS_PTR(u32, G[0] + (d << 10) + shift_b);
-    u32 a = tab_a[(u32)G[3]];                /* preloaded fixed colour */
+    u32 fixed = tab_b[(u32)G[3]];   /* asm: a = paired_tab[G3], fixed for all rows */
     int bx = (u16)FDPS_AT(i16, 0x70024);
     int rows = (u16)FDPS_AT(i16, 0x70022);
     while (rows-- != 0) {
@@ -229,23 +244,24 @@ char sub_57686(int a1, intptr_t gfx, u8 *dst, u8 *src) {
             u8 cl1 = (u8)(token << 1);
             int n = (token & 0x3F) + 1;
             if (token & 0x80) {
-                if (cl1 & 0x80) { dst += n; bx -= n; }
-                else {
-                    a = tab_a[*src++]; bx -= n;
-                    u8 c = blend_pixel(a, *dst, tab_b, cube);
-                    memset(dst, c, (size_t)n); dst += n;
+                if (cl1 & 0x80) {            /* 0xC0-FF: skip */
+                    dst += n; bx -= n;
+                } else {                     /* 0x80-BF: literal, one byte each */
+                    bx -= n;
+                    for (int i = 0; i < n; ++i)
+                        *dst++ = blend_fixed(tab_a[*src++], fixed, cube);
                 }
-            } else if (cl1 & 0x80) {
-                a = tab_a[*src++]; bx -= 2 * n;
-                u8 c = blend_pixel(a, dst[1], tab_b, cube);
+            } else if (cl1 & 0x80) {         /* 0x40-7F: odd */
+                bx -= 2 * n;
+                u8 c = blend_fixed(tab_a[*src++], fixed, cube);
                 for (int i = 0; i < n; ++i) { dst++; *dst = c; dst++; }
-            } else {
-                a = tab_a[*src++]; bx -= n;
-                u8 c = blend_pixel(a, *dst, tab_b, cube);
+            } else {                         /* 0x00-3F: solid (rep stosb) */
+                bx -= n;
+                u8 c = blend_fixed(tab_a[*src++], fixed, cube);
                 memset(dst, c, (size_t)n); dst += n;
             }
         }
-        dst += (u16)FDPS_AT(i32, 0x70030);
+        dst += FDPS_AT(i32, 0x70030);
     }
     return 0;
 }
