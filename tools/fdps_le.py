@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-DEFAULT_EXE = "/home/ted/Games/FDPS/FDPS.EXE"
+DEFAULT_EXE = "/home/ted/Projects/fdps-re/FDPS/FDPS.EXE"
 KNOWN_MD5 = "8a84a2619e7c94df49d89d0c08eb948d"
 PAGE = 0x1000
 

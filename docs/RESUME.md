@@ -6,9 +6,9 @@
 
 ## 1. 环境与依赖
 
-游戏原始资源**不在仓库里**（版权 + .gitignore），在 `<GAME_DIR>`：
+游戏原始资源**不入版本控制**（版权 + .gitignore），现位于仓库内 `FDPS/`：
 ```
-/home/ted/Games/FDPS/          # 含 FDPS.EXE, *.VFS, FDE.PAL, FACE.CEL 等
+<REPO>/FDPS/           # 含 FDPS.EXE, *.VFS, FDE.PAL, FACE.CEL 等
 ```
 新机器若路径不同，需设置/软链到同一路径，或改 `reconstruct/platform.c`
 里 `fdps_fopen_ci` 的资源查找路径（当前硬编码 CWD = 游戏目录）。
@@ -16,10 +16,14 @@
 Python 依赖（verify 用）：
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install numpy
+.venv/bin/pip install numpy pillow python-xlib
 # trace 宿主 / 离线分析工具另需：
 .venv/bin/pip install unicorn capstone pyte
 ```
+
+golden 录制另需系统软件：`dosbox-x`（Arch: `pacman -S dosbox-x`）；
+窗口截图优先用 ImageMagick 的 `import`，未安装时自动回退到
+`ffmpeg -f x11grab`（两者均为无损窗口区域截取，像素等价）。
 IDA `.i64` 数据库（`FDPS.EXE.i64`）不在仓库，但 `analysis/decomp/` 的全量
 反编译语料**已入库**——还原工作不依赖 IDA 本身。
 

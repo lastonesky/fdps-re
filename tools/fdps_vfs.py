@@ -35,7 +35,7 @@ from typing import Any
 MAGIC = b"VFS\x01"
 ENTRY_SIZE = 26
 NAME_SIZE = 13
-DEFAULT_DATA = "/home/ted/Games/FDPS"
+DEFAULT_DATA = "/home/ted/Projects/fdps-re/FDPS"
 HERE = Path(__file__).resolve().parent.parent
 
 
@@ -206,6 +206,11 @@ def cmd_extract(args: argparse.Namespace) -> int:
             if ext and rel.rsplit(".", 1)[-1].lower() not in ext:
                 continue
             dst = out_dir / rel
+            # A nested VFS container is yielded as a file *before* its children;
+            # if a child needs it as a directory, the raw container file is
+            # redundant (its contents are extracted as a tree) - replace it.
+            if dst.parent.exists() and dst.parent.is_file():
+                dst.parent.unlink()
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(blob)
             n += 1

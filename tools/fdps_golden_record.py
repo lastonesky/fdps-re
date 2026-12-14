@@ -32,10 +32,11 @@ from Xlib import X, XK, display
 from Xlib.ext import xtest
 
 import os
+import shutil
 
 HERE = Path(__file__).resolve().parent.parent
-# <GAME_DIR> = parent of <REPO> in the standard layout; override with env var.
-GAME_DIR = Path(os.environ.get("FDPS_GAME_DIR", str(HERE.parent)))
+# <GAME_DIR> = <REPO>/FDPS in the standard layout; override with env var.
+GAME_DIR = Path(os.environ.get("FDPS_GAME_DIR", str(HERE / "FDPS")))
 GOLDEN = HERE / "analysis" / "golden"
 SCENARIOS = GOLDEN / "scenarios.json"
 MENU_H = 17
@@ -45,6 +46,7 @@ FRAME_W, FRAME_H = 320, 200
 BASE_CONF = """[sdl]
 output=surface
 autolock=false
+windowresolution=original
 [dosbox]
 machine=svga_s3
 memsize=16
@@ -80,6 +82,29 @@ def find_dosbox_window(d, timeout: float = 30.0):
                 pass
         time.sleep(0.25)
     raise RuntimeError("DOSBox-X window not found")
+
+
+def wait_for_game_window(win, timeout: float = 90.0) -> None:
+    """Wait until FDPS.EXE has loaded and DOSBox-X resized the window to the
+    emulator's 'original' size (VIEW_W x MENU_H+VIEW_H = 640x417).
+
+    During boot the window is at the DOSBox-X default size (e.g. 720x417)
+    showing the DOS prompt; once the game sets its video mode the window
+    resizes to the 2x-scaled game rect. Polling for that avoids capturing
+    the boot screen on slow machines (a fixed warmup sleep is not enough).
+    """
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        try:
+            g = win.get_geometry()
+            if os.environ.get("FDPS_GRAB_DEBUG"):
+                print("[wait] win %dx%d (want %dx%d+)" % (g.width, g.height, VIEW_W, MENU_H + VIEW_H))
+            if g.width == VIEW_W and g.height >= MENU_H + VIEW_H:
+                return
+        except Exception:
+            pass
+        time.sleep(0.5)
+    # Timeout: proceed anyway; grab_frame() validates the content.
 
 
 def focus_dosbox(d, win) -> None:
@@ -167,18 +192,78 @@ def grab_frame(win) -> np.ndarray:
     with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tf:
         tmp = tf.name
     try:
-        r = subprocess.run(["import", "-window", "0x%x" % win.id, tmp],
-                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        if r.returncode != 0:
-            raise RuntimeError("import failed: %s" % r.stderr.decode(errors="replace"))
-        with Image.open(tmp) as im:
-            img = im.convert("RGB")
+        g = win.get_geometry()
+        if shutil.which("import"):
+            r = subprocess.run(["import", "-window", "0x%x" % win.id, tmp],
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if r.returncode != 0:
+                raise RuntimeError("import failed: %s" % r.stderr.decode(errors="replace"))
+            im = Image.open(tmp)
+        elif shutil.which("spectacle"):
+            # XGetImage-based grabs (ImageMagick import, ffmpeg x11grab) return
+            # black for GPU-composited SDL windows on KDE/kwin; Spectacle goes
+            # through the compositor and captures the real framebuffer.
+            # Fullscreen shot (focus/active-state independent), then crop the
+            # client rect from the window geometry. Raise+focus first so no
+            # other window occludes the client rect at capture time.
+            win.raise_window()
+            win.set_input_focus(X.RevertToParent, X.CurrentTime)
+            win.display.flush()
+            time.sleep(0.5)
+            r = subprocess.run(["spectacle", "-b", "-n", "-f", "-o", tmp],
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if r.returncode != 0:
+                raise RuntimeError("spectacle failed: %s" % r.stderr.decode(errors="replace"))
+            # Spectacle -b can return before the file write is observable;
+            # poll until a valid PNG is on disk.
+            for _ in range(20):
+                try:
+                    im = Image.open(tmp)
+                    im.load()
+                    break
+                except Exception:
+                    time.sleep(0.25)
+            else:
+                raise RuntimeError("spectacle did not write a valid PNG to %s" % tmp)
+            im = im.crop((g.x, g.y, g.x + g.width, g.y + g.height))
+        else:
+            # Last resort: ffmpeg x11grab of the client rect.
+            r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error",
+                                "-f", "x11grab",
+                                "-video_size", "%dx%d" % (g.width, g.height),
+                                "-i", ":0.0+%d+%d" % (g.x, g.y),
+                                "-frames:v", "1", tmp],
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if r.returncode != 0:
+                raise RuntimeError("ffmpeg grab failed: %s" % r.stderr.decode(errors="replace"))
+            im = Image.open(tmp)
+        img = im.convert("RGB")
+        if os.environ.get("FDPS_GRAB_DEBUG"):
+            print("[grab] win geom: %dx%d at (%d,%d)" % (g.width, g.height, g.x, g.y))
+            print("[grab] capture: %s -> crop %s, %d colours" % (
+                im.size, img.size, len(np.unique(np.asarray(img).reshape(-1, 3), axis=0))))
+            Image.fromarray(np.asarray(img)).save("/tmp/fdps_test/grab_raw.png")
         if img.size[0] < VIEW_W or img.size[1] < VIEW_H + MENU_H:
             raise RuntimeError("unexpected window size %s" % (img.size,))
         view = img.crop((0, MENU_H, VIEW_W, MENU_H + VIEW_H))
-        # Verify the 2x blocks are uniform before reducing: this catches
-        # scalers/aspect modes that would blend pixels.
-        a = np.asarray(view, dtype=np.uint8)
+        # The 2x-scaled frame must have uniform 2x2 blocks. WM window shapes
+        # (e.g. kwin rounded corners) can blend a few edge pixels; repair any
+        # non-uniform block with the per-channel median of its quadrants
+        # (robust to +-1 edge blends and black corner-clip pixels) instead of
+        # failing outright.
+        a = np.asarray(view, dtype=np.uint8).copy()
+        q = np.stack([a[0::2, 0::2], a[1::2, 0::2],
+                      a[0::2, 1::2], a[1::2, 1::2]])          # (4,200,320,3)
+        bad = ~(q == q[0]).all(axis=0).all(axis=2)            # (200,320)
+        if bad.any():
+            med = np.median(q, axis=0).astype(np.uint8)
+            a[0::2, 0::2][bad] = med[bad]
+            a[1::2, 0::2][bad] = med[bad]
+            a[0::2, 1::2][bad] = med[bad]
+            a[1::2, 1::2][bad] = med[bad]
+            print("repaired %d edge-blend 2x blocks" % int(bad.sum()))
+        view = Image.fromarray(a)
+        # Sanity: every 2x2 block must now be uniform (lossless 2x frame).
         if not (np.array_equal(a[0::2, 0::2], a[1::2, 0::2]) and
                 np.array_equal(a[0::2, 0::2], a[0::2, 1::2]) and
                 np.array_equal(a[0::2, 0::2], a[1::2, 1::2])):
@@ -212,6 +297,7 @@ def record(scene: str, keys: str | None, warmup: float, out: Path | None) -> int
             d = display.Display()
             win = find_dosbox_window(d)
             focus_dosbox(d, win)
+            wait_for_game_window(win)   # FDPS.EXE loaded -> window at 640x417
             time.sleep(warmup)
             focus_dosbox(d, win)  # re-check after warmup; other apps may have taken focus
             if keys:

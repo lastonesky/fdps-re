@@ -126,12 +126,12 @@ updateStat();syncNames();
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--paldir", default="/home/ted/Games/FDPS/fdps-re/analysis/cel_png/palettes")
-    ap.add_argument("--names", default="/home/ted/Games/FDPS/fdps-re/analysis/name_candidates.json")
-    ap.add_argument("--speakers", default="/home/ted/Games/FDPS/fdps-re/analysis/speaker_summary.json")
-    ap.add_argument("--seed", default="/home/ted/Games/FDPS/fdps-re/analysis/speaker_name_seed.json")
-    ap.add_argument("--base", default="/home/ted/Games/FDPS/fdps-re/analysis/character_face_auto.json")
-    ap.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/character_face_map.html")
+    ap.add_argument("--paldir", default="/home/ted/Projects/fdps-re/analysis/cel_png/palettes")
+    ap.add_argument("--names", default="/home/ted/Projects/fdps-re/analysis/name_candidates.json")
+    ap.add_argument("--speakers", default="/home/ted/Projects/fdps-re/analysis/speaker_summary.json")
+    ap.add_argument("--seed", default="/home/ted/Projects/fdps-re/analysis/speaker_name_seed.json")
+    ap.add_argument("--base", default="/home/ted/Projects/fdps-re/analysis/character_face_auto.json")
+    ap.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/character_face_map.html")
     a = ap.parse_args()
 
     sheets = {}

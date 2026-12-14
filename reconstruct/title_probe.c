@@ -30,7 +30,7 @@ int main(int argc, char **argv, char **envp) {
     fdps_platform_init("../analysis");
     /* Resolve the shot directory to an absolute path BEFORE chdir(<GAME_DIR>). */
     char shot_dir[1024];
-    const char *repo = env_or("FDPS_REPO_DIR", "..");
+    const char *repo = env_or("FDPS_REPO_DIR", ".");
     if (repo[0] == '/') {
         snprintf(shot_dir, sizeof shot_dir, "%s/shots", repo);
     } else {
@@ -39,7 +39,7 @@ int main(int argc, char **argv, char **envp) {
         snprintf(shot_dir, sizeof shot_dir, "%s/%s/shots", cwd, repo);
     }
     mkdir(shot_dir, 0755);
-    if (chdir(env_or("FDPS_GAME_DIR", "../..")) != 0) {
+    if (chdir(env_or("FDPS_GAME_DIR", "../FDPS")) != 0) {
         perror("chdir");
         return 2;
     }

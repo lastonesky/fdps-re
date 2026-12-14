@@ -118,18 +118,18 @@ rebuild();
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--fon", default="/home/ted/Games/FDPS/fdps-re/extracted/FDETXT.CD.FON")
-    ap.add_argument("--ocr", default="/home/ted/Games/FDPS/fdps-re/analysis/glyph_map_cd_ocr.json")
+    ap.add_argument("--fon", default="/home/ted/Projects/fdps-re/extracted/FDETXT.CD.FON")
+    ap.add_argument("--ocr", default="/home/ted/Projects/fdps-re/analysis/glyph_map_cd_ocr.json")
     ap.add_argument("--map", dest="mapfile",
-                    default="/home/ted/Games/FDPS/fdps-re/analysis/glyph_map_cd_strict.json")
-    ap.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/fdps_glyph_editor.html")
+                    default="/home/ted/Projects/fdps-re/analysis/glyph_map_cd_strict.json")
+    ap.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/fdps_glyph_editor.html")
     ap.add_argument("--only-remaining", action="store_true",
                     help="只显示尚未映射的字形（配合 --map 作为基线）")
     a = ap.parse_args()
 
     fon = base64.b64encode(Path(a.fon).read_bytes()).decode("ascii")
     ocr = json.loads(Path(a.ocr).read_text(encoding="utf-8"))["entries"]
-    context_path = Path("/home/ted/Games/FDPS/fdps-re/analysis/glyph_map_context.json")
+    context_path = Path("/home/ted/Projects/fdps-re/analysis/glyph_map_context.json")
     votes = {}
     if context_path.is_file():
         for e in json.loads(context_path.read_text(encoding="utf-8"))["entries"]:

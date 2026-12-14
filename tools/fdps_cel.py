@@ -138,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=lambda a: info(Path(a.file), a.json))
     p = sub.add_parser("dump")
     p.add_argument("file")
-    p.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/cel")
+    p.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/cel")
     p.set_defaults(func=lambda a: dump(Path(a.file), Path(a.out)))
     args = ap.parse_args(argv)
     try:

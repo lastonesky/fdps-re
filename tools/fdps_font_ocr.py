@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_FON = "/home/ted/Games/FDPS/fdps-re/extracted/FDETXT.CD.FON"
+DEFAULT_FON = "/home/ted/Projects/fdps-re/extracted/FDETXT.CD.FON"
 TESSDATA = HERE / "tessdata"
 
 
@@ -82,7 +82,7 @@ def ocr_one(path: Path, env: dict[str, str], psm: int = 10) -> tuple[str | None,
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--fon", default=DEFAULT_FON)
-    ap.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/glyph_map_cd_ocr.json")
+    ap.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/glyph_map_cd_ocr.json")
     ap.add_argument("--scale", type=int, default=5)
     ap.add_argument("--pad", type=int, default=8)
     ap.add_argument("--limit", type=int, default=0, help="只跑前 N 个字形（调试用）")

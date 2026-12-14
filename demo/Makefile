@@ -2,22 +2,17 @@
 #   make -C demo          -> demo/fdps_demo (copy into <GAME_DIR> to run)
 #   make -C demo clean
 CC      ?= cc
-GAME_DIR ?= ..
+GAME_DIR ?= ../FDPS
 CFLAGS  ?= -O2 -std=gnu11 -Wall -Wextra -DSOKOL_GLCORE
 CPPFLAGS ?= -I. -I../vendor_sokol -I../reconstruct
 LDLIBS  := -lX11 -lXi -lXcursor -lGL -lasound -ldl -lm -lpthread
 
 RECON := ../reconstruct
-# Reuse the exact reconstructed objects that render the golden-verified title.
-# Use the full reconstructed object set except game_main (which has its own
+# Reuse the exact reconstructed object set that renders the golden-verified
+# title: everything from reconstruct/ except game_main.o (which has its own
 # main and pulls in CD/stub chains irrelevant to the title demo).
-RECON_OBJS := $(addprefix $(RECON)/,platform.o stubs.o game_save.o game_battle.o \
-              game_inventory.o game_common.o game_resource.o game_units.o \
-              game_rle.o game_rle_mapped.o game_rle_tiled.o game_render.o \
-              game_font.o game_dialogue.o game_input.o game_title.o game_misc.o \
-              game_scenes.o game_event.o game_container.o game_cdaudio.o \
-              game_teardown.o game_cdinit.o game_cdstatus.o game_map_units.o \
-              game_unit_setup.o game_resource_init.o game_palette_ramp.o)
+RECON_SRCS := $(notdir $(wildcard $(RECON)/game_*.c)) $(notdir $(wildcard $(RECON)/platform.c)) $(notdir $(wildcard $(RECON)/stubs.c))
+RECON_OBJS := $(addprefix $(RECON)/, $(filter-out game_main.o,$(RECON_SRCS:.c=.o)))
 
 DEMO := host_args.c sokol_impl.c render_sokol.c fdps_demo.c
 
@@ -30,7 +25,7 @@ fdps_demo: $(DEMO)
 run: fdps_demo
 	./fdps_demo
 
-# Copy into <GAME_DIR> (default: parent directory) so it can be run there.
+# Copy into <GAME_DIR> (default: <REPO>/FDPS) so it can be run there.
 install: fdps_demo
 	cp fdps_demo $(GAME_DIR)/fdps_demo
 

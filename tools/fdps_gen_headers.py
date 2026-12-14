@@ -57,8 +57,8 @@ SEGMENTS = [(0x10000, 0x10000, "code"), (0x60000, 0x60000, "data"), (0x70000, 0x
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--functions", default="/home/ted/Games/FDPS/fdps-re/analysis/ida_functions_full.json")
-    ap.add_argument("--outdir", default="/home/ted/Games/FDPS/fdps-re/analysis/generated")
+    ap.add_argument("--functions", default="/home/ted/Projects/fdps-re/analysis/ida_functions_full.json")
+    ap.add_argument("--outdir", default="/home/ted/Projects/fdps-re/analysis/generated")
     a = ap.parse_args()
 
     funcs = json.loads(Path(a.functions).read_text(encoding="utf-8"))["functions"]

@@ -7,7 +7,7 @@
 #include <string.h>
 #include <zlib.h>
 
-static const char *g_data_dir = "/home/ted/Games/FDPS";
+static const char *g_data_dir = "/home/ted/Projects/fdps-re/FDPS";
 static const char *g_pending_sfx = NULL;
 static void deobfuscate(uint8_t *buf, size_t len);
 static void load_save(fdps_save_t *sv);

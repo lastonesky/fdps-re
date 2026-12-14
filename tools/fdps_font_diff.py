@@ -59,9 +59,9 @@ for(const i of DIFF){
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--local", default="/home/ted/Games/FDPS/fdps-re/extracted/FDETXT.FON")
-    ap.add_argument("--cd", default="/home/ted/Games/FDPS/fdps-re/analysis/cd/font/FDETXT.FON")
-    ap.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/font_diff_viewer.html")
+    ap.add_argument("--local", default="/home/ted/Projects/fdps-re/extracted/FDETXT.FON")
+    ap.add_argument("--cd", default="/home/ted/Projects/fdps-re/analysis/cd/font/FDETXT.FON")
+    ap.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/font_diff_viewer.html")
     a = ap.parse_args()
 
     fa = Path(a.local).read_bytes()

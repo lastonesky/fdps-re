@@ -25,7 +25,7 @@ from typing import Any
 
 GLYPH_BYTES = 32
 GLYPH_W = GLYPH_H = 16
-DEFAULT_FON = "/home/ted/Games/FDPS/fdps-re/extracted/FDETXT.CD.FON"
+DEFAULT_FON = "/home/ted/Projects/fdps-re/extracted/FDETXT.CD.FON"
 
 
 class FontError(Exception):
@@ -222,16 +222,16 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_info)
     p = sub.add_parser("atlas")
     p.add_argument("file", nargs="?", default=DEFAULT_FON)
-    p.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/fdps_font_atlas.png")
+    p.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/fdps_font_atlas.png")
     p.add_argument("--cols", type=int, default=64)
     p.set_defaults(func=cmd_atlas)
     p = sub.add_parser("txt")
     p.add_argument("file")
-    p.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/text")
+    p.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/text")
     p.set_defaults(func=cmd_txt)
     p = sub.add_parser("txtall")
-    p.add_argument("--root", default="/home/ted/Games/FDPS/fdps-re/extracted")
-    p.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/text")
+    p.add_argument("--root", default="/home/ted/Projects/fdps-re/extracted")
+    p.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/text")
     p.set_defaults(func=cmd_txtall)
     args = ap.parse_args(argv)
     try:

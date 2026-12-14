@@ -41,8 +41,8 @@ def bad_type(t: str) -> bool:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dialogue", default="/home/ted/Games/FDPS/fdps-re/analysis/dialogue_final4.json")
-    ap.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/name_candidates.json")
+    ap.add_argument("--dialogue", default="/home/ted/Projects/fdps-re/analysis/dialogue_final4.json")
+    ap.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/name_candidates.json")
     a = ap.parse_args()
 
     d = json.loads(Path(a.dialogue).read_text(encoding="utf-8"))

@@ -5,7 +5,7 @@
 工具链与引擎语义；不是完整游戏重实现。
 
 用法：
-  python3 host/fdps_runtime.py --data /home/ted/Games/FDPS --face 0 --out host/frame.ppm
+  python3 host/fdps_runtime.py --data /home/ted/Projects/fdps-re/FDPS --face 0 --out host/frame.ppm
 """
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def find_in_vfs(data_dir: Path, filename: str) -> bytes:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", default="/home/ted/Games/FDPS")
+    ap.add_argument("--data", default="/home/ted/Projects/fdps-re/FDPS")
     ap.add_argument("--face", type=int, default=0)
     ap.add_argument("--palette", default="FDE.PAL")
     ap.add_argument("--out", default="host/frame.png")

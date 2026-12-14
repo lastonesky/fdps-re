@@ -15,9 +15,9 @@ import csv
 import json
 from pathlib import Path
 
-DEFAULT_SEED = "/home/ted/Games/FDPS/fdps-re/analysis/glyph_map_cd_strict.json"
-DEFAULT_OCR = "/home/ted/Games/FDPS/fdps-re/analysis/glyph_map_cd_ocr.json"
-DEFAULT_CTX = "/home/ted/Games/FDPS/fdps-re/analysis/glyph_map_context.json"
+DEFAULT_SEED = "/home/ted/Projects/fdps-re/analysis/glyph_map_cd_strict.json"
+DEFAULT_OCR = "/home/ted/Projects/fdps-re/analysis/glyph_map_cd_ocr.json"
+DEFAULT_CTX = "/home/ted/Projects/fdps-re/analysis/glyph_map_context.json"
 
 
 def load_seed(path: str) -> dict[str, str]:
@@ -80,17 +80,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--seed", default=DEFAULT_SEED)
     p.add_argument("--ocr", default=DEFAULT_OCR)
     p.add_argument("--ctx", default=DEFAULT_CTX)
-    p.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/glyph_map.tsv")
+    p.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/glyph_map.tsv")
     p.add_argument("--only-remaining", action="store_true")
     p.set_defaults(func=cmd_export)
     p = sub.add_parser("merge")
     p.add_argument("base")
     p.add_argument("extra")
-    p.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/glyph_map_merged.json")
+    p.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/glyph_map_merged.json")
     p.set_defaults(func=cmd_merge)
     p = sub.add_parser("import")
     p.add_argument("file")
-    p.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/glyph_map_user.json")
+    p.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/glyph_map_user.json")
     p.set_defaults(func=cmd_import)
     a = ap.parse_args(argv)
     return a.func(a)

@@ -49,8 +49,8 @@ def section(title: str, folder: Path, web: str) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--root", default="/home/ted/Games/FDPS/fdps-re/analysis")
-    ap.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/resource_gallery.html")
+    ap.add_argument("--root", default="/home/ted/Projects/fdps-re/analysis")
+    ap.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/resource_gallery.html")
     a = ap.parse_args()
     root = Path(a.root)
     sections = [

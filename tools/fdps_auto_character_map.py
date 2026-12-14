@@ -31,8 +31,8 @@ ANCHOR_FACES = {
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dialogue", default="/home/ted/Games/FDPS/fdps-re/analysis/dialogue_final4.json")
-    ap.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/character_face_auto.json")
+    ap.add_argument("--dialogue", default="/home/ted/Projects/fdps-re/analysis/dialogue_final4.json")
+    ap.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/character_face_auto.json")
     a = ap.parse_args()
 
     d = json.loads(Path(a.dialogue).read_text(encoding="utf-8"))

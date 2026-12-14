@@ -102,9 +102,9 @@ document.getElementById('q').oninput=render;chapterSel.onchange=render;speakerSe
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dialogue", default="/home/ted/Games/FDPS/fdps-re/analysis/dialogue_final4.json")
-    ap.add_argument("--names", default="/home/ted/Games/FDPS/fdps-re/analysis/character_face_auto.json")
-    ap.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/script_browser.html")
+    ap.add_argument("--dialogue", default="/home/ted/Projects/fdps-re/analysis/dialogue_final4.json")
+    ap.add_argument("--names", default="/home/ted/Projects/fdps-re/analysis/character_face_auto.json")
+    ap.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/script_browser.html")
     a = ap.parse_args()
 
     data = json.loads(Path(a.dialogue).read_text(encoding="utf-8"))

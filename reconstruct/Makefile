@@ -58,8 +58,7 @@ title-golden: title_probe
 # Scene replay harness: drive reconstructed functions + runtime ticker.
 harness-golden: scene_harness
 	mkdir -p shots
-	FDPS_REPO_DIR=.. FDPS_GAME_DIR=../.. ./scene_harness title
-	cp ../shots/title.idx ../shots/title.dac shots/
+	FDPS_GAME_DIR=../FDPS ./scene_harness title
 	$(PY) ../tools/fdps_shot.py shots/title
 	$(PY) ../tools/fdps_golden.py compare --scene title
 
@@ -68,8 +67,7 @@ harness-golden: scene_harness
 # `verify` because it is not yet byte-exact.
 field-golden: scene_harness
 	mkdir -p shots
-	FDPS_REPO_DIR=.. FDPS_GAME_DIR=../.. ./scene_harness field_spawn
-	cp ../shots/field_spawn.idx ../shots/field_spawn.dac shots/
+	FDPS_GAME_DIR=../FDPS ./scene_harness field_spawn
 	$(PY) ../tools/fdps_shot.py shots/field_spawn
 	-$(PY) ../tools/fdps_golden.py compare --scene field_spawn  # reports diff; not a gate yet
 

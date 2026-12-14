@@ -81,10 +81,10 @@ render();
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--json", default="/home/ted/Games/FDPS/fdps-re/analysis/dialogue_final4.json")
+    ap.add_argument("--json", default="/home/ted/Projects/fdps-re/analysis/dialogue_final4.json")
     ap.add_argument("--map", dest="mapfile",
-                    default="/home/ted/Games/FDPS/fdps-re/analysis/character_face_auto.json")
-    ap.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/dialogue_final.html")
+                    default="/home/ted/Projects/fdps-re/analysis/character_face_auto.json")
+    ap.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/dialogue_final.html")
     a = ap.parse_args()
     data = json.loads(Path(a.json).read_text(encoding="utf-8"))
     name_map: dict[str, str] = {}

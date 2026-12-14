@@ -24,10 +24,10 @@ def load_map(path: str | Path) -> dict[str, str]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--textdir", default="/home/ted/Games/FDPS/fdps-re/analysis/text")
-    ap.add_argument("--map", dest="mapfile", default="/home/ted/Games/FDPS/fdps-re/analysis/glyph_map_cd_seed.json")
-    ap.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/dialogue_cd_ocr.txt")
-    ap.add_argument("--json", dest="jsonout", default="/home/ted/Games/FDPS/fdps-re/analysis/dialogue_cd_ocr.json")
+    ap.add_argument("--textdir", default="/home/ted/Projects/fdps-re/analysis/text")
+    ap.add_argument("--map", dest="mapfile", default="/home/ted/Projects/fdps-re/analysis/glyph_map_cd_seed.json")
+    ap.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/dialogue_cd_ocr.txt")
+    ap.add_argument("--json", dest="jsonout", default="/home/ted/Projects/fdps-re/analysis/dialogue_cd_ocr.json")
     a = ap.parse_args(argv)
 
     m = load_map(a.mapfile)

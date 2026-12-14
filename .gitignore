@@ -1,5 +1,6 @@
 # 原始游戏数据提取物（可再生，且含游戏版权资源）
 extracted/
+FDPS/
 analysis/cd/
 
 # IDA/Ghidra 数据库与二进制分析缓存

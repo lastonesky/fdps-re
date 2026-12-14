@@ -85,7 +85,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("file")
     ap.add_argument("frame", type=int)
-    ap.add_argument("--pal", default="/home/ted/Games/FDPS/fdps-re/extracted/palettes/DYNASTY.PAL")
+    ap.add_argument("--pal", default="/home/ted/Projects/fdps-re/extracted/palettes/DYNASTY.PAL")
     ap.add_argument("--out", required=True)
     ap.add_argument("--scale", type=int, default=2)
     a = ap.parse_args()

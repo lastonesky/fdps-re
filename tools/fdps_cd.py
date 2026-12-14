@@ -5,10 +5,10 @@ CUE 里 TRACK 01 是 MODE1/2352 数据轨，其余 AUDIO 轨每扇区 2352 字�
 本身就是 44.1kHz 16-bit 立体声 PCM（无 header），直接拼上 WAV 头即可。
 
 用法：
-  python3 tools/fdps_cd.py info /home/ted/Games/FDPS/CD/DISK_A.cue
-  python3 tools/fdps_cd.py audio /home/ted/Games/FDPS/CD/DISK_A.cue --out analysis/cd_audio/A
-  python3 tools/fdps_cd.py iso /home/ted/Games/FDPS/CD/DISK_A.bin --out analysis/cd_iso/A
-  python3 tools/fdps_cd.py all --dir /home/ted/Games/FDPS/CD --out analysis/cd
+  python3 tools/fdps_cd.py info /home/ted/Projects/fdps-re/FDPS/CD/DISK_A.cue
+  python3 tools/fdps_cd.py audio /home/ted/Projects/fdps-re/FDPS/CD/DISK_A.cue --out analysis/cd_audio/A
+  python3 tools/fdps_cd.py iso /home/ted/Projects/fdps-re/FDPS/CD/DISK_A.bin --out analysis/cd_iso/A
+  python3 tools/fdps_cd.py all --dir /home/ted/Projects/fdps-re/FDPS/CD --out analysis/cd
 """
 from __future__ import annotations
 
@@ -215,8 +215,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_iso)
     p = sub.add_parser("all")
-    p.add_argument("--dir", default="/home/ted/Games/FDPS/CD")
-    p.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/cd")
+    p.add_argument("--dir", default="/home/ted/Projects/fdps-re/FDPS/CD")
+    p.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/cd")
     p.set_defaults(func=cmd_all)
     args = ap.parse_args(argv)
     try:

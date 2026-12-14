@@ -24,8 +24,8 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fdps_sav import SAVE_SIZE, checksum_ok, deobfuscate  # noqa: E402
 
-DEFAULT_SAV = "/home/ted/Games/FDPS/FDE.SAV"
-DEFAULT_NAMES = "/home/ted/Games/FDPS/fdps-re/analysis/character_face_auto.json"
+DEFAULT_SAV = "/home/ted/Projects/fdps-re/FDPS/FDE.SAV"
+DEFAULT_NAMES = "/home/ted/Projects/fdps-re/analysis/character_face_auto.json"
 
 
 def load_names(path: str | Path = DEFAULT_NAMES) -> tuple[dict[int, str], dict[int, str]]:
@@ -162,10 +162,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("-f", "--file", default=DEFAULT_SAV)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("info")
-    p.add_argument("--names", default="/home/ted/Games/FDPS/fdps-re/analysis/character_face_auto.json")
+    p.add_argument("--names", default="/home/ted/Projects/fdps-re/analysis/character_face_auto.json")
     p.set_defaults(func=cmd_info)
     p = sub.add_parser("dump")
-    p.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/fde_sav_struct.json")
+    p.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/fde_sav_struct.json")
     p.set_defaults(func=cmd_dump)
     a = ap.parse_args(argv)
     try:

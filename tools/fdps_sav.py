@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 SAVE_SIZE = 0x59CB
-DEFAULT_SAV = "/home/ted/Games/FDPS/FDE.SAV"
+DEFAULT_SAV = "/home/ted/Projects/fdps-re/FDPS/FDE.SAV"
 SLOT_BASE = 12587
 SLOT_SIZE = 2600
 SLOT_TABLE = 0xA00
@@ -152,7 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--len", type=lambda x: int(x, 0), default=64)
     p.set_defaults(func=lambda a: peek(a.file, a.start, a.len))
     p = sub.add_parser("dump")
-    p.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/fde_sav.plain")
+    p.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/fde_sav.plain")
     p.set_defaults(func=lambda a: dump(a.file, a.out))
     args = ap.parse_args(argv)
     try:

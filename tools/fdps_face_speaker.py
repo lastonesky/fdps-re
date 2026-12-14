@@ -84,9 +84,9 @@ updateStat();
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--sheet", default="/home/ted/Games/FDPS/fdps-re/analysis/cel_png/FACE_sheet.png")
-    ap.add_argument("--speakers", default="/home/ted/Games/FDPS/fdps-re/analysis/speaker_summary.json")
-    ap.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/face_speaker_map.html")
+    ap.add_argument("--sheet", default="/home/ted/Projects/fdps-re/analysis/cel_png/FACE_sheet.png")
+    ap.add_argument("--speakers", default="/home/ted/Projects/fdps-re/analysis/speaker_summary.json")
+    ap.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/face_speaker_map.html")
     a = ap.parse_args()
 
     sheet = base64.b64encode(Path(a.sheet).read_bytes()).decode("ascii")

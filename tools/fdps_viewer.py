@@ -106,9 +106,9 @@ document.getElementById('toggleGrid').onclick=()=>{
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--fon", default="/home/ted/Games/FDPS/fdps-re/extracted/FDETXT.CD.FON")
-    ap.add_argument("--txtdir", default="/home/ted/Games/FDPS/fdps-re/analysis/text")
-    ap.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/fdps_text_viewer.html")
+    ap.add_argument("--fon", default="/home/ted/Projects/fdps-re/extracted/FDETXT.CD.FON")
+    ap.add_argument("--txtdir", default="/home/ted/Projects/fdps-re/analysis/text")
+    ap.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/fdps_text_viewer.html")
     a = ap.parse_args()
 
     fon_b64 = base64.b64encode(Path(a.fon).read_bytes()).decode("ascii")

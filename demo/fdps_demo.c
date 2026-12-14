@@ -9,8 +9,9 @@
  * (the proven 320x200 BGRA presentation seam).
  *
  * Controls: Up/Down select menu item, Enter highlights, Escape quits.
- * Paths: <GAME_DIR> = cwd (override FDPS_GAME_DIR), <REPO> = ./fdps-re
- * (override FDPS_REPO) relative to the game directory.
+ * Paths: the demo binary is installed into <GAME_DIR> (FDPS/) and run from
+ * there; <GAME_DIR> = cwd (override FDPS_GAME_DIR), <REPO> = parent of
+ * <GAME_DIR> (override FDPS_REPO), i.e. analysis lives at ../analysis.
  */
 
 #define SOKOL_NO_ENTRY
@@ -71,7 +72,7 @@ static void init_cb(void) {
     const char *game_dir = getenv("FDPS_GAME_DIR");
     const char *repo = getenv("FDPS_REPO");
     if (game_dir == NULL) game_dir = ".";
-    if (repo == NULL) repo = "fdps-re";
+    if (repo == NULL) repo = "..";
 
     char analysis[512];
     snprintf(analysis, sizeof analysis, "%s/%s/analysis", game_dir, repo);

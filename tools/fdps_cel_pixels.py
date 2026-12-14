@@ -26,7 +26,7 @@ from fdps_cel import CELError, parse  # noqa: E402
 from fdps_saf_pixels import (PixelError, load_palette, rle_decode,  # noqa: E402
                              write_rgb_png)
 
-DEFAULT_PAL = "/home/ted/Games/FDPS/fdps-re/extracted/palettes/FDE.PAL"
+DEFAULT_PAL = "/home/ted/Projects/fdps-re/extracted/palettes/FDE.PAL"
 
 
 def decode_frames(data: bytes, info: dict[str, Any]) -> tuple[list[bytearray], list[str]]:
@@ -147,8 +147,8 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_sheet)
 
     p = sub.add_parser("previewall")
-    p.add_argument("--root", default="/home/ted/Games/FDPS/fdps-re/extracted")
-    p.add_argument("--out", default="/home/ted/Games/FDPS/fdps-re/analysis/cel_preview")
+    p.add_argument("--root", default="/home/ted/Projects/fdps-re/extracted")
+    p.add_argument("--out", default="/home/ted/Projects/fdps-re/analysis/cel_preview")
     p.add_argument("--frames", type=int, default=8)
     p.add_argument("--scale", type=int, default=2)
     p.add_argument("-v", "--verbose", action="store_true")

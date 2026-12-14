@@ -98,7 +98,7 @@ static void init(void) {
 
 static void play_sfx(const char *name) {
     uint8_t *pcm = NULL; size_t n = 0; int rate = 11025;
-    if (fdps_wav_load("/home/ted/Games/FDPS", name, &pcm, &n, &rate) != 0) return;
+    if (fdps_wav_load("/home/ted/Projects/fdps-re/FDPS", name, &pcm, &n, &rate) != 0) return;
     /* 8-bit unsigned PCM -> float，按 rate->44100 重复采样 */
     int sysrate = saudio_sample_rate();
     if (sysrate <= 0) sysrate = 44100;
@@ -124,7 +124,7 @@ static void pump_bgm(void) {
         if (bgm_initialized) fdps_cd_close(&bgm_cd);
         bgm_track = track;
         bgm_initialized = 0;
-        if (track > 0 && fdps_cd_open(&bgm_cd, "/home/ted/Games/FDPS", track) == 0)
+        if (track > 0 && fdps_cd_open(&bgm_cd, "/home/ted/Projects/fdps-re/FDPS", track) == 0)
             bgm_initialized = 1;
     }
     if (!bgm_initialized || !saudio_isvalid()) return;
