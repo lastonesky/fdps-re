@@ -10,11 +10,11 @@
 #include <stdlib.h>
 #include <string.h>
 
-int sub_1FF30(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7) {
+intptr_t sub_1FF30(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7) {
     char v12[12];
     int v13 = 0;
     int v14, v15, v17 = FDPS_AT(i32, 0x6404F), v18, v19 = 0;
-    int v20 = a3;
+    intptr_t v20 = a3;
     u8 *v21 = NULL;
     intptr_t v21_out = 0;
     intptr_t v22; int v23;
@@ -55,12 +55,12 @@ int sub_1FF30(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7) 
                     ++v24;
                     break;
                 case -4:
-                    v20 = sub_1FF30(FDPS_AT(i32, 0x643D0), FDPS_AT(i32, 0x64030),
+                    v20 = sub_1FF30(res_p(FDPS_AT(u32, 0x643D0)), FDPS_AT(i32, 0x64030),
                                     v20, a4, 208, 0, 109);
                     ++v24;
                     break;
                 case -5:
-                    v20 = sub_1FF30(FDPS_AT(i32, 0x643D0), FDPS_AT(i32, 0x64034),
+                    v20 = sub_1FF30(res_p(FDPS_AT(u32, 0x643D0)), FDPS_AT(i32, 0x64034),
                                     v20, a4, 208, 0, 109);
                     ++v24;
                     break;
@@ -68,7 +68,7 @@ int sub_1FF30(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7) 
                     sprintf(v12, "%d", FDPS_AT(i32, 0x64038));
                     v23 = (u8)strlen(v12);
                     for (int i = 0; v23 > i; ++i) {
-                        sub_1FD50(v20, a4, FDPS_AT(i32, 0x643D4),
+                        sub_1FD50(v20, a4, res_p(FDPS_AT(u32, 0x643D4)),
                                   (unsigned char)v12[i] - 48, a5, a6, a7);
                         v20 += 16;
                     }
@@ -96,7 +96,7 @@ int sub_1FF30(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7) 
                     v24 += 2; v19 = 1;
                     break;
                 default:
-                    sub_1FD50(v20, a4, FDPS_AT(i32, 0x643D4), v14, a5, a6, a7);
+                    sub_1FD50(v20, a4, res_p(FDPS_AT(u32, 0x643D4)), v14, a5, a6, a7);
                     v20 += FDPS_AT(i32, 0x6404B);
                     ++v24;
                     break;

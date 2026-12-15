@@ -644,3 +644,38 @@ frame600 dump 为正常室内场景，不是全屏深红。
 `intro_line0`/`field_move` 缺 actual、`battle_*`/`save_roundtrip` 缺 golden，
 属于历史待录项，不是本轮构建回归。“不要暴露自己的身份”后深红仍需用户开启
 `FDPS_RED_DETECT=1` 交互复现抓现场。
+
+### 第二十八轮（2026-12-15）：实机流程打通 + LOAD/CONTINUE/交互/装备缺陷清理 + de-guest 复发排查
+
+本轮从“能进标题画面”推进到可按真实流程操作（LOAD / CONTINUE、移动、四格菜单、
+物品/装备、退出游戏），修掉一批实机崩溃与表现错误，并新增 `game_load.c`：
+
+- **LOAD/CONTINUE 链**：还原 `sub_24460` / `sub_24620` / `sub_24800` /
+  `sub_24A10` / `sub_2F910`（新文件 `reconstruct/game_load.c`），修复备份缓冲
+  指针在 u32/int 间截断、`dword_60138` 静态线性槽被 `free()`、字符串参数被
+  `sub_2A110` 原地大写等问题。
+- **退出流程**：选中 END 退出时 `sub_29410` 释放了 guest 线性 slot（如 0x79000），
+  `fdps_free32` 现在忽略 `< FDPS_MEM_SIZE` 的地址；补 `sub_3D622` 音频关闭
+  平台 no-op；`fdps_play` 在重建 main 返回后经 `game_done` 关闭窗口。
+- **前端按键语义**：Esc 不再被前端吞掉退出，而是透传 DOS scan code 1 给游戏；
+  key up 也同步释放按键；`FDPS_KEYS` 注入补齐 release 帧。
+- **表现/逻辑修复**：`sub_2DA80` AP/DP 地形表步长乘 4；`sub_15850` 四方向
+  菜单 y 顺序改为 asm 值（8/6/2/4）；`sub_14E90` 图标表基址 0x146F0；
+  `sub_57503` RLE case10 固定表/精灵表偏移纠正（不再越亮越白）；
+  `sub_1E810` TURN 动画恢复 `Turn.saf` 与偏移序列；`sub_2D0F0/2D210/2D320/2D430`
+  分方向正确更新相机/角色坐标。
+- **物品/装备/交互崩溃**：`sub_24D40` 单位表基址误用 0x653F0；`sub_25FB0`
+  把 `sub_2CFA0()` 线性地址当宿主指针；`sub_119B0` 同样误用 `A_MAN_DATA`；
+  `sub_25280` 菜单标志改为 `vflags[4]` 并传完整指针；`sub_25990`/`sub_25AF0`/
+  `sub_25D70`/`sub_168D0` 修正缓冲指针类型和传参（`sub_168D0` 首参应为
+  `sub_16830()` 缓冲，不是角色号）。
+- **de-guest 复发清理**：`sub_26DD0`/`sub_26200`/`sub_1F8E0`/`sub_26FA0`/
+  `sub_2A1C0` 参数改 `intptr_t`（栈地址不能被 `(int)` 截断）；`sub_25AF0`
+  与 `game_vm_helpers.c` 中大量 `FDPS_AT(u8, resu(...)+off)` 二次映射全部
+  改为直接解引用（包括实机崩溃点 `sub_12230` 读取 ItemDat `0x63FE0`）。
+- **排错工具经验**：XTEST 注入在游戏窗口崩溃关闭后会把后续 Esc 发到运行 pi
+  的终端，触发 `Command aborted` / `Operation aborted`；测试脚本已加窗口存活
+  与焦点校验，回归优先用 `FDPS_KEYS`。详见 `docs/PITFALLS.md` §0/§6/§7。
+
+验证：`make -C reconstruct check` 通过；按键脚本回归无 `UNRECONSTRUCTED` /
+SIGSEGV；`sub_12230(2,1)` 专项调用由 SIGSEGV 恢复正常返回 0。

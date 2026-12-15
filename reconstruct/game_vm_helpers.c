@@ -27,7 +27,7 @@ int sub_13C20(int a1, int a2, int a3, int a4) {
 }
 
 /* sub_17730: sub_2F120 HP-bar blit with clipping */
-int sub_17730(int a1, int a2, int a3, int a4) {
+int sub_17730(intptr_t a1, int a2, int a3, int a4) {
     int result = 936 * a3;
     intptr_t base = resu(FDPS_AT(u32, 0x643B0));
     if (a4 > 0) result = sub_2F120(base + 936 * a3, 117, a1, a2, a4, 8);
@@ -50,7 +50,7 @@ int sub_28EB0(int a1) {
 }
 
 /* sub_19230: sub_2F120 MP/exp bar blit */
-int sub_19230(int a1, int a2, int a3, int a4) {
+int sub_19230(intptr_t a1, int a2, int a3, int a4) {
     int result = 625 * a3;
     intptr_t v5 = resu(FDPS_AT(u32, 0x64000)) + 625 * a3;
     if (a4 < 0) a4 = 0;
@@ -97,7 +97,7 @@ int sub_125C0(int a1, int a2, int a3) {
     if (v5 == -1) return -1;
     int v6 = sub_251D0(a1, v5);
     intptr_t t = resu(FDPS_AT(u32, 0x63FE0)) + 23 * v6;
-    if (FDPS_AT(u8, t + 11) <= 1) return 1;
+    if (*(u8 *)(t + 11) <= 1) return 1;
     return -1;
 }
 
@@ -111,7 +111,7 @@ int sub_28430(int a1, int a2) {
     FDPS_AT(i16, v3 + 64) = (i16)v5;
     if (FDPS_AT(u8, v3 + 6) == 0) {
         intptr_t t = resu(FDPS_AT(u32, 0x63FD8)) + 24 * (FDPS_AT(u8, v3 + 7) - 60);
-        int v8 = FDPS_AT(u8, v3 + 33) * FDPS_AT(u8, t + 9);
+        int v8 = FDPS_AT(u8, v3 + 33) * *(u8 *)(t + 9);
         if (v5 != 0 && v6 != 0) v8 = v7 * v8 / v6;
         FDPS_AT(i32, 0x69CEC) += v8;
     }
@@ -135,7 +135,7 @@ int sub_13E10(int a1, u8 *a2) {
 }
 
 /* sub_1EDE0: draw a unit sprite at screen position */
-int sub_1EDE0(int a1, int a2, int a3, char a4) {
+int sub_1EDE0(intptr_t a1, int a2, int a3, char a4) {
     u8 *v8 = FDPS_PTR(u8, sub_2CFA0(a2));
     int v5 = 24 * *v8 - FDPS_AT(i32, 0x69CE4) + 24;
     int v6 = 24 * v8[1] - FDPS_AT(i32, 0x69CE0) + 18;
@@ -232,29 +232,66 @@ u32 *sub_1A350(int a1, int a2, int *a3, u32 *a4, int a5) {
 /* sub_2D0F0/2D210/2D320/2D430: unit step animation in 4 directions. */
 static int vm_step(int a1, int dir, int axis, int sign, int camfield) {
     u8 *v4 = FDPS_PTR(u8, FDPS_AT(u32, 0x69CD8) + 80 * a1);
-    intptr_t map = resu(FDPS_AT(u32, FDPS_AT(u32, 0x69CB0)));
-    int v5 = 24 * (axis == 1 ? v4[1] : *v4);
+    intptr_t map = resu(FDPS_AT(u32, 0x69CB0));
+    int i, v5, limit;
+    (void)axis; (void)sign;
     v4[3] = (u8)dir;
-    int v1 = 1;
-    for (int i = 1; i < 7; ++i) {
-        v4[4] = (u8)i;
-        int limit = 24 * FDPS_AT(i16, map + (camfield == 0x69CE4 ? 9 : 7));
-        if (sign > 0) {
-            if (v5 - FDPS_AT(i32, camfield) > 120 && limit - 192 > FDPS_AT(i32, camfield))
-                FDPS_AT(i32, camfield) += 4;
-            FDPS_AT(i32, 0x69CD4) += 4;
-        } else {
-            if (v5 - FDPS_AT(i32, camfield) < 48 && FDPS_AT(i32, camfield) >= 4)
-                FDPS_AT(i32, camfield) -= 4;
-            FDPS_AT(i32, 0x69CD4) -= 4;
+    switch (dir) {
+    case 0: /* sub_2D0F0: move down (69CCC += 4) */
+        limit = 24 * *(i16 *)(map + 9);
+        v5 = 24 * v4[1];
+        for (i = 1; i < 7; ++i) {
+            v4[4] = (u8)i;
+            if (v5 - FDPS_AT(i32, 0x69CE0) > 120 && limit - 192 > FDPS_AT(i32, 0x69CE0))
+                FDPS_AT(i32, 0x69CE0) += 4;
+            FDPS_AT(i32, 0x69CCC) += 4;
+            int k = FDPS_AT(u8, 0x70006);
+            if (k != 2 && k != 3) sub_2BC40();
         }
-        int k = FDPS_AT(u8, 0x70006);
-        if (k != 2 && k != 3) sub_2BC40();
-        v1 = i;
+        if (FDPS_AT(u8, 0x70006) == 2) sub_2BC40();
+        ++v4[1];
+        break;
+    case 2: /* sub_2D210: move up (69CCC -= 4) */
+        v5 = 24 * v4[1];
+        for (i = 1; i < 7; ++i) {
+            v4[4] = (u8)i;
+            if (v5 - FDPS_AT(i32, 0x69CE0) < 48 && FDPS_AT(i32, 0x69CE0) >= 4)
+                FDPS_AT(i32, 0x69CE0) -= 4;
+            FDPS_AT(i32, 0x69CCC) -= 4;
+            int k = FDPS_AT(u8, 0x70006);
+            if (k != 2 && k != 3) sub_2BC40();
+        }
+        if (FDPS_AT(u8, 0x70006) == 2) sub_2BC40();
+        --v4[1];
+        break;
+    case 1: /* sub_2D320: move left (69CD4 -= 4) */
+        v5 = 24 * v4[0];
+        for (i = 1; i < 7; ++i) {
+            v4[4] = (u8)i;
+            if (v5 - FDPS_AT(i32, 0x69CE4) < 48 && FDPS_AT(i32, 0x69CE4) >= 4)
+                FDPS_AT(i32, 0x69CE4) -= 4;
+            FDPS_AT(i32, 0x69CD4) -= 4;
+            int k = FDPS_AT(u8, 0x70006);
+            if (k != 2 && k != 3) sub_2BC40();
+        }
+        if (FDPS_AT(u8, 0x70006) == 2) sub_2BC40();
+        --*v4;
+        break;
+    default: /* sub_2D430: move right (69CD4 += 4) */
+        limit = 24 * *(i16 *)(map + 7);
+        v5 = 24 * v4[0];
+        for (i = 1; i < 7; ++i) {
+            v4[4] = (u8)i;
+            if (v5 - FDPS_AT(i32, 0x69CE4) > 240 && limit - 312 > FDPS_AT(i32, 0x69CE4))
+                FDPS_AT(i32, 0x69CE4) += 4;
+            FDPS_AT(i32, 0x69CD4) += 4;
+            int k = FDPS_AT(u8, 0x70006);
+            if (k != 2 && k != 3) sub_2BC40();
+        }
+        if (FDPS_AT(u8, 0x70006) == 2) sub_2BC40();
+        ++*v4;
+        break;
     }
-    if (FDPS_AT(u8, 0x70006) == 2) sub_2BC40();
-    if (axis == 1) (sign > 0 ? ++v4[1] : --v4[1]);
-    else (sign > 0 ? ++*v4 : --*v4);
     v4[4] = 0;
     return sub_2DDC0(FDPS_AT(i32, 0x69CD4) / 24, FDPS_AT(i32, 0x69CCC) / 24, 0);
 }
@@ -301,7 +338,7 @@ int sub_28F40(int a1, int a2) {
         default: v5 = a1 + 34; a1 = 20; break;
     }
     intptr_t item = resu(FDPS_AT(u32, 0x63FF0)) + 7 * a1;
-    int v6 = FDPS_AT(u8, item + 2);
+    int v6 = *(u8 *)(item + 2);
     if (rand() % 100 < v6) {
         if (FDPS_AT(u8, v5 + v4) == 0 && (a1 > 19 || sub_29050(a2) == 0)) {
             FDPS_AT(u8, v5 + v4) = rand() % 2 + 2;
@@ -316,8 +353,8 @@ int sub_28F40(int a1, int a2) {
 int sub_132B0(int a1, int a2, int a3) {
     int v9 = 0;
     intptr_t v7 = resu(FDPS_AT(u32, 0x63FE0)) + 23 * a1;
-    int v6 = FDPS_AT(i16, v7 + 14);
-    int v14 = FDPS_AT(u8, v7 + 13);
+    int v6 = *(i16 *)(v7 + 14);
+    int v14 = *(u8 *)(v7 + 13);
     if (v14 == 11) {
         for (int i = 0; i < a2; ++i) {
             intptr_t v8 = sub_2CFA0(FDPS_AT(u8, i + a3));
@@ -360,9 +397,9 @@ int sub_2FEB0(intptr_t a1, int a2, intptr_t a3, int a4, int a5,
 }
 
 /* sub_26200: apply damage to a unit list */
-void sub_26200(int a1, int a2, int a3) {
+void sub_26200(int a1, intptr_t a2, int a3) {
     for (int i = 0; i < a1; ++i) {
-        int unit = FDPS_AT(u8, i + a2);
+        int unit = *(u8 *)(a2 + i);
         int v4 = sub_28430(unit, a3);
         sub_1F4E0(v4, 0, unit);
     }
@@ -373,8 +410,8 @@ void sub_26200(int a1, int a2, int a3) {
 int sub_282F0(int a1, int a2, int a3) {
     intptr_t v4 = sub_2CFA0(a2);
     intptr_t item = resu(FDPS_AT(u32, 0x63FF0)) + 7 * a1;
-    int v8 = FDPS_AT(u8, resu(FDPS_AT(u32, 0x63FE0)) + 23 * (FDPS_AT(u8, v4 + 32) + 1) + 9);
-    i16 *v5 = (i16 *)(intptr_t)sub_18BC0(a3);
+    int v8 = *(u8 *)(resu(FDPS_AT(u32, 0x63FE0)) + 23 * (FDPS_AT(u8, v4 + 32) + 1) + 9);
+    i16 *v5 = (i16 *)res_p((u32)sub_18BC0(a3));
     int v9 = *v5;
     int v6;
     if (v9 < 0) {
@@ -388,15 +425,15 @@ int sub_282F0(int a1, int a2, int a3) {
 }
 
 /* sub_1F8E0: 8-frame unit animation montage */
-void sub_1F8E0(int a1, int a2, int a3) {
+void sub_1F8E0(int a1, intptr_t a2, int a3) {
     int v5 = 0;
     int v8 = a3 << 8;
     for (int i = 0; i < 8; ++i) {
         u8 *v3 = (u8 *)malloc(86400);
-        sub_2BCF0((int)v3);
+        sub_2BCF0((intptr_t)v3);
         char v7 = ((i / 2) & 1) ? 3 : 0;
         for (int j = 0; j < a1; ++j)
-            sub_1EDE0((int)v3, FDPS_AT(u8, j + a2), v8, v7);
+            sub_1EDE0((intptr_t)v3, *(u8 *)(a2 + j), v8, v7);
         while ((fdps_platform_inp(986) & 8) == 0) ;
         while ((fdps_platform_inp(986) & 8) != 0) ;
         sub_2F080((intptr_t)v3 + 8664, 360, 656644, 320, 312, 192);
@@ -414,8 +451,8 @@ int sub_120D0(int a1) {
     FDPS_AT(i32, 0x69CD0) = 0;
     sub_2D7E0(a1);
     u8 *v3 = (u8 *)malloc(86400);
-    sub_2BCF0((int)v3);
-    sub_1EDE0((int)v3, a1, 65280, 3);
+    sub_2BCF0((intptr_t)v3);
+    sub_1EDE0((intptr_t)v3, a1, 65280, 3);
     while ((fdps_platform_inp(986) & 8) == 0) ;
     while ((fdps_platform_inp(986) & 8) != 0) ;
     sub_2F080((intptr_t)v3 + 8664, 360, 656644, 320, 312, 192);
@@ -429,11 +466,11 @@ int sub_120D0(int a1) {
 }
 
 /* sub_2D060: dispatch step animation by direction bytes */
-int sub_2D060(int a1, int a2, int a3) {
+int sub_2D060(int a1, intptr_t a2, int a3) {
     int result = 0;
     for (int i = 0; i < a3; ++i) {
         result = i;
-        int v5 = FDPS_AT(u8, i + a2);
+        int v5 = *(u8 *)(intptr_t)(a2 + i);
         if (v5 != 0) {
             if (v5 == 1) sub_2D320(a1);
             else if (v5 == 2) sub_2D210(a1);
@@ -462,7 +499,7 @@ int sub_192F0(int a1, int a2, int a3) {
 }
 
 /* sub_25AF0: unit skill/item selection menu loop */
-int sub_25AF0(int a1, int a2, int a3, int a4, u32 *a5) {
+int sub_25AF0(int a1, int a2, intptr_t a3, intptr_t a4, u32 *a5) {
     intptr_t v10 = sub_2CFA0(a1);
     int v9 = FDPS_AT(u8, v10 + 2);
     int v7 = 0;
@@ -472,12 +509,12 @@ int sub_25AF0(int a1, int a2, int a3, int a4, u32 *a5) {
     for (;;) {
         sub_2F080(a4, 151, a3 + 15192, 320, 151, 149);
         sub_24E70(a1, *a5, a3 + 15192, 320);
-        v6 = sub_170B0(a3, a3, v9, 0);
+        v6 = sub_170B0(0, a3, v9, 0);
         if (v6 == 72) { sub_2A1C0(0); if (*a5 != 0) --*a5; else *a5 = v7 - 1; continue; }
         if (v6 == 80) { sub_2A1C0(0); if (v7 - 1 == *a5) *a5 = 0; else ++*a5; continue; }
         if (v6 == 28 || v6 == 57) {
             if (a2 == 0) return 1;
-            if (FDPS_AT(u8, resu(FDPS_AT(u32, 0x63FE0)) + 23 * FDPS_AT(u8, v10 + 2 * *a5 + 11) + 13) != 0)
+            if (*(u8 *)(resu(FDPS_AT(u32, 0x63FE0)) + 23 * FDPS_AT(u8, v10 + 2 * *a5 + 11) + 13) != 0)
                 return 1;
             continue;
         }
@@ -487,7 +524,8 @@ int sub_25AF0(int a1, int a2, int a3, int a4, u32 *a5) {
 }
 
 /* sub_170B0: animated menu cursor loop; returns the key pressed. */
-int sub_170B0(int a1, int a2, int a3, char a4) {
+int sub_170B0(int a1, intptr_t a2, int a3, char a4) {
+    (void)a1;
     u32 v5[15];
     memcpy(v5, FDPS_PTR(void, 0x14808), sizeof v5);
     int v6 = -1, v11 = 170, v13;
@@ -501,7 +539,7 @@ int sub_170B0(int a1, int a2, int a3, char a4) {
         u8 *v7 = (u8 *)calloc(64000, 1);
         if (FDPS_AT(u8, 0x60070) != 0)
             sub_2F080(656644, 320, (intptr_t)v12 + 8664, 360, 312, 192);
-        else sub_2BCF0((int)v12);
+        else sub_2BCF0((intptr_t)v12);
         sub_2F080((intptr_t)v12 + 8664, 360, (intptr_t)v7 + 1284, 320, 312, 192);
         free(v12);
         int v10 = FDPS_AT(i32, 0x63FC0) % 16 >> 2;
@@ -515,17 +553,34 @@ int sub_170B0(int a1, int a2, int a3, char a4) {
         if (v6 == -1) sub_5664B(v9, (intptr_t)v8, 24, 24, 24, 0, 0);
         sub_2F080((intptr_t)v8, 24, a2 + 3361, 320, 24, 24);
         sub_2F080(a2 + 15, 320, (intptr_t)v7 + 15, 320, 291, 200);
-        if (v6 < 15) {
-            sub_5664B(v9, (intptr_t)v7 + 320 * v5[v6++] + 161, 24, 24, 320, 0, 8);
-        } else if (v6 < 25) sub_5664B(v9, (intptr_t)v7 + 54561, 24, 24, 320, 0, 8), ++v6;
-        else if (v6 < 35) sub_5664B(pool + *(u32 *)(pool + 48 * a3 + 4 * v10 + 36), (intptr_t)v7 + 54561, 24, 24, 320, 0, 0), ++v6;
-        else if (v6 < 45) sub_5664B(pool + *(u32 *)(pool + 48 * a3 + 4 * v10 + 12), (intptr_t)v7 + 54561, 24, 24, 320, 0, 0), ++v6;
-        else if (v6 != -1) {
-            if (v11 <= 10) v6 = -1;
-            else {
-                sub_5664B(pool + *(u32 *)(pool + 48 * a3 + 4 * v10 + 24), (intptr_t)v7 + 320 * v11 + 161, 24, 24, 320, 0, 0);
-                v11 -= 4;
+        if (v6 == -1 || v6 >= 15) {
+            if (v6 == -1 || v6 >= 25) {
+                if (v6 == -1 || v6 >= 35) {
+                    if (v6 == -1 || v6 >= 45) {
+                        if (v6 != -1) {
+                            if (v11 <= 10) v6 = -1;
+                            else {
+                                sub_5664B(pool + *(u32 *)(pool + 48 * a3 + 4 * v10 + 24),
+                                          (intptr_t)v7 + 320 * v11 + 161, 24, 24, 320, 0, 0);
+                                v11 -= 4;
+                            }
+                        }
+                    } else {
+                        sub_5664B(pool + *(u32 *)(pool + 48 * a3 + 4 * v10 + 12),
+                                  (intptr_t)v7 + 54561, 24, 24, 320, 0, 0);
+                        ++v6;
+                    }
+                } else {
+                    sub_5664B(pool + *(u32 *)(pool + 48 * a3 + 4 * v10 + 36),
+                              (intptr_t)v7 + 54561, 24, 24, 320, 0, 0);
+                    ++v6;
+                }
+            } else {
+                sub_5664B(v9, (intptr_t)v7 + 54561, 24, 24, 320, 0, 8);
+                ++v6;
             }
+        } else {
+            sub_5664B(v9, (intptr_t)v7 + 320 * v5[v6++] + 161, 24, 24, 320, 0, 8);
         }
         if (FDPS_AT(u8, 0x60070) != 0)
             sub_2F080((intptr_t)v7 + 1284, 320, 656644, 320, 312, 192);
@@ -546,7 +601,7 @@ int sub_13040(int a1, int a2) {
     if (v16 == 0) { free(v7); return 0; }
     for (int i = 0; i < v16; ++i) {
         int v9 = v6[2 * i + 11];
-        u8 *v4 = FDPS_PTR(u8, sub_18B30(v9));
+        u8 *v4 = (u8 *)res_p((u32)sub_18B30(v9));
         u8 v22 = 0, v23 = v4[16];
         if (v23 > 0x0F) { v23 = 1; v22 = 1; }
         if (v4[13] == 0) continue;
@@ -577,18 +632,18 @@ int sub_13040(int a1, int a2) {
 }
 
 /* sub_162F0: draw full unit status panel into scratch a2 */
-int sub_162F0(int a1, int a2) {
+int sub_162F0(int a1, intptr_t a2) {
     if (FDPS_AT(u8, 0x60070) != 0) FDPS_AT(i32, 0x63FB0) = a1;
     u8 *v6 = FDPS_PTR(u8, sub_2CFA0(a1));
-    int v7 = FDPS_AT(i16, v6+64), v8 = FDPS_AT(i16, v6+66);
-    int v9 = FDPS_AT(i16, v6+68), v10 = FDPS_AT(i16, v6+70);
-    int v11 = FDPS_AT(u8, v6+33);
-    int v13 = FDPS_AT(i16, v6+72), v14 = FDPS_AT(i16, v6+74);
-    int v16 = FDPS_AT(i16, v6+76), v15 = FDPS_AT(i16, v6+78);
-    int v18 = FDPS_AT(i16, v6+62), v17 = FDPS_AT(u8, v6+59);
-    int v20 = FDPS_AT(u8, v6+8), v19 = FDPS_AT(u8, v6+7);
-    int v21 = FDPS_AT(u8, v6+32), v22 = FDPS_AT(u8, v6+31);
-    int v12 = FDPS_AT(u8, v6+60); if (v12 == 255) v12 = 1000;
+    int v7 = *(i16 *)(v6+64), v8 = *(i16 *)(v6+66);
+    int v9 = *(i16 *)(v6+68), v10 = *(i16 *)(v6+70);
+    int v11 = v6[33];
+    int v13 = *(i16 *)(v6+72), v14 = *(i16 *)(v6+74);
+    int v16 = *(i16 *)(v6+76), v15 = *(i16 *)(v6+78);
+    int v18 = *(i16 *)(v6+62), v17 = v6[59];
+    int v20 = v6[8], v19 = v6[7];
+    int v21 = v6[32], v22 = v6[31];
+    int v12 = v6[60]; if (v12 == 255) v12 = 1000;
     intptr_t pool = resu(FDPS_AT(u32, 0x60138));
     int spr = (FDPS_AT(u8,0x60070) != 0)
         ? *(u32 *)(pool + 48 * a1)
@@ -607,13 +662,13 @@ int sub_162F0(int a1, int a2) {
     sub_17520(a2 + 49718, 320, v17, 2, 0);
     sub_17730(a2 + 37782, 320, 1, v8 > 0 ? (v8 + 117 * v7 - 1) / v8 : 0);
     sub_17730(a2 + 43862, 320, 2, v10 > 0 ? (v10 + 117 * v9 - 1) / v10 : 0);
-    FDPS_AT(i32, 0x6000C) = FDPS_AT(u8, v6+36) != 0;
+    FDPS_AT(i32, 0x6000C) = v6[36] != 0;
     sub_17520(a2 + 58296, 320, v16, 3, 0);
     sub_17520(a2 + 55416, 320, v15, 3, 0);
     sub_17520(a2 + 52592, 320, v18, 3, 0);
-    FDPS_AT(i32, 0x6000C) = FDPS_AT(u8, v6+34) != 0;
+    FDPS_AT(i32, 0x6000C) = v6[34] != 0;
     sub_17520(a2 + 55472, 320, v13, 3, 0);
-    FDPS_AT(i32, 0x6000C) = FDPS_AT(u8, v6+35) != 0;
+    FDPS_AT(i32, 0x6000C) = v6[35] != 0;
     sub_17520(a2 + 58352, 320, v14, 3, 0);
     FDPS_AT(i32, 0x6000C) = 0;
     sub_177C0(a2 + 1299, 320, v19);
@@ -626,7 +681,7 @@ int sub_162F0(int a1, int a2) {
 int sub_13920(int a1, int a2, int a3) {
     int v15 = 0;
     intptr_t v5 = resu(FDPS_AT(u32, 0x63FF0)) + 7 * a1;
-    int v14 = FDPS_AT(i16, v5);
+    int v14 = *(i16 *)v5;
     if ((a1 >= 14 && a1 <= 16) || a1 == 33) {
         for (int i = 0; i < a2; ++i) {
             intptr_t v6 = sub_2CFA0(FDPS_AT(u8, i + a3));
@@ -677,7 +732,7 @@ int sub_12230(int a1, int a2) {
     if (v15 == -1) return 0;
     int v11 = sub_251D0(a1, v15);
     intptr_t v6 = resu(FDPS_AT(u32, 0x63FE0)) + 23 * v11;
-    int v16 = FDPS_AT(u8, v6 + 11), v17 = FDPS_AT(u8, v6 + 12);
+    int v16 = *(u8 *)(v6 + 11), v17 = *(u8 *)(v6 + 12);
     int v12 = v9[59], v13 = *v9, v14 = v9[1];
     intptr_t v3 = resu(FDPS_AT(u32, 0x63FF0)) + 7 * (v9[32] + 1);
     u8 *v4 = (u8 *)malloc(100);
@@ -737,11 +792,11 @@ int sub_1CAD0(int a1, int a2, int a3, int a4, int a5, int a6) {
 }
 
 /* sub_26FA0: poison/status animation on unit list */
-void sub_26FA0(int a1, int a2, int a3) {
+void sub_26FA0(int a1, intptr_t a2, int a3) {
     sub_26DD0(a1, a2, "POSION.SAF");
     sub_1F8E0(a1, a2, 255);
     for (int i = 0; i < a1; ++i) {
-        int unit = FDPS_AT(u8, i + a2);
+        int unit = *(u8 *)(a2 + i);
         int v4 = sub_27040(unit, a3);
         sub_1F4E0(v4, 39, unit);
     }
@@ -749,14 +804,14 @@ void sub_26FA0(int a1, int a2, int a3) {
 }
 
 /* sub_168D0: slide-out menu animation then clear screen */
-char sub_168D0(int a1, int a2) {
+char sub_168D0(intptr_t a1, intptr_t a2) {
     sub_2A1C0(0);
     u8 *v3 = (u8 *)malloc(86400);
     if (FDPS_AT(u8, 0x60070) != 0) {
         sub_2F080(resu(FDPS_AT(u32, 0x63FB4)) + 1284, 320, (intptr_t)v3+8664, 360, 312, 192);
         memmove((void *)(intptr_t)a2, FDPS_PTR(void, FDPS_AT(u32, 0x63FB4)), 64000);
     } else {
-        sub_2BCF0((int)v3);
+        sub_2BCF0((intptr_t)v3);
         memset((void *)(intptr_t)a2, 0, 64000);
         sub_2F080((intptr_t)v3+8664, 360, (intptr_t)a2+1284, 320, 312, 192);
     }
@@ -782,7 +837,7 @@ int sub_285E0(void) {
     intptr_t v8 = sub_2A110("MISC.VFS", "MAG11.SAF");
     u32 v6[3] = { 0x653F0, 0, 0x643F0 };
     u32 v2[6] = {0};
-    v2[0] = (u32)(uintptr_t)malloc(86400);
+    v2[0] = (u32)(uintptr_t)fdps_malloc32(86400);
     v2[1] = 368; v2[2] = 248; v2[3] = 24; v2[4] = 24; v2[5] = (u32)v8;
     u32 v7[3] = {0, 0, (u32)v8};
     sub_14540((intptr_t *)v7, 1);
@@ -854,7 +909,7 @@ int sub_10760(void) {
                 j___delay(4);
             }
             u8 v15[4] = {(u8)i,0,0,0};
-            sub_26DD0(1, (int)(intptr_t)v15, "POISON.SAF");
+            sub_26DD0(1, (intptr_t)v15, "POISON.SAF");
             FDPS_AT(u8, v14+5) = 0;
             FDPS_AT(i16, v14+64) = FDPS_AT(i16, v14+66);
             sub_10B20();
@@ -865,7 +920,7 @@ int sub_10760(void) {
 
 /* sub_194C0: 9-frame sliding panel transition with two status panels */
 int sub_194C0(int a1, int a2, int a3, int *a4, int *a5, int a6) {
-    u32 v7[3] = {(u32)(uintptr_t)malloc(86400), 368, 248};
+    u32 v7[3] = {(u32)(uintptr_t)fdps_malloc32(86400), 368, 248};
     int v16 = 0, v17 = sub_2CFA0(a1);
     int v15 = (FDPS_AT(u8, v17+6) != 0) ? 15 : -15;
     for (int i = 8; i >= 0; --i) {
@@ -905,7 +960,7 @@ int sub_13420(int a1, int a2) {
     u8 *v5 = (u8 *)malloc(400);
     int v21 = 0;
     for (int i = 0; i < v9; ++i) {
-        u8 *v6 = FDPS_PTR(u8, sub_18BC0(v4[i]));
+        u8 *v6 = (u8 *)res_p((u32)sub_18BC0(v4[i]));
         if (v6[5] <= v20) {
             sub_10DE0((u8 *)v7, v11, v12, v6[3]);
             int v13 = sub_11DA0((intptr_t)v5);
@@ -918,11 +973,11 @@ int sub_13420(int a1, int a2) {
                 if (v18 != 0) {
                     int v19 = sub_13920(v4[i], v18, (int)(intptr_t)v5);
                     if (v19 > FDPS_AT(i32, 0x63F88) ||
-                        (v19 == FDPS_AT(i32, 0x63F88) && FDPS_AT(i16, (intptr_t)v6) > v21)) {
+                        (v19 == FDPS_AT(i32, 0x63F88) && *(i16 *)(intptr_t)v6 > v21)) {
                         FDPS_AT(i32, 0x63F88) = v19;
                         FDPS_AT(i32, 0x63F9C) = v15; FDPS_AT(i32, 0x63FA0) = v16;
                         FDPS_AT(i32, 0x63F90) = v4[i];
-                        v21 = FDPS_AT(i16, (intptr_t)v6);
+                        v21 = *(i16 *)(intptr_t)v6;
                     }
                 }
             }
@@ -946,7 +1001,7 @@ int sub_1EF10(int a1, int a2) {
     int v20 = (FDPS_AT(u8, sub_2CFA0(a2) + 6) != 0) ? 1 : 2;
     v3[3] = 24 * *u2 - FDPS_AT(i32, 0x69CE4);
     v3[4] = 24 * u2[1] - FDPS_AT(i32, 0x69CE0) - 6;
-    v3[0] = (u32)(uintptr_t)malloc(86400);
+    v3[0] = (u32)(uintptr_t)fdps_malloc32(86400);
     v3[1] = 360; v3[2] = 240;
     int v21 = 0;
     intptr_t saf = sub_39A60((intptr_t)FDPS_AT(u32, 0x643BC), (intptr_t)"EASYANI.SAF", (u32 *)&v21);
@@ -954,7 +1009,7 @@ int sub_1EF10(int a1, int a2) {
     int v11 = (int)v9[0] + v3[0] + 360 * ((int)v9[1] + 24) + 24;
     int v12 = (int)v8[0] + v3[0] + 360 * ((int)v8[1] + 24) + 24;
     for (int i = 0; i < v21; ++i) {
-        sub_2BCF0((int)v3[0]);
+        sub_2BCF0((intptr_t)v3[0]);
         if ((int)v9[0] != -1)
             sub_1CAD0(v11, 360, v19, v16 > 0 ? (v16 + 41 * v15 - 1) / v16 : 0, 0, 15);
         sub_1CAD0(v12, 360, v20, v18 > 0 ? (v18 + 41 * v17 - 1) / v18 : 0, 0, 15);
@@ -988,7 +1043,7 @@ int *sub_1CD90(int a1, int a2) {
         int dir = (phase == 0) ? 0 : 6 * phase;
         int lim = (phase == 2) ? 1 : 16;
         for (int i = 0; i < lim; i += (phase == 2 ? 1 : 6)) {
-            sub_2BCF0((int)v3);
+            sub_2BCF0((intptr_t)v3);
             if ((int)FDPS_AT(u32, 0x6401C) != -1)
                 sub_1CAD0(v4, 360, v11, v14 > 0 ? (v14 + 41*v13 - 1)/v14 : 0, a5, (phase==2)?0:(i+dir));
             sub_1CAD0(v5, 360, v12, v16 > 0 ? (v16 + 41*v15 - 1)/v16 : 0, a5, (phase==2)?0:(i+dir));
@@ -1011,11 +1066,11 @@ int sub_1C4F0(int a1, int a2) {
     int v12 = FDPS_AT(i16, sub_2CFA0(a1)+72), v13 = FDPS_AT(i16, sub_2CFA0(a2)+74);
     int v15 = FDPS_AT(i16, sub_2CFA0(a2)+64), v16 = FDPS_AT(i16, sub_2CFA0(a2)+66);
     int v17 = FDPS_AT(i16, sub_2CFA0(a1)+76), v18 = FDPS_AT(i16, sub_2CFA0(a2)+78);
-    u8 *v27 = FDPS_PTR(u8, resu(FDPS_AT(u32, 0x63FF0)) + 7 * (v19[32] + 1) + 8);
+    u8 *v27 = (u8 *)(resu(FDPS_AT(u32, 0x63FF0)) + 7 * (v19[32] + 1) + 8);
     u8 v28 = v19[33], v29 = v20[33];
     int v24 = sub_251D0(a1, sub_25110(a1, 0));
     intptr_t v21 = resu(FDPS_AT(u32, 0x63FE0)) + 23 * v24;
-    int v25 = FDPS_AT(u8, v21+9), v26 = FDPS_AT(u8, v21+10);
+    int v25 = *(u8 *)(v21+9), v26 = *(u8 *)(v21+10);
     if (!sub_12550(a1)) {
         sub_2B790(*v19, v19[1]);
         v12 += v12 * FDPS_AT(i32, 0x60040 + 4 * FDPS_AT(u8, 0x69D09)) / 100;
@@ -1060,7 +1115,7 @@ int sub_1C4F0(int a1, int a2) {
         intptr_t v22 = resu(FDPS_AT(u32, 0x63FD8)) + 24 * (v20[7] - 60);
         if (v19[7] > 0x0A) v28 += 30;
         if (v28 != 0) {
-            FDPS_AT(i32, 0x69CEC) = (int)(FDPS_AT(u8, v22+9) * (u32)v29 / v28);
+            FDPS_AT(i32, 0x69CEC) = (int)(*(u8 *)(v22+9) * (u32)v29 / v28);
             if (v15 != 0 && v16 != 0) FDPS_AT(i32, 0x69CEC) = v14 * FDPS_AT(i32, 0x69CEC) / v16;
         }
     }
@@ -1070,16 +1125,19 @@ int sub_1C4F0(int a1, int a2) {
 /* sub_25990: unit skill/inventory menu */
 int sub_25990(int a1, int a2, int *a3) {
     sub_2A1C0(0);
-    int v6 = sub_16830();
+    intptr_t v6 = (intptr_t)sub_16830();
     u8 *v8 = (u8 *)malloc(64000);
     memmove(v8, FDPS_PTR(void, 0xA0000), 64000);
     u8 *v7 = (u8 *)malloc(22499);
     sub_2F080((intptr_t)v6 + 15192, 320, (intptr_t)v7, 151, 151, 149);
     sub_162F0(a1, v6);
     sub_24E70(a1, 0, (intptr_t)v6 + 15192, 320);
-    for (int i = 0; i < 9; ++i) sub_16E70((int)v8, v6, i);
+    for (int i = 0; i < 9; ++i) sub_16E70((intptr_t)v8, v6, i);
     int v5 = sub_25AF0(a1, a2, v6, (intptr_t)v7, (u32 *)a3);
-    sub_168D0(a1, (int)(intptr_t)v8);
+    /* cleanup must animate from the status buffer v6 to the saved screen v8
+     * (original: sub_168D0(a1: v6, a2: v8)); passing the unit index a1 here
+     * made sub_16E70 read 64KB from a bogus address. */
+    sub_168D0(v6, (intptr_t)v8);
     free((void *)v6); free(v7); free(v8);
     return v5;
 }
@@ -1090,7 +1148,7 @@ int sub_1C370(int a1, int a2, u32 *a3) {
     intptr_t v5 = sub_2CFA0(a2);
     int v12 = (FDPS_AT(u8, v5+6) != 0) ? 1 : 2;
     intptr_t v6 = resu(FDPS_AT(u32, 0x63FE0)) + 23 * sub_251D0(a1, sub_25110(a1, 0));
-    int v10 = FDPS_AT(u8, v6+9);
+    int v10 = *(u8 *)(v6+9);
     if (rand() % 100 < 3) v9 = 2;
     if (v10 == 2) v9 = 2;
     int v11 = 0;
@@ -1264,7 +1322,7 @@ int sub_119E0(int a1, int a2, int a3, int a4) {
     sub_10DE0((u8 *)v8, v15, v16, v11);
     int v14 = sub_11460(v15, v16, v9, v25, v27, 0);
     sub_10B20();
-    int v31 = (v14 != 0) ? (sub_2D060(a3, (int)(intptr_t)v9, v14), 1) : 0;
+    int v31 = (v14 != 0) ? (sub_2D060(a3, (intptr_t)v9, v14), 1) : 0;
     free(v9); free(v19);
     return v31;
 }
@@ -1275,13 +1333,13 @@ int sub_19F60(int a1, int a2, u32 *a3) {
     u8 *v17 = FDPS_PTR(u8, sub_2CFA0(a1));
     u8 *v18 = FDPS_PTR(u8, sub_2CFA0(a2));
     intptr_t skill = resu(FDPS_AT(u32, 0x63FF0)) + 7 * (v17[32] + 1);
-    int v29 = FDPS_AT(u8, skill+8);
+    int v29 = *(u8 *)(skill+8);
     int v19 = FDPS_AT(i16, sub_2CFA0(a1)+72), v20 = FDPS_AT(i16, sub_2CFA0(a2)+74);
     int v22 = FDPS_AT(i16, sub_2CFA0(a2)+64), v23 = FDPS_AT(i16, sub_2CFA0(a2)+66);
     int v24 = FDPS_AT(i16, sub_2CFA0(a1)+76), v25 = FDPS_AT(i16, sub_2CFA0(a2)+78);
     u8 v33=v17[33], v32=v18[33];
     intptr_t v27 = resu(FDPS_AT(u32, 0x63FE0)) + 23 * sub_251D0(a1, sub_25110(a1,0));
-    int v31 = FDPS_AT(u8, v27+9), v26 = FDPS_AT(u8, v27+10);
+    int v31 = *(u8 *)(v27+9), v26 = *(u8 *)(v27+10);
     if (!sub_12550(a1)) { sub_2B790(*v17, v17[1]); v19 += v19 * FDPS_AT(i32, 0x60040+4*FDPS_AT(u8,0x69D09))/100; }
     if (!sub_12550(a2)) { sub_2B790(*v18, v18[1]); v20 += v20 * FDPS_AT(i32, 0x60058+4*FDPS_AT(u8,0x69D09))/100; }
     switch (v31) {
@@ -1301,7 +1359,7 @@ int sub_19F60(int a1, int a2, u32 *a3) {
         intptr_t v28 = resu(FDPS_AT(u32, 0x63FD8)) + 24 * (v18[7]-60);
         if (v17[7] > 0x0A) v33 += 30;
         if (v33 != 0) {
-            FDPS_AT(i32, 0x69CEC) = (int)(FDPS_AT(u8, v28+9)*(u32)v32/v33);
+            FDPS_AT(i32, 0x69CEC) = (int)(*(u8 *)(v28+9)*(u32)v32/v33);
             if (v22 != 0 && v23 != 0) FDPS_AT(i32, 0x69CEC) = v21 * FDPS_AT(i32, 0x69CEC) / v23;
         }
     }
@@ -1400,7 +1458,7 @@ int sub_288C0(int a1, int a2, int a3, u8 *a4) {
     sub_290D0(a2);
     intptr_t v11 = resu(FDPS_AT(u32, 0x63FF0)) + 7 * a2;
     intptr_t v10 = sub_2CFA0(a1);
-    FDPS_AT(i16, v10+68) -= FDPS_AT(u8, v11+5);
+    FDPS_AT(i16, v10+68) -= *(u8 *)(v11+5);
     snprintf((char *)v12, sizeof v12, "Emg%02d.saf", (a2 == 11) ? 10 : a2);
     if (a2 == 11) sub_285E0();
     else if (a2 == 33) {
@@ -1422,12 +1480,12 @@ int sub_288C0(int a1, int a2, int a3, u8 *a4) {
         }
         FDPS_AT(i32, 0x69CE4) = v19; FDPS_AT(i32, 0x69CE0) = v20;
     }
-    int v6 = sub_26DD0(a3, (int)a4, (const char *)v12);
+    int v6 = sub_26DD0(a3, (intptr_t)a4, (const char *)v12);
     if ((a2 >= 14 && a2 <= 16) || a2 == 33) {
         for (int i = 0; i < a3; ++i) {
             int v9 = a4[i];
             intptr_t v8 = resu(FDPS_AT(u32, 0x63FF0)) + 7 * a2;
-            int v15 = sub_27040(v9, FDPS_AT(i16, v8));
+            int v15 = sub_27040(v9, *(i16 *)v8);
             sub_1F4E0(v15, 39, v9);
         }
     } else switch (a2) {
@@ -1435,7 +1493,7 @@ int sub_288C0(int a1, int a2, int a3, u8 *a4) {
             sub_2D550(24 * FDPS_AT(i32, 0x6437C), 24 * FDPS_AT(i32, 0x64380));
             u8 *v21 = FDPS_PTR(u8, sub_2CFA0(*a4));
             *v21 = (u8)FDPS_AT(i32, 0x6437C); v21[1] = (u8)FDPS_AT(i32, 0x64380);
-            v6 = sub_26DD0(a3, (int)a4, (const char *)v12);
+            v6 = sub_26DD0(a3, (intptr_t)a4, (const char *)v12);
             break;
         }
         case 22:
@@ -1451,7 +1509,7 @@ int sub_288C0(int a1, int a2, int a3, u8 *a4) {
             }
             break;
         case 17:
-            sub_1F8E0(a3, (int)a4, 43); sub_1F8E0(a3, (int)a4, 43);
+            sub_1F8E0(a3, (intptr_t)a4, 43); sub_1F8E0(a3, (intptr_t)a4, 43);
             for (int i = 0; i < a3; ++i)
                 if (sub_28F40(17, a4[i]) == 0) sub_1F660(a4[i]);
             break;
@@ -1491,17 +1549,17 @@ int sub_196B0(int a1, int a2, int a3, int *a4, int *a5, int a6, int a7) {
     u32 v20[6], v19_tbl[6];
     memcpy(v20, FDPS_PTR(void, 0x18C50), sizeof v20);
     memcpy(v19_tbl, FDPS_PTR(void, 0x18C68), sizeof v19_tbl);
-    u32 v11[3] = {(u32)(uintptr_t)malloc(86400), 368, 248};
+    u32 v11[3] = {(u32)(uintptr_t)fdps_malloc32(86400), 368, 248};
     int v27=1, v28=0, v38=0, v26=0, v21=0, v22=0, v39=1, v40=0;
     int v36 = sub_144D0((intptr_t)a3);
     for (int i = 0; i < v36; ++i) {
         intptr_t v43 = sub_140E0((intptr_t)a3, i);
-        if (FDPS_AT(u8, v43+5) != 0) ++v28;
+        if (*(u8 *)(v43+5) != 0) ++v28;
     }
     if (v28 == 0) v28 = 1;
     intptr_t v24 = sub_2CFA0(a1), v25 = sub_2CFA0(a2);
     intptr_t v45 = resu(FDPS_AT(u32, 0x63FE0)) + 23 * sub_251D0(a1, sub_25110(a1,0));
-    int v42 = FDPS_AT(u8, v45+9);
+    int v42 = *(u8 *)(v45+9);
     int r = rand();
     if (r%100 < 3) v27 = 2;
     if (v42 == 2) v27 = 2;
@@ -1512,7 +1570,7 @@ int sub_196B0(int a1, int a2, int a3, int *a4, int *a5, int a6, int a7) {
         sub_19F60(a1, a2, v18);
         sub_14540((intptr_t *)&v21, 1);
         intptr_t v43 = sub_140E0((intptr_t)a3, 0);
-        v40 = FDPS_AT(u8, v43+4);
+        v40 = *(u8 *)(v43+4);
         if (v40 != 0) {
             while (v21 < v40) {
                 memset((void *)v11[0], 0, 86400);
@@ -1534,7 +1592,7 @@ int sub_196B0(int a1, int a2, int a3, int *a4, int *a5, int a6, int a7) {
             if (v22 == 0) {
                 v43 = sub_140E0((intptr_t)a3, v21);
                 int v31 = -1; v39 = 1;
-                if (FDPS_AT(u8, v43+5) != 0) {
+                if (*(u8 *)(v43+5) != 0) {
                     ++v29;
                     v26 = v32 - (int)v18[5]*v29/v28;
                     if (v26 < 0) v26 = 0;
@@ -1557,7 +1615,7 @@ int sub_196B0(int a1, int a2, int a3, int *a4, int *a5, int a6, int a7) {
             sub_2F080((intptr_t)v11[0]+8856, 368, 655360, 320, 320, 200);
             while (v38 == FDPS_AT(i32, 0x69D64)) ;
             v38 = FDPS_AT(i32, 0x69D64);
-            if (v18[1] != 0 && FDPS_AT(u8, v43+5) != 0 && v22 == 0) {
+            if (v18[1] != 0 && *(u8 *)(v43+5) != 0 && v22 == 0) {
                 fdps_platform_outp(968,0); fdps_platform_outp(969,63);
                 fdps_platform_outp(969,63); fdps_platform_outp(969,63);
                 j___delay(50);
@@ -1599,17 +1657,17 @@ int sub_26270(int a1, int a2, int a3, u8 *a4) {
     FDPS_AT(i32, 0x64378) = 0;
     int v19 = FDPS_AT(u8, sub_2CFA0(a1) + 2 * a2 + 11);
     intptr_t v24 = resu(FDPS_AT(u32, 0x63FE0)) + 23 * v19;
-    int v20 = FDPS_AT(i16, v24+14);
-    char v33 = FDPS_AT(char, v24+13);
+    int v20 = *(i16 *)(v24+14);
+    char v33 = *(char *)(v24+13);
     switch (v33) {
         case 1: case 7:
-            sub_26DD0(a3, (int)a4, "EMG00.SAF"); sub_26200(a3, (int)a4, v20);
+            sub_26DD0(a3, (intptr_t)a4, "EMG00.SAF"); sub_26200(a3, (intptr_t)a4, v20);
             if (v33==1) sub_25C90(a1,a2); break;
         case 2: case 8:
-            sub_26DD0(a3, (int)a4, "EMG05.SAF"); sub_26200(a3, (int)a4, v20);
+            sub_26DD0(a3, (intptr_t)a4, "EMG05.SAF"); sub_26200(a3, (intptr_t)a4, v20);
             if (v33==2) sub_25C90(a1,a2); break;
         case 3: case 9:
-            sub_26DD0(a3, (int)a4, "EMG08.SAF"); sub_26200(a3, (int)a4, v20);
+            sub_26DD0(a3, (intptr_t)a4, "EMG08.SAF"); sub_26200(a3, (intptr_t)a4, v20);
             if (v33==3) sub_25C90(a1,a2); break;
         case 4: case 10: {
             intptr_t v28 = sub_2A110("MISC.VFS", "EARQUW.WAV");
@@ -1622,12 +1680,12 @@ int sub_26270(int a1, int a2, int a3, u8 *a4) {
                 sub_2BC40();
             }
             FDPS_AT(i32, 0x69CE4) = v30; FDPS_AT(i32, 0x69CE0) = v25;
-            sub_26200(a3, (int)a4, v20);
+            sub_26200(a3, (intptr_t)a4, v20);
             if (v33==4) sub_25C90(a1,a2);
             break;
         }
         case 20: case 15: case 16: case 17: case 18: case 19: {
-            sub_26DD0(a3, (int)a4, "CURE.SAF");
+            sub_26DD0(a3, (intptr_t)a4, "CURE.SAF");
             intptr_t v26 = sub_2CFA0(*a4);
             int field = (v33==20)?59:((v33==15)?66:((v33==16)?70:((v33==17)?55:((v33==18)?57:62))));
             int amount = (v33==20)?1:((v33>=15 && v33<=16)?15:7);
@@ -1641,7 +1699,7 @@ int sub_26270(int a1, int a2, int a3, u8 *a4) {
             break;
         }
         case 11: case 32:
-            sub_26FA0(a3, (int)a4, v20);
+            sub_26FA0(a3, (intptr_t)a4, v20);
             if (v33==11) sub_25C90(a1,a2);
             break;
         case 22: case 24: {
@@ -1649,14 +1707,14 @@ int sub_26270(int a1, int a2, int a3, u8 *a4) {
             int flag = (v33==22)?37:38;
             if (FDPS_AT(u8, v27+flag)) sub_1F7A0(*a4);
             FDPS_AT(u8, v27+flag) = 0;
-            sub_26DD0(a3, (int)a4, "CURE.SAF");
-            sub_1F8E0(a3, (int)a4, 255);
+            sub_26DD0(a3, (intptr_t)a4, "CURE.SAF");
+            sub_1F8E0(a3, (intptr_t)a4, 255);
             sub_25C90(a1,a2); sub_1F310();
             break;
         }
         case 12:
-            sub_26DD0(a3, (int)a4, "CUREMP.SAF");
-            sub_1F8E0(a3, (int)a4, 255);
+            sub_26DD0(a3, (intptr_t)a4, "CUREMP.SAF");
+            sub_1F8E0(a3, (intptr_t)a4, 255);
             for (int i = 0; i < a3; ++i) {
                 intptr_t v26 = sub_2CFA0(a4[i]);
                 if (FDPS_AT(i16, v26+70) != 0) {
@@ -1719,7 +1777,7 @@ int sub_18D50(int a1, int a2) {
     f = fopen("FMer2.tmp", "rb");
     if (f) { fread(FDPS_PTR(void, 0x643F0), 1, 4096, f); fclose(f); }
     FDPS_AT(u32, 0x64004) = (u32)sub_2A110("MISC.VFS", "FigBar.cel");
-    FDPS_AT(u32, 0x64000) = (u32)(uintptr_t)malloc(2500);
+    FDPS_AT(u32, 0x64000) = (u32)(uintptr_t)fdps_malloc32(2500);
     for (int i = 0; i < 4; ++i)
         sub_2D930(FDPS_AT(u32, 0x64004), i+4, FDPS_AT(u32, 0x64000), 125, 0, 5*i, 0, 0);
     u8 *v18 = FDPS_PTR(u8, sub_2CFA0(a1)), *v19 = FDPS_PTR(u8, sub_2CFA0(a2));
@@ -1736,7 +1794,7 @@ int sub_18D50(int a1, int a2) {
     snprintf(name, sizeof name, "Act%03d.saf", v15);
     intptr_t v13 = sub_2A110("FigAct.vfs", name);
     int v20 = sub_140E0(v13, 0);
-    int v16 = FDPS_AT(u8, v20+4);
+    int v16 = *(u8 *)(v20+4);
     intptr_t v9 = 0;
     if (sub_137E0(a1, a2) == 1) {
         snprintf(name, sizeof name, "Act%03d.saf", v14);
@@ -1780,17 +1838,17 @@ int sub_27150(int a1, int a2) {
     intptr_t v7 = sub_2CFA0(a1);
     int v10 = FDPS_AT(u8, v7 + 2*v3 + 11);
     intptr_t v5 = resu(FDPS_AT(u32, 0x63FE0)) + 23 * v10;
-    int v9 = (a2 != 0) ? FDPS_AT(u8, v5+17) : (FDPS_AT(u8, v5+17) == 0);
+    int v9 = (a2 != 0) ? *(u8 *)(v5+17) : (*(u8 *)(v5+17) == 0);
     sub_2D7E0(a1);
-    u8 v13 = FDPS_AT(u8, v5+16);
+    u8 v13 = *(u8 *)(v5+16);
     int v8;
     if (v13 <= 0x0F)
-        v8 = sub_11E50(FDPS_AT(i32, 0x63F98), FDPS_AT(i32, 0x63F94), (intptr_t)v4, FDPS_AT(u8, v5+18), 0, v9);
+        v8 = sub_11E50(FDPS_AT(i32, 0x63F98), FDPS_AT(i32, 0x63F94), (intptr_t)v4, *(u8 *)(v5+18), 0, v9);
     else
         v8 = sub_13670(FDPS_AT(i32, 0x63F98), FDPS_AT(i32, 0x63F94), (intptr_t)v4, FDPS_AT(u8, v7), FDPS_AT(u8, v7+1), v13-16, v9);
     sub_10B20();
     j___delay(200);
-    FDPS_AT(i32, 0x69CD0) = FDPS_AT(u8, v5+18) + 2;
+    FDPS_AT(i32, 0x69CD0) = *(u8 *)(v5+18) + 2;
     if (v13 >= 0x10) {
         sub_1C2B0(a1, v4[0]);
         j___delay(200);
@@ -1800,8 +1858,8 @@ int sub_27150(int a1, int a2) {
         }
         v13 -= 16;
         FDPS_AT(i32, 0x69CD0) = 6;
-        intptr_t map = resu(FDPS_AT(u32, FDPS_AT(u32, 0x69CB0)));
-        int v11 = FDPS_AT(i16, map), v12 = FDPS_AT(i16, map+2);
+        intptr_t map = resu(FDPS_AT(u32, 0x69CB0));
+        int v11 = *(i16 *)map, v12 = *(i16 *)(map+2);
         FDPS_AT(i32, 0x63F98) = (FDPS_AT(i32, 0x63F98) - FDPS_AT(i32, 0x69CD4)/24)*v13 + FDPS_AT(i32, 0x69CD4)/24;
         FDPS_AT(i32, 0x63F94) = v13*(FDPS_AT(i32, 0x63F94) - FDPS_AT(i32, 0x69CCC)/24) + FDPS_AT(i32, 0x69CCC)/24;
         if (FDPS_AT(i32, 0x63F98) < v11) { if (FDPS_AT(i32, 0x63F98)<0) FDPS_AT(i32,0x63F98)=0; }
@@ -1833,7 +1891,7 @@ int sub_1A4A0(int a1, int a2, int a3, u8 *a4) {
     f = fopen("FMer2.tmp", "rb");
     if (f) { fread(FDPS_PTR(void, 0x643F0), 1, 4096, f); fclose(f); }
     FDPS_AT(u32, 0x64004) = (u32)sub_2A110("MISC.VFS", "FigBar.cel");
-    FDPS_AT(u32, 0x64000) = (u32)(uintptr_t)malloc(2500);
+    FDPS_AT(u32, 0x64000) = (u32)(uintptr_t)fdps_malloc32(2500);
     for (int i = 0; i < 4; ++i)
         sub_2D930(FDPS_AT(u32,0x64004), i+4, FDPS_AT(u32,0x64000), 125, 0, 5*i, 0, 0);
     u8 *v37 = FDPS_PTR(u8, sub_2CFA0(a1));
@@ -1877,9 +1935,9 @@ int sub_1A4A0(int a1, int a2, int a3, u8 *a4) {
     sub_14540(v24a, 1);
     sub_22F10((u8 *)PTR_LOAD(0x643E4), 0, 255, 0, 0, 0);
     sub_194C0(a1, *a4, 0, (int *)v22a, (int *)v24a, (int)v52);
-    int v51 = FDPS_AT(u8, sub_140E0(v55,0)+4);
-    int v39 = FDPS_AT(u8, sub_140E0(v34,0)+4);
-    u32 v10[3] = {(u32)(uintptr_t)malloc(86400), 368, 248};
+    int v51 = *(u8 *)(sub_140E0(v55,0)+4);
+    int v39 = *(u8 *)(sub_140E0(v34,0)+4);
+    u32 v10[3] = {(u32)(uintptr_t)fdps_malloc32(86400), 368, 248};
     int v40=0, v43=0, v47=0, v11=24, v12=24, v41=0;
     u32 v13=0, v14=0;
     while (v26a[0] != (u32)v39) {
@@ -1907,7 +1965,7 @@ int sub_1A4A0(int a1, int a2, int a3, u8 *a4) {
     }
     sub_28590(a1,a2);
     int v42=sub_144D0(v55);
-    for (int i=0;i<v42;++i) if (FDPS_AT(u8,sub_140E0(v55,i)+5)!=0) ++v43;
+    for (int i=0;i<v42;++i) if (*(u8 *)(sub_140E0(v55,i)+5)!=0) ++v43;
     if (v43==0) { printf("ERROR: No Hit Point !!!\n"); exit(1); }
     v29=(u32)v55; sub_14540(v28a,1);
     for (int i=0;i<a3;++i) {
@@ -1921,7 +1979,7 @@ int sub_1A4A0(int a1, int a2, int a3, u8 *a4) {
         while (j<v43) {
             v47=(v47+1)%8;
             if (v28a[1]==0) {
-                if (FDPS_AT(u8,sub_140E0(v55,v28a[0])+5)!=0) {
+                if (*(u8 *)(sub_140E0(v55,v28a[0])+5)!=0) {
                     ++j;
                     if (!v62) { v45=5; FDPS_AT(i16,v57+64)=(i16)(v48-j*(v48-v49)/v43); }
                 }
@@ -1999,12 +2057,12 @@ int sub_1A4A0(int a1, int a2, int a3, u8 *a4) {
 int sub_13C90(int a1, int a2) {
     u8 v4[32] = {0}, v5[12] = {0};
     intptr_t v8 = resu(FDPS_AT(u32, 0x63FF0)) + 7 * FDPS_AT(i32, 0x63F90);
-    int v9 = (a2 != 0) ? FDPS_AT(u8, v8+6) : (FDPS_AT(u8, v8+6) == 0);
+    int v9 = (a2 != 0) ? *(u8 *)(v8+6) : (*(u8 *)(v8+6) == 0);
     if (FDPS_AT(i32, 0x63F88) < 6) return 0;
     sub_2D7E0(a1);
-    int v6 = sub_11E50(FDPS_AT(i32,0x63F9C), FDPS_AT(i32,0x63FA0), (intptr_t)v4, FDPS_AT(u8,v8+4), 0, v9);
+    int v6 = sub_11E50(FDPS_AT(i32,0x63F9C), FDPS_AT(i32,0x63FA0), (intptr_t)v4, *(u8 *)(v8+4), 0, v9);
     sub_10B20();
-    FDPS_AT(i32, 0x69CD0) = FDPS_AT(u8,v8+4) + 2;
+    FDPS_AT(i32, 0x69CD0) = *(u8 *)(v8+4) + 2;
     sub_2D550(24*FDPS_AT(i32,0x63F9C), 24*FDPS_AT(i32,0x63FA0));
     j___delay(200);
     FDPS_AT(i32, 0x69CD0) = 0;
@@ -2078,7 +2136,7 @@ int sub_12C10(int a1, int a2) {
             if (FDPS_AT(i32,0x63F90) >= 18) {
                 if (v3 != 0) sub_12E50(a1,a2);
                 else sub_13C90(a1,a2);
-            } else if (v4 > FDPS_AT(i16, v7)) sub_12E50(a1,a2);
+            } else if (v4 > *(i16 *)v7) sub_12E50(a1,a2);
             else sub_13C90(a1,a2);
         }
         FDPS_AT(i32, 0x69CD0) = 0;
@@ -2136,8 +2194,8 @@ int sub_10010(int a1, int a2) {
                     intptr_t v5 = sub_2CFA0(a1);
                     v17 = FDPS_AT(u8, FDPS_PTR(u8, FDPS_AT(u32,0x60144) + 3*v9 + 85));
                     if (FDPS_AT(u8, v5) == v16 && FDPS_AT(u8, v5+1) == v17) {
-                        int nv11 = FDPS_AT(u8, FDPS_AT(u32,0x6013C) + 3*v9 + 83);
-                        int nv13 = FDPS_AT(i16, FDPS_AT(u32,0x6013C) + 3*v9 + 84);
+                        int nv11 = *(u8 *)(res_p(FDPS_AT(u32,0x6013C)) + 3*v9 + 83);
+                        int nv13 = *(i16 *)(res_p(FDPS_AT(u32,0x6013C)) + 3*v9 + 84);
                         if (nv11 < 2) {
                             FDPS_AT(u8, v5+49) = (u8)nv11;
                             FDPS_AT(i16, v5+50) = (i16)nv13;
@@ -2159,7 +2217,7 @@ int sub_10010(int a1, int a2) {
             u8 *v6 = FDPS_PTR(u8, sub_2CFA0(a1));
             if (*v6 == v11 && v6[1] == v13) {
                 u8 v15[4] = {(u8)a1,0,0,0};
-                if (v6[7] >= 0x24 && v6[7] <= 0x27) sub_26DD0(1, (int)(intptr_t)v15, "POISON.SAF");
+                if (v6[7] >= 0x24 && v6[7] <= 0x27) sub_26DD0(1, (intptr_t)v15, "POISON.SAF");
                 FDPS_AT(u8, sub_2CFA0(a1)+5) = 1;
             }
             break;

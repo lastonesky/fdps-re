@@ -120,7 +120,7 @@ void sub_29630(int a1) {
     snprintf(n, sizeof n, "%s", FDPS_PTR(const char, S_EASYBAR));
     intptr_t v6 = sub_39940(n, v4);
     if (v6 == 0) { sub_56510(); exit(1); }
-    intptr_t buf_a4 = (intptr_t)malloc(774);
+    intptr_t buf_a4 = (intptr_t)fdps_malloc32(774);
     memset((void *)buf_a4, 0, 774);
     FDPS_AT(u32, 0x643A4) = (u32)buf_a4;  /* kept for teardown bookkeeping only */
     for (int i = 0; i < 3; ++i)
@@ -131,7 +131,7 @@ void sub_29630(int a1) {
     snprintf(n, sizeof n, "%s", FDPS_PTR(const char, S_BAR));
     intptr_t v7 = sub_39940(n, v4);
     if (v7 == 0) { sub_56510(); exit(1); }
-    intptr_t buf_b0 = (intptr_t)malloc(2808);
+    intptr_t buf_b0 = (intptr_t)fdps_malloc32(2808);
     memset((void *)buf_b0, 0, 2808);
     FDPS_AT(u32, 0x643B0) = (u32)buf_b0;
     for (int j = 0; j < 3; ++j)

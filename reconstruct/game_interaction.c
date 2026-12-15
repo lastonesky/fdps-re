@@ -64,15 +64,17 @@ int sub_2DD20(int a1) {
     (void)a1;
     int v1 = rand() % 1024 + 1;
     void *v4 = malloc((size_t)v1);
-    int v5 = 80 * (FDPS_AT(i32, A_MAN_COUNT) + 1);
-    /* new pool lives in guest u32 (A_MAN_DATA) -> must be low-4GiB */
-    intptr_t v3 = (intptr_t)fdps_malloc32((size_t)v5);
-    memmove((void *)v3, (void *)(intptr_t)FDPS_AT(u32, A_MAN_DATA), (size_t)v5);
-    memset((void *)(intptr_t)FDPS_AT(u32, A_MAN_DATA), 0, (size_t)(v5 - 80));
-    fdps_free32((void *)(intptr_t)FDPS_AT(u32, A_MAN_DATA));
+    /* PLATFORM-PATCH: A_MAN_DATA is a guest LINEAR slot (0x78000) consumed
+     * via sub_2CFA0()+FDPS_PTR by all callers. The original copies the pool
+     * to a new malloc (growing capacity by one 80-byte record); on the host
+     * the reserved slot is large enough, so keep it in place and clear the
+     * newly available record. */
+    int count = FDPS_AT(i32, A_MAN_COUNT);
+    intptr_t slot = 0x78000u;
+    FDPS_AT(u32, A_MAN_DATA) = (u32)slot;
+    memset(FDPS_PTR(void, slot + 80 * count), 0, 80);
     free(v4);
-    FDPS_AT(u32, A_MAN_DATA) = (u32)v3;
-    return (int)v3;
+    return (int)slot;
 }
 
 /* ===================================================================== */
@@ -80,11 +82,11 @@ int sub_2DD20(int a1) {
  * scene's per-step table (dword_6013C, 3 bytes/step). */
 int sub_2DE50(int a1) {
     int result = 0;
-    intptr_t base = (intptr_t)FDPS_AT(u32, 0x6013C);
+    intptr_t base = res_p(FDPS_AT(u32, 0x6013C));
     for (int i = 0; i < 16; ++i) {
-        if (FDPS_AT(u8, base + 3 * i + 3) == (u8)FDPS_AT(i32, 0x69CE8) &&
-            FDPS_AT(u8, base + 3 * i + 5) == (u8)a1) {
-            funcs_12A33(FDPS_AT(u8, base + 3 * i + 4), 0);
+        u8 *p = (u8 *)(base + 3 * i);
+        if (p[3] == (u8)FDPS_AT(i32, 0x69CE8) && p[5] == (u8)a1) {
+            funcs_12A33(p[4], 0);
         }
         result = i;
     }
@@ -118,12 +120,12 @@ int sub_109F0(int a1, int a2, int a3, int a4, int a5) {
 /* sub_25FB0 @0x25FB0 — does unit a1's class (field 32) share an attribute
  * with unit a2's class? scans 6 bytes of the class table. */
 int sub_25FB0(int a1, int a2) {
-    intptr_t v3 = (intptr_t)sub_2CFA0(a1);
-    intptr_t v4 = (intptr_t)sub_18B90(FDPS_AT(u8, v3 + 32));
-    int v6 = FDPS_AT(u8, (intptr_t)sub_18B30(a2));
+    u8 *v3 = FDPS_PTR(u8, sub_2CFA0(a1));   /* sub_2CFA0 returns LINEAR addr */
+    intptr_t v4 = res_p((u32)sub_18B90(v3[32]));
+    int v6 = *(u8 *)(intptr_t)res_p((u32)sub_18B30(a2));
     for (int i = 0; ; ++i) {
         if (i >= 6) return 0;
-        if (FDPS_AT(u8, i + v4) == v6) break;
+        if (*(u8 *)(v4 + i) == v6) break;
     }
     return 1;
 }
@@ -134,13 +136,13 @@ int sub_25FB0(int a1, int a2) {
 int sub_26040(int a1, int a2) {
     intptr_t v5 = (intptr_t)sub_2CFA0(a1);
     intptr_t v4 = (intptr_t)sub_2CFA0(a1);
-    int v7 = FDPS_AT(u8, (intptr_t)sub_18B30(FDPS_AT(u8, v4 + 2 * a2 + 11)));
+    int v7 = *(u8 *)(intptr_t)res_p((u32)sub_18B30(FDPS_AT(u8, v4 + 2 * a2 + 11)));
     for (int i = 0; i < 8; ++i) {
         if ((FDPS_AT(u8, v5 + 2 * i + 10) & 0x40) != 0) {
-            intptr_t v2 = (intptr_t)sub_18B30(FDPS_AT(u8, v5 + 2 * i + 11));
-            if (FDPS_AT(u8, v2) != 0 &&
-                ((v7 <= 21 && (unsigned char)FDPS_AT(u8, v2) <= 0x15u) ||
-                 (v7 > 21 && (unsigned char)FDPS_AT(u8, v2) > 0x15u)))
+            intptr_t v2 = res_p((u32)sub_18B30(FDPS_AT(u8, v5 + 2 * i + 11)));
+            if (*(u8 *)v2 != 0 &&
+                ((v7 <= 21 && (unsigned char)*(u8 *)v2 <= 0x15u) ||
+                 (v7 > 21 && (unsigned char)*(u8 *)v2 > 0x15u)))
                 FDPS_AT(u8, v5 + 2 * i + 10) = 0;
         }
     }
@@ -182,7 +184,14 @@ int sub_2A210(const char *a1) {
 /* ===================================================================== */
 /* sub_2FBD0 @0x2FBD0 — scale-blit a tile sheet with nearest-neighbour sample.
  * Pure computation; verified against the original with Unicorn I/O fuzzing. */
-int sub_2FBD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
+static u8 *fdps_any_ptr(intptr_t v) {
+    if (v > 0 && (uint64_t)v < FDPS_MEM_SIZE)
+        return (u8 *)FDPS_PTR(void, (u32)v);
+    return (u8 *)v;
+}
+
+int sub_2FBD0(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7, int a8) {
+    u8 *src = fdps_any_ptr(a1), *dst = fdps_any_ptr(a3);
     int v12 = a5 / a7;
     if (a5 % a7 != 0) ++v12;
     int v13 = a6 / a8;
@@ -197,10 +206,10 @@ int sub_2FBD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
         if (a8 + v19 > a6) v15 = a6 - v19;
         for (int j = 0; j < v12; ++j) {
             if (a7 + v18 > a5) v14 = a5 - v18;
-            intptr_t v21 = a3;
+            intptr_t v21 = (intptr_t)dst;
             for (int k = 0; k < v15; ++k) {
                 memset((void *)(v18 + v21),
-                       FDPS_AT(u8, (intptr_t)a1 + v16 + a2 * v17), /* Hex-Rays: v16 + a2*v17 + a1 */
+                       src[v16 + a2 * v17], /* Hex-Rays: v16 + a2*v17 + a1 */
                        (size_t)v14);
                 v21 += a4;
             }
@@ -212,7 +221,7 @@ int sub_2FBD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
             }
         }
         v19 += v15;
-        a3 += a8 * a4;
+        dst += a8 * a4;
         v17 += a8;
         if (v17 >= a6) {
             v15 = a6 % a8;
@@ -227,28 +236,28 @@ int sub_2FBD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
  * `v3[0] = malloc(&loc_16480)` is a Hex-Rays quirk: v3 is EffectCtx[9] whose
  * [0] is the scratch buffer and [1..8] are the adjacent fields (cf. sub_2A920).
  * `v4[3]` is the SAF playback state passed to sub_14540. */
-int sub_1ECC0(int a1, int a2) {
+int sub_1ECC0(intptr_t a1, intptr_t a2) {
     FDPS_EffectCtx v3 = {0};
     intptr_t v4[3] = {0, 0, 0};
     int v5 = 0, v6 = 0;
-    void *scratch = malloc(64000);
+    void *scratch = fdps_malloc32(0x16480); /* original malloc(91264) */
     v3[0] = (u32)(uintptr_t)scratch;
     v3[1] = 368; v3[2] = 248; v3[3] = 24; v3[4] = 24; v3[5] = (u32)a1;
     v3[7] = 0; v3[8] = 0;
     v4[2] = (intptr_t)a1;
     sub_14540(v4, 1);
     while (v6 == 0) {
-        sub_2F080((int)(intptr_t)a2, 320, (int)(intptr_t)scratch + 8856,
+        sub_2F080(a2, 320, (intptr_t)scratch + 8856,
                   368, 320, 200);
         v3[6] = (u32)v4[0];
         sub_14140(v3, 1);
-        sub_2F080((int)(intptr_t)scratch + 8856, 368, (int)FDPS_VGA_BASE,
+        sub_2F080((intptr_t)scratch + 8856, 368, (intptr_t)FDPS_VGA_BASE,
                   320, 320, 200);
         while (v5 == FDPS_AT(i32, 0x69D64)) ;
         v5 = FDPS_AT(i32, 0x69D64);
         v6 = sub_14540(v4, 0);
     }
-    free(scratch);
+    fdps_free32(scratch);
     return v6;
 }
 
@@ -256,44 +265,56 @@ int sub_1ECC0(int a1, int a2) {
 /* sub_1E810 @0x1E810 — "TURN <n>" countdown animation around a SAF.
  * v2[13] is dword_1C250 (13 i32 offsets, machine-code verified);
  * v3 is an EffectCtx whose [5] is the Turn.saf handle (cf. sub_2A920). */
-int sub_1E810(int a1) {
+int sub_1E810(intptr_t a1) {
     static const i32 dword_1C250[13] = {
         -60, -20, 10, 35, 50, 65, 75, 80, 85, 90, 92, 91, 90
     };
     FDPS_EffectCtx v3 = {0};
     int v4, v7 = 0, v8 = 0, v9 = 0, v10 = 0, i;
-    void *v11 = malloc(86400);
+    void *v11 = fdps_malloc32(86400);
     v3[1] = 360; v3[2] = 240;
     v3[4] = 92;
     v3[5] = (u32)sub_2A210((const char *)FDPS_PTR(char, A_TURN_SAF));
     v3[0] = (u32)(uintptr_t)v11;
     for (i = 0; i < 13; ++i) {
-        sub_2F080((int)((intptr_t)a1 + 1284), 320,
-                  (int)(intptr_t)v11 + 8664, 360, 312, 192);
+        sub_2F080(a1 + 1284, 320,
+                  (intptr_t)v11 + 8664, 360, 312, 192);
+        /* ASM: var_24 aliases ctx[3] (x) and var_18 aliases ctx[6] (frame).
+         * Hex-Rays renders them as locals v4/v7; they must be stored back
+         * into the EffectCtx before sub_14140/sub_1EA50. */
         v4 = dword_1C250[i] + 20;
         v7 = 0;
+        v3[3] = (u32)v4;
+        v3[6] = (u32)v7;
         sub_14140(v3, 1);
         v4 = 300 - dword_1C250[i];
+        v3[3] = (u32)v4;
         sub_1EA50(v3);
-        sub_2F080((int)(intptr_t)v11 + 8664, 360, 656644, 320, 312, 192);
+        sub_2F080((intptr_t)v11 + 8664, 360, 656644, 320, 312, 192);
         while (v10 == FDPS_AT(i32, 0x69D64)) ;
         v10 = FDPS_AT(i32, 0x69D64);
     }
     j___delay(500);
     for (i = 10; i >= 0; --i) {
-        sub_2F080((int)((intptr_t)a1 + 1284), 320,
-                  (int)(intptr_t)v11 + 8664, 360, 312, 192);
+        sub_2F080(a1 + 1284, 320,
+                  (intptr_t)v11 + 8664, 360, 312, 192);
+        /* ASM: var_24 aliases ctx[3] (x) and var_18 aliases ctx[6] (frame).
+         * Hex-Rays renders them as locals v4/v7; they must be stored back
+         * into the EffectCtx before sub_14140/sub_1EA50. */
         v4 = dword_1C250[i] + 20;
         v7 = 0;
+        v3[3] = (u32)v4;
+        v3[6] = (u32)v7;
         sub_14140(v3, 1);
         v4 = 300 - dword_1C250[i];
+        v3[3] = (u32)v4;
         sub_1EA50(v3);
-        sub_2F080((int)(intptr_t)v11 + 8664, 360, 656644, 320, 312, 192);
+        sub_2F080((intptr_t)v11 + 8664, 360, 656644, 320, 312, 192);
         while (v10 == FDPS_AT(i32, 0x69D64)) ;
         v10 = FDPS_AT(i32, 0x69D64);
     }
     (void)v4; (void)v7; (void)v8; (void)v9;
-    free(v11);
+    fdps_free32(v11);
     return 0;
 }
 
@@ -301,10 +322,10 @@ int sub_1E810(int a1) {
 /* sub_278B0 @0x278B0 — animated face/portrait scroll during an event.
  * __CFSHL__ idioms are signed-divide compensation; dword_64390 is a
  * non-negative frame snapshot so v15=(x>>3)&1, v12=(x%16)>>2. */
-int sub_278B0(int a1, int a2, int a3, int a4, int a5) {
+int sub_278B0(intptr_t a1, intptr_t a2, int a3, int a4, int a5) {
     u8 v6[40];
     int v7, v12, v13, v14, v15, v16;
-    v16 = sub_27810(a3, (int)v6);
+    v16 = sub_27810(a3, (intptr_t)v6);
     for (;;) {
         v13 = sub_178E0();
         if (v13 <= 127) break;
@@ -321,26 +342,26 @@ int sub_278B0(int a1, int a2, int a3, int a4, int a5) {
             intptr_t v7p = (intptr_t)malloc(86400);
             intptr_t v8p = (intptr_t)malloc(64000);
             if (FDPS_AT(u8, 0x60070) != 0) {
-                sub_2F080((int)(FDPS_AT(i32, 0x63FB4) + 1284), 320,
-                          (int)v7p + 8664, 360, 312, 192);
-                memmove((void *)v8p, (void *)(intptr_t)FDPS_AT(i32, 0x63FB4), 64000);
+                sub_2F080((intptr_t)res_p(FDPS_AT(u32, 0x63FB4)) + 1284, 320,
+                          v7p + 8664, 360, 312, 192);
+                memmove((void *)v8p, (void *)(intptr_t)res_p(FDPS_AT(u32, 0x63FB4)), 64000);
             } else {
-                sub_2BCF0((int)v7p);
+                sub_2BCF0((intptr_t)v7p);
                 memset((void *)v8p, 0, 64000);
-                sub_2F080((int)v7p + 8664, 360, (int)v8p + 1284, 320, 312, 192);
+                sub_2F080(v7p + 8664, 360, v8p + 1284, 320, 312, 192);
             }
             free((void *)v7p);
             v12 = (x % 16) >> 2;
             if (v12 == 3) v12 = 1;
             intptr_t v9p = (intptr_t)malloc(576);
-            sub_2D930(FDPS_AT(i32, 0x643E0), 3, (int)v9p, 24, 0, 0, 0, 0);
+            sub_2D930(FDPS_AT(i32, 0x643E0), 3, v9p, 24, 0, 0, 0, 0);
             if (v12 < 0) v12 = 0;
             intptr_t v11p = (intptr_t)sub_2CFA0(a3);
             int v14 = (FDPS_AT(u8, 0x60070) != 0) ? a3 : FDPS_AT(u8, v11p + 2);
             int v10 = FDPS_AT(i32, 0x60138) +
                 *(i32 *)(FDPS_AT(i32, 0x60138) + 48 * v14 + 4 * v12);
-            sub_5664B(v10, (int)v9p, 24, 24, 24, 0, 0);
-            sub_2F080((int)v9p, 24, (intptr_t)a1 + 3361, 320, 24, 24);
+            sub_5664B(v10, v9p, 24, 24, 24, 0, 0);
+            sub_2F080(v9p, 24, (intptr_t)a1 + 3361, 320, 24, 24);
             sub_2F080((intptr_t)a1 + 15, 320, v8p + 15, 320, 291, 200);
             memmove(FDPS_PTR(void, FDPS_VGA_BASE), (void *)v8p, 64000);
             free((void *)v8p);
@@ -362,7 +383,7 @@ int sub_184E0(int a1) {
     int v16 = result;
     if ((FDPS_AT(u8, 0x69D08) & 0x60) != 0 && result != 96) {
         result = FDPS_AT(i16, 0x69D06);
-        intptr_t base6013C = (intptr_t)FDPS_AT(u32, 0x6013C);
+        intptr_t base6013C = res_p(FDPS_AT(u32, 0x6013C));
         if (FDPS_AT(u8, 0x640D8 + v12) == 0) {
             v11 = sub_2CFA0(a1);
             sub_20580(FDPS_AT(u8, v11 + 7));
@@ -376,11 +397,11 @@ int sub_184E0(int a1) {
                 int v10 = sub_1FF30(FDPS_AT(i32, 0x643D0), 524, 697418, 320, 208, 0, 109);
                 return sub_207F0(v10);
             } else {
-                sub_2A1C0((int)FDPS_PTR(char, 0x61600)); /* Chess.wav */
-                v14 = FDPS_AT(i16, base6013C + 3 * v12 + 84);
-                if (FDPS_AT(u8, 3 * v12 + base6013C + 83) != 0) {
-                    if (FDPS_AT(u8, 3 * v12 + base6013C + 83) == 1) {
-                        sub_207F0(FDPS_AT(u8, 3 * v12 + base6013C + 83));
+                sub_2A1C0((intptr_t)FDPS_PTR(char, 0x61600)); /* Chess.wav */
+                v14 = *(i16 *)(base6013C + 3 * v12 + 84);
+                if (*(u8 *)(3 * v12 + base6013C + 83) != 0) {
+                    if (*(u8 *)(3 * v12 + base6013C + 83) == 1) {
+                        sub_207F0(*(u8 *)(3 * v12 + base6013C + 83));
                         sub_20580(FDPS_AT(u8, v11 + 7));
                         FDPS_AT(i32, 0x64038) = v14;
                         int v8 = v14 != 0
@@ -416,7 +437,7 @@ int sub_184E0(int a1) {
                                 v15 = sub_251D0(a1, v17);
                                 sub_25C90(a1, v17);
                                 sub_25CF0(a1, v14);
-                                FDPS_AT(i16, 3 * v12 + base6013C + 84) = (i16)v15;
+                                *(i16 *)(3 * v12 + base6013C + 84) = (i16)v15;
                                 sub_20580(FDPS_AT(u8, v11 + 7));
                                 FDPS_AT(i32, 0x64034) = v15 + 201;
                                 v6 = sub_1FF30(FDPS_AT(i32, 0x643D0), 527, 697418, 320, 208, 0, 109);
@@ -445,39 +466,39 @@ int sub_25D70(int a1) {
     memmove((void *)v9, FDPS_PTR(void, FDPS_VGA_BASE), 64000);
     intptr_t v8 = (intptr_t)malloc(22499);
     intptr_t v10b = (intptr_t)malloc(10625);
-    sub_2F080((int)v10 + 15192, 320, (int)v8, 151, 151, 149);
-    sub_2F080((int)v10 + 35539, 320, (int)v10b, 125, 125, 85);
-    sub_162F0(a1, (int)v10);
-    sub_24E70(a1, 0, (int)v10 + 15192, 320);
-    sub_2A1C0((int)FDPS_PTR(char, 0x61B2C)); /* OpWin1.wav */
-    for (i = 0; i < 9; ++i) sub_16E70((int)v9, (int)v10, i);
+    sub_2F080(v10 + 15192, 320, v8, 151, 151, 149);
+    sub_2F080(v10 + 35539, 320, v10b, 125, 125, 85);
+    sub_162F0(a1, v10);
+    sub_24E70(a1, 0, v10 + 15192, 320);
+    sub_2A1C0((intptr_t)FDPS_PTR(char, 0x61B2C)); /* OpWin1.wav */
+    for (i = 0; i < 9; ++i) sub_16E70(v9, v10, i);
     for (;;) {
-        v3 = sub_25AF0(a1, 0, (int)v10, (int)v8, (u32 *)&v6);
+        v3 = sub_25AF0(a1, 0, v10, v8, (u32 *)&v6);
         v2 = v6;
         v4 = FDPS_AT(u8, (intptr_t)sub_2CFA0(a1) + 2 * v2 + 11);
         if (v3 == -1 || sub_25210(a1) == 0) break;
         if (sub_25FB0(a1, v4) != 0) {
-            sub_2A1C0((int)FDPS_PTR(char, 0x61B44)); /* Equip.wav */
+            sub_2A1C0((intptr_t)FDPS_PTR(char, 0x61B44)); /* Equip.wav */
             sub_26040(a1, v6);
             sub_24D40(a1);
-            sub_2F080((int)v10b, 125, (int)v10 + 35539, 320, 125, 85);
-            sub_162F0(a1, (int)v10);
+            sub_2F080(v10b, 125, v10 + 35539, 320, 125, 85);
+            sub_162F0(a1, v10);
         }
     }
-    sub_168D0((int)v10, (int)v9);
+    sub_168D0(v10, v9);
     free((void *)v10);
     free((void *)v8);
     free((void *)v10b);
     (void)v7_sel;
-    return (int)(intptr_t)v9; /* original returns free(v9) */
+    return (int)v9; /* original returns free(v9) */
 }
 
 /* ===================================================================== */
 /* sub_28100 @0x28100 — actor portrait selection loop (arrow/scroll keys). */
-int sub_28100(int a1, int a2, int a3, int *a4, int *a5) {
+int sub_28100(int a1, intptr_t a2, intptr_t a3, int *a4, int *a5) {
     u8 v6[40];
     int v7, v8, v9, v10, v11, v12;
-    v8 = sub_27810(a1, (int)v6);
+    v8 = sub_27810(a1, (intptr_t)v6);
     v11 = sub_2CFA0(a1);
     v9 = FDPS_AT(u8, v11 + 2);
     do {
@@ -494,8 +515,8 @@ int sub_28100(int a1, int a2, int a3, int *a4, int *a5) {
                 if (v8 - 1 > *a5 && *a4 + 8 <= ++*a5) *a4 = *a5 - 7;
             }
             if (v7 != 28 && v7 != 57) break;
-            v12 = sub_18BC0((unsigned char)v6[*a5]);
-            v10 = FDPS_AT(u8, v12 + 5);
+            v12 = (int)(intptr_t)res_p((u32)sub_18BC0((unsigned char)v6[*a5]));
+            v10 = *(u8 *)(intptr_t)(v12 + 5);
             if (FDPS_AT(i16, v11 + 68) >= v10) return 1;
         }
     } while (v7 != 1 && v7 != 83);
@@ -508,7 +529,7 @@ int sub_28100(int a1, int a2, int a3, int *a4, int *a5) {
  * are the same verbatim expressions as sub_2B870. */
 int sub_2B280(int a1, int a2, u8 *a3) {
     intptr_t v4 = 0, v5, i, v7 = 0, v8 = 0, v9, v10, v11, v12, v13, v14, v16 = 0;
-    intptr_t v17 = (intptr_t)sub_56509();
+    intptr_t v17 = 0x70006; /* LAST-KEY cell as linear address (sub_56509 origin) */
     char v21 = 0, v18;
     int v12w = 24 * (int)FDPS_AT(i16, (intptr_t)FDPS_AT(u32, 0x60144));
     int v13w = 24 * (int)FDPS_AT(i16, (intptr_t)FDPS_AT(u32, 0x60144) + 2);
@@ -538,10 +559,10 @@ int sub_2B280(int a1, int a2, u8 *a3) {
                         sub_109B0(i) == 0) v21 = 1;
                 }
                 if (v21 == 0) {
-                    intptr_t v14p = (intptr_t)sub_18B60(
-                        FDPS_AT(u8, (intptr_t)FDPS_AT(u32, A_MAN_DATA) + 80 * v10t + 32) + 1);
+                    intptr_t v14p = res_p((u32)sub_18B60(
+                        FDPS_AT(u8, (intptr_t)FDPS_AT(u32, A_MAN_DATA) + 80 * v10t + 32) + 1));
                     sub_2B790(FDPS_AT(i32, 0x69CD4) / 24, FDPS_AT(i32, 0x69CCC) / 24);
-                    if (FDPS_AT(u8, v14p + FDPS_AT(u8, 0x69D09)) < 0x14u) return 1;
+                    if (*(u8 *)(v14p + FDPS_AT(u8, 0x69D09)) < 0x14u) return 1;
                 }
             } else if (a1 != 5) {
                 sub_2B790(FDPS_AT(i32, 0x69CD4) / 24, FDPS_AT(i32, 0x69CCC) / 24);
@@ -559,16 +580,16 @@ int sub_2B280(int a1, int a2, u8 *a3) {
         if (v11 == 0 || v11 > 5) {
             if (key == 72 && FDPS_AT(i32, 0x69CCC) >= 24) {
                 FDPS_AT(i32, 0x69CCC) -= 24;
-                sub_2A1C0((int)FDPS_PTR(char, A_BEEP_WAV));
+                sub_2A1C0((intptr_t)FDPS_PTR(char, A_BEEP_WAV));
             } else if (key == 80 && v13w - 24 > FDPS_AT(i32, 0x69CCC)) {
                 FDPS_AT(i32, 0x69CCC) += 24;
-                sub_2A1C0((int)FDPS_PTR(char, A_BEEP_WAV));
+                sub_2A1C0((intptr_t)FDPS_PTR(char, A_BEEP_WAV));
             } else if (key == 75 && FDPS_AT(i32, 0x69CD4) >= 24) {
                 FDPS_AT(i32, 0x69CD4) -= 24;
-                sub_2A1C0((int)FDPS_PTR(char, A_BEEP_WAV));
+                sub_2A1C0((intptr_t)FDPS_PTR(char, A_BEEP_WAV));
             } else if (key == 77 && v12w - 24 > FDPS_AT(i32, 0x69CD4)) {
                 FDPS_AT(i32, 0x69CD4) += 24;
-                sub_2A1C0((int)FDPS_PTR(char, A_BEEP_WAV));
+                sub_2A1C0((intptr_t)FDPS_PTR(char, A_BEEP_WAV));
             }
         }
         int v20 = FDPS_AT(i32, 0x69CD4) - FDPS_AT(i32, 0x69CE4);
@@ -587,46 +608,47 @@ int sub_2B280(int a1, int a2, u8 *a3) {
 /* sub_27BF0 @0x27BF0 — choose an interact target from a radial menu. */
 int sub_27BF0(int a1) {
     u8 v2[100], v3[100], v4[40];
-    int v5, v6 = 0, v7 = 0, i, v9, v10, v11, v13, v14, v17, v18;
+    int v5, v6 = 0, v7 = 0, i, v9, v11, v13, v14, v17, v18;
+    intptr_t v10;
     u8 *v12, *v15, *v16;
     do {
-        v10 = (int)sub_16830();
+        v10 = (intptr_t)sub_16830();
         intptr_t v13p = (intptr_t)malloc(64000);
         memmove((void *)v13p, FDPS_PTR(void, FDPS_VGA_BASE), 64000);
         intptr_t v11p = (intptr_t)malloc(22499);
-        sub_2F080(v10 + 15192, 320, (int)v11p, 151, 151, 149);
+        sub_2F080(v10 + 15192, 320, v11p, 151, 151, 149);
         sub_162F0(a1, v10);
         sub_276C0(a1, v6, v7, v10 + 15192, 320);
         v12 = (u8 *)sub_2CFA0(a1);
         v14 = v12[2];
-        for (i = 0; i < 9; ++i) sub_16E70((int)v13p, v10, i);
-        v5 = sub_28100(a1, v10, (int)v11p, &v6, &v7);
-        sub_168D0(v10, (int)v13p);
+        for (i = 0; i < 9; ++i) sub_16E70(v13p, v10, i);
+        v5 = sub_28100(a1, v10, v11p, &v6, &v7);
+        sub_168D0(v10, v13p);
         free((void *)v10); free((void *)v11p); free((void *)v13p);
         if (v5 == -1) return -1;
-        sub_27810(a1, (int)v4);
-        v16 = (u8 *)sub_18BC0((unsigned char)v4[v7]);
+        sub_27810(a1, (intptr_t)v4);
+        v16 = (u8 *)res_p((u32)sub_18BC0((unsigned char)v4[v7]));
         FDPS_AT(i32, 0x69CD0) = v16[4] + 2;
         v17 = v16[3];
         if (v17 != 0) {
             v18 = sub_11E50(FDPS_AT(i32, 0x69CD4) / 24, FDPS_AT(i32, 0x69CCC) / 24,
-                            (int)v3, v17, 0, v16[6]);
+                            (intptr_t)v3, v17, 0, v16[6]);
             v5 = sub_2B280(v16[6], v18, v3);
             sub_10B20();
             if (v17 <= 15) {
                 v18 = sub_11E50(FDPS_AT(i32, 0x69CD4) / 24, FDPS_AT(i32, 0x69CCC) / 24,
-                                (int)v3, v16[4], 0, v16[6]);
+                                (intptr_t)v3, v16[4], 0, v16[6]);
             } else {
                 v15 = (u8 *)sub_2CFA0(a1);
                 v18 = sub_13670(FDPS_AT(i32, 0x69CD4) / 24, FDPS_AT(i32, 0x69CCC) / 24,
-                                (int)v3, v15[0], v15[1], v17 - 16, 1);
-                sub_2A1C0((int)FDPS_PTR(char, 0x61600)); /* Chess.wav */
+                                (intptr_t)v3, v15[0], v15[1], v17 - 16, 1);
+                sub_2A1C0((intptr_t)FDPS_PTR(char, 0x61600)); /* Chess.wav */
             }
         } else {
             v17 = FDPS_AT(i32, 0x69CD0) - 2;
             FDPS_AT(i32, 0x69CD0) = 1;
             v18 = sub_11E50(FDPS_AT(i32, 0x69CD4) / 24, FDPS_AT(i32, 0x69CCC) / 24,
-                            (int)v3, v17, 0, 0);
+                            (intptr_t)v3, v17, 0, 0);
             v5 = 4;
             if (v18 == 0) v5 = 5;
             v5 = sub_2B280(v5, 0, v3);
@@ -664,32 +686,26 @@ int sub_27BF0(int a1) {
 /* ===================================================================== */
 /* sub_25280 @0x25280 — main interaction menu (talk / item / equip / drop). */
 int sub_25280(int a1) {
-    int v1, v2, v3, v4, v5, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18,
+    int v1, v2, v3, v4, v5, v12, v13, v14, v15, v16, v17, v18,
         v19, v20, v22, v23, v26, v27 = -1, i;
     u8 v6[52];
-    u32 v7[4];
+    u32 v7[4] = {7, FDPS_AT(i32, 0x24D20 + 4), FDPS_AT(i32, 0x24D20 + 8),
+                 FDPS_AT(i32, 0x24D20 + 12)};
+    int vflags[4] = {0, FDPS_AT(i32, 0x24D30 + 4), FDPS_AT(i32, 0x24D30 + 8),
+                     FDPS_AT(i32, 0x24D30 + 12)};
     u8 v28;
     u8 *v21, *v24;
-    intptr_t v7base = 0x24D20, v9base = 0x24D30;
-    v7[0] = 7;
-    v7[1] = FDPS_AT(i32, v7base + 4);
-    v7[2] = FDPS_AT(i32, v7base + 8);
-    v7[3] = FDPS_AT(i32, v7base + 12);
-    int v8 = 0;
-    v9 = FDPS_AT(i32, v9base + 4);
-    v10 = FDPS_AT(i32, v9base + 8);
-    v11 = FDPS_AT(i32, v9base + 12);
     (void)v1; (void)v2; (void)v3; (void)v4; (void)v5;
     for (;;) {
         if (sub_25210(a1) == 0) return v27;
         v23 = sub_11E50(FDPS_AT(i32, 0x69CD4) / 24, FDPS_AT(i32, 0x69CCC) / 24,
                         0, 1, 1, 3);
         sub_10B20();
-        if (v23 == 0) v9 = 1;
-        v26 = sub_160D0((int)&v8);
-        sub_16120((int)v7, (int)&v8, v26);
-        v12 = sub_161F0((int)v7, (int)v7, &v8, &v26);
-        sub_161A0((int)v7, (int)&v8, v26);
+        if (v23 == 0) vflags[1] = 1;
+        v26 = sub_160D0((intptr_t)vflags);
+        sub_16120((intptr_t)v7, (intptr_t)vflags, v26);
+        v12 = sub_161F0(0, (intptr_t)v7, vflags, &v26);
+        sub_161A0((intptr_t)v7, (intptr_t)vflags, v26);
         sub_2BC40();
         v13 = FDPS_AT(i32, 0x69CD4);
         v14 = FDPS_AT(i32, 0x69CCC);
@@ -701,21 +717,21 @@ int sub_25280(int a1) {
                 if (v12 != -1) {
                     v5 = v26;
                     v12 = FDPS_AT(u8, sub_2CFA0(a1) + 2 * v5 + 11);
-                    v24 = (u8 *)sub_18B30(v12);
+                    v24 = (u8 *)res_p((u32)sub_18B30(v12));
                     FDPS_AT(i32, 0x69CD0) = v24[18] + 2;
                     v28 = v24[13] == 28;
                     v16 = v24[16];
                     v15 = sub_11E50(FDPS_AT(i32, 0x69CD4) / 24, FDPS_AT(i32, 0x69CCC) / 24,
-                                    (int)v6, v16, v28, v24[21]);
+                                    (intptr_t)v6, v16, v28, v24[21]);
                     v12 = sub_2B280(v24[21], v15, v6);
                     sub_10B20();
                     FDPS_AT(i32, 0x69CD0) = 1;
                     if (v16 <= 15)
                         v15 = sub_11E50(FDPS_AT(i32, 0x69CD4) / 24, FDPS_AT(i32, 0x69CCC) / 24,
-                                        (int)v6, v24[18], 0, v24[21]);
+                                        (intptr_t)v6, v24[18], 0, v24[21]);
                     else
                         v15 = sub_13670(FDPS_AT(i32, 0x69CD4) / 24, FDPS_AT(i32, 0x69CCC) / 24,
-                                        (int)v6, v13 / 24, v14 / 24, v16 - 16, 1);
+                                        (intptr_t)v6, v13 / 24, v14 / 24, v16 - 16, 1);
                     sub_10B20();
                     if (v24[13] == 28 || v24[13] == 25) {
                         v22 = sub_2CFA0(a1);
@@ -790,32 +806,44 @@ int sub_25280(int a1) {
 
 /* ===================================================================== */
 /* sub_1EAD0 @0x1EAD0 — load+fade a phase SAF (enemy/player intro). */
-int sub_1EAD0(int a1) {
-    intptr_t v3 = (intptr_t)sub_2A110((const char *)FDPS_PTR(char, 0x60128),
-                                      (const char *)FDPS_PTR(char, a1));
+intptr_t sub_1EAD0(intptr_t a1) {
+    const char *saf_name = (a1 > 0 && (uint64_t)a1 < FDPS_MEM_SIZE)
+                         ? (const char *)FDPS_PTR(char, (u32)a1)
+                         : (const char *)a1;
+    char nm[64];
+    snprintf(nm, sizeof nm, "%s", saf_name);
+    intptr_t v3 = (intptr_t)sub_2A110((const char *)FDPS_PTR(char, 0x60128), nm);
     intptr_t v2 = (intptr_t)malloc(64000), v4 = (intptr_t)malloc(64000);
     memmove((void *)v2, FDPS_PTR(void, FDPS_VGA_BASE), 64000);
     memmove((void *)v4, FDPS_PTR(void, FDPS_VGA_BASE), 64000);
     int v7 = 0, i, j;
     for (i = 1; i < 6; ++i) {
-        sub_2FDA0((int)v2, 320, (int)FDPS_VGA_BASE, 320, 320, 200,
-                  (int)(intptr_t)FDPS_PTR(void, 0x653F0),
-                  (int)(intptr_t)FDPS_PTR(void, 0x643F0), 0, i);
+        sub_2FDA0(v2, 320, FDPS_VGA_BASE, 320, 320, 200,
+                  (intptr_t)FDPS_PTR(void, 0x653F0),
+                  (intptr_t)FDPS_PTR(void, 0x643F0), 0, i);
         while ((fdps_platform_inp(986) & 8) == 0) ;
         while ((fdps_platform_inp(986) & 8) != 0) ;
         while (v7 == FDPS_AT(i32, 0x69D64)) ;
         v7 = FDPS_AT(i32, 0x69D64);
     }
     memmove((void *)v2, FDPS_PTR(void, FDPS_VGA_BASE), 64000);
-    if (strcmp((const char *)FDPS_PTR(char, a1),
-               (const char *)FDPS_PTR(char, 0x617C0)) == 0)
-        sub_1E810((int)v2);
-    sub_1ECC0((int)v3, (int)v2);
+    /* Original sub_2A110 uppercased the input string in place; our DE-GUEST
+     * version does not, so compare the uppercased copy to "PLYPHASE.SAF". */
+    {
+        char up[64];
+        snprintf(up, sizeof up, "%s", saf_name);
+        char *u = up;
+        for (char *q = u; *q; ++q)
+            if (*q >= 'a' && *q <= 'z') *q = (char)(*q - 'a' + 'A');
+        if (strcmp(u, (const char *)FDPS_PTR(char, 0x617C0)) == 0)
+            sub_1E810(v2);
+    }
+    sub_1ECC0(v3, v2);
     free((void *)v2);
     for (j = 5; j > 0; --j) {
-        sub_2FDA0((int)v4, 320, (int)FDPS_VGA_BASE, 320, 320, 200,
-                  (int)(intptr_t)FDPS_PTR(void, 0x653F0),
-                  (int)(intptr_t)FDPS_PTR(void, 0x643F0), 0, j);
+        sub_2FDA0(v4, 320, FDPS_VGA_BASE, 320, 320, 200,
+                  (intptr_t)FDPS_PTR(void, 0x653F0),
+                  (intptr_t)FDPS_PTR(void, 0x643F0), 0, j);
         while ((fdps_platform_inp(986) & 8) == 0) ;
         while ((fdps_platform_inp(986) & 8) != 0) ;
         while (v7 == FDPS_AT(i32, 0x69D64)) ;
@@ -887,10 +915,9 @@ int sub_12B20(void) {
 /* sub_30A30 @0x30A30 — scene-pack reload / disk-swap prompt.
  * The original checks Pack.vfs; byte_60008 gates the multi-CD path. */
 int sub_30A30(int a1, int a2) {
-    static const u8 dword_30230[60] = {0}; /* per-scene pack table, filled at runtime */
     int v2, i, v4, v5, v6, v7, v8, v15, v13 = 0;
-    char v10[60], v11[20];
-    memcpy(v10, dword_30230, sizeof v10);
+    char v10[60], v11[64];
+    memcpy(v10, FDPS_PTR(void, 0x30230), sizeof v10); /* per-scene pack table */
     int v14 = 0;
     v2 = sub_3C217();
     while (v14 == 0) {
@@ -900,12 +927,23 @@ int sub_30A30(int a1, int a2) {
             if (v4 == 0) break;
             v4 = fdps_getch();
         }
-        sprintf(v11, "%s\\Pack.vfs", (const char *)FDPS_PTR(char, 0x643E8));
-        v2 = access(v11, 0);
+        /* PLATFORM-PATCH: DOS path "<root>\Pack.vfs" -> host path. Disk.no
+         * root is ".", so use bare "Pack.vfs"; also check existence with the
+         * case-insensitive host opener instead of access(). */
+        {
+            const char *root = (const char *)FDPS_PTR(char, 0x643E8);
+            if (strcmp(root, ".") == 0 || root[0] == 0)
+                snprintf(v11, sizeof v11, "Pack.vfs");
+            else
+                snprintf(v11, sizeof v11, "%s/Pack.vfs", root);
+            FILE *pf = fdps_fopen_ci(v11, "rb");
+            v2 = pf ? 0 : -1;
+            if (pf) fclose(pf);
+        }
         v15 = v2 & 0xFF;
         if ((v15 & 0xFF) == 0) {
             intptr_t v12 = (intptr_t)sub_2A110(v11, (const char *)FDPS_PTR(char, 0x61EC8));
-            v2 = FDPS_AT(u8, v12) - 48;
+            v2 = *(u8 *)(intptr_t)v12 - 48; /* sub_2A110 returns real ptr */
             v13 = v2;
         }
         if (v15 != 0 && a1 >= 18 || a1 >= 18 && v13 == 1) {
@@ -1121,7 +1159,7 @@ static int call_3B760(void) { sub_3B760(); return 0; }
 /* ===================================================================== */
 /* sub_15CF0 @0x15CF0 — interaction selector (walk/talk/item/equip).
  * Full state machine, source: ../analysis/decomp/015CF0.c verbatim. */
-int sub_15CF0(int a1, int a2, int *a3, int a4) {
+int sub_15CF0(int a1, intptr_t a2, int *a3, int a4) {
     int i, v8, v10, v11, v12, v13, v15, v16, v17, v18, v19, v20, v21, v22, v23 = -1;
     u8 *v14;
     u8 v9[32];
@@ -1136,9 +1174,9 @@ int sub_15CF0(int a1, int a2, int *a3, int a4) {
                 *a3 = 1;
             } else {
                 v12 = sub_251D0(a1, v11);
-                intptr_t v13p = (intptr_t)sub_18B30(v12);
-                v16 = FDPS_AT(u8, v13p + 11);
-                v17 = FDPS_AT(u8, v13p + 12);
+                intptr_t v13p = res_p((u32)sub_18B30(v12));
+                v16 = *(u8 *)(v13p + 11);
+                v17 = *(u8 *)(v13p + 12);
                 if (sub_11E50(FDPS_AT(i32, 0x69CD4) / 24, FDPS_AT(i32, 0x69CCC) / 24,
                               0, v17, v16, 0) == 0)
                     *a3 = 1;
@@ -1151,9 +1189,9 @@ int sub_15CF0(int a1, int a2, int *a3, int a4) {
             for (i = 0; i < 4; ++i) { if (a3[i] == 0) break; }
             v8 = (i >= 4) ? -1 : i;
             v21 = v8;
-            sub_16120(a2, (int)(intptr_t)a3, v8);
-            v10 = ((int(*)(int,int*,int*))sub_161F0)(a2, a3, &v21); /* 3 real args; header overstates */
-            sub_161A0(a2, (int)(intptr_t)a3, v21);
+            sub_16120(a2, (intptr_t)a3, v8);
+            v10 = sub_161F0(0, a2, a3, &v21);
+            sub_161A0(a2, (intptr_t)a3, v21);
             sub_2BC40();
             if (v10 == -1) return v23;
             if (v21 != 0) break;
@@ -1161,16 +1199,16 @@ int sub_15CF0(int a1, int a2, int *a3, int a4) {
             v19 = FDPS_AT(i32, 0x69CCC);
             v14 = (u8 *)malloc(100);
             v12 = sub_11E50(FDPS_AT(i32, 0x69CD4) / 24, FDPS_AT(i32, 0x69CCC) / 24,
-                            (int)v14, v17, v16, 0);
+                            (intptr_t)v14, v17, v16, 0);
             FDPS_AT(i32, 0x69CD0) = 1;
             v10 = sub_2B280(0, v12, v14);
             sub_10B20();
-            free(v14); sub_56523((int)(intptr_t)v14);
+            free(v14); sub_56523(0);
             if (v10 != -1) {
                 v20 = sub_2D830();
                 sub_1C2B0(a1, v20);
                 sub_18D50(a1, v20);
-                v22 = sub_26150((int)v9);
+                v22 = sub_26150((intptr_t)v9);
                 sub_1D690(); /* Hex-Rays shows arg; asm: no push */
                 FDPS_AT(i32, 0x69CEC) = 15 * FDPS_AT(i32, 0x69CEC) / 10;
                 sub_1DD00(a1);
@@ -1206,7 +1244,7 @@ int sub_1E3C0(void) {
     char v22 = 0;
     FDPS_AT(u8, 0x60159) = 0;
     intptr_t scratch = (intptr_t)malloc(86400);
-    sub_2BCF0((int)scratch);
+    sub_2BCF0((intptr_t)scratch);
     for (i = 0; i < FDPS_AT(i32, A_MAN_COUNT); ++i) {
         intptr_t v7p = (intptr_t)sub_2CFA0(i);
         v18 = FDPS_AT(i16, v7p + 64);
@@ -1218,14 +1256,14 @@ int sub_1E3C0(void) {
             v19 = v11 / 5 + v18;
             if (v19 > v11) v19 = FDPS_AT(i16, v7p + 66);
             FDPS_AT(i16, v7p + 64) = (i16)v19;
-            sub_1EDE0((int)scratch, i, 65280, 3);
+            sub_1EDE0((intptr_t)scratch, i, 65280, 3);
             v22 = 1;
         }
     }
     while ((fdps_platform_inp(986) & 8) == 0) ;
     while ((fdps_platform_inp(986) & 8) != 0) ;
-    sub_2F080((int)scratch + 8664, 360, 656644, 320, 312, 192);
-    if (v22 != 0) sub_2A1C0((int)FDPS_PTR(char, 0x61598)); /* aRestWav_0 */
+    sub_2F080(scratch + 8664, 360, 656644, 320, 312, 192);
+    if (v22 != 0) sub_2A1C0((intptr_t)FDPS_PTR(char, 0x61598)); /* aRestWav_0 */
     j___delay(40);
     free((void *)scratch);
     sub_2BC40();
@@ -1234,7 +1272,7 @@ int sub_1E3C0(void) {
     if (FDPS_AT(i32, 0x69DA0) == 0) {
         result = sub_12B20();
         if (FDPS_AT(i32, 0x69DA0) == 0) {
-            v1 = sub_1EAD0((int)FDPS_PTR(char, A_ENYPHASE_SAF));
+            v1 = sub_1EAD0((intptr_t)FDPS_PTR(char, A_ENYPHASE_SAF));
             sub_2D8E0(); /* arg v1 discarded per asm */
             sub_2DE50(0);
             result = sub_1FA00(0);
@@ -1243,7 +1281,7 @@ int sub_1E3C0(void) {
                 result = sub_12960();
                 if (FDPS_AT(i32, 0x69DA0) == 0) {
                     ++FDPS_AT(i32, 0x69CE8);
-                    v2 = sub_1EAD0((int)FDPS_PTR(char, A_PLYPHASE_SAF));
+                    v2 = sub_1EAD0((intptr_t)FDPS_PTR(char, A_PLYPHASE_SAF));
                     FDPS_AT(i32, 0x69CD0) = 0;
                     sub_2D8E0(); /* arg v2 discarded per asm */
                     sub_30A30(FDPS_AT(i32, 0x69CF4), 0);
@@ -1301,29 +1339,27 @@ int sub_1E3C0(void) {
 /* sub_15460 @0x15460 — full NPC dialogue interaction.
  * Source: ../analysis/decomp/015460.c verbatim. */
 int sub_15460(int a1) {
-    int v1, v2, v4 = 3, v5, v6, v7, v8 = 0, v9, v10, v11, v12, v15, v16, v17,
-        v18, v19, v20, v21 = 0;
+    int v1, v2, v12, v15, v16, v17, v18, v19, v20, v21 = 0;
+    int vdir[4] = {3, FDPS_AT(i32, 0x14710 + 4), FDPS_AT(i32, 0x14710 + 8),
+                   FDPS_AT(i32, 0x14710 + 12)};
+    int vflags[4] = {0, FDPS_AT(i32, 0x14720 + 4), FDPS_AT(i32, 0x14720 + 8),
+                     FDPS_AT(i32, 0x14720 + 12)};
     u8 *v13, *v14;
-    v5 = FDPS_AT(i32, 0x14710 + 4);
-    v6 = FDPS_AT(i32, 0x14710 + 8);
-    v7 = FDPS_AT(i32, 0x14710 + 12);
-    v9 = FDPS_AT(i32, 0x14720 + 4);
-    v10 = FDPS_AT(i32, 0x14720 + 8);
-    v11 = FDPS_AT(i32, 0x14720 + 12);
-    v14 = (u8 *)(intptr_t)sub_2CFA0(a1);
+    v14 = FDPS_PTR(u8, sub_2CFA0(a1));
     v19 = v14[59];
     v13 = (u8 *)malloc(v19 ? v19 : 1);
     v20 = v14[32];
     FDPS_AT(i32, 0x6015C) = 20;
     while (v21 == 0) {
-        sub_2DD20(v4);
-        v14 = (u8 *)(intptr_t)sub_2CFA0(a1);
+        sub_2DD20(vdir[0]);
+        v14 = FDPS_PTR(u8, sub_2CFA0(a1));
         FDPS_AT(i32, 0x69D90) = 255;
         v12 = sub_18B60(v20 + 1);
+        u8 *terr_tbl = (u8 *)res_p((u32)v12);
         sub_10B90(1);
         v16 = FDPS_AT(i32, 0x69CD4) / 24;
         v17 = FDPS_AT(i32, 0x69CCC) / 24;
-        sub_10DE0((u8 *)(intptr_t)v12, v16, v17, v19);
+        sub_10DE0(terr_tbl, v16, v17, v19);
         sub_118F0(a1, 1);
         v15 = sub_2B280(4, 0, NULL);
         sub_10B20();
@@ -1333,7 +1369,7 @@ int sub_15460(int a1) {
         } else {
             FDPS_AT(u8, 0x60159) = 0;
             sub_10B90(1);
-            sub_10DE0((u8 *)(intptr_t)v12, v16, v17, v19);
+            sub_10DE0(terr_tbl, v16, v17, v19);
             v18 = sub_11460(v16, v17, v13,
                             FDPS_AT(i32, 0x69CD4) / 24, FDPS_AT(i32, 0x69CCC) / 24, 0);
             sub_10B20();
@@ -1341,17 +1377,17 @@ int sub_15460(int a1) {
             v1 = sub_2D550(24 * v16, 24 * v17);
             if (v18 != 0 && v18 != -1) {
                 v2 = v14[8];
-                if (v2 != 7) { v2 = v14[8]; if (v2 != 3) v9 = 1; }
+                if (v2 != 7) { v2 = v14[8]; if (v2 != 3) vflags[1] = 1; }
                 sub_56523(v2);
-                sub_2D060(a1, (int)v13, v18);
+                sub_2D060(a1, (intptr_t)v13, v18);
                 FDPS_AT(u8, 0x60159) = 1;
-                v15 = sub_15CF0(a1, (int)(intptr_t)&v4, &v8, 1);
+                v15 = sub_15CF0(a1, (intptr_t)vdir, vflags, 1);
                 if (v15 != -1 || FDPS_AT(i32, 0x60004) != 0) {
                     sub_119B0(a1);
                     sub_2DDC0(*v14, v14[1], 1);
                     v21 = 1;
                 } else {
-                    v14 = (u8 *)(intptr_t)(FDPS_AT(u32, A_MAN_DATA) + 80 * a1);
+                    v14 = FDPS_PTR(u8, FDPS_AT(u32, A_MAN_DATA) + 80 * a1);
                     *v14 = (u8)v16;
                     v14[1] = (u8)v17;
                     FDPS_AT(i32, 0x69CD0) = 1;
@@ -1359,10 +1395,10 @@ int sub_15460(int a1) {
                 }
                 FDPS_AT(u8, 0x60159) = 1;
             } else if (v18 == 0) {
-                v9 = 0;
+                vflags[1] = 0;
                 sub_56523(v1);
                 FDPS_AT(u8, 0x60159) = 1;
-                v15 = sub_15CF0(a1, (int)(intptr_t)&v4, &v8, 0);
+                v15 = sub_15CF0(a1, (intptr_t)vdir, vflags, 0);
                 if (v15 == -1) {
                     FDPS_AT(i32, 0x69CD0) = 1;
                     if (FDPS_AT(i32, 0x60004) != 0) {
@@ -1403,7 +1439,7 @@ int sub_1FA00_impl(int a1) {
             FDPS_AT(i32, 0x69CD0) = 0;
             sub_2D7E0(i);
             v9[0] = (u8)i;
-            sub_26DD0(1, (int)v9, (const char *)FDPS_PTR(char, 0x617DC));
+            sub_26DD0(1, (intptr_t)v9, (const char *)FDPS_PTR(char, 0x617DC));
             sub_1F4E0(FDPS_AT(i32, 0x64038), 0, i);
             sub_1F310();
             FDPS_AT(i32, 0x69CD0) = 1;
@@ -1441,47 +1477,47 @@ int sub_16A90(int a1) {
         FDPS_AT(u8, 0x63FB8) = FDPS_AT(u8, 0x60159);
         FDPS_AT(u8, 0x60159) = 0;
         if (FDPS_AT(u8, 0x60070) == 0) sub_2BC40();
-        sub_2A1C0((int)FDPS_PTR(char, A_OPWIN1_WAV));
+        sub_2A1C0((intptr_t)FDPS_PTR(char, A_OPWIN1_WAV));
         intptr_t v6m = (intptr_t)malloc(64000);
         memmove((void *)v6m, FDPS_PTR(void, FDPS_VGA_BASE), 64000);
         intptr_t v8m = (intptr_t)malloc(22499);
-        sub_2F080((int)v5 + 15192, 320, (int)v8m, 151, 151, 149);
-        sub_162F0(a1, (int)v5);
-        sub_24E70(a1, 0xFFFFFFFFu, (int)v5 + 15192, 320);
+        sub_2F080(v5 + 15192, 320, v8m, 151, 151, 149);
+        sub_162F0(a1, v5);
+        sub_24E70(a1, 0xFFFFFFFFu, v5 + 15192, 320);
         intptr_t v7p = (intptr_t)sub_2CFA0(a1);
         v10 = FDPS_AT(u8, v7p + 2);
-        for (i = 0; i < 9; ++i) sub_16E70((int)v6m, (int)v5, i);
-        sub_170B0((int)v5, v10, 1, 0);
-        v2 = sub_27810(a1, (int)v4);
+        for (i = 0; i < 9; ++i) sub_16E70(v6m, v5, i);
+        sub_170B0(1, v5, v10, 1);
+        v2 = sub_27810(a1, (intptr_t)v4);
         v11 = v2;
         if (v2 != 0) {
             for (i = 2; i < 12; i += 2) {
-                sub_2FBD0((int)v5 + 15192, 320, 670552, 320, 151, 149, i, i);
+                sub_2FBD0(v5 + 15192, 320, 670552, 320, 151, 149, i, i);
                 while ((fdps_platform_inp(986) & 8) == 0) ;
                 while ((fdps_platform_inp(986) & 8) != 0) ;
             }
-            sub_2F080((int)v8m, 151, (int)v5 + 15192, 320, 151, 149);
-            sub_276C0(a1, 0, -1, (int)v5 + 15192, 320);
+            sub_2F080(v8m, 151, v5 + 15192, 320, 151, 149);
+            sub_276C0(a1, 0, -1, v5 + 15192, 320);
             for (i = 11; i >= 1; i -= 2) {
-                sub_2FBD0((int)v5 + 15192, 320, 670552, 320, 151, 149, i, i);
+                sub_2FBD0(v5 + 15192, 320, 670552, 320, 151, 149, i, i);
                 while ((fdps_platform_inp(986) & 8) == 0) ;
                 while ((fdps_platform_inp(986) & 8) != 0) ;
             }
-            sub_278B0((int)v5, (int)v8m, a1, 0, -1);
+            sub_278B0(v5, v8m, a1, 0, -1);
             if (v11 > 8) {
-                sub_276C0(a1, 8, -1, (int)v8m, 151);
+                sub_276C0(a1, 8, -1, v8m, 151);
                 for (i = 1; i < 16; i += 2) {
-                    sub_2FFC0((int)v8m, 151, (int)v5 + 15192, 320, 670552, 320,
-                              151, 149, FDPS_AT(i32, 0x653F0),
-                              FDPS_AT(u8, 0x643F0), i);
+                    sub_2FFC0(v8m, 151, v5 + 15192, 320, 670552, 320,
+                              151, 149, (intptr_t)FDPS_PTR(void, 0x653F0),
+                              (intptr_t)FDPS_PTR(void, 0x643F0), i);
                     while ((fdps_platform_inp(986) & 8) == 0) ;
                     while ((fdps_platform_inp(986) & 8) != 0) ;
                 }
-                sub_2F080((int)v8m, 151, (int)v5 + 15192, 320, 151, 149);
-                sub_278B0((int)v5, (int)v8m, a1, 8, -1);
+                sub_2F080(v8m, 151, v5 + 15192, 320, 151, 149);
+                sub_278B0(v5, v8m, a1, 8, -1);
             }
         }
-        sub_168D0((int)v5, (int)v6m);
+        sub_168D0(v5, v6m);
         free((void *)v5);
         free((void *)v6m);
         free((void *)v8m);

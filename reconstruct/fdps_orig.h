@@ -70,6 +70,7 @@ void  fdps_platform_ticker_stop(void);
 void  fdps_platform_frame_tick(void);
 /* Feed a DOS scan code into the original keyboard ring buffer (0x7000F). */
 void  fdps_platform_inject_key(int keycode);
+void  fdps_platform_release_key(int keycode);
 int   fdps_stub(unsigned ea, const char *what); /* prints + aborts */
 
 /* Size of the emulated guest address space (image 0x00000..0xAFA9F plus a
@@ -222,15 +223,15 @@ int  sub_225D0(void);
 int  sub_22290(int a1);
 int  sub_28590(int a1, int a2);
 int  sub_13C20(int a1, int a2, int a3, int a4);
-int  sub_17730(int a1, int a2, int a3, int a4);
+int  sub_17730(intptr_t a1, int a2, int a3, int a4);
 int  sub_28EB0(int a1);
-int  sub_19230(int a1, int a2, int a3, int a4);
+int  sub_19230(intptr_t a1, int a2, int a3, int a4);
 int  sub_274B0(int a1);
 int  sub_27570(int a1, int a2);
 int  sub_125C0(int a1, int a2, int a3);
 int  sub_28430(int a1, int a2);
 int  sub_13E10(int a1, u8 *a2);
-int  sub_1EDE0(int a1, int a2, int a3, char a4);
+int  sub_1EDE0(intptr_t a1, int a2, int a3, char a4);
 u8  *sub_1C2B0(int a1, int a2);
 int  sub_27040(int a1, int a2);
 u32 *sub_1D5A0(u32 *a1, int a2);
@@ -247,33 +248,33 @@ int  sub_28F40(int a1, int a2);
 int  sub_132B0(int a1, int a2, int a3);
 int  sub_2FEB0(intptr_t a1, int a2, intptr_t a3, int a4, int a5,
               int a6, intptr_t a7, intptr_t a8, int a9, int a10);
-void sub_26200(int a1, int a2, int a3);
+void sub_26200(int a1, intptr_t a2, int a3);
 int  sub_282F0(int a1, int a2, int a3);
-void sub_1F8E0(int a1, int a2, int a3);
+void sub_1F8E0(int a1, intptr_t a2, int a3);
 int  sub_120D0(int a1);
-int  sub_2D060(int a1, int a2, int a3);
+int  sub_2D060(int a1, intptr_t a2, int a3);
 int  sub_192F0(int a1, int a2, int a3);
-int  sub_170B0(int a1, int a2, int a3, char a4);
-int  sub_170B0(int a1, int a2, int a3, char a4);
-int  sub_25AF0(int a1, int a2, int a3, int a4, u32 *a5);
+int  sub_170B0(int a1, intptr_t a2, int a3, char a4);
+int  sub_170B0(int a1, intptr_t a2, int a3, char a4);
+int  sub_25AF0(int a1, int a2, intptr_t a3, intptr_t a4, u32 *a5);
 int  sub_13040(int a1, int a2);
-int  sub_162F0(int a1, int a2);
+int  sub_162F0(int a1, intptr_t a2);
 int  sub_13920(int a1, int a2, int a3);
 int  sub_13040(int a1, int a2);
-int  sub_162F0(int a1, int a2);
+int  sub_162F0(int a1, intptr_t a2);
 int  sub_13920(int a1, int a2, int a3);
 int  sub_12230(int a1, int a2);
 int  sub_1CAD0(int a1, int a2, int a3, int a4, int a5, int a6);
-void sub_26FA0(int a1, int a2, int a3);
+void sub_26FA0(int a1, intptr_t a2, int a3);
 int  sub_12230(int a1, int a2);
 int  sub_1CAD0(int a1, int a2, int a3, int a4, int a5, int a6);
-void sub_26FA0(int a1, int a2, int a3);
-char sub_168D0(int a1, int a2);
+void sub_26FA0(int a1, intptr_t a2, int a3);
+char sub_168D0(intptr_t a1, intptr_t a2);
 int  sub_285E0(void);
 int  sub_10760(void);
 int  sub_194C0(int a1, int a2, int a3, int *a4, int *a5, int a6);
 int  sub_13420(int a1, int a2);
-char sub_168D0(int a1, int a2);
+char sub_168D0(intptr_t a1, intptr_t a2);
 int  sub_285E0(void);
 int  sub_10760(void);
 int  sub_194C0(int a1, int a2, int a3, int *a4, int *a5, int a6);
@@ -304,8 +305,8 @@ int  sub_12E50(int a1, int a2);
 int  sub_12C10(int a1, int a2);
 int  sub_10010(int a1, int a2);
 u32 *sub_39820(intptr_t a1);
-int  sub_2FDA0(int a1, int a2, int a3, int a4, int a5, int a6,
-              int a7, int a8, int a9, int a10);
+int  sub_2FDA0(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6,
+              intptr_t a7, intptr_t a8, int a9, int a10);
 int  sub_2FFC0(intptr_t a1, int a2, intptr_t a3, int a4, intptr_t a5, int a6,
               int a7, int a8, intptr_t a9, intptr_t a10, int a11);
 int  sub_2BFB0(int a1);
@@ -362,11 +363,11 @@ char sub_56B39(u8 **src);
 char sub_572C1(u8 *dst, u8 *src);
 char sub_5735D(u8 *src, u8 *dst);
 int  sub_1FEA0(intptr_t a1, int a2, u8 *a3, char a4);
-int  sub_1FD50(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-int  sub_1FF30(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7);
+intptr_t sub_1FF30(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7);
+int  sub_1FD50(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7);
 int  sub_2D9B0(int a1, intptr_t *a2);
 int  sub_20A40(int a1, int a2, int a3);  /* 0x20A40 reconstructed in game_batch2.c */
-void sub_177C0(int a1, int a2, int a3);  /* 0x177C0 FACE.CEL loader */
+void sub_177C0(intptr_t a1, int a2, int a3);  /* 0x177C0 FACE.CEL loader */
 int  sub_2D930(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7, char a8);
 int  sub_5664B(intptr_t a1, intptr_t a2, int a3, i16 a4, int a5, intptr_t a6, char a7);
 
@@ -401,7 +402,7 @@ unsigned int sub_17520(intptr_t a1, int a2, int a3, int a4, char a5);
 int  sub_15BD0(void);
 unsigned int sub_320E0(int a1, int a2);
 int  sub_2DDC0(int a1, int a2, int a3);
-int  sub_11E50(int a1, int a2, int a3, int a4, signed int a5, int a6);
+int  sub_11E50(int a1, int a2, intptr_t a3, int a4, signed int a5, int a6);
 intptr_t sub_545F7(void);
 int  sub_12550(int a1);
 int  sub_11DA0(intptr_t a1);
@@ -425,12 +426,12 @@ int  sub_39B80(void);
 int  sub_1D690(void);
 /* batch-4 remaining READY TODO (game_batch4.c) */
 int  sub_2E6A0(void);
-int  sub_276C0(int a1, int a2, int a3, int a4, int a5);
-int  sub_24E70(int a1, u32 a2, int a3, int a4);
-int  sub_16E70(int a1, int a2, int a3);
+int  sub_276C0(int a1, int a2, int a3, intptr_t a4, int a5);
+int  sub_24E70(int a1, u32 a2, intptr_t a3, int a4);
+int  sub_16E70(intptr_t a1, intptr_t a2, int a3);
 void sub_1F310(void);
-int  sub_16830(void);
-int  sub_26DD0(int a1, int a2, const char *a3);
+intptr_t sub_16830(void);
+int  sub_26DD0(int a1, intptr_t a2, const char *a3);
 int  sub_2F120(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6);
 int  sub_3D622(void);
 intptr_t sub_10DA0(int a1, int a2);
@@ -456,8 +457,11 @@ u32  sub_13FD0(FDPS_EffectCtx a1);
 int  sub_14140(FDPS_EffectCtx a1, char a2);
 void sub_142D0(int a1, int a2);
 void sub_30CB0(const char *a1);
-int  sub_24460(int a1);
+int  sub_24460(intptr_t a1);
 int  sub_23DF0(void);                          /* 0x23DF0 save-data load */
+intptr_t sub_1EAD0(intptr_t a1);
+int  sub_1ECC0(intptr_t a1, intptr_t a2);
+int  sub_1E810(intptr_t a1);
 int  sub_30A30(int a1, int a2);                 /* 0x30A30 map reload */
 void funcs_2A82E(void);
 int  funcs_29371(void);                        /* 0x29371 scene init dispatch */
@@ -468,17 +472,17 @@ int  sub_2DEF0(void);                          /* 0x2DEF0 world-map overlay */
 int  sub_2E7A0(void);                          /* 0x2E7A0 win condition */
 int  sub_2B870(void);                          /* 0x2B870 field main loop */
 int  sub_14AA0(void);                          /* 0x14AA0 event executor */
-int  sub_15850(int a1, int a2, int a3, int a4); /* 0x15850 command cursor */
-int  sub_16120(int a1, int a2, int a3);         /* 0x16120 menu paint */
-int  sub_161A0(int a1, int a2, int a3);         /* 0x161A0 menu erase */
-int  sub_161F0(int a1, int a2, int *a3, int *a4); /* 0x161F0 menu input */
+int  sub_15850(intptr_t a1, intptr_t a2, int a3, int a4); /* 0x15850 command cursor */
+int  sub_16120(intptr_t a1, intptr_t a2, int a3);         /* 0x16120 menu paint */
+int  sub_161A0(intptr_t a1, intptr_t a2, int a3);         /* 0x161A0 menu erase */
+int  sub_161F0(int a1, intptr_t a2, int *a3, int *a4); /* 0x161F0 menu input */
 int  sub_14E90(void);                          /* 0x14E90 report/save menu */
 int  sub_183C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
 int  sub_17C90(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
 int  sub_15460(int a1);                        /* 0x15460 unit interaction */
 int  sub_16A90(int a1);                        /* 0x16A90 status panel */
 int  sub_1E3C0(void);                          /* 0x1E3C0 field aftermath */
-int  sub_2A1C0(int a1);
+int  sub_2A1C0(intptr_t a1);
 int  sub_30270(int a1);   /* AIL startup (platform no-op) */
 int  sub_30790(u8 *a1, int a2, int a3, int a4);
 int  sub_2B870(void);

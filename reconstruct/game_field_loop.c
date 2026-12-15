@@ -169,7 +169,7 @@ int sub_2E7A0(void) {
 /* sub_2B870 @0x2B870-0x2BC3D: original field-map per-frame loop. */
 int sub_2B870(void) {
     int result = 0;
-    int v11 = 0, v12 = 0, v13 = 0, v20 = 0;
+    int v11 = 0, v12 = 0, v13 = 0, v20 = 0, v22 = 0;
     u8 *v10 = (u8 *)sub_56509();
     *v10 = 0xFF;
     int v15 = 24 * FDPS_AT(i16, FDPS_AT(u32, 0x60144));
@@ -188,7 +188,7 @@ int sub_2B870(void) {
                 (void)sub_2DEF0();
             } else if (v14 == 60 || v14 == 71) {
                 int v3 = sub_56523(sub_5652E());
-                int v22 = sub_2D830();
+                v22 = sub_2D830();
                 if (v22 != -1) goto LABEL_52;
             }
         } else if (v14 == 72 && dword_69CCC >= 24) {
@@ -216,7 +216,7 @@ int sub_2B870(void) {
             }
         } else if (v14 == 57 || v14 == 28) {
             int v2 = sub_56523(sub_5652E());
-            int v22 = sub_2D830();
+            v22 = sub_2D830();
             if (v22 == -1) {
                 v13 = sub_14AA0();
                 goto LABEL_53;

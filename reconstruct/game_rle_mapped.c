@@ -265,3 +265,54 @@ char sub_57686(int a1, intptr_t gfx, u8 *dst, u8 *src) {
     }
     return 0;
 }
+
+
+/* case 10 (asm 0x57503): same fixed-index blend tables as case 11, but
+ * 0xC0-FF re-blends the n EXISTING destination pixels in place (instead of
+ * skipping). Layout: 00-3F solid, 40-7F odd, 80-BF literal, C0-FF in-place. */
+char sub_57503(int a1, intptr_t gfx, u8 *dst, u8 *src) {
+    FDPS_AT(i32, 0x70030) = a1;
+    intptr_t *G = (intptr_t *)gfx;
+    u8 *cube = FDPS_PTR(u8, G[2]);
+    u32 dir = (u32)G[1];
+    u32 d = dir > 8 ? (16 - dir) : dir;
+    /* ASM 57503: fixed table (used with G[3]) is +0x2400 when dir>8,
+     * sprite table is +0x2400 when dir<=8 (opposite of case 11). */
+    u32 fixed_shift = dir > 8 ? 0x2400 : 0;
+    u32 sprite_shift = dir > 8 ? 0 : 0x2400;
+    u32 *tab_fixed = FDPS_PTR(u32, G[0] + (d << 10) + fixed_shift);
+    u32 *tab_sprite = FDPS_PTR(u32, G[0] + (d << 10) + sprite_shift);
+    u32 fixed = tab_fixed[(u32)G[3]];
+    int rows = (u16)FDPS_AT(i16, 0x70022);
+    while (rows-- != 0) {
+        int bx = (u16)FDPS_AT(i16, 0x70024);
+        while (bx != 0) {
+            u8 token = *src++;
+            u8 cl1 = (u8)(token << 1);
+            int n = (token & 0x3F) + 1;
+            if (token & 0x80) {
+                if (cl1 & 0x80) {            /* 0xC0-FF: remap dst in place */
+                    bx -= n;
+                    for (int i = 0; i < n; ++i) {
+                        *dst = blend_fixed(tab_sprite[*dst], fixed, cube);
+                        dst++;
+                    }
+                } else {                     /* 0x80-BF: literal */
+                    bx -= n;
+                    for (int i = 0; i < n; ++i)
+                        *dst++ = blend_fixed(tab_sprite[*src++], fixed, cube);
+                }
+            } else if (cl1 & 0x80) {         /* 0x40-7F: odd */
+                bx -= 2 * n;
+                u8 c = blend_fixed(tab_sprite[*src++], fixed, cube);
+                for (int i = 0; i < n; ++i) { dst++; *dst = c; dst++; }
+            } else {                         /* 0x00-3F: solid */
+                bx -= n;
+                u8 c = blend_fixed(tab_sprite[*src++], fixed, cube);
+                memset(dst, c, (size_t)n); dst += n;
+            }
+        }
+        dst += FDPS_AT(i32, 0x70030);
+    }
+    return 0;
+}

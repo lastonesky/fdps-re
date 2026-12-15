@@ -58,6 +58,7 @@ FDPS verification OK: 690 CEL/SAF/FON byte-exact; title golden 0/64000 pixel dif
 | 场景回放 | `scene_harness` 工作；field_spawn=scene 32/camera(48,120) |
 | 验证工具 | `tools/fdps_verify.sh` 一键回归；`tools/fdps_trace_host.py` 指令级 trace |
 | 跨核验证 | `analysis/ghidra/` 存有 Ghidra 反编译证据 |
+| 实机流程 | 2026-12-15：LOAD/CONTINUE、地图移动、四格菜单、物品/装备/商店入口、退出流程已打通并修一批 de-guest/指针截断问题；经验见 `docs/PITFALLS.md` §0/§6/§7 |
 
 **未完成的两个方向**：
 1. `FDPS_RUN_21620=1` opt-in smoke test 尚未跑通到底——最后卡在
@@ -104,7 +105,7 @@ FDPS verification OK: 690 CEL/SAF/FON byte-exact; title golden 0/64000 pixel dif
 
 ## 7. Git 状态
 
-本 Save Point 提交包含：第十五～二十三轮 smoke test 的全部 de-guest 修复、
-4 个新还原文件（chapter_vm / chapter_opcodes / vm_helpers / audio）、
-3 个新分析工具、Ghidra 证据、以及本文档体系。
-用户负责推送；下次克隆后从 §2 开始。
+本 Save Point 之后的 2026-12-15 提交包含：真实 DOS main 接入、LOAD/CONTINUE
+菜单链（`game_load.c`）、交互/物品/装备/退出流程修复、RLE case10 与多项 UI
+表现修复、64 位参数截断和 de-guest 复发清理，以及 `docs/PITFALLS.md` 的
+最新踩坑经验。下次克隆后从 §2 开始。

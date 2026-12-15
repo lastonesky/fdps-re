@@ -23,9 +23,6 @@ STUB8(sub_17C90, 0x17C90)
 /* sub_15460 / sub_16A90 / sub_1E3C0 (NPC interaction + phase wrap-up)
  * are now reconstructed in game_interaction.c, together with their full
  * dependency closure (27 functions incl. the funcs_12A48[30] callback table). */
-STUB0(sub_3D622, 0x3D622)
-STUB1(sub_24460, 0x24460)
-STUB0(sub_23DF0, 0x23DF0)
 /* sub_30A30 reconstructed in game_interaction.c */
 
 /* VGA vsync redraw called by sub_2D550; needs platform video shim. */
@@ -35,5 +32,4 @@ STUB4(sub_56B9A, 0x56B9A)
 STUB4(sub_56E84, 0x56E84)
 /* sub_5738B (case 9) / sub_57686 (case 11) now reconstructed in
  * game_rle_mapped.c; only the still-missing variants remain stubs. */
-STUB4(sub_57503, 0x57503)
 STUB4(sub_577E4, 0x577E4)

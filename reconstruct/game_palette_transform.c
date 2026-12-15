@@ -10,11 +10,19 @@
  */
 #include "fdps_orig.h"
 
-int sub_2FDA0(int a1, int a2, int a3, int a4, int a5, int a6,
-              int a7, int a8, int a9, int a10) {
+static u8 *fdps_blit_ptr(intptr_t v) {
+    /* resource/table values < 1 MiB are guest linear; larger are host ptrs */
+    if (v > 0 && (uint64_t)v < FDPS_MEM_SIZE)
+        return (u8 *)FDPS_PTR(void, (u32)v);
+    return (u8 *)v;
+}
+
+int sub_2FDA0(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6,
+              intptr_t a7, intptr_t a8, int a9, int a10) {
     int result;
     int i, j;
-    int v13, v14, v15, v16, v17;
+    int v13, v14, v15, v16;
+    u8 *tab, *cube, *src = fdps_blit_ptr(a1), *dst = fdps_blit_ptr(a3);
 
     if (a10 > 8) {
         v13 = 2304;
@@ -24,17 +32,21 @@ int sub_2FDA0(int a1, int a2, int a3, int a4, int a5, int a6,
         v13 = 0;
         v14 = 2304;
     }
-    v17 = (a10 << 10) + a7;
-    v15 = FDPS_AT(i32, v17 + 4 * (v13 + a9));
+    {
+        intptr_t v17 = (intptr_t)(a10 << 10) + a7;
+        tab = fdps_blit_ptr(v17);
+    }
+    cube = fdps_blit_ptr(a8);
+    v15 = *(i32 *)(tab + 4 * (v13 + a9));
     for (i = 0; ; ++i) {
         result = i;
         if (i >= a6) break;
         for (j = 0; j < a5; ++j) {
-            v16 = ((FDPS_AT(i32, v17 + 4 * (v14 + FDPS_AT(u8, j + a1))) + v15) >> 4) & 0xF0F0F;
-            FDPS_AT(u8, j + a3) = FDPS_AT(u8, ((v16 >> 12) | (u16)v16) + a8);
+            v16 = ((*(i32 *)(tab + 4 * (v14 + src[j])) + v15) >> 4) & 0xF0F0F;
+            dst[j] = cube[((v16 >> 12) | (u16)v16)];
         }
-        a1 += a2;
-        a3 += a4;
+        src += a2;
+        dst += a4;
     }
     return result;
 }

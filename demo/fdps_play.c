@@ -7,7 +7,8 @@
  * a keyboard ring buffer. Game logic stays entirely in reconstruct/.
  *
  * Controls: arrows move / select, Enter confirms, Space advances dialogue,
- * Esc quits the front end, F1 opens the original world map.
+ * Esc is passed through to the game as DOS scan code 1 (cancel/back), F1 opens
+ * the original world map. Close the window to quit the front end.
  */
 
 #define SOKOL_NO_ENTRY
@@ -27,8 +28,10 @@ void fdps_dac_snapshot(uint8_t out[256 * 3]);
 void fdps_vram_snapshot(uint8_t out[320 * 200]);
 int fdps_game_main(int argc, char **argv, char **envp);
 void fdps_platform_inject_key(int keycode);
+void fdps_platform_release_key(int keycode);
 
 static atomic_int game_ready = 0;
+static atomic_int game_done = 0;
 static pthread_t game_thread;
 static uint32_t bgra[320 * 200];
 static uint8_t dac_frame[256 * 3];
@@ -38,6 +41,8 @@ static uint8_t vram_frame[320 * 200];
  * scan codes at a fixed cadence. Normal interactive play ignores this. */
 static int script_keys[64];
 static int script_count = 0;
+static int script_pending_release = -1;
+static int script_release_frame = 0;
 static void parse_key_script(void) {
     const char *s = getenv("FDPS_KEYS");
     if (!s) return;
@@ -53,6 +58,7 @@ static void *run_game(void *arg) {
     (void)arg;
     int rc = fdps_game_main(0, NULL, NULL);
     fprintf(stderr, "fdps_play: reconstructed main returned %d\n", rc);
+    atomic_store(&game_done, 1);
     return NULL;
 }
 
@@ -108,6 +114,10 @@ static void init_cb(void) {
 static void frame_cb(void) {
     static int frames = 0, injected = 0;
     ++frames;
+    if (script_pending_release >= 0 && frames >= script_release_frame) {
+        fdps_platform_release_key(script_pending_release);
+        script_pending_release = -1;
+    }
     static int interval = 0;
     if (!interval) { const char *iv = getenv("FDPS_KEY_INTERVAL"); interval = iv ? atoi(iv) : 120; }
     if (interval < 30) interval = 30;
@@ -116,6 +126,8 @@ static void frame_cb(void) {
         int key = script_keys[injected++];
         int hb = fdps_orig_mem ? *(int *)(fdps_orig_mem + 0x70019) : -1;
         fdps_platform_inject_key(key);
+        script_pending_release = key;
+        script_release_frame = frames + 2;
         if (getenv("FDPS_KEY_DEBUG") && fdps_orig_mem) {
             /* ring head/tail live at guest 0x70019 / 0x7001D */
             int h = *(int *)(fdps_orig_mem + 0x70019);
@@ -125,6 +137,7 @@ static void frame_cb(void) {
     }
     publish();
     render_present(bgra, 320, 200);
+    if (atomic_load(&game_done)) sapp_request_quit();
     /* Debug seam: dump the guest framebuffer once for headless verification. */
     static int dumped = 0, dump_at = 0;
     const char *path = getenv("FDPS_DUMP_VRAM");
@@ -165,7 +178,14 @@ static void event_cb(const sapp_event *ev) {
     if (ev->type == SAPP_EVENTTYPE_KEY_DOWN && atomic_load(&game_ready)) {
         int k = dos_key(ev->key_code);
         if (k) fdps_platform_inject_key(k);
-        if (ev->key_code == SAPP_KEYCODE_ESCAPE) sapp_request_quit();
+        /* PLATFORM-PATCH: Esc must reach the game (DOS scan code 1) so the
+         * original LOAD/menu cancel logic runs and returns to the title menu.
+         * The front end exits via the game's own Quit item or closing the
+         * window, not by swallowing Esc. */
+    }
+    if (ev->type == SAPP_EVENTTYPE_KEY_UP && atomic_load(&game_ready)) {
+        int k = dos_key(ev->key_code);
+        if (k) fdps_platform_release_key(k);
     }
     if (ev->type == SAPP_EVENTTYPE_QUIT_REQUESTED) render_shutdown();
 }

@@ -19,7 +19,7 @@ int sub_20C30(void) {
     v2 = (u32)sub_2A110("MISC.VFS", "CHAPTER.SAF");
     v4 = (u32)sub_2A110("MISC.VFS", "CHAPTER.PAL");
     memset(FDPS_PTR(void, 0xA0000), 0, 64000);
-    v1[0] = (u32)(uintptr_t)malloc(86400);
+    v1[0] = (u32)(uintptr_t)fdps_malloc32(86400);
     v1[1] = 368;
     v1[2] = 248;
     v1[7] = 0;

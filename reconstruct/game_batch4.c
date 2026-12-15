@@ -19,7 +19,8 @@
 /* --- 0x17980-0x17C82: menu selection loop with left/right toggle --- */
 int sub_17980(int a1) {
     u8 *v3;
-    int v4, v5 = 0, v6 = 0, v7 = 0, v1;
+    intptr_t v4;
+    int v5 = 0, v6 = 0, v7 = 0, v1;
     u32 v8;
 
     sub_56523(a1);
@@ -28,7 +29,7 @@ int sub_17980(int a1) {
     *v3 = 0; v3[301] = 0; v3[21744] = 0; v3[22045] = 0;
     while (v7 == 0) {
         sub_2E840();
-        v4 = (int)(intptr_t)malloc(86400);
+        v4 = (intptr_t)malloc(86400);
         if (FDPS_AT(u8, 0x60070) != 0)
             sub_2F080((intptr_t)FDPS_PTR(void, 0xA0504), 320, v4 + 8664, 360, 312, 192);
         else
@@ -92,9 +93,10 @@ int sub_2E6A0(void) {
 }
 
 /* --- 0x276C0-0x2780D: draw an 8-slot item/inventory row --- */
-int sub_276C0(int a1, int a2, int a3, int a4, int a5) {
+int sub_276C0(int a1, int a2, int a3, intptr_t a4, int a5) {
     u8 v6[40];
-    int result, v7, i, v9, v10, v11, v12;
+    int result, v7, i, v9, v10;
+    intptr_t v11, v12;
 
     result = sub_27810(a1, (int)(intptr_t)v6);
     v7 = result;
@@ -105,12 +107,12 @@ int sub_276C0(int a1, int a2, int a3, int a4, int a5) {
                 if (a3 == v10)
                     sub_2D930(FDPS_AT(i32, 0x643A8), 0, a4, a5, 0, 17 * i + 8, 0, 0);
                 v9 = v6[v10];
-                v12 = sub_18BC0(v9);
+                v12 = res_p((u32)sub_18BC0(v9));
                 sub_15B80(a4 + a5 * (17 * i + 9) + 3, a5, 32);
                 sub_1FF30(FDPS_AT(i32, 0x643D0), v9 + 446, a4 + a5 * (17 * i + 8) + 19, a5, 208, 0, 109);
                 v11 = a4 + a5 * (17 * i + 13) + 102;
                 sub_15B80(v11, a5, 66);
-                sub_17520(v11 + 22, a5, *FDPS_PTR(u8, v12 + 5), 4, 0);
+                sub_17520(v11 + 22, a5, *(u8 *)(v12 + 5), 4, 0);
             }
             result = i;
         }
@@ -119,9 +121,10 @@ int sub_276C0(int a1, int a2, int a3, int a4, int a5) {
 }
 
 /* --- 0x24E70-0x2510D: draw a unit's 8 status icons + numbers --- */
-int sub_24E70(int a1, u32 a2, int a3, int a4) {
+int sub_24E70(int a1, u32 a2, intptr_t a3, int a4) {
     u8 *v5;
-    int result, v6, v7, i, v9, v11;
+    int result, v6, i, v9, v11;
+    intptr_t v7;
     char v10;
 
     result = sub_2CFA0(a1);
@@ -132,7 +135,7 @@ int sub_24E70(int a1, u32 a2, int a3, int a4) {
         v10 = *(char *)FDPS_PTR(void, 2 * i + v6 + 10);
         if ((v10 & 0x80) == 0) {
             v9 = *FDPS_PTR(u8, 2 * i + v6 + 11);
-            v5 = FDPS_PTR(u8, sub_18B30(v9));
+            v5 = (u8 *)res_p((u32)sub_18B30(v9));
             if (*v5 != 0 && *v5 <= 0x15)
                 v11 = 29;
             else if (*v5 != 0 && *v5 <= 0x27)
@@ -171,14 +174,14 @@ int sub_24E70(int a1, u32 a2, int a3, int a4) {
  * source: ../analysis/decomp/016E70.c
  * static tables at 0x14778/1479C/147C0/147E4 are 9-i32 arrays from seg_010000.
  * a1 = source pixel buffer (real ptr), a2 = destination (real ptr), a3 = phase. */
-int sub_16E70(int a1, int a2, int a3) {
+int sub_16E70(intptr_t a1, intptr_t a2, int a3) {
     i32 v7[9], v6[9], v5[9], v4[9];
-    int v8, v9, v10;
+    int v8, v9;
+    intptr_t v10 = (intptr_t)malloc(64000);
     memcpy(v7, FDPS_PTR(void, 0x14778), sizeof v7);
     memcpy(v6, FDPS_PTR(void, 0x1479C), sizeof v6);
     memcpy(v5, FDPS_PTR(void, 0x147C0), sizeof v5);
     memcpy(v4, FDPS_PTR(void, 0x147E4), sizeof v4);
-    v10 = (int)(intptr_t)malloc(64000);
     memmove((void *)(intptr_t)v10, (void *)(intptr_t)a1, 64000);
     if (v7[a3] >= 0) { v8 = 133; v9 = v7[a3]; }
     else { v8 = v7[a3] + 133; v9 = 0; }
@@ -207,7 +210,7 @@ void sub_1F310(void) {
     v0[24] = 15;
     if (FDPS_AT(i32, 0x64378) != 0) {
         for (i = 0; i < 22; ++i) {
-            int v3b = (int)(intptr_t)malloc(86400);
+            intptr_t v3b = (intptr_t)malloc(86400);
             sub_2BCF0(v3b);
             for (j = 0; j < FDPS_AT(i32, 0x64378); ++j) {
                 if (FDPS_AT(u8, 0x642B0 + j) != 0xFF) {
@@ -224,7 +227,7 @@ void sub_1F310(void) {
             sub_2F080(v3b + 8664, 360, (intptr_t)FDPS_PTR(void, 0xA0504), 320, 312, 192);
             while (v6 == FDPS_AT(i32, 0x69D64)) ;
             v6 = FDPS_AT(i32, 0x69D64);
-            free((void *)(intptr_t)v3b);
+            free((void *)v3b);
         }
         j___delay(500);
         FDPS_AT(i32, 0x64378) = 0;
@@ -234,15 +237,14 @@ void sub_1F310(void) {
 /* --- 0x16830-0x168C9: load/decode STATUS.CEL into a fresh 64000 buffer ---
  * source: ../analysis/decomp/016830.c
  * sub_39820 takes a real char*; segment strings are writable. */
-int sub_16830(void) {
-    u32 *v1;
-    int v2, v3;
-    v1 = (u32 *)(intptr_t)sub_39820((int)(intptr_t)FDPS_PTR(char, 0x60128));
-    v2 = sub_39940(FDPS_PTR(char, 0x61590), (int)(intptr_t)v1);
-    v3 = (int)(intptr_t)malloc(64000);
-    free(v1);
+intptr_t sub_16830(void) {
+    intptr_t v1, v2, v3;
+    v1 = (intptr_t)sub_39820((intptr_t)FDPS_PTR(char, 0x60128));
+    v2 = sub_39940((const char *)FDPS_PTR(char, 0x61590), v1);
+    v3 = (intptr_t)malloc(64000);
+    free((void *)v1);
     sub_5664B(*(u32 *)(intptr_t)(v2 + 15) + v2, v3, 320, 200, 320, 0, 0);
-    free((void *)(intptr_t)v2);
+    free((void *)v2);
     return v3;
 }
 
@@ -251,13 +253,14 @@ int sub_16830(void) {
  * EffectCtx is v4[0..4] + adjacent v5/v6/v7/v8 (9 words): [5]=SAF handle,
  * [6]=step index, [7]/[8]=0. a1=unit count, a2=unit-index byte array (real
  * ptr), a3=VFS resource name (real char*). */
-int sub_26DD0(int a1, int a2, const char *a3) {
+int sub_26DD0(int a1, intptr_t a2, const char *a3) {
     u32 v4[9];
-    int v5, v6, v10 = 0, v11, i, k, j;
+    intptr_t v5;
+    int v6, v10 = 0, v11, i, k, j;
     bool v13;
     u8 *v15;
 
-    v4[0] = (u32)(intptr_t)malloc(86400);
+    v4[0] = (u32)(intptr_t)fdps_malloc32(86400);
     v4[1] = 360; v4[2] = 240;
     v5 = sub_2A110(FDPS_PTR(char, 0x60128), a3);  /* "MISC.VFS" */
     v4[5] = (u32)v5;
@@ -265,7 +268,7 @@ int sub_26DD0(int a1, int a2, const char *a3) {
     v11 = sub_144D0(v5);
     for (i = 0; i < v11; ++i) {
         for (j = 0; j < 2; ++j) {
-            sub_2BCF0((int)v4[0]);
+            sub_2BCF0((intptr_t)v4[0]);
             v6 = i; v4[6] = (u32)v6;
             for (k = 0; k < a1; ++k) {
                 v15 = FDPS_PTR(u8, sub_2CFA0(*(u8 *)(intptr_t)(k + a2)));
@@ -282,6 +285,6 @@ int sub_26DD0(int a1, int a2, const char *a3) {
         }
     }
     free((void *)(intptr_t)v4[0]);
-    free((void *)(intptr_t)v5);
+    free((void *)v5);
     return 0;  /* original: return free(v5) */
 }

@@ -64,15 +64,17 @@ int sub_10B20(void) {
 }
 
 intptr_t sub_10DA0(int a1, int a2) {
-    intptr_t result = (intptr_t)FDPS_AT(u32, A_GRID) +
+    intptr_t result = FDPS_AT(u32, A_GRID) +
         2 * (a1 + a2 * (u16)*(i16 *)FDPS_PTR(u8, FDPS_AT(u32, A_GRID))) + 4;
-    *(u8 *)result |= 0x80u;
+    /* result is a guest LINEAR address */
+    FDPS_AT(u8, result) |= 0x80u;
     return result;
 }
 
 intptr_t sub_119B0(int a1) {
     intptr_t result = 80 * a1 + (intptr_t)FDPS_AT(u32, A_MAN_DATA);
-    *(u8 *)(result + 5) |= 0x80u;
+    /* result is a guest LINEAR address; map before dereferencing */
+    FDPS_PTR(u8, result)[5] |= 0x80u;
     return result;
 }
 
@@ -103,7 +105,7 @@ int sub_2E370(int a1, int a2, int a3, int a4) {
     intptr_t v5 = 320 * a2 + 0xA0000 + a1;
     for (int i = 0; ; ++i) {
         if (a4 - 1 <= i) break;
-        memset((void *)v5, a3, (size_t)(a4 - 1));
+        memset(FDPS_PTR(void, v5), a3, (size_t)(a4 - 1));
         v5 += 320;
     }
     return a4 - 1;

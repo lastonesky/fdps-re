@@ -31,13 +31,19 @@ int sub_1FEA0(intptr_t a1, int a2, u8 *a3, char a4) {
     return result;
 }
 
-int sub_1FD50(int a1, int a2, int a3, int a4, int a5, int a6, int a7) {
+int sub_1FD50(intptr_t a1, int a2, intptr_t a3, int a4, int a5, int a6, int a7) {
     int result = FDPS_AT(i32, 0x64046) * a4;
-    int v11 = FDPS_AT(i32, 0x64046) * a4 + a3;
-    /* PLATFORM-PATCH: a1 is a guest LINEAR address (0x70000 in tests, 0xAA2CA
-     * in the VGA window). Convert ONCE via the checked seam; do all offsets in
+    intptr_t v11 = (intptr_t)(FDPS_AT(i32, 0x64046) * a4) + a3;
+    /* PLATFORM-PATCH: a1 can be a guest LINEAR address (0x70000 in tests,
+     * 0xAA2CA in the VGA window) OR a host buffer pointer (save-slot screen,
+     * malloc'd scratch). Map only guest-range values via the checked seam;
+     * larger values are already host pointers. All row arithmetic happens in
      * host pointer space so a1-a2 cannot wrap in uint32 (FD2 0x9FD84 bug). */
-    uintptr_t dst = (uintptr_t)fdps_lin_p((u32)a1, "sub_1FD50");
+    uintptr_t dst;
+    if (a1 > 0 && (uint64_t)a1 < FDPS_MEM_SIZE)
+        dst = (uintptr_t)fdps_lin_p((u32)a1, "sub_1FD50");
+    else
+        dst = (uintptr_t)a1;
     if (!dst) return result;
     if (a6 != 0) {
         uintptr_t v10 = dst;

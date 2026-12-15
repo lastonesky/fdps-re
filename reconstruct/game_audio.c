@@ -8,7 +8,7 @@
  * The WAV header parser and the audio-enabled flag checks are exact. */
 #include "fdps_orig.h"
 
-int sub_2A1C0(int a1);
+int sub_2A1C0(intptr_t a1);
 int sub_30790(u8 *a1, int a2, int a3, int a4);
 
 /* sub_305C0: parse RIFF/WAVE fmt+data chunks, no AIL dependency. */
@@ -59,10 +59,32 @@ int sub_30270(int a1) {
 }
 
 /* sub_2A1C0: look up sound id in dword_643AC table, then play it. */
-int sub_2A1C0(int a1) {
+int sub_2A1C0(intptr_t a1) {
     u8 v2[4] = {0};
     int result = sub_39A60((intptr_t)FDPS_AT(u32, 0x643AC), a1, (u32 *)v2);
     if (result != 0)
         return sub_30790((u8 *)(intptr_t)result, 1, -1, -1);
+    return result;
+}
+
+
+/* sub_3D622 @0x3D622: AIL audio shutdown/reference-count epilogue.
+ * PLATFORM-PATCH: AIL and its DOS log file/vector hooks are no-ops on the
+ * host (same convention as sub_30270), so the refcount and flag checks are
+ * kept but no driver calls are issued.  Must not abort during game exit. */
+int sub_30330(void);
+int sub_3D622(void) {
+    int v0 = ++FDPS_AT(i32, 0x69E6C);
+    int result = 0;
+    (void)v0;
+    if (FDPS_AT(i32, 0x69E80) != 0 &&
+        (FDPS_AT(i32, 0x69E6C) == 1 || FDPS_AT(i32, 0x69E84) != 0)) {
+        result = sub_44CB2();
+        if (result == 0) {
+            FILE *log = (FILE *)(intptr_t)FDPS_AT(u32, 0x69E7C);
+            if (log) { fclose(log); FDPS_AT(u32, 0x69E7C) = 0; }
+        }
+    }
+    --FDPS_AT(i32, 0x69E6C);
     return result;
 }

@@ -71,7 +71,15 @@ int sub_39A60(intptr_t a1, intptr_t a2, u32 *a3) {
         memcpy(entry, (void *)(a1 + 26 * i + v10), 26);
         memcpy(name, entry, 13);
         char want[512];
-        snprintf(want, sizeof want, "%s", (const char *)a2);
+        /* PLATFORM-PATCH: a2 may be a guest LINEAR address (built-in string
+         * in seg_060000) or a host/C-literal pointer. */
+        const char *src;
+        if (a2 > 0 && (uint64_t)a2 < FDPS_MEM_SIZE)
+            src = (const char *)FDPS_PTR(char, (u32)a2);
+        else
+            src = (const char *)a2;
+        if (!src) src = "";
+        snprintf(want, sizeof want, "%s", src);
         char *v3 = strupr(want);  /* DE-GUEST: caller may pass a C literal */
         if (strcmp(name, v3) == 0) {
             memcpy(a3, entry + 13, 4);  /* original: *a3 = v6 (entry+13, u32) */
@@ -106,9 +114,9 @@ unsigned int sub_2DA80(intptr_t a1) {
         sub_2D930(FDPS_AT(i32, 0x69C20), FDPS_AT(i16, 0x69D04), a1, 360,
                   FDPS_AT(i16, 0x6016C) + 9, 175, 0, 0);
         sub_17520((intptr_t)(a1 + FDPS_AT(i16, 0x6016C) + 59059), 360,
-                  FDPS_AT(i32, 0x60040 + FDPS_AT(u8, 0x69D09)), 0, 1);
+                  FDPS_AT(i32, 0x60040 + 4 * FDPS_AT(u8, 0x69D09)), 0, 1);
         sub_17520((intptr_t)(a1 + FDPS_AT(i16, 0x6016C) + 73099), 360,
-                  FDPS_AT(i32, 0x60058 + FDPS_AT(u8, 0x69D09)), 0, 1);
+                  FDPS_AT(i32, 0x60058 + 4 * FDPS_AT(u8, 0x69D09)), 0, 1);
         result = sub_2D830();
         if ((int)result != -1) {
             v2 = 80 * result + FDPS_AT(i32, 0x69CD8);
@@ -495,14 +503,14 @@ int sub_1D690(void) {
         }
         for (i = 0; i < v8; ++i)
             FDPS_PTR(u8, sub_2CFA0(v1[i]))[5] = 1;
-        v2[0] = (u32)(intptr_t)malloc(86400);
+        v2[0] = (u32)(intptr_t)fdps_malloc32(86400);
         v2[1] = 360;
         v2[2] = 240;
-        v2[5] = (u32)sub_39A60(FDPS_AT(i32, 0x643BC), (int)(intptr_t)FDPS_PTR(char, 0x6176C), (u32 *)&v15);
+        v2[5] = (u32)sub_39A60(FDPS_AT(i32, 0x643BC), (intptr_t)FDPS_PTR(char, 0x6176C), (u32 *)&v15);
         v2[7] = 0; v2[8] = 0;  /* original v5 = 0; v6 = 0 */
         v15 = sub_144D0((int)v2[5]);
         for (k = 0; k < v15; ++k) {
-            sub_2BCF0((int)v2[0]);
+            sub_2BCF0((intptr_t)v2[0]);
             for (i = 0; i < v8; ++i) {
                 v14 = FDPS_PTR(u8, sub_2CFA0(v1[i]));
                 v2[3] = (u32)(24 * *v14 - FDPS_AT(i32, 0x69CE4));
@@ -531,7 +539,7 @@ int sub_1D690(void) {
 int sub_2A920(void) {
     int v13 = 0, v14, v16 = 0;
     FDPS_EffectCtx ctx = {0};
-    void *scratch = malloc(64000);
+    void *scratch = fdps_malloc32(64000);
     memmove(scratch, FDPS_PTR(void, 0xA0000), 64000);
     ctx[0] = (u32)(uintptr_t)scratch;
     ctx[1] = 368; ctx[2] = 248; ctx[3] = 24; ctx[4] = 24;
@@ -539,33 +547,33 @@ int sub_2A920(void) {
     ctx[5] = (u32)v16res;
     ctx[6] = 1; ctx[7] = 0; ctx[8] = (u32)v16res;
     do {
-        sub_2F080((int)(intptr_t)scratch, 320,
-                  (int)(intptr_t)scratch + 8856, 368, 320, 200);
+        sub_2F080((intptr_t)scratch, 320,
+                  (intptr_t)scratch + 8856, 368, 320, 200);
         sub_14140(ctx, 1);
         while ((fdps_platform_inp(986) & 8) == 0) ;
         while ((fdps_platform_inp(986) & 8) != 0) ;
-        sub_2F080((int)(intptr_t)scratch + 8856, 368,
+        sub_2F080((intptr_t)scratch + 8856, 368,
                   (intptr_t)FDPS_PTR(void, 0xA0000), 320, 320, 200);
         while (v13 == FDPS_AT(i32, 0x69D64)) ;
         v13 = FDPS_AT(i32, 0x69D64);
         v14 = sub_14540((intptr_t *)ctx, 0);
     } while (v14 == 0);
     for (int i = 0; i < 16; ++i) {
-        sub_2FDA0((int)(intptr_t)scratch, 320,
-                  (int)(intptr_t)scratch + 8856, 368, 320, 200,
-                  (int)(intptr_t)FDPS_PTR(void, 0x653F0),
-                  (int)(intptr_t)FDPS_PTR(void, 0x643F0), 111, i);
+        sub_2FDA0((intptr_t)scratch, 320,
+                  (intptr_t)scratch + 8856, 368, 320, 200,
+                  (intptr_t)FDPS_PTR(void, 0x653F0),
+                  (intptr_t)FDPS_PTR(void, 0x643F0), 111, i);
         sub_14140(ctx, 1);
         sub_14140(ctx, 31);
         while ((fdps_platform_inp(986) & 8) == 0) ;
         while ((fdps_platform_inp(986) & 8) != 0) ;
-        sub_2F080((int)(intptr_t)scratch + 8856, 368,
+        sub_2F080((intptr_t)scratch + 8856, 368,
                   (intptr_t)FDPS_PTR(void, 0xA0000), 320, 320, 200);
         while (v13 == FDPS_AT(i32, 0x69D64)) ;
         v13 = FDPS_AT(i32, 0x69D64);
     }
     free((void *)v16res);
-    free(scratch);
+    fdps_free32(scratch);
     (void)sub_56523(0);
     return sub_56510();
 }

@@ -105,7 +105,7 @@ int sub_25110(int a1, int a2) {
             return -1;
         if ((v3[2 * i + 10] & 0x40) == 0)
             continue;
-        v5 = FDPS_AT(u8, sub_18B30(v3[2 * i + 11]));
+        v5 = *(u8 *)(intptr_t)res_p((u32)sub_18B30(v3[2 * i + 11]));
         if (a2 != 0)
             break;
         if (v5 > 0 && v5 <= 21)
@@ -230,7 +230,7 @@ int sub_2DDC0(int a1, int a2, int a3) {
     sub_2B790(a1, a2);
     result = FDPS_AT(u8, A_TERRAIN_FLAG0) & 0x60;
     if ((FDPS_AT(u8, A_TERRAIN_FLAG0) & 0x60) == 0 && FDPS_AT(i16, A_TERRAIN_RESULT) != 0) {
-        u8 *grid = FDPS_PTR(u8, FDPS_AT(u32, 0x6013C));
+        u8 *grid = (u8 *)res_p(FDPS_AT(u32, 0x6013C));
         result = grid[2 * FDPS_AT(i16, A_TERRAIN_RESULT) + 50];
         if (grid[2 * FDPS_AT(i16, A_TERRAIN_RESULT) + 49] != 255) {
             result = grid[2 * FDPS_AT(i16, A_TERRAIN_RESULT) + 50];
@@ -244,7 +244,7 @@ int sub_2DDC0(int a1, int a2, int a3) {
 }
 
 /* --- 0x11E50-0x120C4: gather units matching an area-of-effect filter --- */
-int sub_11E50(int a1, int a2, int a3, int a4, signed int a5, int a6) {
+int sub_11E50(int a1, int a2, intptr_t a3, int a4, signed int a5, int a6) {
     int v6, v7, n, m, i, k, j, v16 = 0;
     u8 *v10;
     u8 *v11;
@@ -262,7 +262,7 @@ int sub_11E50(int a1, int a2, int a3, int a4, signed int a5, int a6) {
         }
     } else {
         v6 = sub_18B60(0);
-        sub_10DE0(FDPS_PTR(u8, v6), a1, a2, a4);
+        sub_10DE0((u8 *)res_p((u32)v6), a1, a2, a4);
         if (a5 != 0) {
             v11 = FDPS_PTR(u8, FDPS_AT(u32, A_GRID) + 5);
             for (k = 0; k < v18; ++k) {
@@ -282,7 +282,7 @@ int sub_11E50(int a1, int a2, int a3, int a4, signed int a5, int a6) {
             && ((a6 == 0 && v10[6] == 0) || (a6 == 1 && v10[6] != 0)
                 || (a6 == 2 && v10[6] == 1) || (a6 == 3 && v10[6] == 2))) {
             if (a3 != 0)
-                *(u8 *)(intptr_t)(v16 + a3) = (u8)n;
+                *(u8 *)(a3 + v16) = (u8)n;
             ++v16;
         }
     }
@@ -331,7 +331,7 @@ int sub_137E0(int a1, int a2) {
     if (v6 == -1)
         return -1;
     int v7 = sub_251D0(a2, v6);
-    if (*FDPS_PTR(u8, sub_18B30(v7) + 11) == 1)
+    if (*(u8 *)(res_p((u32)sub_18B30(v7)) + 11) == 1)
         return 1;
     return -1;
 }

@@ -19,7 +19,7 @@
 #include <string.h>
 
 /* --- 0x177C0-0x178D1: load a FACE.CEL frame into dword_60120 and draw it --- */
-void sub_177C0(int a1, int a2, int a3) {
+void sub_177C0(intptr_t a1, int a2, int a3) {
     u32 hdr[2];  /* original: int v3,v4 adjacent on stack, fread(&v3,1,8) fills both */
     int v3, v4, v5, v6;
     if (PTR_LOAD(0x60120) != 0)
@@ -27,8 +27,8 @@ void sub_177C0(int a1, int a2, int a3) {
     PTR_STORE(0x60120, NULL);
     if (a3 != -1) {
         intptr_t fp = (intptr_t)fopen(FDPS_PTR(char, 0x615B0), FDPS_PTR(char, 0x6157C)); /* FILE* must stay pointer-width */
-        v5 = (int)fp;
-        if (v5 == 0) {
+        v5 = (int)(fp != 0);
+        if (fp == 0) {
             printf("File not found: 'FACE.CEL'\n");
             exit(1);
         }
@@ -44,7 +44,7 @@ void sub_177C0(int a1, int a2, int a3) {
         fseek(fp_f, v3, 0);
         fread(face_buf, 1, v6, fp_f);
         fclose(fp_f);
-        sub_5664B((intptr_t)face_buf, (intptr_t)FDPS_PTR(void, (u32)a1), 125, 100, a2, 0, 0); /* a1 is guest VRAM linear dst */
+        sub_5664B((intptr_t)face_buf, (a1 > 0 && (uint64_t)a1 < FDPS_MEM_SIZE) ? (intptr_t)FDPS_PTR(void, (u32)a1) : a1, 125, 100, a2, 0, 0);
     }
 }
 

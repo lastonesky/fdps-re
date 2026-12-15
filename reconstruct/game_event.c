@@ -28,7 +28,7 @@ void sub_1D960(int a1, int a2, u8 *a3) {
                         return;
                     sub_20580(*(u8 *)(v15 + 7));
                     FDPS_AT(i32, 0x64038) = v12;
-                    sub_1FF30((int)FDPS_AT(u32, 0x643D0), 489, 697418, 320, 208, 0, 109);
+                    sub_1FF30((intptr_t)FDPS_AT(u32, 0x643D0), 489, 697418, 320, 208, 0, 109);
                     v10 = sub_203A0(1, 50);
                     sub_207F0(v10);
                     FDPS_AT(i32, 0x643B8) += FDPS_AT(i32, 0x64038);
@@ -42,7 +42,7 @@ void sub_1D960(int a1, int a2, u8 *a3) {
                     funcs_12A33(v12, a1);
                 } else if ((u8)*v3 >= 3u) {
                     if (v12 != 255 && v12 != -1)
-                        sub_1FF30((int)FDPS_AT(u32, 0x60124), v12, 655360, 320, 208, 0, 109);
+                        sub_1FF30((intptr_t)FDPS_AT(u32, 0x60124), v12, 655360, 320, 208, 0, 109);
                     if (v13 == 4) {
                         FDPS_AT(i32, A_GAME_STATE) = 2;
                     } else if (v13 == 5) {
@@ -54,18 +54,18 @@ void sub_1D960(int a1, int a2, u8 *a3) {
                     return;
                 FDPS_AT(i32, A_NAME_ENTRY_A) = v12 + 201;
                 sub_20580(*(u8 *)(v15 + 7));
-                sub_1FF30((int)FDPS_AT(u32, 0x643D0), 486, 697418, 320, 208, 0, 109);
+                sub_1FF30((intptr_t)FDPS_AT(u32, 0x643D0), 486, 697418, 320, 208, 0, 109);
                 if (sub_25CF0(a1, (char)v12) == -1) {
                     v5 = sub_203A0(1, 30);
                     sub_207F0(v5);
                     j___delay(100);
                     sub_20580(*(u8 *)(v15 + 7));
-                    v6 = sub_1FF30((int)FDPS_AT(u32, 0x643D0), 487, 697418, 320, 208, 0, 109);
+                    v6 = sub_1FF30((intptr_t)FDPS_AT(u32, 0x643D0), 487, 697418, 320, 208, 0, 109);
                     v7 = sub_17980(v6);
                     if (v7 != 0) {
                         sub_207F0(v7);
                         sub_20580(*(u8 *)(v15 + 7));
-                        sub_1FF30((int)FDPS_AT(u32, 0x643D0), 488, 697418, 320, 208, 0, 109);
+                        sub_1FF30((intptr_t)FDPS_AT(u32, 0x643D0), 488, 697418, 320, 208, 0, 109);
                         v9 = sub_203A0(1, 50);
                         sub_207F0(v9);
                     } else {
@@ -74,7 +74,7 @@ void sub_1D960(int a1, int a2, u8 *a3) {
                         if (sub_25990(a1, 0, &v14) == -1) {
                             j___delay(100);
                             sub_20580(*(u8 *)(v15 + 7));
-                            sub_1FF30((int)FDPS_AT(u32, 0x643D0), 488, 697418, 320, 208, 0, 109);
+                            sub_1FF30((intptr_t)FDPS_AT(u32, 0x643D0), 488, 697418, 320, 208, 0, 109);
                             v8 = sub_203A0(1, 50);
                             sub_207F0(v8);
                         } else {

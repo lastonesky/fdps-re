@@ -168,7 +168,7 @@ int sub_21620(const char *filename) {
                 FDPS_AT(u8, 0x640D8 + *(u8 *)(v9+v7+1)) = *(u8 *)(v9+v7+2);
                 v9 += 3; sub_2E6A0();
             } else {
-                intptr_t map = vmres(FDPS_AT(u32, FDPS_AT(u32,0x69CB0)));
+                intptr_t map = vmres((u32)FDPS_AT(u32, 0x69CB0));
                 int rows = FDPS_AT(i16, map+7);
                 intptr_t cell = map + 2*(*(u8 *)(v9+v7+2)*rows + *(u8 *)(v9+v7+1)) + 11;
                 FDPS_AT(i16, cell) = *(i16 *)(v9+v7+3);

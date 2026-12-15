@@ -1,8 +1,8 @@
 # FDPS 还原踩坑指南（实战固化）
 
-> 本文件记录 2026-12-12 第十五～二十三轮 smoke test 中踩过的坑，
-> 每条都有崩溃现场与修复证据。**改代码前先读本文**，尤其是 de-guest 一节。
-> 与 `docs/METHODOLOGY.md`（还原方法论）配套使用。
+> 本文件记录 2026-12-12～2026-12-15 多轮 smoke / 实机测试踩过的坑，
+> 每条都有崩溃现场与修复证据。**改代码前先读本文**，尤其是 de-guest 与
+> 64 位参数截断两节。与 `docs/METHODOLOGY.md`（还原方法论）配套使用。
 
 ## 0. 最高频坑：64 位 host 的指针语义（de-guest）
 
@@ -42,6 +42,55 @@
 
 **教训**：改任何函数前，先看 `check.c` 单测怎么传参——今天就因为把 `sub_2FFC0`
 内部 `FDPS_AT` 改成直接解引用，破坏了 check.c 用线性地址写的单测，导致回归。
+
+### 2026-12-15 复发：`resu()`/`res_p()`/`sub_140E0()` 返回值又套 `FDPS_AT`
+
+这是同一类坑在实机流程里再次集中爆发，根因都一样：
+
+| 取得方式 | 实际语义 | 正确访问 |
+|---|---|---|
+| `res_p(cell)` / `resu(cell)` / `sub_2A110` / `sub_39940` | 已是 host 真指针（或映射后的 host 指针） | 直接 `*(u8*)(p+off)`，**禁止**再套 `FDPS_AT`/`FDPS_PTR` |
+| `sub_140E0(saf_host_ptr, i)` | 返回 host 指针（`saf_base + offset`） | 直接解引用 |
+| `sub_2CFA0(i)` / `FDPS_AT(u32, A_MAN_DATA)`（=`0x78000`） | guest 线性地址 | **必须** `FDPS_PTR`/`FDPS_AT` |
+| 资源指针 cell（`0x63FE0` 等）的裸值 | 低 4GiB host 指针 | 先 `res_p`/`resu` 再直接解引用 |
+
+具体崩溃实例（均已修）：
+
+- `sub_12230`：`v6 = resu(FDPS_AT(u32,0x63FE0)) + 23*v11` 后写
+  `FDPS_AT(u8, v6+11)` → `fdps_orig_mem + 0x400e3000 + 11` 非法访问。
+  同文件 `sub_125C0`、`sub_28430`、`sub_132B0`、`sub_13920`、`sub_1C4F0`、
+  `sub_1C370`、`sub_19F60`、`sub_288C0`、`sub_196B0`、`sub_26270`、
+  `sub_27150`、`sub_13C90`、`sub_12C10`、`sub_1A4A0`、`sub_18D50` 等
+  同类表达式一并清理。
+- `sub_25AF0`（物品/技能列表确认使用物品）：`FDPS_AT(u8, resu(...)+...)`。
+- `sub_24D40`（装备/属性汇总）：单位表基址误写 `0x653F0`（RLE 混合表），
+  正确应为 `sub_2CFA0(a1)`。
+- `sub_25FB0`（装备兼容性）：`sub_2CFA0()` 返回的线性地址被直接 `*(u8*)` 解引用。
+- `sub_119B0`（交互/物品界面 ESC 收尾）：`FDPS_AT(u32, A_MAN_DATA)+80*a1`
+  是线性地址，却直接 `*(u8*)` 写入；应 `FDPS_PTR(...)[5] |= 0x80`。
+- 反向错误：`sub_10DA0` 对线性地址直接 `*(u8*)`、`sub_2E370` 对线性地址直接
+  `memset` → 均改为 `FDPS_AT`/`FDPS_PTR`。
+
+**快速判据**：看到 `FDPS_AT(..., <变量>+off)` 时，先确认 `<变量>` 来自
+`sub_2CFA0`/常量线性 slot，还是来自 `res_p/resu/sub_2A110/sub_39940/sub_140E0`。
+后者一定是 bug。新代码优先保留 `resu/res_p` 结果类型为 `intptr_t`/`u8*`，
+从类型上阻止再次经过 `FDPS_AT` 映射。
+
+### 64 位参数截断 / 栈指针（2026-12-15 集中修复）
+
+除了 `malloc` 指针，**栈上缓冲区和数组地址**也经常被写成 `int` 截断：
+
+- `sub_26DD0` / `sub_26200` / `sub_1F8E0` / `sub_26FA0` / `sub_2A1C0`：
+  `a2`/`a1` 参数从 `int` 改为 `intptr_t`；否则调用方 `(int)v9` 把栈地址
+  截成低 32 位（残骸值如 `0xed0a8c24`），传进函数后立刻 SIGSEGV。
+- `sub_25280`：菜单使能标志应是 4 元素数组 `vflags[4]`，不能拆成独立标量；
+  `sub_160D0((int)&v8)` 会把栈地址截断，改传 `intptr_t vflags`。
+- `sub_25990` / `sub_25AF0` / `sub_25D70` 等多处 `(int)malloc(...)` /
+  `(int)v8` 去截断，统一改 `intptr_t`。
+- `sub_168D0(a1, a2)` 调用参数写错：第一个参数应是 `sub_16830()` 返回的
+  64000 字节状态缓冲，不是角色编号 `a1`；否则 ESC 退出时 `sub_16E70`
+  拷 64000 字节越界崩溃。
+
 
 ## 1. 别信反编译器的"结构体访问"——先核汇编
 
@@ -138,3 +187,49 @@ python3 tools/fdps_trace_host.py 569CE \
 - `tools/`：分析工具与 trace 宿主。
 - `.workbuddy/`：本地 memory（**被 .gitignore 忽略，不入库**）——
   恢复进度用 `docs/RESUME.md`，不要依赖 .workbuddy 内容。
+
+
+## 6. 运行时/UI 专项修复（2026-12-15）
+
+这一轮接实机流程后修掉的非 de-guest 逻辑 bug，改代码时可作参照：
+
+| 位置 | 现象 | 根因 / 修复 |
+|---|---|---|
+| `sub_2DA80` | 地图空白处 AP/DP 显示巨大溢出值 | 地形表 `0x60040/0x60058` 索引漏乘 4；应为 `+ 4*byte_69D09` |
+| `sub_15850` | 空白处按回车，四格菜单位置错成 9452 | `ys[4]` 顺序抄错；asm 为 `{dy-sin, dy+cos, dy-cos, dy+sin}`（9 宫格 8/6/2/4） |
+| `sub_14E90` | 进入报告/存档菜单后其他三图标不变 | 图标表基址 `0x146D0` 应为 `0x146F0` |
+| `sub_57503` | 移动范围半透明越来越亮最后全白 | RLE case10 的固定色表/精灵表 `0x2400` 偏移取反 |
+| `sub_3D622` + `fdps_free32` | 菜单 END 退出时报错/崩溃 | 补音频关闭平台 no-op；`fdps_free32` 忽略 `<FDPS_MEM_SIZE` 的 guest 线性 slot |
+| `demo/fdps_play.c` | Esc 应按原版取消/返回，不应直接退前端 | Esc 透传为 DOS scan code 1；游戏主函数返回后由 `game_done` 请求退出窗口；补 key release |
+| LOAD 菜单链 | 点 LOAD / CONTINUE 崩溃 | 新增 `reconstruct/game_load.c`（`sub_24460/24620/24800/24A10/2F910`），统一 `intptr_t` 备份缓冲并修正线性槽位释放 |
+| CONTINUE TURN 动画 | 只剩一个 `1` 从一侧进入 | 恢复 `sub_1E810` 的 `Turn.saf` 与 `dword_1C250` 偏移序列，按 asm 写回 EffectCtx[3]/[6] |
+
+## 7. 调试工具与自动化测试的安全坑
+
+### 7.1 XTEST 注入按键会把 pi 会话打断（`Operation aborted`）
+
+复现链条：用 Xlib XTEST 给游戏窗口注入按键 → 游戏崩溃/退出导致窗口关闭 →
+脚本继续发下一个 `Escape` → X 焦点已回终端，Escape 被 pi TUI 识别为“取消当前操作”
+→ bash 工具报 `Command aborted`，模型请求报 `Operation aborted`。
+
+防线（`/tmp/keytest.py` 已实现）：
+- 每次发键前重新确认 `win.get_attributes()` 成功（窗口存活）。
+- 每次发键前重新 `set_input_focus` 并校验焦点确实在目标窗口；`BadMatch` /
+  `BadWindow` 立即退出，不发送按键。
+- keypress/keyrelease 之间也检查窗口；窗口消失绝不补发按键。
+- 更推荐回归测试用 `FDPS_KEYS=...` + `FDPS_KEY_INTERVAL=...` 走游戏内存键盘环，
+  完全不经过 XTEST / 终端焦点。
+
+### 7.2 gdb 与构建/运行的小坑
+
+- `gdb -batch` 捕获 SIGSEGV、打印 bt 后退出会关掉游戏窗口；若后台还有 XTEST
+  脚本，正是 7.1 的触发条件。
+- 复现偶发崩溃时，可直接在 gdb 里对已加载存档的进程 `call sub_12230(2,1)`
+  （或用 `FDPS_KEYS` 确定性驱动）验证具体函数；`call` 过程中设断点会触发
+  “program stopped while in a function called from GDB”，需要 `set
+  unwind-on-signal off` 或先确认输入状态再调。
+- 后台旧游戏进程会占用 `FDPS/fdps_re`，`make install-play` 报
+  “文本文件忙（Text file busy）”时先 `pkill -x fdps_re`；否则 gdb 跑的还是
+  旧二进制，会看到“源码比可执行文件新”的 warning，误导排查。
+- 改完先 `make -C reconstruct check`，再 `make -C demo install-play`，
+  实机回归可配合 `FDPS_KEY_DEBUG=1 FDPS_KEYS=...` 看按键是否被消费。

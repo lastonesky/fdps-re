@@ -10,6 +10,7 @@
  * 32-bit addresses in the emulated address space.
  */
 #include "fdps_orig.h"
+#include <string.h>
 #include <stdlib.h>
 
 /* RECONSTRUCTED (exact) — sub_2BFB0 @0x2BFB0 */
@@ -40,15 +41,14 @@ int sub_2C0C0(intptr_t a1, intptr_t a2, intptr_t a3, intptr_t a4, int a5, int a6
     int v10, j, v16, v17, v18, v19, v20, v21, v22, v23, v24, v27, i;
     intptr_t v25, v26, v32;  /* pointer arithmetic: keep 64-bit */
     char v29, v30, v31;
-    u32 v13[3];
+    u8 v13[14];
     v32 = a7 + 17;
-    u32 v9 = FDPS_AT(u32, 0x653F0);   /* &v9 passed as a6 to sub_5664B */
-    int v12 = FDPS_AT(i32, 0x60154);
-    u8 v11 = 0;
-
-    v13[0] = 84148994;
-    v13[1] = FDPS_AT(u32, 0x2B010 + 4);
-    v13[2] = FDPS_AT(u32, 0x2B010 + 8);
+    /* Original stack block [ebp-64..-54]: gfx[0]=0x653F0 blend tables,
+     * gfx[1]=direction/palette selector, gfx[2]=0x643F0 RGB cube,
+     * gfx[3]=dword_60154 fixed colour index. Modelled as intptr_t[4]. */
+    intptr_t gfx[4] = { 0x653F0, 0, 0x643F0, 0 };
+    gfx[3] = FDPS_AT(i32, 0x60154);
+    memcpy(v13, FDPS_PTR(u8, 0x2B010), sizeof v13);
     FDPS_AT(i32, 0x6015C) = (FDPS_AT(i32, 0x6015C) + 1) % 56;
     if (FDPS_AT(i32, 0x60164) == 0)
         FDPS_AT(i32, 0x60164) = FDPS_AT(i32, 0x69D64);
@@ -87,16 +87,16 @@ int sub_2C0C0(intptr_t a1, intptr_t a2, intptr_t a3, intptr_t a4, int a5, int a6
                 v26 = *(u32 *)(intptr_t)(4 * v22 + a3 + 15) + a3;
                 if (v30 < 0) {
                     v10 = *(u8 *)(intptr_t)(4 * v22 + v32 + 1);
-                    (void)v10;
+                    gfx[1] = v10;
                     sub_5664B(v26, v25 + 24 * j, 24, 24, 360,
-                              (intptr_t)&v9, 9);
+                              (intptr_t)gfx, 9);
                 } else if (FDPS_AT(u8, v27 + a4 + 5) == 255) {  /* a4 = linear grid base */
                     sub_5664B(v26, v25 + 24 * j, 24, 24, 360, 0, 0);
                 } else {
-                    (void)*(u8 *)(intptr_t)((uintptr_t)v13 + (FDPS_AT(i32, 0x6015C) >> 2));
+                    gfx[1] = v13[FDPS_AT(i32, 0x6015C) >> 2];
                     v29 = (char)(a8 == 1 ? 10 : 9);
                     sub_5664B(v26, v25 + 24 * j, 24, 24, 360,
-                              (intptr_t)&v9, v29);
+                              (intptr_t)gfx, v29);
                 }
             } else {
                 v26 = *(u32 *)(intptr_t)(4 * v22 + a3 + 15) + a3;
@@ -105,7 +105,6 @@ int sub_2C0C0(intptr_t a1, intptr_t a2, intptr_t a3, intptr_t a4, int a5, int a6
         }
         result = i;
     }
-    (void)v11; (void)v12;
     return result;
 }
 

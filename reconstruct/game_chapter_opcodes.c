@@ -268,7 +268,7 @@ int sub_1DD00(int a1) {
     for (int i = 6; i < 36; i += 2) {
         int v25 = i > 24 ? 24 : i;
         u8 *v7 = (u8 *)malloc(86400);
-        sub_2BCF0((int)v7);
+        sub_2BCF0((intptr_t)v7);
         sub_300F0((intptr_t)v9, 40,
                   (intptr_t)(v18 + v7 + 360 * (v19 - v25)), 360,
                   (intptr_t)(v18 + v7 + 360 * (v19 - v25)), 360,
@@ -312,7 +312,7 @@ int sub_1DD00(int a1) {
         for (int k = 250; k != 0; --k) {
             if ((u8)sub_5652E() <= 0x7F) break;
             u8 *v8 = (u8 *)malloc(86400);
-            sub_2BCF0((int)v8);
+            sub_2BCF0((intptr_t)v8);
             sub_2F080((intptr_t)v10, 164, (intptr_t)(v8 + 31778), 360, 164, 66);
             int v24 = (v21 % 16) >> 2;
             if (v24 == 3) v24 = 1;

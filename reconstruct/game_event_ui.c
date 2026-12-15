@@ -16,7 +16,7 @@
 /* sub_15850: draw the four-direction command cursor at a3 (angle/step).
  * ASM 015850: cos(a3*0.06544979)*a3 and sin(...)*a3, not the bare trig
  * values suggested by Hex-Rays. */
-int sub_15850(int a1, int a2, int a3, int a4) {
+int sub_15850(intptr_t a1, intptr_t a2, int a3, int a4) {
     intptr_t v11 = (intptr_t)malloc(86400);
     int v12 = sub_2D830();
     double ang = (double)a3 * 0.06544979;
@@ -25,7 +25,7 @@ int sub_15850(int a1, int a2, int a3, int a4) {
     int dx = FDPS_AT(i32, 0x69CD4) - FDPS_AT(i32, 0x69CE4);
     int dy = FDPS_AT(i32, 0x69CCC) - FDPS_AT(i32, 0x69CE0);
     int xs[4] = { dx - cx, dx - sy, dx + sy, dx + cx };
-    int ys[4] = { dy - cx, dy + cx, dy - sy, dy + sy };
+    int ys[4] = { dy - sy, dy + cx, dy - cx, dy + sy }; /* asm var_40/3C/38/34 */
     u32 base = FDPS_AT(u32, 0x643C4);
 
     sub_2BCF0(v11);
@@ -49,7 +49,7 @@ int sub_15850(int a1, int a2, int a3, int a4) {
     return 0;
 }
 
-int sub_16120(int a1, int a2, int a3) {
+int sub_16120(intptr_t a1, intptr_t a2, int a3) {
     (void)sub_2A1C0(0); /* aOpwinWav */
     for (int i = 1; i < 24; i += 4)
         sub_15850(a1, a2, i, a3);
@@ -57,7 +57,7 @@ int sub_16120(int a1, int a2, int a3) {
     return sub_15850(a1, a2, 25, a3);
 }
 
-int sub_161A0(int a1, int a2, int a3) {
+int sub_161A0(intptr_t a1, intptr_t a2, int a3) {
     int result = sub_2A1C0(0);
     for (int i = 23; i > 0; i -= 4)
         result = sub_15850(a1, a2, i, a3);
@@ -66,7 +66,7 @@ int sub_161A0(int a1, int a2, int a3) {
 
 /* sub_161F0: a1 unused (Hex-Rays __usercall artefact); a2=&dir state,
  * a3=&4-word menu-enable flags, a4=&selected command. */
-int sub_161F0(int a1, int a2, int *a3, int *a4) {
+int sub_161F0(int a1, intptr_t a2, int *a3, int *a4) {
     (void)a1;
     int v6 = 0, v5;
     while (v6 == 0) {
@@ -79,7 +79,7 @@ int sub_161F0(int a1, int a2, int *a3, int *a4) {
         else if (v5 == 77 && a3[2] == 0) *a4 = 2;
         sub_2E840();
         sub_15BD0();
-        sub_15850(a2, (int)(intptr_t)a3, 24, *a4);
+        sub_15850(a2, (intptr_t)a3, 24, *a4);
     }
     return v6;
 }
@@ -88,16 +88,16 @@ int sub_161F0(int a1, int a2, int *a3, int *a4) {
  * passed by sub_14AA0 are only used as the initial cursor/flags. */
 int sub_183C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8;
-    int v5[4] = {0, 0, 0, 0};
+    int vdir[4], v5[4] = {0, 0, 0, 0};
     int v7 = 0, result = 0, v6;
     for (;;) {
-        int v1 = FDPS_AT(u8, 0x60008) != 0 ? 13 : 49;
-        int v2 = FDPS_AT(u8, 0x69D70) != 0 ? 14 : 50;
-        int v3 = FDPS_AT(u8, 0x60010) != 0 ? 15 : 51;
-        int v4 = FDPS_AT(u8, 0x60158) != 0 ? 24 : 60;
-        sub_16120((int)(intptr_t)&v1, (int)(intptr_t)v5, v7);
-        v6 = sub_161F0(0, (int)(intptr_t)&v1, v5, &v7);
-        result = sub_161A0((int)(intptr_t)&v1, (int)(intptr_t)v5, v7);
+        vdir[0] = FDPS_AT(u8, 0x60008) != 0 ? 13 : 49;
+        vdir[1] = FDPS_AT(u8, 0x69D70) != 0 ? 14 : 50;
+        vdir[2] = FDPS_AT(u8, 0x60010) != 0 ? 15 : 51;
+        vdir[3] = FDPS_AT(u8, 0x60158) != 0 ? 24 : 60;
+        sub_16120((intptr_t)vdir, (intptr_t)v5, v7);
+        v6 = sub_161F0(0, (intptr_t)vdir, v5, &v7);
+        result = sub_161A0((intptr_t)vdir, (intptr_t)v5, v7);
         if (v6 == -1) break;
         if (v7 != 0) {
             if (v7 == 2) FDPS_AT(u8, 0x60010) ^= 1;
@@ -114,20 +114,22 @@ int sub_183C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
 /* sub_14E90: report / save menu. sub_17C90 (settings screen) is still an
  * explicit stub; the rest of the state machine is exact. */
 int sub_14E90(void) {
-    int v12 = 23, v13 = FDPS_AT(i32, 0x146D0 + 4), v14 = FDPS_AT(i32, 0x146D0 + 8),
-        v15 = FDPS_AT(i32, 0x146D0 + 12), v24 = 0;
-    int v16 = 0, v17 = FDPS_AT(i32, 0x14700 + 4), v18 = FDPS_AT(i32, 0x14700 + 8),
-        v19 = FDPS_AT(i32, 0x14700 + 12);
-    if (access("FDE.SAV", 0) != 0) v18 = 1;
+    int vdir[4] = {23, FDPS_AT(i32, 0x146F0 + 4), FDPS_AT(i32, 0x146F0 + 8),
+                   FDPS_AT(i32, 0x146F0 + 12)};
+    int vflags[4] = {0, FDPS_AT(i32, 0x14700 + 4), FDPS_AT(i32, 0x14700 + 8),
+                     FDPS_AT(i32, 0x14700 + 12)};
+    int v24 = 0;
+    if (access("FDE.SAV", 0) != 0) vflags[2] = 1;
     for (int i = 0; i < FDPS_AT(i32, 0x60150); ++i) {
         u8 *p = FDPS_PTR(u8, sub_2CFA0(i));
-        if ((p[5] & 1) == 0 && (p[5] & 0x80) != 0) v17 = 1;
+        if ((p[5] & 1) == 0 && (p[5] & 0x80) != 0) vflags[1] = 1;
     }
     for (;;) {
         int v22;
-        sub_16120((int)(intptr_t)&v12, (int)(intptr_t)&v16, 0);
-        v22 = sub_161F0(0, (int)(intptr_t)&v12, &v16, &v24);
-        sub_161A0((int)(intptr_t)&v12, (int)(intptr_t)&v16, v24);
+        v24 = 0;
+        sub_16120((intptr_t)vdir, (intptr_t)vflags, 0);
+        v22 = sub_161F0(0, (intptr_t)vdir, vflags, &v24);
+        sub_161A0((intptr_t)vdir, (intptr_t)vflags, v24);
         sub_2BC40();
         if (v22 == -1) return -1;
         if (v24 != 3) break;
@@ -144,7 +146,7 @@ int sub_14E90(void) {
         sub_207F0(j___delay(500));
     }
     if (v24 == 0) {
-        sub_17C90(v12, v13, v14, v15, v16, v17, v18, v19);
+        sub_17C90(vdir[0], vdir[1], vdir[2], vdir[3], vflags[0], vflags[1], vflags[2], vflags[3]);
         return 0;
     }
     if (v24 == 1) {
@@ -181,18 +183,19 @@ int sub_14E90(void) {
 
 /* sub_14AA0: field event executor. */
 int sub_14AA0(void) {
-    int v10 = 22, v11 = FDPS_AT(i32, 0x146D0 + 4), v12 = FDPS_AT(i32, 0x146D0 + 8),
-        v13 = FDPS_AT(i32, 0x146D0 + 12), v14 = 0;
-    int v15 = FDPS_AT(i32, 0x146E0 + 4), v16 = FDPS_AT(i32, 0x146E0 + 8),
-        v17 = FDPS_AT(i32, 0x146E0 + 12), v25 = 0, v24, v26, i;
+    int vdir[4] = {22, FDPS_AT(i32, 0x146D0 + 4), FDPS_AT(i32, 0x146D0 + 8),
+                   FDPS_AT(i32, 0x146D0 + 12)};
+    int vflags[4] = {0, FDPS_AT(i32, 0x146E0 + 4), FDPS_AT(i32, 0x146E0 + 8),
+                     FDPS_AT(i32, 0x146E0 + 12)};
+    int v25 = 0, v24, v26, i;
     FDPS_AT(i32, 0x69CD0) = 0;
     FDPS_AT(u8, 0x60159) = 0;
     for (;;) {
         for (;;) {
-            sub_16120((int)(intptr_t)&v10, (int)(intptr_t)&v14, v25);
-            v24 = sub_161F0(0, (int)(intptr_t)&v10, &v14, &v25);
+            sub_16120((intptr_t)vdir, (intptr_t)vflags, v25);
+            v24 = sub_161F0(0, (intptr_t)vdir, vflags, &v25);
             for (i = 23; i > 0; i -= 4)
-                sub_15850((int)(intptr_t)&v10, (int)(intptr_t)&v14, i, v25);
+                sub_15850((intptr_t)vdir, (intptr_t)vflags, i, v25);
             int v0 = sub_2BC40();
             if (v24 == -1) {
                 FDPS_AT(i32, 0x69CD0) = 1;
@@ -209,7 +212,7 @@ int sub_14AA0(void) {
         }
         if (v25 == 1) break;
         if (v25 == 2) {
-            sub_183C0(v10, v11, v12, v13, v14, v15, v16, v17);
+            sub_183C0(vdir[0], vdir[1], vdir[2], vdir[3], vflags[0], vflags[1], vflags[2], vflags[3]);
         } else if (v25 == 3) {
             sub_20580(0);
             int v5 = sub_1FF30(FDPS_AT(i32, 0x643D0), 493, 697418, 320, 208, 0, 109);

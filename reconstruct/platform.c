@@ -237,6 +237,9 @@ void *fdps_malloc32(size_t size) {
 
 void fdps_free32(void *p) {
     if (!p) return;
+    /* Never pass a guest-linear slot (e.g. 0x78000 unit table, 0x79000
+     * roster, 0x7A000 grid, 0x30000 sprite pool) to libc free(). */
+    if ((uintptr_t)p < (uintptr_t)FDPS_MEM_SIZE) return;
     for (int i = 0; i < fdps_m32_count; ++i) {
         if (fdps_m32_tab[i].ptr == p) {
             munmap(p, fdps_m32_tab[i].size);
@@ -343,11 +346,25 @@ u8 *fdps_lin_p(u32 addr, const char *ctx) {
 
 void fdps_platform_inject_key(int keycode) {
     if (!fdps_orig_mem) return;
-    /* 0x70019 is the consumer index (sub_5652E), 0x7001D is the producer
-     * index (the DOS keyboard ISR). Write like the ISR, not like the reader. */
+    /* Original IRQ1 ISR sub_565A7: byte_70006 is always set to the raw scan
+     * code; make codes (<0x80) are also queued in the 10-slot ring at
+     * 0x7000F with producer index 0x7001D. The field loop (sub_2B870/sub_2B280)
+     * polls byte_70006 directly, while menus consume the ring via sub_5652E. */
+    u8 code = (u8)keycode;
+    FDPS_AT(u8, 0x70006) = code;
+    FDPS_AT(u8, 0x70021) = code;
     int tail = FDPS_AT(i32, 0x7001D);
-    FDPS_PTR(char, 0x7000F)[tail] = (char)keycode;
+    FDPS_PTR(char, 0x7000F)[tail] = (char)code;
     FDPS_AT(i32, 0x7001D) = (tail + 1) % 10;
+}
+
+void fdps_platform_release_key(int keycode) {
+    if (!fdps_orig_mem) return;
+    /* Break code = make code | 0x80: ISR stores it in byte_70006/70021 but
+     * does NOT enqueue it into the ring buffer. */
+    u8 code = (u8)(keycode | 0x80);
+    FDPS_AT(u8, 0x70006) = code;
+    FDPS_AT(u8, 0x70021) = code;
 }
 
 /* --- HARNESS-ONLY: typed access to pointer-valued guest globals ----------

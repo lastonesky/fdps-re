@@ -315,7 +315,7 @@ int main(int argc, char **argv, char **envp) {
         *(i16 *)(unit + 57) = 20;
         *(i16 *)(unit + 62) = 30;
         unit[34] = 0; unit[35] = 0; unit[36] = 0;
-        FDPS_AT(u32, 0x653F0) = 0x6D000;  /* unit array base */
+        FDPS_AT(u32, 0x69CD8) = 0x6D000;  /* unit array base */
         assert(sub_24D40(0) == 30);
         assert(*(i16 *)(unit + 78) == 30);
     }

@@ -61,7 +61,7 @@ int sub_23020(int a1, intptr_t fp_arg) {
 
 /* RECONSTRUCTED (exact) — sub_24D40 @0x24D40 */
 int sub_24D40(int a1) {
-    u32 v9 = FDPS_AT(u32, 0x653F0) + 80 * a1;
+    intptr_t v9 = sub_2CFA0(a1);   /* original: v9 = sub_2CFA0(a1) */
     u8 *u = FDPS_PTR(u8, v9);
     int v5 = *(i16 *)(u + 55);
     int v6 = *(i16 *)(u + 57);
@@ -70,11 +70,11 @@ int sub_24D40(int a1) {
     int v8 = (i16)v7;
     for (int i = 0; i < 8; ++i) {
         if ((u[2 * i + 10] & 0x40) != 0) {
-            u32 v10 = (u32)sub_18B30(u[2 * i + 11]);
-            v5 += *(i16 *)FDPS_PTR(u8, v10 + 1);
-            v6 += *(i16 *)FDPS_PTR(u8, v10 + 5);
-            v8 += *(u16 *)FDPS_PTR(u8, v10 + 3);
-            v7 += *(i16 *)FDPS_PTR(u8, v10 + 7);
+            intptr_t v10 = res_p((u32)sub_18B30(u[2 * i + 11]));
+            v5 += *(i16 *)(v10 + 1);
+            v6 += *(i16 *)(v10 + 5);
+            v8 += *(u16 *)(v10 + 3);
+            v7 += *(i16 *)(v10 + 7);
         }
     }
     if (u[34] != 0) v5 = (int)((double)v5 * 1.15);
